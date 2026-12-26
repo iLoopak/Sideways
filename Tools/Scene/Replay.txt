@@ -54,7 +54,7 @@ public partial class Drive
         Debug.Log($"Works boundary: {matched} matching watershed vertices");
         Debug.Log($"Terrain checks: {edges} shared vertices, seam {seam} m, normal delta {normal}, {count} paved samples, minimum clearance {clearance} m");
     }
-    readonly int[] shots={90,210,405,635,755,1230,1470,2120,2360,2530,2620,2695,2850,2890,2960,3125,3200,3370,3570,3600,3630,3920,4180,4440,4810,4930,5050};
+    readonly int[] shots={90,210,278,405,635,755,1230,1330,1470,1530,1820,2120,2360,2420,2530,2620,2695,2850,2890,2960,3125,3200,3370,3570,3600,3630,3920,4180,4440,4810,4930,5050};
     partial void CountRestart(){ if(log!=null)resets++; }
     partial void SampleStep(float dt,float impact){ticks++;collision=Mathf.Max(collision,impact);}
     partial void TestStart()

@@ -2,7 +2,7 @@ using UnityEngine;
 using static UnityEngine.Mathf;
 public partial class Drive
 {
-    static readonly Color dark = new(.045f, .084f, .12f, .9f), mint = new(.36f, 1, .82f), amber = new(1, .71f, .22f), paper = new(1, .98f, .92f);
+    static readonly Color dark = new(.013f, .029f, .046f, .925f), mint = new(.36f, 1, .82f), amber = new(1, .71f, .22f), paper = new(1, .98f, .92f);
     GUIStyle label;
     float H;
     void RectFill(float x, float y, float w, float h, Color c)
@@ -39,46 +39,28 @@ public partial class Drive
             GUI.matrix = old;
         }
         Text(90, 34, "S I D E W A Y S", 17, paper);
-        Text(90, 58, trial.continuous && id == 4 ? "SVIT   /   PRACTICE" : "SVIT   /   " + Trials.titles[id].ToUpper(), 12, mint);
-        RectFill(1044, 27, 208, 75, dark);
-        Text(1060, 36, "BEST   " + trial.Best(id).ToString("N0"), 13, mint);
-        Text(1056, 51, ((int)trial.score).ToString("N0"), 30, paper, 177, TextAnchor.MiddleRight);
-        if (id < 4)
-        {
-            RectFill(402, 27, 476, 77, dark);
-            Center(30, trial.time.ToString("0.0") + " s", 23, trial.time < 6 ? amber : paper);
-            Center(68, Trials.tips[id], 15, mint);
-            RectFill(402, 101, 476 * Clamp01(trial.score / trial.Goal(2)), 3, amber);
-            for (int i = 0; i < 3; i++)
-                RectFill(401 + 475f * trial.Goal(i) / trial.Goal(2), 97, 3, 7, paper);
-        }
-        if (id < 4)
-        {
-            int tier = trial.Medal(trial.score);
-            RectFill(1044, 27, 208, 3, tier == 3 ? amber : tier == 2 ? paper : tier == 1 ? new Color(.85f, .48f, .23f) : mint);
-            Text(1155, 36, tier == 3 ? "GOLD" : new[] { "B  ", "S  ", "G  " }[tier] + trial.Goal(tier), 13, amber, 80, TextAnchor.MiddleRight);
-        }
-        if (trial.grace > 0)
-        {
-            RectFill(1044, 102, 208, 33, dark);
-            Text(1059, 105, Abs(car.angle).ToString("0") + "°    /    ×" + (1 + trial.chain * .35f).ToString("0.0"), 16, amber);
-            RectFill(1044, 133, 208 * trial.grace / 1.45f, 2, mint);
-        }
-        if (trial.notice > 0)
-        {
-            RectFill(466, 119, 348, 34, dark);
-            Center(123, trial.flash, 17, amber);
-        }
+        Text(90, 58, id==8 ? "SVIT WORKS   /   FULL RUN" : trial.continuous && id == 4 ? "SVIT   /   PRACTICE" : "SVIT   /   " + Trials.titles[id].ToUpper(), 12, mint);
+        if (trial.Ranked && !pause && trial.results) { FinishBoard(); return; }
+        if (trial.Ranked && !trial.results) Timing();
+        else if (id == 9) School();
+        else if (!trial.Ranked) LegacyScore(id);
         RectFill(28, H - 104, 193, 76, dark);
         Text(41, H - 101, (car.speed * 3.6f).ToString("000"), 38, paper);
         Text(128, H - 84, "KM/H", 14, mint);
         Text(181, H - 93, Vector3.Dot(car.forward, car.vel) < -.2f ? "R" : (gear + 1).ToString(), 23, amber);
         for (int i = 0; i < 19; i++)
             RectFill(43 + i * 8.6f, H - 48, 6.6f, 6, i > rpm / 10 ? Color.gray : i > 14 ? amber : mint);
+        if ((trial.Ranked || id == 9) && !pause) return;
+        bool compact = id==4 && !pause && car.speed>5 && trial.FreeTime>8;
+        if(!compact)
+        {
         RectFill(716, H - 68, 536, 40, dark);
         Text(731, H - 59, pad ? "RT / LT   Drive     A   Slide     Y   Retry     B   Hub     Menu   Routes" : "WASD   Drive     SPACE   Slide     R   Retry     F   Hub     ESC   Routes", 14, paper, 512);
+        }
         if (id == 4 && !pause)
         {
+            if(!compact || trial.continuous)
+            {
             RectFill(236, H - 77, 302, 49, dark);
             if (trial.continuous)
             {
@@ -88,11 +70,12 @@ public partial class Drive
             }
             else
             {
-                Text(250, H - 71, "01   Orbit     /     02   Switchback", 14, paper);
-                Text(250, H - 52, "03   Clipping point     /     04   Summit", 13, mint);
+                Text(250, H - 71, pad ? "Menu   Lines & drift school" : "1–4   Events      5–8   Mastery", 14, paper);
+                Text(250, H - 52, pad ? "Choose Route in Pit Lane" : "9   Drift school     H   Ghost", 13, mint);
             }
             RectFill(236, H - 102, 302, 24, dark);
             Text(250, H - 100, (pad ? "LB" : "G") + (trial.continuous ? "   Enable drive-in events" : "   Continuous practice"), 13, paper);
+            }
             for (int i = 0; i < 4 && !trial.continuous; i++)
             {
                 var p = Trials.gates[i];
@@ -124,7 +107,7 @@ public partial class Drive
                 Text(416, y, items[i], 18, i == row ? dark : paper);
                 Text(520, y, values[i], 17, i == row ? dark : mint, 340, TextAnchor.MiddleRight);
             }
-            Center(top + 401, trial.Open(3) ? "Summit run and Vela RS unlocked" : "Earn bronze to unlock Summit run and Vela RS", 15, amber);
+            Center(top + 401, route == 8 && !trial.Open(8) ? "Bronze all three mastery lines to unlock" : route>=5 ? "Mastery   /   " + (pad ? "RB" : "H") + "   Personal ghost " + (trial.mastery.showGhost ? "on" : "off") : trial.Open(3) ? "Summit run and Vela RS unlocked" : "Earn bronze to unlock Summit run and Vela RS", 15, amber);
             Center(top + 448, pad ? "D-pad   Adjust       A   Select       Menu   Back" : "Arrows   Adjust       Enter   Select       Esc   Back", 16, paper);
         }
         else
@@ -134,6 +117,38 @@ public partial class Drive
             Center(top + 267, "Best   " + trial.Best(id) + "       Links   " + trial.links, 18, paper);
             Center(top + 312, $"Bronze  {trial.Goal(0)}     Silver  {trial.Goal(1)}     Gold  {trial.Goal(2)}", 16, mint);
             Center(top + 417, pad ? "Y   Retry       B   Hub       Menu   Routes" : "R   Retry       F   Hub       Esc   Routes", 18, paper);
+        }
+    }
+    void LegacyScore(int id)
+    {
+        RectFill(1044, 27, 208, 75, dark);
+        Text(1060, 36, "BEST   " + trial.Best(id).ToString("N0"), 13, mint);
+        Text(1056, 51, ((int)trial.score).ToString("N0"), 30, paper, 177, TextAnchor.MiddleRight);
+        if (id < 4)
+        {
+            RectFill(402, 27, 476, 77, dark);
+            Center(30, trial.time.ToString("0.0") + " s", 23, trial.time < 6 ? amber : paper);
+            Center(68, Trials.tips[id], 15, mint);
+            RectFill(402, 101, 476 * Clamp01(trial.score / trial.Goal(2)), 3, amber);
+            for (int i = 0; i < 3; i++)
+                RectFill(401 + 475f * trial.Goal(i) / trial.Goal(2), 97, 3, 7, paper);
+        }
+        if (id < 4)
+        {
+            int tier = trial.Medal(trial.score);
+            RectFill(1044, 27, 208, 3, tier == 3 ? amber : tier == 2 ? paper : tier == 1 ? new Color(.85f, .48f, .23f) : mint);
+            Text(1155, 36, tier == 3 ? "GOLD" : new[] { "B  ", "S  ", "G  " }[tier] + trial.Goal(tier), 13, amber, 80, TextAnchor.MiddleRight);
+        }
+        if (trial.grace > 0)
+        {
+            RectFill(1044, 102, 208, 33, dark);
+            Text(1059, 105, Abs(car.angle).ToString("0") + "°    /    ×" + (1 + trial.chain * .35f).ToString("0.0"), 16, amber);
+            RectFill(1044, 133, 208 * trial.grace / 1.45f, 2, mint);
+        }
+        if (trial.notice > 0)
+        {
+            RectFill(466, 119, 348, 34, dark);
+            Center(123, trial.flash, 17, amber);
         }
     }
 }

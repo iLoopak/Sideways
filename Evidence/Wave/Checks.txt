@@ -1,0 +1,49 @@
+Calibration grip-biased 5 score 2704, 27.65s, failed False
+Calibration grip-biased 6 score 947, 28.98s, failed False
+Calibration grip-biased 7 score 1106, 35.10s, failed False
+Calibration grip-biased 8 score 4755, 88.52s, failed False
+PASS school initiation and hold
+PASS school counter and settle
+PASS school link
+PASS timed out attempt
+PASS return to spent approach
+PASS out-of-order crossing
+PASS retry clears partial state and rejects invalid IDs
+PASS inclusive medal 0
+PASS inclusive medal 1
+PASS inclusive medal 2
+PASS forward order
+PASS forward order
+PASS clip accuracy
+PASS forward order
+PASS contact penalty
+PASS forward order
+PASS held handbrake
+PASS forward order
+PASS forward order
+PASS grip and spin pay zero
+PASS stationary oscillation
+PASS no unfinished record
+PASS PB split and ghost round trip
+PASS lower score and tune isolation
+Key Digit7 1, unlocked True
+Native entry 7 in 11.6 ms, PB , ghost samples
+FINISH 7 35.13s 5 sectors 0 links 3175 pts medal 3 failed False 666,642,490,697,680
+Key Digit5 1, unlocked True
+Native entry 5 in 0.8 ms, PB , ghost samples
+FINISH 5 27.96s 5 sectors 1 links 3402 pts medal 3 failed False 681,239,914,790,778
+Key Digit6 1, unlocked True
+Native entry 6 in 0.9 ms, PB , ghost samples
+FINISH 6 29.61s 5 sectors 2 links 2411 pts medal 3 failed False 490,342,473,427,679
+Key Digit8 1, unlocked True
+Native entry 8 in 1.8 ms, PB , ghost samples
+FINISH 8 89.41s 15 sectors 3 links 9012 pts medal 3 failed False 681,239,914,790,778,476,343,474,426,679,686,662,482,704,678
+Native entry 9 in 8.0 ms, PB , ghost samples
+Forest 2108 frames, links 0 ghost frames 1 peak impact 0.0 gravel frames 0
+59.9 fps, 16.70 mean, 17.22 p95, 17.73 p99, 37.11 worst ms
+Factory 1678 frames, links 1 ghost frames 0 peak impact 0.0 gravel frames 0
+59.9 fps, 16.69 mean, 17.42 p95, 17.79 p99, 33.07 worst ms
+Riverside 1777 frames, links 2 ghost frames 0 peak impact 0.0 gravel frames 0
+60.0 fps, 16.68 mean, 17.68 p95, 17.94 p99, 32.45 worst ms
+Full 5365 frames, links 3 ghost frames 0 peak impact 0.0 gravel frames 0
+60.0 fps, 16.67 mean, 17.72 p95, 17.96 p99, 32.71 worst ms

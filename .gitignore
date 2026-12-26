@@ -20,3 +20,7 @@ Tools/Handling/obj/
 !Tools/Scene/Mix/Mix.csproj
 Tools/Scene/Mix/bin/
 Tools/Scene/Mix/obj/
+
+!Tools/Wave/Mix/Mix.csproj
+Tools/Wave/Mix/bin/
+Tools/Wave/Mix/obj/

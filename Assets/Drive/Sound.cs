@@ -3,6 +3,7 @@ using static UnityEngine.Mathf;
 
 public partial class Drive
 {
+    volatile float chime;
     volatile float rpm = 25, tyre, thud, pedal;
     float phase, tone = 25, band, last, low;
     int seed = 345, rate;
@@ -24,6 +25,12 @@ public partial class Drive
             last += .16f * band;
             float engine = (Sin(a) + .45f * Sin(2 * a + .4f) + .28f * Sin(3 * a) + .14f * Sin(5 * a) + low * .75f) * (.054f + .062f * pedal);
             float s = engine + (last * .22f + noise * .034f) * tyre + (low * 2 + .24f * Sin(a)) * thud;
+            if (chime > .001f)
+            {
+                float life = chime;
+                s += .055f * life * Sin((1-life) * 2 * PI * 132);
+                chime = Max(0,life-5f/rate);
+            }
             thud *= .9994f;
             for (int j = 0; j < channels; j++)
                 samples[i + j] = s;

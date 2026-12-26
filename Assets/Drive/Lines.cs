@@ -1,0 +1,84 @@
+using System.Collections.Generic;
+using UnityEngine;
+using static UnityEngine.Mathf;
+using V = UnityEngine.Vector3;
+
+// Coordinates are metres on the existing valley footprint. Each sector has
+// one designated apex and a separate exit. Shared endpoints allow a flying handoff.
+public sealed class Lines
+{
+    public readonly List<V> points = new();
+    public readonly List<float> lengths = new();
+    public readonly List<int> clips = new(), exits = new();
+    public readonly List<string> names = new();
+    public readonly List<int> direction = new();
+    public readonly float heading;
+    public readonly int id;
+    public float limit => id == 8 ? 165 : id == 7 ? 68 : 54;
+    public Lines(int mode)
+    {
+        id = mode;
+        heading = mode == 6 ? 80 : mode == 7 ? 24 : 132;
+        if (mode == 5 || mode == 8) Factory();
+        if (mode == 6 || mode == 8) River();
+        if (mode == 7 || mode == 8) Forest();
+    }
+    void To(float x,float z)
+    {
+        var p = new V(x,0,z);
+        int n = points.Count;
+        float d = n == 0 ? 0 : V.Distance(points[n-1],p);
+        if(n > 0 && d < .1f) return;
+        lengths.Add(n == 0 ? 0 : lengths[n-1]+d);
+        points.Add(p);
+    }
+    void Road(int z) => To(Valley.Road(z),z);
+    void Clip(string name,int sign,float x,float z)
+    {
+        To(x,z);
+        names.Add(name);
+        clips.Add(points.Count-1);
+        direction.Add(sign);
+    }
+    void Exit(float x,float z)
+    {
+        To(x,z);
+        exits.Add(points.Count-1);
+    }
+    void Factory()
+    {
+        Road(82); Road(73); Road(67);
+        Clip("Mill approach",-1,21,60); Road(53); Road(44); Exit(9,38);
+        To(0,30); To(-7,21); To(-9,13);
+        Clip("Gate flick",1,-8,6); Exit(-2,0);
+        To(3,-6); Clip("Loading hook",-1,6,-13); To(4,-20); Exit(-2,-22);
+        To(-9,-19); To(-10,-12); To(-5,-5); To(3,0); To(17,0); To(30,0);
+        To(40,2); To(49,9); Clip("Boiler entry",-1,61,11); Exit(70,4);
+        To(71,-4); To(67,-11); To(58,-13); Clip("East carousel",-1,50,-8);
+        To(48,0); Exit(54,10);
+    }
+    void River()
+    {
+        To(54,10); To(64,10); To(71,3); To(69,-6); To(61,-13); To(57,-21);
+        Clip("Quay turn",-1,54,-31); Exit(42,-34);
+        Clip("Intake",-1,30,-32); Exit(20,-33);
+        Clip("Tailrace",1,11,-36); To(1,-36); Exit(-5,-34);
+        Clip("Weir",-1,-11,-32); To(-20,-34); To(-29,-36); To(-42,-35);
+        To(-51,-33); Exit(-57,-26);
+        To(-57,-14); To(-60,-3); To(-61,5); To(-56,10); To(-50,11);
+        Clip("West switch",-1,-43,7); To(-39,1); To(-31,-1); To(-20,0); To(-11,6); Exit(-8,20);
+    }
+    void Forest()
+    {
+        To(-8,20); Road(30); Road(41); Road(50); Clip("Beech rise",1,21,57);
+        Road(65); Road(73); Exit(Valley.Road(84),84);
+        Road(96); Road(106); Clip("Rock cutting",-1,-21,113);
+        Road(121); Road(133); Exit(Valley.Road(143),143);
+        Road(152); To(24,161); To(31,167); Clip("Timber landing",1,32,172);
+        To(28,177); To(20,176); To(17,168); Exit(16,161);
+        Road(153); Road(142); Road(131); Road(123); Clip("Stone wall",1,-21,116);
+        Road(106); Road(97); Exit(Valley.Road(87),87);
+        Road(76); Road(67); Clip("Last bend",-1,21,60);
+        Road(50); Road(40); Exit(0,30);
+    }
+}

@@ -56,6 +56,7 @@ public partial class Drive : MonoBehaviour
         Setup();
         Body();
         Effects();
+        trial.mastery.showGhost = PlayerPrefs.GetInt("svit.ghost",1) != 0;
         Restart(4);
         TestStart();
     }
@@ -86,10 +87,11 @@ public partial class Drive : MonoBehaviour
         CountRestart();
         if (!trial.Open(id))
         {
-            trial.Tell("Earn a bronze to unlock");
+            trial.Tell(id == 8 ? "Bronze all three lines first" : "Earn a bronze to unlock");
             return;
         }
         trial.Start(id, car);
+        SetCourse();
         gear = 0;
         accumulator = 0;
         mist.Clear();
@@ -112,7 +114,7 @@ public partial class Drive : MonoBehaviour
         int Axis(Key a, Key b) => (Held(a) || Held(b)) ? 1 : 0;
         if (k != null && k.anyKey.wasPressedThisFrame)
             pad = false;
-        if (g != null && (g.wasUpdatedThisFrame && (g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
+        if (g != null && (g.wasUpdatedThisFrame && (g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.rightShoulder.wasPressedThisFrame || g.buttonNorth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
             pad = true;
         if (trial.mode == 4 && !pause && (Press(Key.G) || g?.leftShoulder.wasPressedThisFrame == true))
         {
@@ -130,14 +132,28 @@ public partial class Drive : MonoBehaviour
             Restart(trial.mode);
         if (Press(Key.F) || g?.buttonEast.wasPressedThisFrame == true)
             Restart(4);
+        if (!pause)
+        {
+            for (int i = 0; i < 4; i++)
+                if (Press((Key)((int)Key.Digit1 + i)))
+                    Restart(i);
+            for (int i = 5; i <= 9; i++)
+                if (Press((Key)((int)Key.Digit1 + i - 1))) Restart(i);
+        }
         bool ok = Press(Key.Enter) || g?.buttonSouth.wasPressedThisFrame == true;
+        if (Press(Key.H) || g?.rightShoulder.wasPressedThisFrame == true)
+        {
+            trial.mastery.showGhost = !trial.mastery.showGhost;
+            PlayerPrefs.SetInt("svit.ghost",trial.mastery.showGhost ? 1 : 0);
+        }
+        if (!pause && trial.mode == 9 && trial.lesson == 4 && ok) Restart(5);
         if (pause)
         {
             int up = Press(Key.UpArrow) || g?.dpad.up.wasPressedThisFrame == true ? -1 : Press(Key.DownArrow) || g?.dpad.down.wasPressedThisFrame == true ? 1 : 0;
             row = (row + up + 7) % 7;
             int change = Press(Key.LeftArrow) || g?.dpad.left.wasPressedThisFrame == true ? -1 : Press(Key.RightArrow) || g?.dpad.right.wasPressedThisFrame == true ? 1 : 0;
             if (row == 1)
-                route = (route + change + 5) % 5;
+                route = (route + change + Trials.titles.Length) % Trials.titles.Length;
             if (ok && row == 0)
                 pause = false;
             if (ok && row == 1)
@@ -177,9 +193,6 @@ public partial class Drive : MonoBehaviour
         }
         else
         {
-            for (int i = 0; i < 4; i++)
-                if (Press((Key)((int)Key.Digit1 + i)))
-                    Restart(i);
             float turn = Axis(Key.D, Key.RightArrow) - Axis(Key.A, Key.LeftArrow);
             if (turn == 0 && g != null)
                 turn = g.leftStick.x.ReadValue();
@@ -195,13 +208,16 @@ public partial class Drive : MonoBehaviour
                 float hit = car.Step(step, turn, gas, brake, hand, valley);
                 if (hit > 2)
                     thud = 1;
-                trial.Tick(step, car, hit);
+                int oldLinks = trial.links;
+                trial.Tick(step, car, hit, hand);
+                if (trial.links > oldLinks) chime = 1;
                 SampleStep(step, hit);
                 accumulator -= step;
             }
             Pose(dt);
             Fx(dt, hand);
         }
+        CourseFrame();
         bool showEvents = trial.mode == 4 && !trial.continuous;
         if (valley.eventRings.activeSelf != showEvents)
             valley.eventRings.SetActive(showEvents);

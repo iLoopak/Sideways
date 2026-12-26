@@ -1,0 +1,6 @@
+Key Digit6 1, unlocked True
+Native entry 6 in 11.0 ms, PB 2411, ghost samples 445
+FINISH 6 29.61s 5 sectors 2 links 2411 pts medal 3 failed False 490,342,473,427,679
+Key R 1, unlocked True
+Native entry 6 in 0.5 ms, PB 2411, ghost samples 445
+FINISH 6 32.69s 5 sectors 2 links 2449 pts medal 3 failed False 483,345,488,456,677

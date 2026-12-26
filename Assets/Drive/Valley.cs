@@ -318,6 +318,7 @@ public partial class Valley : MeshBatch
         YardEquipment();
         Bank();
         LoadingApron();
+        Mill();
         Bake("Svit works", cut);
         foreach (var p in Trials.gates)
             Ring(p.x, p.z, 3.7f, 0x43fada, .36f);
@@ -327,6 +328,8 @@ public partial class Valley : MeshBatch
         Brook();
         Banks();
         Bake("Rill", cut);
+        Waterworks();
+        Bake("Svit intake",cut);
         FinishGround();
     }
 }

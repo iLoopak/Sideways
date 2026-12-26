@@ -1,0 +1,11 @@
+finalScene 5401 samples 27 shots 1 links 690.7142 points
+all  59.9 fps  16.68 mean  16.67 median  17.49 p95  17.72 p99  38.52 max ms
+orbit  59.8 fps  16.72 mean  16.66 median  17.53 p95  17.79 p99  29.85 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.49 p95  17.69 p99  22.06 max ms
+peak particles 247 gravel frames 0
+yards 5401 samples 32 shots 1 links 690.7142 points
+all  59.9 fps  16.68 mean  16.67 median  17.91 p95  18.54 p99  41.12 max ms
+orbit  59.8 fps  16.72 mean  16.67 median  17.73 p95  18.06 p99  41.12 max ms
+pass  60.0 fps  16.68 mean  16.68 median  17.94 p95  18.54 p99  20.16 max ms
+peak particles 253 gravel frames 0
+Terrain checks: 1611 shared vertices, seam 0 m, normal delta 0, 2285 paved samples, minimum clearance 0.3299999 m

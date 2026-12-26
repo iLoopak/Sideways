@@ -2,6 +2,8 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+[Wave 5 results](Evidence/Wave/Report.md) · [Compare the mill and river](Evidence/Wave/Compare.html) · [Riverside run, retry and ghost](Evidence/Wave/Rhythm.mp4)
+
 [Environment pass](Evidence/Scene/Report.md) · [Matched gameplay views](Evidence/Scene/Compare.html) · [Watch the uninterrupted route](Evidence/Scene/Route.mp4)
 
 [Compare camera views](Evidence/Compare.html) · [Watch the updated valley](Evidence/Valley.mp4) · [Handling tests and measurements](Evidence/Valley.md)
@@ -34,6 +36,21 @@ Enter a mint ring, select a route in Pit Lane or use the number row during drivi
 | 4 | Summit run · cross the checkered line before time expires | 180 | 420 | 820 |
 
 Slides pay after a short sustained entry. Speed, angle, proximity and transitions raise the rate. Repeated cells and unchanged input lose value. In free drive, previously scored ground recovers after 20–50 moving seconds away. Timed runs retain their repeat penalties throughout. A significant impact breaks the chain and costs 18%. On the descent, clean time remaining adds a finish bonus. Personal bests and settings stay local in PlayerPrefs.
+
+## The perfect line
+
+Press **9** for optional Drift School. Initiate a slide, hold it, countersteer until the car settles, then link opposite slides. Enter or A starts Factory Flow once you finish. F or B returns to free drive. On a controller, open Pit Lane with Menu, select Route with the D-pad and confirm with A.
+
+| Key | Mastery route | Bronze | Silver | Gold |
+|---|---|---:|---:|---:|
+| 5 | Factory Flow · flick through the gate, hook around the loading bays and carry speed into the east carousel | 1250 | 2350 | 3300 |
+| 6 | Riverside Rhythm · turn onto the quay, link the intake and weir, then catch the west switch | 750 | 1550 | 2350 |
+| 7 | Forest Descent · climb to the timber landing, turn back and hold the downhill line past the stone wall | 950 | 2000 | 3100 |
+| 8 | Svit Works Full Run · all 15 sectors in sequence after bronze on each individual route | 3600 | 6300 | 8800 |
+
+Follow the arrows to the amber clip, then unwind across the striped exit. Aim for 33–39° and 40–65 km/h where the bend allows. Only fresh forward progress pays. Each sector offers up to 150 for entry, 290 for the arc, 260 for proximity, 110 for recovery, 100 for a link and 90 for a clean clipped sector. Contact costs 55% of the live score and the clean bonus. Holding the handbrake cuts the earning rate.
+
+**R / Y** retries immediately. **H / RB** toggles the translucent ghost. It fades when close and has no collision. Local bests, splits and ghost poses are separate for each line and tune. Either tune can earn the full run unlock. The original four events keep their own records and unlock rules.
 
 ## Development
 

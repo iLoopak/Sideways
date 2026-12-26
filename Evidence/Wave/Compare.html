@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sideways / Mill yard and river road</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1370px;background:#0d1920;color:#f6f5ea;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+small{color:#65dfc2;letter-spacing:.18em;font-weight:700}h1{font-size:clamp(23px,3vw,40px);margin:8px 0;letter-spacing:-.03em}
+figure{margin:12px 0;position:relative;overflow:hidden;border-radius:8px;background:#21323e;aspect-ratio:1.6}
+img{position:absolute;width:100%;height:100%;inset:0}figure span{position:absolute;bottom:15%;background:#10232ded;padding:3px 12px;border-radius:3px;font-size:13px;font-weight:600;pointer-events:none}
+#bar{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}
+#bar:after{content:"↔";position:absolute;top:48%;left:-18px;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;background:white;color:#0d1920;font-size:22px}
+figure input{width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;position:absolute;inset:0}
+figure:focus-within{outline:2px solid #65dfc2}button,a{font:inherit;border:0;color:white;background:#253846;padding:8px 13px;border-radius:5px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],a{color:#101e24;background:#78e1be}nav{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+p{color:#bccee0;margin:6px 0}footer{margin-top:24px;padding-top:14px;border-top:1px solid #34505e}strong{color:white}
+</style>
+<header><div><small>SIDEWAYS &nbsp; / &nbsp; SVIT WORKS</small><h1>Mill yard and river road</h1></div><a href="Rhythm.mp4">Watch Riverside Rhythm ↗</a></header>
+<p>Drag the divider to compare the same frame in two native Unity builds. Use the arrow keys with the slider focused for fine adjustments.</p>
+<nav></nav>
+<figure><img id="old" alt="Original gameplay camera"><img id="now" alt="Updated gameplay camera"><span style="left:2%">Before</span><span style="right:2%">After</span><div id="bar"></div><input aria-label="Reveal original image" type="range" min="0" max="100" value="50"></figure>
+<p id="caption"></p>
+<footer><small>TEST CONDITIONS &nbsp; / &nbsp; METAL</small><p>Apple M2 · 1280 × 800 · URP High · 2× MSAA · 60 fps target. Both drives used the same route, camera, fixed simulation step and sun direction. The movie was captured separately from the timing tests.</p></footer>
+<script>
+const frames=[
+['Steam main','0278','Insulated pipes cross above the loading lanes.'],
+['Bay 04','0210','Stencilled bay numbers and raised glazing break up the roofline.'],
+['Mill wall','0405','A planted strip follows the brick wall around the turning circle.'],
+['Quay','1230','Rock and reed clusters break up the waterline on the approach.'],
+['Intake','1330','Three valve wheels and a service walkway mark the intake.'],
+['Outfall','1470','A grated crossing extends out to the river.'],
+['River road','1530','The works recede behind a row of trees.'],
+['Turntables','2120','Bolted steel plates anchor the yard posts.'],
+['Loading lanes','2360','Hatched clearance lines lead back to the crossing.']
+];
+const find=id=>document.getElementById(id), range=document.querySelector('input');
+function show(){find('bar').style.left=range.value+'%';find('now').style.clipPath='inset(0 0 0 '+range.value+'%)'}
+const buttons=frames.map(([name,id,info],i)=>{
+ const b=document.createElement('button');b.textContent=name;document.querySelector('nav').append(b);
+ b.onclick=()=>{buttons.forEach((v,k)=>v.setAttribute('aria-pressed',i===k));find('old').src='Before/'+id+'.jpg';find('now').src='After/'+id+'.jpg';find('caption').textContent='Frame '+Number(id)+'  ·  '+(Number(id)/60).toFixed(2)+' s  ·  '+info;show()};return b});
+range.oninput=show;buttons[0].click();
+</script></html>

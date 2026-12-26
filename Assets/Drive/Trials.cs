@@ -5,26 +5,60 @@ using V = UnityEngine.Vector3;
 public class Trials
 {
     public static readonly V[] gates = { new(39, 0, 0), new(-48, 0, -18), new(0, 0, 18), new(Valley.Road(194), 0, 194) };
-    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive" };
+    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school" };
     public static string[] tips = { "Circle the yellow post within 13 m", "Link opposite slides near the west posts", "Slide close to walls in the central yard", "Stay on the pass to the green finish", "Enter a mint ring or choose a route" };
     public int mode = 4;
     public float score, time, chain, grace, valid, penalty, orbit;
     public int links;
     public bool results, armed;
     public bool continuous;
+    public readonly Mastery mastery = new();
+    public bool Ranked => mode >= 5 && mode <= 8;
+    public int lesson;
+    float lessonTime, lessonSign, switchTime;
+    public void Coach(Motor car)
+    {
+        float a = Abs(car.angle);
+        bool drifting = a >= 16 && a <= 58 && car.speed > 5 && !car.gravel;
+        if (lesson == 0 && drifting) lesson++;
+        else if (lesson == 1)
+        {
+            lessonTime = drifting ? lessonTime + 1f/180 : 0;
+            if (lessonTime > .72f) { lesson++; lessonSign = Sign(car.angle); lessonTime = 0; }
+        }
+        else if (lesson == 2)
+        {
+            if (drifting) lessonSign = Sign(car.angle);
+            if (a > 8 && car.steer * lessonSign > .12f) lessonTime = 1.3f;
+            lessonTime -= 1f/180;
+            if (lessonTime > 0 && a < 7 && car.speed > 5) { lesson++; lessonSign = 0; }
+        }
+        else if (lesson == 3)
+        {
+            switchTime -= 1f/180;
+            if (!drifting) { lessonTime = 0; return; }
+            lessonTime += 1f/180;
+            if (lessonTime < .12f) return;
+            if (switchTime > 0 && Sign(car.angle) == -lessonSign) lesson++;
+            lessonSign = Sign(car.angle);
+            switchTime = 1.6f;
+        }
+    }
     public double practiceSeconds, practiceMetres;
     public string flash;
     public float notice;
-    readonly int[,] goals = { { 250, 650, 1200 }, { 240, 550, 1000 }, { 220, 500, 950 }, { 180, 420, 820 }, { 500, 1200, 2400 } };
+    readonly int[,] goals = { { 250, 650, 1200 }, { 240, 550, 1000 }, { 220, 500, 950 }, { 180, 420, 820 }, { 500, 1200, 2400 },
+        { 1250, 2350, 3300 }, { 750, 1550, 2350 }, { 950, 2000, 3100 }, { 3600, 6300, 8800 } };
     readonly float[] visited = new float[120 * 160];
     readonly double[] lastPass = new double[120 * 160];
     double movingTime;
     float lastSign, run, driftTime, lastTurn, heldTurn, heldPedal, staticTime;
     int impacts;
+    public float FreeTime => run;
     public int Goal(int tier) => goals[mode, tier];
     public int Medal(float n) => n >= Goal(2) ? 3 : n >= Goal(1) ? 2 : n >= Goal(0) ? 1 : 0;
     public int Best(int id) => PlayerPrefs.GetInt("best" + id);
-    public bool Open(int id) => id != 3 || Best(0) >= goals[0, 0] || Best(1) >= goals[1, 0] || Best(2) >= goals[2, 0];
+    public bool Open(int id) => id >= 0 && id < titles.Length && (id == 8 ? Mastery.Unlocked : id != 3 || Best(0) >= goals[0, 0] || Best(1) >= goals[1, 0] || Best(2) >= goals[2, 0]);
     public void Tell(string s)
     {
         flash = s;
@@ -48,6 +82,19 @@ public class Trials
         movingTime = 0;
         impacts = 0;
         staticTime = 0;
+        if (Ranked)
+        {
+            mastery.Begin(id,m);
+            time = mastery.line.limit;
+            return;
+        }
+        if (id == 9)
+        {
+            lesson = 0;
+            lessonTime = lessonSign = switchTime = 0;
+            m.Reset(new V(42,0,-12),32);
+            return;
+        }
         if (warp)
             m.Reset(id == 4 ? new V(-10, 0, -17) : gates[id], id switch
             {
@@ -73,12 +120,26 @@ public class Trials
         if ((int)score > Best(mode))
             PlayerPrefs.SetInt("best" + mode, (int)score);
     }
-    public void Tick(float dt, Motor m, float hit)
+    public void Tick(float dt, Motor m, float hit, bool hand=false)
     {
         var p = m.pos;
         notice -= dt;
         penalty -= dt;
         run += dt;
+        if (Ranked)
+        {
+            mastery.Step(m,hand,hit);
+            time = Max(0,mastery.line.limit-mastery.elapsed);
+            score = mastery.total;
+            links = mastery.links;
+            if (mastery.finished)
+            {
+                results = true;
+                mastery.Save(Medal(score));
+            }
+            return;
+        }
+        if (mode == 9) { Coach(m); return; }
         if (mode == 4)
             movingTime += dt * InverseLerp(2, 8, m.speed);
         if (mode == 4 && continuous)

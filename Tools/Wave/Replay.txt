@@ -1,0 +1,92 @@
+using System.IO;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using System.Globalization;
+public partial class Drive
+{
+    float strike;
+    partial void SampleStep(float dt,float impact){strike=Mathf.Max(strike,impact);}
+    Pilot driver;
+    string folder;
+    int stage,frame,wait,serial,driveFrames;
+    int[] modes={7,5,6,8};
+    int attempts;
+    double retryTime;
+    bool movie;
+    StreamWriter log;
+    Keyboard device;
+    readonly System.Diagnostics.Stopwatch clock=new();
+    partial void TestStart()
+    {
+        folder=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+        if(string.IsNullOrEmpty(folder))return;
+        CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+        movie=File.Exists(folder+"/film");
+        if(movie)modes=new[]{6,6};
+        if(File.Exists(folder+"/school"))modes=new[]{9};
+        WaveChecks.Run(valley);
+        Time.captureFramerate=60;
+        device=InputSystem.AddDevice<Keyboard>();
+        log=new StreamWriter(folder+"/drive.csv");
+        log.WriteLine("stage,frame,ticks,x,z,speed,angle,yaw,clearance,steer,power,brake,hand,gravel,hit,score,links,cx,cy,cz,ghost,particles,ms");
+        InputSystem.onBeforeUpdate+=Keys;
+        clock.Start();
+        StartCoroutine(Film());
+    }
+    void Keys()
+    {
+        if(InputState.currentUpdateType!=InputUpdateType.Dynamic || stage>=modes.Length)return;
+        Key key=Key.None;
+        if(frame==0 && attempts++>90){Debug.LogError($"Timeout trying {modes[stage]}"); Application.Quit(3);return;}
+        if(driver==null || frame==0 && attempts%6==0)
+        {
+            driver=new Pilot();driver.Start(modes[stage]);
+            key=stage==1 && movie?Key.R:(Key)((int)Key.Digit1+modes[stage]-1);
+            if(attempts==1)retryTime=clock.Elapsed.TotalMilliseconds;
+            Debug.Log($"Key {key} {attempts}, unlocked {trial.Open(modes[stage])}");
+            device.MakeCurrent();
+        }
+        InputSystem.QueueStateEvent(device,key==Key.None?new KeyboardState():new KeyboardState(key));
+    }
+    partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt)
+    {
+        if(log==null || driver==null || stage>=modes.Length)return;
+        if(frame==0 && trial.mode!=modes[stage])return;
+        if(trial.mode!=modes[stage]){ Debug.LogError("Entry failed "+trial.mode);Application.Quit(2);return;}
+        if(frame==0)Debug.Log($"Native entry {trial.mode} in {clock.Elapsed.TotalMilliseconds-retryTime:F1} ms, PB {trial.mastery.best?.score}, ghost samples {trial.mastery.best?.poses.Length}");
+        dt=1f/60;
+        driver.Input(car,dt,out turn,out gas,out brake,out hand);
+        if(trial.mode==9) {turn=frame>120?1:0;gas=1;hand=false;brake=0;if(frame==270)Application.Quit();}
+        if(movie && stage==1 && frame<26){gas=turn=brake=0; hand=false;}
+        var c=cam.transform.position;
+        log.WriteLine($"{stage},{frame},{trial.mastery.ticks},{car.pos.x:R},{car.pos.z:R},{car.speed:R},{car.angle:R},{car.yaw:R},{car.near:R},{turn:R},{gas:R},{brake:R},{hand},{car.gravel},{strike},{trial.score},{trial.links},{c.x},{c.y},{c.z},{ghost != null && ghost.gameObject.activeSelf},{mist.particleCount},{clock.Elapsed.TotalMilliseconds:F3}");
+        strike=0;frame++;driveFrames++;
+        if(frame%120==0)log.Flush();
+    }
+    IEnumerator Film()
+    {
+        var tex=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+        var end=new WaitForEndOfFrame();
+        while(stage<modes.Length)
+        {
+            yield return end;
+            serial++;
+            bool shot=trial.results?wait==10:frame==180||frame==430||frame==630||frame==740||frame==1020||frame==1450||frame==1860;
+            if(shot||movie&&serial%2==0){
+                tex.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+                if(shot)File.WriteAllBytes($"{folder}/s{stage}-{(trial.results?9999:frame):D4}.png",tex.EncodeToPNG());
+                if(movie&&serial%2==0)File.WriteAllBytes($"{folder}/v{serial/2:D4}.jpg",tex.EncodeToJPG(90));
+            }
+            if(frame>0 && trial.results && ++wait>=(movie?124:15))
+            {
+                var m=trial.mastery;
+                Debug.Log($"FINISH {trial.mode} {m.elapsed:F2}s {m.sector} sectors {m.links} links {m.total} pts medal {trial.Medal(m.total)} failed {m.failed} {string.Join(",",m.splits)}");
+                stage++;frame=wait=attempts=0;driver=null;
+            }
+        }
+        InputSystem.onBeforeUpdate-=Keys;
+        log.Close();log=null;Application.Quit();
+    }
+}

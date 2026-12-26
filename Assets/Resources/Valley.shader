@@ -96,6 +96,16 @@ half4 frag(V i):SV_Target {
     sweep*=1-.14*(1-smoothstep(.05,.46,track))*smoothstep(.15,.55,a);
    }
    base*=sweep;
+   // Rectangular patches and tar seams along the factory service trench.
+   float2 tilePos=float2(p.x+grime*.066,p.y+.065*grime);
+   float trench=abs(abs(tilePos.x)-10.96);
+   float mm=abs(abs(tilePos.y)-8.19);
+   float steel=length(float2(trench,mm));
+   float patchEdge=abs(max(trench-.72,mm-.8));
+   float area=1-smoothstep(.72,.76,max(trench,mm-.08));
+   base*=1-.15*area-.17*(1-smoothstep(0,.067,patchEdge))-.23*(1-smoothstep(.41,.89,steel));
+   float apronEdge=abs(yard.x-13);
+   base*=1-.25*(1-smoothstep(.08,.58,apronEdge))*smoothstep(6.7,7.3,yard.y)*step(yard.y,21.2);
  }
  // Aggregate, repaired tar and the darker polished wheel tracks have
  // different micro-normal distributions under the same low sun.
@@ -156,6 +166,17 @@ half4 frag(V i):SV_Target {
  base=lerp(half3(.023,.16,.15),half3(.076,.29,.34),saturate(rip));
  base=lerp(base,half3(.018,.083,.061),smoothstep(3.,7.8,edge+rip*reflected*4));
  base+=smoothstep(1.17,1.4,rip)*half3(.97,.88,.67);
+   if(p.y< -40){
+     float2 current=float2(p.x-_Time.y*1.72,p.y);
+     float wake=noise(current*float2(.89,3.8)+rip*.35);
+     float gate=1-smoothstep(.35,2.4,abs(frac((p.y+41.8)/4.65)-.5)*4.65);
+     float foam=saturate(1-abs(p.x+9.9-.94*wake)/4.45)*gate;
+     base*=.7+.3*noise(p*.23)+.22*wake;
+     base=lerp(base,half3(.7,.82,.77),saturate(foam*(.37+1.24*wake)));
+     base*=1-.62*smoothstep(5.2,7.44,edge+.73*wake);
+     float plant=1-smoothstep(0,1.9,max(abs(p.x-28.25)-3.4,abs(p.y+43.5)-3.2));
+     base*=1-.58*plant;
+   }
    if(p.y>44){
      float2 flow=float2(p.x-21*sin((p.y-30)/18)+15.6+1.65*sin(p.y*.31)+.59*sin(p.y*.74),p.y);
      float ripple=noise(flow*float2(6.7,1.6)+float2(0,_Time.y*2.3));
@@ -194,6 +215,11 @@ half4 frag(V i):SV_Target {
    base+=half3(.064,.12,.17)*smoothstep(.27,.75,noise(glass*.64+view.xy));
    spec=.48;
  } else if(i.col.a<.95){spec=.43;if(base.b>base.r*1.6)base+=float3(.025,.055,.09)*smoothstep(.2,.8,noise(p*1.3));}
+ else if(abs(i.col.a-248./255.)<.003){
+   float enamel=hash(floor(p*49))*.5+noise(p*6.4)*.5;
+   clip(enamel-.32);
+   base*=.43+.4*enamel;
+ }
  else if(_Fade>0) {
  float finish=noise(float2(p.x+p.y,i.w.y)*float2(3.2,.31));
  base*=.78+.19*grime+.24*finish;

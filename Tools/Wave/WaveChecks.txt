@@ -1,0 +1,119 @@
+using System;
+using UnityEngine;
+using V=UnityEngine.Vector3;
+
+static class WaveChecks
+{
+    static void Check(bool success,string item)
+    {
+        if(!success)throw new Exception("Test failed "+item);
+        Debug.Log("PASS "+item);
+    }
+    static Mastery Segment(float angle,float lateral=0,bool hit=false,bool hand=false)
+    {
+        Motor m=new();Mastery a=new();
+        a.Begin(6,m);
+        int limit=4000;
+        while(a.sector==0 && limit-->0)
+        {
+            V u=a.line.points[a.node-1],v=a.line.points[a.node];
+            V f=(v-u).normalized;
+            for(float d=0;d<(v-u).magnitude-.28f;d+=.06111111f)
+            {
+                m.pos=u+f*d+V.Cross(V.up,f)*lateral;
+                m.vel=f*11;m.speed=11;m.angle=angle;
+                a.Step(m,hand,hit && a.ticks==10 ? 2:0);
+                if(a.sector>0 || V.Dot(v-m.pos,f)<=.35f)break;
+            }
+        }
+        Check(a.sector==1,"forward order");
+        return a;
+    }
+    public static void Run(Valley valley)
+    {
+        var t=new Trials();var m=new Motor();
+        for(int id=5;id<=8;id++)
+        {
+            var pilot=new Pilot();pilot.Start(id);
+            var practice=new Mastery();
+            practice.Begin(id,m);
+            while(!practice.finished)
+            {
+                pilot.Input(m,1f/60,out float steer,out float power,out float brake,out bool hand);
+                for(int j=0;j<3&&!practice.finished;j++)
+                {
+                    float hit=m.Step(1f/180,steer,power,brake,false,valley);
+                    practice.Step(m,false,hit);
+                }
+            }
+            Debug.Log($"Calibration grip-biased {id} score {practice.total}, {practice.elapsed:F2}s, failed {practice.failed}");
+        }
+        t.Start(9,m);
+        m.angle=33;m.speed=10;
+        for(int i=0;i<150;i++)t.Coach(m);
+        Check(t.lesson==2,"school initiation and hold");
+        m.steer=.7f;t.Coach(m);m.angle=2;t.Coach(m);
+        Check(t.lesson==3,"school counter and settle");
+        t.Coach(m);
+        for(int i=0;i<65;i++){m.angle=i<30?33:-32;t.Coach(m);}
+        Check(t.lesson==4,"school link");
+        t.Start(5,m);
+        var attempt=t.mastery;
+        for(int i=0;i<10000;i++)attempt.Step(m,false,0);
+        Check(attempt.failed && attempt.total==0,"timed out attempt");
+        t.Start(5,m);
+        m.speed=11;m.angle=-35;
+        int firstPending=-1;
+        for(int rep=0;rep<12;rep++)
+        {
+            V tangent=(attempt.line.points[1]-attempt.line.points[0]).normalized;
+            m.vel=tangent*11;
+            for(int j=0;j<=90;j++){
+                m.pos=attempt.line.points[0]+tangent*(j*.06f);
+                attempt.Step(m,false,0);
+            }
+            if(rep==0) firstPending=attempt.pending;
+            if(rep==11) Check(attempt.pending==firstPending && attempt.sector==0 && attempt.total==0,"return to spent approach");
+        }
+        t.Start(6,m);
+        var a=t.mastery;
+        m.pos=a.line.points[10];m.vel=V.left*12;m.speed=12;m.angle=35;
+        for(int i=0;i<100;i++)a.Step(m,false,0);
+        Check(a.node==1 && a.total==0,"out-of-order crossing");
+        t.Start(6,m);
+        Check(a.ticks==0 && a.samples.Count==1 && a.total==0 && !t.Open(-1) && !t.Open(10),"retry clears partial state and rejects invalid IDs");
+        for(int i=0;i<3;i++)
+            Check(t.Medal(t.Goal(i)-1)==i && t.Medal(t.Goal(i))==i+1,"inclusive medal "+i);
+        var good=Segment(-35);
+        var miss=Segment(-35,5.6f);
+        Check(good.total>miss.total && miss.notes[0]=="Missed clip","clip accuracy");
+        Check(Segment(-35,0,true).total<good.total*.52f,"contact penalty");
+        Check(Segment(-35,0,false,true).total<good.total*.25f,"held handbrake");
+        Check(Segment(0).total==0 && Segment(90).total==0,"grip and spin pay zero");
+        m.pos=good.line.points[good.node-1];m.vel=V.zero;m.speed=0;
+        int previous=good.total;
+        for(int i=0;i<1800;i++){m.angle=i%2==0?35:-35;good.Step(m,false,0);}
+        Check(good.total==previous && good.pending==0 && good.links==0,"stationary oscillation");
+        var key=Mastery.Key(6,true);
+        string old=PlayerPrefs.GetString(key,"");
+        try
+        {
+            PlayerPrefs.DeleteKey(key);
+            var run=new Mastery();
+            m.sport=true;run.Begin(6,m);
+            run.Save(0);
+            Check(Mastery.Read(6,true)==null,"no unfinished record");
+            run.sector=5;run.finished=true;run.splits[0]=311;run.total=311;run.samples.Add(new V(23,.7f,9));
+            run.Save(0);
+            var saved=Mastery.Read(6,true);
+            Check(saved.score==311 && saved.splits[0]==311 && saved.poses[1].x==23,"PB split and ghost round trip");
+            run.Begin(6,m);run.finished=true;run.sector=5;run.total=120;run.Save(0);
+            Check(Mastery.Read(6,true).score==311 && Mastery.Key(6,false)!=key,"lower score and tune isolation");
+        }
+        finally
+        {
+            if(old=="")PlayerPrefs.DeleteKey(key);else PlayerPrefs.SetString(key,old);
+            PlayerPrefs.Save();
+        }
+    }
+}
