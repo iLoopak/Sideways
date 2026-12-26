@@ -1,0 +1,31 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+public partial class Drive{
+ partial void TestStart(){StartCoroutine(Hardware());}
+ System.Collections.IEnumerator Hardware(){
+  var padDevice=InputSystem.AddDevice<Gamepad>();
+  var keys=InputSystem.AddDevice<Keyboard>();
+  var pcm=new float[1024];float peak=0;
+  string folder=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+  for(int i=0;i<650;i++){
+   GamepadState state=new GamepadState();
+   if(i<110)state.rightTrigger=.91f;
+   if(i>60&&i<110)state.leftStick=new Vector2(.64f,0);
+   if(i==90) state=state.WithButton(GamepadButton.South);
+   if(i==116||i==170)state=state.WithButton(GamepadButton.Start);
+   if(i==122)state=state.WithButton(GamepadButton.DpadDown);
+   if(i==126)state=state.WithButton(GamepadButton.DpadRight);
+   if(i==180)state=state.WithButton(GamepadButton.North);
+   if(i==190)state=state.WithButton(GamepadButton.East);
+   InputSystem.QueueStateEvent(padDevice,state);
+   InputSystem.QueueStateEvent(keys,i==200?new KeyboardState(Key.Digit2):i>205&&i<288?new KeyboardState(Key.W):i<375&&i>=288?new KeyboardState(Key.W,Key.D):i>=375&&i<470?new KeyboardState(Key.W,Key.A):i==480?new KeyboardState(Key.R):i==510?new KeyboardState(Key.Digit3):i>=516?new KeyboardState(Key.W,Key.A):new KeyboardState());
+   yield return null;
+   AudioListener.GetOutputData(pcm,0);
+   foreach(float x in pcm)peak=Mathf.Max(peak,Mathf.Abs(x));
+   if(i%20==0||i==127||i==182||i==203)Debug.Log($"CONTROL {i} mode={trial.mode} route={route} pause={pause} speed={car.speed} angle={car.angle} steer={car.steer} audio={peak} score={trial.score}");
+   if(i==140||i==355||i==619)ScreenCapture.CaptureScreenshot(folder+"/"+i+".png");
+  }
+  Application.Quit();
+ }
+}

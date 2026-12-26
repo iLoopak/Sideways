@@ -1,0 +1,32 @@
+using UnityEngine;
+using static UnityEngine.Mathf;
+
+public partial class Drive
+{
+    volatile float rpm = 25, tyre, thud, pedal;
+    float phase, tone = 25, band, last, low;
+    int seed = 345, rate;
+    void OnAudioFilterRead(float[] samples, int channels)
+    {
+        if (rate == 0)
+            return;
+        for (int i = 0; i < samples.Length; i += channels)
+        {
+            tone += (rpm - tone) * .0015f;
+            phase += tone / rate;
+            if (phase > 1)
+                phase -= 1;
+            float a = phase * PI * 2;
+            seed = unchecked(seed * 1664525 + 1013904223);
+            float noise = seed / 2147483648f;
+            low += (noise - low) * .042f;
+            band += .16f * (noise - last - .19f * band);
+            last += .16f * band;
+            float engine = (Sin(a) + .45f * Sin(2 * a + .4f) + .28f * Sin(3 * a) + .14f * Sin(5 * a) + low * .75f) * (.054f + .062f * pedal);
+            float s = engine + (last * .22f + noise * .034f) * tyre + (low * 2 + .24f * Sin(a)) * thud;
+            thud *= .9994f;
+            for (int j = 0; j < channels; j++)
+                samples[i + j] = s;
+        }
+    }
+}

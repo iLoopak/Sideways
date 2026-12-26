@@ -1,0 +1,93 @@
+using UnityEngine;
+using System.Collections.Generic;
+using System.IO;
+using V = UnityEngine.Vector3;
+
+public class MeshBatch
+{
+    readonly List<V> points = new();
+    readonly List<Color32> colors = new();
+    readonly List<int> indices = new();
+    public byte surface = 255;
+    public static Color32 Ink(int c, byte a = 255)
+    {
+        Color s = new Color32((byte)(c >> 16), (byte)(c >> 8), (byte)c, a);
+        return QualitySettings.activeColorSpace == ColorSpace.Linear ? s.linear : s;
+    }
+    void Add(V p, Color32 c)
+    {
+        points.Add(p);
+        colors.Add(c);
+    }
+    public void Face(int color, V a, V b, V c, V d)
+    {
+        var col = Ink(color, surface);
+        int i = points.Count;
+        Add(a, col);
+        Add(b, col);
+        Add(c, col);
+        Add(d, col);
+        indices.Add(i);
+        indices.Add(i + 1);
+        indices.Add(i + 2);
+        indices.Add(i);
+        indices.Add(i + 2);
+        indices.Add(i + 3);
+    }
+    public void Box(int c, V p, float w, float h, float l, float angle = 0)
+    {
+        var rot = Quaternion.Euler(0, angle, 0);
+        V x = rot * V.right * w * .5f, z = rot * V.forward * l * .5f, y = V.up * h;
+        V a = p - x - z, b = p - x + z, e = p + x + z, d = p + x - z;
+        Face(c, a + y, b + y, e + y, d + y);
+        Face(c, d, e, b, a);
+        Face(c, a, a + y, d + y, d);
+        Face(c, b, b + y, a + y, a);
+        Face(c, e, e + y, b + y, b);
+        Face(c, d, d + y, e + y, e);
+    }
+    public void Segment(int c, V a, V b, float w, float h = 0)
+    {
+        V r = V.Cross(V.up, b - a).normalized * w * .5f, y = V.up * h;
+        Face(c, a - r + y, b - r + y, b + r + y, a + r + y);
+        if (h > 0)
+        {
+            Face(c, a + r, b + r, b + r + y, a + r + y);
+            Face(c, b - r, a - r, a - r + y, b - r + y);
+            Face(c, a - r, a - r + y, a + r + y, a + r);
+            Face(c, b + r, b + r + y, b - r + y, b - r);
+        }
+    }
+    public void Load(string asset, V offset, bool club = false)
+    {
+        using var file = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>(asset).bytes));
+        while (file.BaseStream.Position < file.BaseStream.Length)
+        {
+            int id = file.ReadInt32();
+            var col = Ink(club && id == 0xff391e ? 0x00c5bf : id, surface);
+            for (int i = 0; i < 3; i++)
+            {
+                indices.Add(points.Count + 2 - 2 * i);
+                Add(offset + new V(file.ReadSingle(), file.ReadSingle(), file.ReadSingle()), col);
+            }
+        }
+    }
+    public Transform Bake(string name, Material mat, bool shadows = true)
+    {
+        var obj = new GameObject(name);
+        Mesh m = new Mesh { name = name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        m.SetVertices(points);
+        m.SetTriangles(indices, 0);
+        m.SetColors(colors);
+        m.RecalculateNormals();
+        obj.AddComponent<MeshFilter>().sharedMesh = m;
+        var r = obj.AddComponent<MeshRenderer>();
+        r.sharedMaterial = mat;
+        if (!shadows)
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        points.Clear();
+        colors.Clear();
+        indices.Clear();
+        return obj.transform;
+    }
+}

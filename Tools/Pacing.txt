@@ -1,0 +1,18 @@
+using UnityEngine;
+using System.IO;
+using System.Collections.Generic;
+public partial class Drive {
+ float clock; int samples;
+ List<string> frames=new();
+ partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt){
+  if(samples++<60)return;
+  if(samples==61)car.Reset(new Vector3(45,0,-6),0);
+  clock+=Time.unscaledDeltaTime;
+  frames.Add($"{clock:F3},{Time.unscaledDeltaTime:F6},{Application.isFocused},{car.speed:F2},{car.angle:F1},{trial.score:F0}");
+  turn=clock<1.05f?0:1;gas=1;
+  if(clock>42){
+   File.WriteAllLines(Path.GetFullPath(Path.Combine(Application.dataPath,"../../../../pacing.csv")),frames);
+   Application.Quit();
+  }
+ }
+}

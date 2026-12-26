@@ -1,0 +1,48 @@
+using UnityEngine;
+using System.IO;
+using System.Collections.Generic;
+using System.Globalization;
+public partial class Drive{
+ string folder;float t;int frame;StreamWriter trace;string[][] commands;int index;
+ System.Collections.IEnumerator Finished(){
+  while(!trial.results)yield return null;
+  yield return new WaitForSeconds(.3f);
+  ScreenCapture.CaptureScreenshot(folder+"/results.png");
+  Debug.Log("RESULT "+trial.mode+" "+trial.score+" best "+trial.Best(trial.mode));
+  yield return new WaitForSeconds(.65f); Application.Quit();
+ }
+ partial void TestStart(){
+  folder=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+  if(string.IsNullOrEmpty(folder))return;
+  StartCoroutine(Finished());
+  CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+  commands=System.Array.ConvertAll(File.ReadAllLines(folder+"/input"),s=>s.Split(' '));
+  trace=new StreamWriter(folder+"/run.csv"){AutoFlush=true};
+  trace.WriteLine("time,dt,x,z,speed,heading,yaw,angle,near,points,mode,links");
+  if(File.Exists(folder+"/capture"))Time.captureFramerate=30;
+ }
+ partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt){
+  if(trace==null)return;
+  if(frame++<15)return;
+  if(t>=float.Parse(commands[index][0]))index++;
+  if(index>=commands.Length){trace.Close();Application.Quit();return;}
+  var a=commands[index];
+  if(a.Length>5&&a[5]!="-"){
+   car.Reset(new Vector3(float.Parse(a[5]),0,float.Parse(a[6])),float.Parse(a[7]));snap=true;
+   if(a.Length>8)trial.Start(int.Parse(a[8]),car,false);
+   a[5]="-";
+  }
+  turn=float.Parse(a[1]);gas=float.Parse(a[2]);brake=float.Parse(a[3]);hand=a[4]=="1";
+  if(a.Length>9){
+   var p=car.pos;
+   float z=p.z-8;
+   var target=new Vector3(Valley.Road(z),0,z);
+   float err=Vector3.SignedAngle(car.forward,target-p,Vector3.up);
+   turn=Mathf.Clamp(err/27-.27f*car.yaw,-1,1);
+   gas=Mathf.Clamp01((13-car.speed)*.67f);brake=Mathf.Clamp01((car.speed-14)*.45f);
+  }
+  trace.WriteLine($"{t:F3},{Time.unscaledDeltaTime:F5},{car.pos.x:F2},{car.pos.z:F2},{car.speed:F2},{car.heading:F2},{car.yaw:F2},{car.angle:F1},{car.near:F2},{trial.score:F0},{trial.mode},{trial.links}");
+  if(Time.captureFramerate>0||frame%90==16)ScreenCapture.CaptureScreenshot(folder+"/"+(frame-16).ToString("D4")+".png");
+  t+=dt;
+ }
+}
