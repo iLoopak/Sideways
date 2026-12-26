@@ -1,0 +1,10 @@
+Library/
+Temp/
+Obj/
+Builds/
+Logs/
+UserSettings/
+*.log
+*.csproj
+*.sln
+.DS_Store
