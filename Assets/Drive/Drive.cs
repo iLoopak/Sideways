@@ -11,6 +11,7 @@ public partial class Drive : MonoBehaviour
     Camera cam; Transform root, shell;
     readonly Transform[] wheels = new Transform[4];
     float wheel, accumulator; V look;
+    float cameraPull, roll, pitch;
     bool pause, snap, pad;
     int row, route = 4;
     float volume;
@@ -30,7 +31,7 @@ public partial class Drive : MonoBehaviour
         var sun = new GameObject("September").AddComponent<Light>();
         sun.type = LightType.Directional;
         sun.shadows = LightShadows.Soft;
-        sun.transform.rotation = Quaternion.Euler(38, -44, 0);
+        sun.transform.rotation = Quaternion.Euler(32, -51, 0);
         RenderSettings.sun = sun;
         cam = new GameObject("Crane").AddComponent<Camera>();
         cam.gameObject.AddComponent<AudioListener>();
@@ -90,6 +91,7 @@ public partial class Drive : MonoBehaviour
         trial.Start(id, car);
         accumulator = 0;
         mist.Clear();
+        heat = 0;
         snap = true;
         pause = false;
         route = id;
@@ -195,14 +197,18 @@ public partial class Drive : MonoBehaviour
         V p = car.pos + car.vel * accumulator;
         p.y = Valley.Height(p.z) + .037f;
         root.SetPositionAndRotation(p, Quaternion.Euler(-Atan(Valley.Slope(p.z)) * Rad2Deg, 0, 0) * Quaternion.Euler(0, car.heading * Rad2Deg, 0));
-        shell.localRotation = Quaternion.Euler(-car.load * 1.35f, 0, car.lateral * .24f);
+        float settle = snap ? 1 : 1 - Exp(-dt * 12);
+        pitch = Lerp(pitch, -car.load * 1.56f, settle);
+        roll = Lerp(roll, car.lateral * .28f, settle);
+        shell.localRotation = Quaternion.Euler(pitch, 0, roll);
         wheel += dt * (V.Dot(car.forward, car.vel) + car.gas * car.slip * 8) * 166;
         for (int i = 0; i < 4; i++)
             wheels[i].localRotation = Quaternion.Euler(0, i < 2 ? car.lockAngle * Rad2Deg : 0, 0) * Quaternion.Euler(wheel, 0, 0);
         Shader.SetGlobalVector("_Driver", p);
         Shader.SetGlobalVector("_Nose", car.forward);
         look = V.Lerp(look, car.vel * .43f, snap ? 1 : 1 - Exp(-dt * 5));
-        cam.transform.position = p + look - cam.transform.forward * (34 + look.magnitude * 1.18f);
+        cameraPull = Lerp(cameraPull, car.speed, snap ? 1 : 1 - Exp(-dt * 2.35f));
+        cam.transform.position = p + look - cam.transform.forward * (32 + cameraPull * .55f);
         snap = false;
     }
 }

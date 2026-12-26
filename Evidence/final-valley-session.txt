@@ -1,0 +1,19 @@
+10775 frames, 59.86 fps, p50 p95 p99 ms 16.67 17.57 17.72
+00  56.1 m, peak 49.8 km/h, slide 2.1 s, minimum gap -0.05 m   600 frames, 59.90 fps, p50 p95 p99 ms 16.67 17.6 17.65
+01  97.7 m, peak 42.8 km/h, slide 7.8 s, minimum gap 2.77 m   597 frames, 59.70 fps, p50 p95 p99 ms 16.67 17.56 17.75
+02  76.1 m, peak 51.1 km/h, slide 2.5 s, minimum gap -0.04 m   597 frames, 59.70 fps, p50 p95 p99 ms 16.67 17.49 17.67
+03 136.0 m, peak 86.2 km/h, slide 0.0 s, minimum gap 1.84 m   599 frames, 59.90 fps, p50 p95 p99 ms 16.67 17.55 17.77
+04 116.2 m, peak 46.5 km/h, slide 0.0 s, minimum gap 2.67 m   598 frames, 59.80 fps, p50 p95 p99 ms 16.66 17.59 17.74
+05 116.3 m, peak 46.5 km/h, slide 0.0 s, minimum gap 1.25 m   599 frames, 59.90 fps, p50 p95 p99 ms 16.67 17.51 17.71
+06  69.0 m, peak 50.9 km/h, slide 2.1 s, minimum gap -0.03 m   598 frames, 59.81 fps, p50 p95 p99 ms 16.67 17.62 17.74
+07  85.8 m, peak 40.1 km/h, slide 5.6 s, minimum gap 0.02 m   599 frames, 59.89 fps, p50 p95 p99 ms 16.67 17.68 17.76
+08  96.0 m, peak 40.5 km/h, slide 7.8 s, minimum gap 8.00 m   599 frames, 59.90 fps, p50 p95 p99 ms 16.67 17.67 17.74
+09  59.0 m, peak 56.3 km/h, slide 2.4 s, minimum gap -0.03 m   598 frames, 59.80 fps, p50 p95 p99 ms 16.66 17.47 17.73
+10 116.6 m, peak 49.2 km/h, slide 7.9 s, minimum gap 2.77 m   599 frames, 59.90 fps, p50 p95 p99 ms 16.67 17.51 17.66
+11  77.6 m, peak 58.1 km/h, slide 2.4 s, minimum gap 0.03 m   598 frames, 59.80 fps, p50 p95 p99 ms 16.67 17.37 17.66
+12 148.7 m, peak 91.7 km/h, slide 0.0 s, minimum gap 2.14 m   600 frames, 60.00 fps, p50 p95 p99 ms 16.67 17.41 17.62
+13 117.8 m, peak 46.5 km/h, slide 0.0 s, minimum gap 2.66 m   598 frames, 59.80 fps, p50 p95 p99 ms 16.67 17.55 17.72
+14 117.9 m, peak 46.5 km/h, slide 0.0 s, minimum gap 0.27 m   599 frames, 59.90 fps, p50 p95 p99 ms 16.67 17.52 17.66
+15  82.0 m, peak 54.3 km/h, slide 2.8 s, minimum gap 0.00 m   599 frames, 59.90 fps, p50 p95 p99 ms 16.66 17.62 17.77
+16  98.5 m, peak 44.9 km/h, slide 6.3 s, minimum gap 0.00 m   599 frames, 59.90 fps, p50 p95 p99 ms 16.66 17.31 17.63
+17 113.7 m, peak 45.8 km/h, slide 8.1 s, minimum gap 4.99 m   599 frames, 59.90 fps, p50 p95 p99 ms 16.66 17.49 17.73

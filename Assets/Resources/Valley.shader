@@ -3,6 +3,12 @@ Properties { _Fade("Cutaway", Float)=0 }
 SubShader {
 Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry"}
 Cull Off
+HLSLINCLUDE
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+TEXTURE2D(_Sprig); SAMPLER(sampler_Sprig);
+TEXTURE2D(_GroundShade); SAMPLER(sampler_GroundShade);
+float2 quadUV(uint id){return float2((id>>1)&1,(id^(id>>1))&1);}
+ENDHLSL
 Pass {
 Tags {"LightMode"="UniversalForwardOnly"}
 HLSLPROGRAM
@@ -11,11 +17,11 @@ HLSLPROGRAM
 #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
 #pragma multi_compile_fragment _ _SHADOWS_SOFT
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-struct V {float4 pos:SV_POSITION; float3 w:TEXCOORD0; half3 n:TEXCOORD1; half4 col:COLOR;};
+struct V {float4 pos:SV_POSITION; float3 w:TEXCOORD0; half3 n:TEXCOORD1; half4 col:COLOR;float2 uv:TEXCOORD2;};
 float4 _Driver,_Nose;
 float _Fade;
-V vert(float3 p:POSITION,float3 n:NORMAL,half4 c:COLOR){
- V o;o.w=TransformObjectToWorld(p);o.pos=TransformWorldToHClip(o.w);o.n=TransformObjectToWorldNormal(n);o.col=c;return o;
+V vert(float3 p:POSITION,float3 n:NORMAL,half4 c:COLOR,uint id:SV_VertexID){
+ V o;o.uv=quadUV(id);o.w=TransformObjectToWorld(p);o.pos=TransformWorldToHClip(o.w);o.n=TransformObjectToWorldNormal(n);o.col=c;return o;
 }
 float hash(float2 p){float3 q=frac(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}
 float noise(float2 p){
@@ -23,6 +29,9 @@ float noise(float2 p){
  return lerp(lerp(hash(i),hash(i+float2(1,0)),f.x),lerp(hash(i+float2(0,1)),hash(i+1),f.x),f.y);
 }
 half4 frag(V i):SV_Target {
+ bool leaf=abs(i.col.a-195./255.)<.003;
+ half4 spray=SAMPLE_TEXTURE2D(_Sprig,sampler_Sprig,i.uv);
+ if(leaf)clip(spray.a-.32);
  float3 view=normalize(_WorldSpaceCameraPos-i.w);
  float3 d=i.w-_Driver.xyz;
  if(_Fade>0 && d.y>1.3 && dot(d,view)>0)clip(length(cross(d,view))-lerp(1.9,3.4,hash(i.pos.xy)));
@@ -32,9 +41,43 @@ half4 frag(V i):SV_Target {
  half3 base=i.col.rgb;
  float2 p=i.w.xz;
  float spec=0;
+ float2 map=(p+float2(100,70))*float2(5./1024.,5./1536.);
+ float aoGround=SAMPLE_TEXTURE2D(_GroundShade,sampler_GroundShade,map).r;
+ float groundY=max(0,p.y-30)*.105;
+ float elevation=i.w.y-groundY;
+ float grime=noise(p*2.35);
+ if(_Fade>0)base*=1-aoGround*saturate(1.0-max(0,elevation-.1)*.84);
+
  if(i.col.a<.15){
  float a=noise(p*.47),b=noise(p*3.1),c=hash(floor(p*47));
- base*=.59+.42*a+.23*b+.35*c;
+ base*=.56+.42*a+.21*b+.42*c;
+ float2 yard=abs(p);
+ float patch=abs(noise(.42*p+.09*b)-.47);
+ float road=21*sin((p.y-30)/18);
+ float distanceToEdge=p.y>27?abs(p.x-road):abs(p.y+34.5);
+ float wheel=abs(abs(distanceToEdge-2.45)-.78);
+ float fade=smoothstep(.22,.72,wheel);
+ if(p.y>27 || p.y<-29){
+   base*=.79+.18*fade+.09*b;
+   float verge=p.y>27?1:smoothstep(5.5,7,min(abs(p.x),abs(abs(p.x)-57.)));
+   base=lerp(base,half3(.24,.18,.1),verge*.6*smoothstep(4.5,5.45,distanceToEdge+.45*(b-.5)));
+ } else {
+   float apron=step(13,yard.x)*step(yard.x,40)*step(7,yard.y)*step(yard.y,25.8);
+   float2 tile=frac((p+float2(.7,.1))/3.35);
+   float seam=min(min(tile.x,tile.y),min(1-tile.x,1-tile.y));
+   float3 slab=half3(.28,.256,.213)*(.57+.17*a+.16*b+.24*c+.16*hash(floor((p+.7)/3.35)));
+   slab*=.8+.28*noise(p*.87);
+   base=lerp(base,slab*(.64+.36*smoothstep(.0,.018,seam)),apron);
+   float sweep=1;
+   for(int k=0;k<4;k++){
+    float2 center=k<2?float2(57.5,0):float2(-1,1);
+    float arc=length(p-center-float2(k*.55,cos(k*3.)*1.3));
+    float track=abs(abs(arc-9.2-k*.72)-.79);
+    sweep*=1-.14*(1-smoothstep(.05,.46,track))*smoothstep(.15,.55,a);
+   }
+   base*=sweep;
+ }
+ base*=.97+.1*grime;
  base*=1-.23*smoothstep(.72,.74,noise(p*.175+.04*b));
  base*=1-.36*(1-smoothstep(.002,.021,abs(b*.12+noise(p*.71)-.48)))*step(.66,a);
  float2 local=float2(dot(d.xz,_Nose.xz),dot(d.xz,float2(_Nose.z,-_Nose.x)));
@@ -42,15 +85,36 @@ half4 frag(V i):SV_Target {
  base*=lerp(.24,1,smoothstep(.02,.91,ao));
  spec=.05*a;
  }else if(i.col.a<.35){
- base*=.55+.6*noise(p*.4)+.4*noise(p*6);
+ float grass=noise(p*.28)+.25*noise(p*5.2);
+ base=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
+ base*=.62+.42*grime+.36*hash(floor(p*31));
+ base*=1-.88*aoGround;
  }else if(i.col.a<.55){
  float2 uv=float2((p.x+p.y)*2.8,i.w.y*6.8);uv.x+=floor(uv.y)*.5;
- base*=.85+.28*hash(floor(uv))+.32*step(.91,max(frac(uv.x),frac(uv.y)));
+ base*=.78+.34*hash(floor(uv))+.26*step(.91,max(frac(uv.x),frac(uv.y)));
+ base*=.84+.16*noise(uv*.12)+.19*noise(float2(uv.x*.57,uv.y*.025));
  }else if(i.col.a<.75){
- base+=float3(.025,.08,.105)*(noise(p*float2(.7,12)+_Time.y*.7)+noise(p*float2(.2,5)-_Time.y));
- }else if(i.col.a<.81){float2 leaf=p+i.w.y*.53;float t=noise(leaf*6);base*=.49+.58*noise(leaf*1.9)+.58*t+.22*hash(floor(leaf*19));n=normalize(n+float3(t-.5,.32,noise(leaf*7)-.5));}
- else if(i.col.a<.95){spec=.43;if(base.b>base.r*1.6)base+=float3(.025,.055,.09)*smoothstep(.2,.8,noise(p*1.3));}
- half3 col=base*(half3(.39,.46,.58)*(.83+.17*n.y)+half3(1.13,.97,.72)*saturate(dot(n,sun.direction))*shadow);
+ float edge=abs(p.y+49.);
+ float rip=noise(p*float2(.55,10.)+_Time.y*.64)+.5*noise(p*float2(2,18)-_Time.y*.47);
+ float reflected=noise(float2(p.x*.27+rip*.16,p.y*.35));
+ base=lerp(half3(.023,.16,.15),half3(.076,.29,.34),saturate(rip));
+ base=lerp(base,half3(.018,.083,.061),smoothstep(3.,7.8,edge+rip*reflected*4));
+ base+=smoothstep(1.17,1.4,rip)*half3(.97,.88,.67);
+ }else if(leaf){
+ float leafNoise=noise((p+i.w.y*.64)*9);
+ base*=.26+spray.r*1.23+.62*leafNoise;
+ base*=.79+.45*noise(p*1.55+i.w.y*.63);
+ n=normalize(float3(n.x*.46,.82,n.z*.46)+float3(grime-.5,0,spray.r-.4));
+ } else if(i.col.a<.95){spec=.43;if(base.b>base.r*1.6)base+=float3(.025,.055,.09)*smoothstep(.2,.8,noise(p*1.3));}
+ else if(_Fade>0) {
+ float finish=noise(float2(p.x+p.y,i.w.y)*float2(3.2,.31));
+ base*=.78+.19*grime+.24*finish;
+ if(elevation<.05 && base.r>base.b*.9){
+   base*=.62+.4*grime;
+   clip(.88-hash(floor(p*37))*noise(p*4));
+ }
+ }
+ half3 col=base*(half3(.31,.38,.53)*(.83+.17*n.y)+half3(1.31,1.095,.795)*saturate(dot(n,sun.direction))*shadow);
  col+=spec*shadow*(pow(saturate(dot(n,normalize(sun.direction+view))),24)+.17*pow(1-saturate(dot(n,view)),3));
  return half4(lerp(col,half3(.63,.77,.83),smoothstep(42,138,distance(_WorldSpaceCameraPos,i.w))),1);
 }
@@ -64,10 +128,11 @@ HLSLPROGRAM
 #pragma fragment f
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 float3 _LightDirection;
-float4 v(float3 p:POSITION,float3 n:NORMAL):SV_POSITION{
- return TransformWorldToHClip(TransformObjectToWorld(p)-_LightDirection*.025-TransformObjectToWorldNormal(n)*.014);
+struct ShadowV{float4 pos:SV_POSITION;float3 uv:TEXCOORD0;};
+ShadowV v(float3 p:POSITION,float3 n:NORMAL,half4 c:COLOR,uint id:SV_VertexID){
+ ShadowV o;o.uv=float3(quadUV(id),c.a);o.pos= TransformWorldToHClip(TransformObjectToWorld(p)-_LightDirection*.025-TransformObjectToWorldNormal(n)*.014);return o;
 }
-half4 f():SV_Target{return 0;}
+half4 f(ShadowV i):SV_Target{if(abs(i.uv.z-195./255.)<.003)clip(SAMPLE_TEXTURE2D(_Sprig,sampler_Sprig,i.uv.xy).a-.35);return 0;}
 ENDHLSL
 }
 }}

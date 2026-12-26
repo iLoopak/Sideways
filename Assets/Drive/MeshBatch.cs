@@ -21,7 +21,10 @@ public class MeshBatch
     }
     public void Face(int color, V a, V b, V c, V d)
     {
-        var col = Ink(color, surface);
+        FaceTint(Ink(color, surface), a, b, c, d);
+    }
+    protected void FaceTint(Color32 col, V a, V b, V c, V d)
+    {
         int i = points.Count;
         Add(a, col);
         Add(b, col);

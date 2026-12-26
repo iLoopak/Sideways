@@ -5,7 +5,7 @@ using V = UnityEngine.Vector3;
 
 public partial class Valley : MeshBatch
 {
-    const int tar = 0x747780, line = 0xffeed1, yellow = 0xffb12d, metal = 0x47535c, red = 0xdf4625;
+    const int tar = 0x656972, line = 0xffeed1, yellow = 0xffb12d, metal = 0x47535c, red = 0xdf4625;
     public static float Road(float z) => 21 * Sin((z - 30) / 18);
     public static float Height(float z) => Max(0, z - 30) * .105f;
     public static float Slope(float z) => z > 30 ? .105f : 0;
@@ -15,7 +15,11 @@ public partial class Valley : MeshBatch
     public Material solid, cut;
     readonly List<Bounds> walls = new();
     static float R(float a, float b) => Random.Range(a, b);
-    void Wall(float x, float z, float w, float l) => walls.Add(new Bounds(new V(x, 0, z), new V(w, 1, l)));
+    void Wall(float x, float z, float w, float l)
+    {
+        walls.Add(new Bounds(new V(x, 0, z), new V(w, 1, l)));
+        Shade(x, z, w, l, w > 2 ? 2.45f : 1.04f, .78f);
+    }
     public float Resolve(Motor car)
     {
         float impact = 0;
@@ -74,6 +78,7 @@ public partial class Valley : MeshBatch
     {
         float w = bays * 6.15f, h = floors * 3.9f;
         Wall(x, z, w + .4f, 12.4f);
+        Services(x, z, w, h);
         surface = 110;
         Box(floors > 1 ? 0xb75c40 : 0xd08b60, P(x, z), w, h, 12);
         surface = 255;
@@ -123,30 +128,6 @@ public partial class Valley : MeshBatch
                 Box(metal, P(u, z + j, h + .71f), 2.5f, .035f, .09f);
         }
     }
-    void Tree(float x, float z, float size, float baseY = 0)
-    {
-        Box(0x63442e, P(x, z, baseY), size * .065f, size * .65f, size * .06f);
-        int c = Random.value < .17f ? 0xe39c30 : Random.value < .5f ? 0x849633 : 0x507631;
-        surface = 195;
-        for (int j = 0; j < 19; j++)
-        {
-            V p = P(x + R(-.21f, .21f) * size, z, baseY + size * R(.47f, .9f)) + V.forward * R(-.21f, .21f) * size;
-            float r = size * R(.095f, .226f);
-            V Rim(int i, float y, float a) => p + r * new V(Sin(i * PI / 3 + y) * a, y, Cos(i * PI / 3 + y) * a);
-            for (int i = 0; i < 6; i++)
-            {
-                var a = Rim(i, 0, 1);
-                var b = Rim(i + 1, 0, 1);
-                var e = Rim(i, .66f, .73f);
-                var d = Rim(i + 1, .66f, .73f);
-                int shade = c + (j % 4) * 0x070603;
-                Face(shade, a, b, d, e);
-                Face(shade, e, d, p + V.up * r * 1.2f, p + V.up * r);
-                Face(shade, b, a, p - V.up * r, p - V.up * r);
-            }
-        }
-        surface = 255;
-    }
     void Rail(V a, V b)
     {
         Segment(0xb9c3c4, a + V.up * .53f, b + V.up * .53f, .12f, .28f);
@@ -175,12 +156,16 @@ public partial class Valley : MeshBatch
                     Box(line, Edge(i, 6.1f * s), .16f, 1.15f, .14f);
                     Box(red, Edge(i, 6.1f * s, .91f), .18f, .16f, .16f);
                 }
+                Verge(i, s);
                 if (i > 44)
                 {
-                    Segment(0x677849, Edge(i, 8 * s, -.056f), Edge(i + 1, 8 * s, -.056f), .7f);
+
                     for (int k = 0; k < 8; k++)
-                        Grass(Road(i) + s * R(6.6f, 9.5f), i + R(0, 1), 0);
-                    Tree(Road(i) + s * R(10, 18), i, R(3, 10));
+                        Grass(Road(i) + s * R(6.6f, 9.5f), i + R(0, 1), -.12f);
+                    if (i % 2 == 0)
+                        Tree(Road(i) + s * R(11, 17), i, R(5, 11));
+                    if (i % 3 == 0)
+                        Tree(Road(i) + s * R(8, 10), i, R(1, 3));
                     if (i % 3 == 0)
                         Tree(Road(i) + s * R(18, 30), i, R(7, 14));
                 }
@@ -194,6 +179,7 @@ public partial class Valley : MeshBatch
     public Valley()
     {
         Random.InitState(41);
+        BranchTexture();
         solid = new Material(Resources.Load<Shader>("Valley"));
         cut = new Material(solid);
         cut.SetFloat("_Fade", 1);
@@ -205,19 +191,20 @@ public partial class Valley : MeshBatch
                 {
                     float dist = v > 42 ? Abs(u - Road(v)) - 9 : Max(Abs(u) - 82, -v - 61);
                     float hill = SmoothStep(0, 1, InverseLerp(42, 72, v)) * Max(0, dist) * (.13f + .52f * PerlinNoise(u * .035f, v * .04f));
-                    return P(u, v, -.09f + hill - (v <= -42 && v >= -56 ? 3 : 0));
+                    float trench = v > 44 && dist < 1 ? .23f * InverseLerp(4, 6, Abs(u - Road(v))) : 0;
+                    return P(u, v, -.09f - trench + hill - (v <= -42 && v >= -56 ? 3 : 0));
                 }
-                Face(0x99a746, Ground(x, z), Ground(x, z + 2), Ground(x + 2, z + 2), Ground(x + 2, z));
+                Face(0x839347, Ground(x, z), Ground(x, z + 2), Ground(x + 2, z + 2), Ground(x + 2, z));
             }
         surface = 170;
         Mark(0, -49, 260, 16, 0x227e89, -.68f);
         surface = 10;
         Mark(0, 0, 162, 52, tar, 0);
-        Mark(0, -34.5f, 162, 10, 0x656974, 0);
+        Mark(0, -34.5f, 162, 10, 0x595e64, 0);
         for (int x = -57; x <= 57; x += 57)
             Mark(x, -28, 12, 5, tar, .006f);
-        for (int i = 0; i < 110; i++)
-            Mark(R(-79, 79), R(-25, 25), R(.25f, 2), R(.4f, 4), i % 2 == 0 ? 0x676972 : 0x808087, .008f + i * .00004f);
+        for (int i = 0; i < 62; i++)
+            Mark(R(-79, 79), R(-25, 25), R(.25f, 2), R(.4f, 4), i % 2 == 0 ? 0x585b64 : 0x6a6e75, .008f + i * .00004f);
         surface = 255;
         for (int i = -80; i < 80; i += 6)
             Mark(i, -34.5f, 3, .14f);
@@ -234,7 +221,7 @@ public partial class Valley : MeshBatch
                 Box(0xc3b9a2, P(x, -27.8f), w, .16f, 3.25f);
                 Wall(x, -27.8f, w, 3.25f);
                 surface = 66;
-                Box(0x818e34, P(x, -27.8f, .16f), w - .46f, .13f, 2.8f);
+                Box(0x727d35, P(x, -27.8f, .16f), w - .46f, .13f, 2.8f);
                 surface = 255;
                 for (float a = x - w / 2 + 2; a < x + w / 2; a += 6)
                 {
@@ -262,6 +249,8 @@ public partial class Valley : MeshBatch
                 Load("Kiln", P(s * 48, 31 + t * 2.6f));
                 for (int j = 0; j < 3; j++)
                 {
+                    if (s == t && j == 2)
+                        continue;
                     float x = s * (23 - j * 2.6f), z = t * 18;
                     Box(j == 1 ? 0xbf4327 : 0x257682, P(x, z), 2.42f, 2.5f, 6);
                     for (int k = -9; k <= 9; k++)
@@ -309,8 +298,11 @@ public partial class Valley : MeshBatch
         foreach (var p in Trials.gates)
             Ring(p.x, p.z, 3.7f, 0x43fada, .36f);
         Detail();
+        YardEquipment();
+        Bank();
         Bake("Svit works", cut);
         Pass();
         Bake("Pass", cut);
+        FinishGround();
     }
 }

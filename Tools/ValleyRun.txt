@@ -1,0 +1,155 @@
+using UnityEngine;
+using System.IO;
+using System.Collections.Generic;
+using static UnityEngine.Mathf;
+public partial class Drive
+{
+    string dir;
+    float t, until; bool film; int sample;
+    int epoch = -1, n;
+    readonly List<string> frames = new();
+    partial void TestStart()
+    {
+        dir = System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+        if (string.IsNullOrEmpty(dir))
+            return;
+        film = File.Exists(dir + "/film");
+        if (film)
+            Time.captureFramerate = 30;
+        until = float.Parse(File.ReadAllText(dir + "/time"));
+        frames.Add("time,dt,phase,x,z,speed,slip,yaw,gap,throttle,steer,hand,brake,score");
+    }
+    partial void Replay(ref float turn, ref float gas, ref float brake, ref bool hand, ref float dt)
+    {
+        if (dir == null || n++ < 45)
+            return;
+        int phase = (int)(t / 10);
+        float a = t % 10;
+        int k = phase % 9;
+        if (film)
+        {
+            if (t < 4.2f)
+            {
+                k = 0;
+                a = t;
+            }
+            else if (t < 11.2f)
+            {
+                k = 1;
+                a = t - 4.2f;
+            }
+            else if (t < 15.7f)
+            {
+                k = 3;
+                a = t - 11.2f;
+            }
+            else if (t < 22.7f)
+            {
+                k = 4;
+                a = t - 15.7f;
+            }
+            else
+            {
+                k = 5;
+                a = t - 22.7f;
+            }
+            phase = k;
+        }
+        if (epoch != phase)
+        {
+            epoch = phase;
+            snap = true;
+            mist.Clear();
+            trial.Start(4, car, false);
+            var p = k switch
+            {
+                0 => new Vector3(-10, 28, -17),
+                1 => new Vector3(39, 33, 0),
+                2 => new Vector3(-68, 0, -19),
+                3 => new Vector3(-75, 90, -34),
+                4 => new Vector3(6.46f, 132, 194),
+                5 => new Vector3(Valley.Road(104), 140, 104),
+                6 => new Vector3(-48, -17, -18),
+                7 => new Vector3(0, 180, 18),
+                _ => new Vector3(45, 0, -6)
+            };
+            car.Reset(new Vector3(p.x, 0, p.z), p.y);
+            if (car.sport != (phase >= 9))
+            {
+                car.sport = phase >= 9;
+                Body();
+            }
+        }
+        trial.armed = false;
+        if (!film)
+            trial.time = 400;
+        gas = 1;
+        hand = false;
+        brake = turn = 0;
+        switch (k)
+        {
+            case 0:
+                turn = a < 1.38f ? 0 : a < 2.8f ? 1 : a < 3.65f ? -1 : 0;
+                if (a > 4 && a < 6)
+                {
+                    gas = 0;
+                    brake = 1;
+                }
+                break;
+            case 1:
+                turn = a < 1.35f ? 0 : 1;
+                gas = a > 5 && a < 5.35f ? .65f : 1;
+                break;
+            case 2:
+            case 6:
+                turn = a < 1.2f ? 0 : Sign(Sin((a - 1.2f) * 2.65f)) * (k == 2 ? 1 : -1);
+                if (a > 5.2f)
+                {
+                    turn = 0;
+                    gas = 0;
+                    brake = 1;
+                }
+                break;
+            case 3:
+                turn = a > 5 && a < 5.22f ? .28f : 0;
+                if (a > 7)
+                {
+                    gas = 0;
+                    brake = 1;
+                }
+                break;
+            case 4:
+            case 5:
+                float z = car.pos.z - 8;
+                var target = new Vector3(Valley.Road(z), 0, z);
+                turn = Clamp(Vector3.SignedAngle(car.forward, target - car.pos, Vector3.up) / 27 - .27f * car.yaw, -1, 1);
+                gas = Clamp01((13 - car.speed) * .67f);
+                brake = Clamp01((car.speed - 14) * .45f);
+                break;
+            case 7:
+                turn = a < 1.38f ? 0 : 1;
+                hand = a > 1.4f && a < 1.8f;
+                break;
+            case 8:
+                turn = a < 1.05f ? 0 : 1;
+                break;
+        }
+        if (film)
+            ScreenCapture.CaptureScreenshot(dir + "/" + (sample++).ToString("D4") + ".png");
+        else if (until < 70)
+        {
+            dt = 1 / 30f;
+            if (n % 13 == 0)
+                ScreenCapture.CaptureScreenshot(dir + "/" + n + ".png");
+        }
+        if (until > 70 && n % 420 == 0)
+            ScreenCapture.CaptureScreenshot(dir + "/" + n + ".png");
+        frames.Add(System.FormattableString.Invariant($"{t:F3},{Time.unscaledDeltaTime:F5},{phase},{car.pos.x:F2},{car.pos.z:F2},{car.speed:F2},{car.angle:F1},{car.yaw:F2},{car.near:F2},{gas:F2},{turn:F2},{hand},{brake:F2},{trial.score:F0}"));
+        t += dt;
+        if (t > until)
+        {
+            File.WriteAllLines(dir + "/run.csv", frames);
+            Application.Quit();
+        }
+    }
+}

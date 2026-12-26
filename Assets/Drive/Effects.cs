@@ -4,12 +4,15 @@ using V = UnityEngine.Vector3;
 public partial class Drive
 {
     ParticleSystem mist;
+    Material tread;
+    float heat;
     readonly V[] prev = new V[2];
     readonly MeshBatch marks = new();
     readonly Transform[] rubber = new Transform[160];
     int cursor, count, gear;
     void Effects()
     {
+        tread = new Material(Resources.Load<Shader>("Rubber"));
         rate = AudioSettings.outputSampleRate;
         var source = GetComponent<AudioSource>();
         if (!source)
@@ -45,6 +48,7 @@ public partial class Drive
             gear = next;
             thud = .22f;
         }
+        heat = MoveTowards(heat, car.slip, dt * (car.slip > heat ? 2.45f : 3.64f));
         pedal = car.gas;
         tyre = car.slip;
         rpm = 28 + Min(155, car.speed * 7 / (1 + .38f * gear) + car.gas * 28 + car.slip * 37);
@@ -52,14 +56,18 @@ public partial class Drive
         {
             V p = wheels[i + 2].position;
             p.y = Valley.Height(p.z) + .038f;
-            if (car.slip > .16f)
+            if (heat > .105f || car.gravel && car.speed > 5)
             {
-                mist.Emit(new ParticleSystem.EmitParams { position = p, velocity = car.vel * .12f + V.up * .78f + Random.insideUnitSphere * .6f, startSize = 1 + car.slip * 1.95f, startColor = car.gravel ? new Color(.75f, .6f, .37f) : Color.white }, 1);
+                mist.Emit(new ParticleSystem.EmitParams { position = p, velocity = car.vel * .12f + V.up * .78f + Random.insideUnitSphere * .6f, startSize = 1.13f + heat * 2.65f, startColor = car.gravel ? new Color(.75f, .6f, .37f) : new Color(1, .98f, .95f, Clamp01(.11f + heat * 1.16f)) }, 1);
                 float d = V.Distance(prev[i], p);
                 if (d < .09f)
                     continue;
-                if (d < 1.4f && d > .001f)
-                    marks.Segment(car.gravel ? 0x816738 : 0x36363f, prev[i], p, .216f);
+                if (d < 1.4f && heat > .105f)
+                {
+                    marks.surface = (byte)(Clamp01((heat - .1f) * 1.8f) * 230);
+                    V extra = (p - prev[i]).normalized * .004f;
+                    marks.Segment(0xffffff, prev[i] - extra, p + extra, .26f);
+                }
                 if (++count >= 8)
                 {
                     if (rubber[cursor])
@@ -67,7 +75,7 @@ public partial class Drive
                         Destroy(rubber[cursor].GetComponent<MeshFilter>().sharedMesh);
                         Destroy(rubber[cursor].gameObject);
                     }
-                    rubber[cursor] = marks.Bake("Rubber", valley.solid, false);
+                    rubber[cursor] = marks.Bake("Rubber", tread, false);
                     cursor = (cursor + 1) % rubber.Length;
                     count = 0;
                 }

@@ -10,3 +10,7 @@ UserSettings/
 .DS_Store
 
 *.blend1
+
+__pycache__/
+Tools/Handling/bin/
+Tools/Handling/obj/

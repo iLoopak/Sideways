@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sideways / Svit Works</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0b141a;color:#fff9ed;font:16px system-ui;margin:0 auto;width:min(95%,1280px);padding:3vh 0}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+h1{font-size:clamp(16px,2.4vw,25px);letter-spacing:.18em;margin:0}
+b{color:#5cebc9}
+button{color:#f7f3e8;background:#223339;border:0;padding:11px 18px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{color:#102027;background:#5cebc9}
+figure{margin:20px auto;width:min(100%,118vh);position:relative;aspect-ratio:1.6;overflow:hidden;--pct:50%;background:#223339}
+img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#earlier{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+i{position:absolute;left:var(--pct);width:2px;height:100%;background:#fff9ed;pointer-events:none}
+i:after{content:"‹  ›";font:700 22px system-ui;color:#162831;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);background:#fff9ed;border-radius:100%;width:46px;height:46px;line-height:42px;text-align:center;white-space:pre}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+figure:focus-within{outline:2px solid #5cebc9;outline-offset:4px}
+small{position:absolute;bottom:15%;background:#0b141ad9;padding:5px 12px;font-weight:650;pointer-events:none}
+small:first-of-type{left:2%}
+small:last-of-type{right:2%;color:#5cebc9}
+p{color:#c3d4d8;font-size:14px;margin:0;max-width:76ch}
+a{color:#5cebc9;font-weight:600}
+</style>
+<header>
+<h1><b>///</b> SIDEWAYS</h1>
+<nav aria-label="Location">
+<button data-view="yard" aria-pressed="true">Loading yard</button>
+<button data-view="river" aria-pressed="false">Riverside</button>
+<button data-view="woods" aria-pressed="false">Forest pass</button>
+</nav>
+</header>
+<figure>
+<img id="latest" src="Views/yard.jpg" alt="Updated driving view">
+<img id="earlier" src="Views/yard-early.jpg" alt="Previous driving view">
+<small>Earlier</small><small>Updated</small><i aria-hidden="true"></i>
+<input type="range" min="0" max="100" step=".1" value="50" aria-label="Percentage of earlier view">
+</figure>
+<footer>
+<p>Drag the divider or use the arrow keys. These frames come from separate drives, so speed, position and camera distance vary slightly.</p>
+<a href="Valley.mp4">Watch the drive ↗</a>
+</footer>
+<script>
+const slider=document.querySelector('input'), stage=document.querySelector('figure');
+slider.oninput=()=>stage.style.setProperty('--pct',slider.value+'%');
+const tabs=document.querySelectorAll('button');
+for(const tab of tabs)tab.onclick=()=>{
+  for(const other of tabs)other.setAttribute('aria-pressed',String(other===tab));
+  document.querySelector('#latest').src='Views/'+tab.dataset.view+'.jpg';
+  document.querySelector('#earlier').src='Views/'+tab.dataset.view+'-early.jpg';
+  slider.value=50;slider.oninput();
+}
+</script>
+</html>

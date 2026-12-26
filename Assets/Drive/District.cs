@@ -44,6 +44,8 @@ public partial class Valley
                 float x = side * (23 - j * 2.6f);
                 for (int s = -1; s <= 1; s += 2)
                 {
+                    if (side == s && j == 2)
+                        continue;
                     float z = s * 18;
                     int paint = j == 1 ? 0xcf5433 : 0x32818a;
                     for (int i = -9; i <= 9; i++)
@@ -71,17 +73,6 @@ public partial class Valley
                 Tree(x, -41, R(.6f, 2.5f), -.45f);
                 for (int k = 0; k < 9; k++)
                     Grass(x + R(-1, 1), R(-40.8f, -39.8f), 0);
-            }
-            for (int j = -1; j <= 1; j += 2)
-            {
-                float x = side * 25.55f, z = j * 13;
-                Box(metal, P(x, z, 2.7f), .13f, .87f, 2.1f);
-                for (int i = -1; i <= 1; i++)
-                {
-                    V a = P(x - side * .081f, z + i * .59f, 2.8f), b = a + V.up * .35f + V.forward * .27f;
-                    Face(yellow, a, a + V.forward * .17f, b + V.forward * .17f, b);
-                    Face(yellow, b, b + V.forward * .17f, a + V.up * .7f + V.forward * .17f, a + V.up * .7f);
-                }
             }
         }
         for (int i = 0; i < 9; i++)
