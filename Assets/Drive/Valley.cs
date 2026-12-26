@@ -118,8 +118,10 @@ public partial class Valley : MeshBatch
                     else
                     {
                         Box(0x304656, P(a, edge, y + 1), 5.4f, 2.25f, .14f);
+                        surface = 205;
                         for (int k = -3; k <= 3; k++)
                             Box(Random.value > .82 ? 0x8db0af : 0x537586, P(a + k * .75f, edge + s * .075f, y + 1.1f), .68f, 2, .055f);
+                        surface = 255;
                         Box(metal, P(a, edge + s * .11f, y + 2.1f), 5.4f, .085f, .06f);
                     }
                 }
@@ -197,18 +199,21 @@ public partial class Valley : MeshBatch
         solid = new Material(Resources.Load<Shader>("Valley"));
         cut = new Material(solid);
         cut.SetFloat("_Fade", 1);
+        Catchment();
         surface = 60;
-        for (int z = -90; z < 242; z += 2)
+        for (int z = -90; z < First; z += 2)
             for (int x = -140; x < 140; x += 2)
             {
                 V Ground(int u, int v)
                 {
-                    float dist = v > 42 ? RoadDistance(u, v) - 9 : Max(Abs(u) - 82, -v - 61);
-                    float hill = SmoothStep(0, 1, InverseLerp(42, 72, v)) * Max(0, dist) * (.13f + .52f * PerlinNoise(u * .035f, v * .04f));
-                    float trench = v > 44 && dist < 1 ? .23f * InverseLerp(4, 6, RoadDistance(u, v)) : 0;
-                    return P(u, v, -.09f - trench + hill - (v <= -42 && v >= -56 ? 3 : 0));
+                    if (v == First)
+                        return new V(u, heights[Cell(Clamp(u, -Radius, Radius), First)], v);
+                    return P(u, v, -.09f - (v <= -42 && v >= -56 ? 3 : 0));
                 }
-                Face(0x839347, Ground(x, z), Ground(x, z + 2), Ground(x + 2, z + 2), Ground(x + 2, z));
+                // Match the watershed's one-metre pitched edge at the join.
+                int stride = z + 2 == First && x >= -Radius && x < Radius ? 1 : 2;
+                for (int u = x; u < x + 2; u += stride)
+                    Face(0x839347, Ground(u,z), Ground(u,z+2), Ground(u+stride,z+2), Ground(u+stride,z));
             }
         surface = 170;
         Mark(0, -49, 260, 16, 0x227e89, -.68f);
@@ -312,12 +317,16 @@ public partial class Valley : MeshBatch
         Detail();
         YardEquipment();
         Bank();
+        LoadingApron();
         Bake("Svit works", cut);
         foreach (var p in Trials.gates)
             Ring(p.x, p.z, 3.7f, 0x43fada, .36f);
         eventRings = Bake("Drive-in events", solid, false).gameObject;
         Pass();
         Bake("Pass", cut);
+        Brook();
+        Banks();
+        Bake("Rill", cut);
         FinishGround();
     }
 }

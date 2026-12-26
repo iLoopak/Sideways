@@ -16,3 +16,7 @@ Tools/Handling/bin/
 Tools/Handling/obj/
 
 !Tools/Handling/Handling.csproj
+
+!Tools/Scene/Mix/Mix.csproj
+Tools/Scene/Mix/bin/
+Tools/Scene/Mix/obj/

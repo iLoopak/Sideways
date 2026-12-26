@@ -93,6 +93,7 @@ public partial class Drive : MonoBehaviour
         gear = 0;
         accumulator = 0;
         mist.Clear();
+        ClearContacts();
         heat = 0;
         snap = true;
         pause = false;

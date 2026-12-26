@@ -96,7 +96,10 @@ public partial class Valley
             x = 43 + (x - 37.6f);
         if (tall && z > 102 && z < 125 && x < Road(z) - 8 && x > Road(z) - 14)
             x -= 6;
+        if (Reach(z) > .21f && Abs(x - Beck(z)) < (tall ? 8 : 3.8f))
+            x = Beck(z) - (tall ? 9 : 4.1f) - Abs(x - Beck(z)) * .45f;
         var root = P(x, z, baseY - .13f);
+        if (z > First) root.y = Land(x, z) + baseY - .18f;
         Shade(x, z, .1f, .1f, radius * 1.95f, .77f);
         V trunkTop = root + V.up * size * .64f;
         if (tall)

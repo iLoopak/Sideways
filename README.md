@@ -2,6 +2,8 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+[Environment pass](Evidence/Scene/Report.md) · [Matched gameplay views](Evidence/Scene/Compare.html) · [Watch the uninterrupted route](Evidence/Scene/Route.mp4)
+
 [Compare camera views](Evidence/Compare.html) · [Watch the updated valley](Evidence/Valley.mp4) · [Handling tests and measurements](Evidence/Valley.md)
 
 [Explore the continuous player tests](Evidence/Continuous/Drive.html) · [Continuity checks](Evidence/Continuous/Checks.txt) · [Repeat the tests](Tools/Continuous/README.md)

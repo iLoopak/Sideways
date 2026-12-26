@@ -41,6 +41,8 @@ half4 frag(V i):SV_Target {
  half3 base=i.col.rgb;
  float2 p=i.w.xz;
  float spec=0;
+ float rough=.82;
+ float3 litView=normalize(view+sun.direction);
  float2 map=(p+float2(100,70))*float2(5./1024.,5./1536.);
  float aoGround=SAMPLE_TEXTURE2D(_GroundShade,sampler_GroundShade,map).r;
  float groundY=max(0,p.y-30)*.105;
@@ -50,7 +52,11 @@ half4 frag(V i):SV_Target {
 
  if(i.col.a<.15){
  float a=noise(p*.47),b=noise(p*3.1),c=hash(floor(p*47));
- base*=.56+.42*a+.21*b+.42*c;
+ float aggregate=noise(p*19.7);
+ float dry=noise(p*.118+float2(11.9,7.3));
+ float repair=smoothstep(.57,.61,noise(p*float2(.092,.27)+.058*b));
+ base*=.54+.34*a+.23*b+.35*c+.17*aggregate;
+ base*=lerp(half3(.81,.85,.9),half3(1.11,1.05,.95),dry)*(1-.105*repair);
  float2 yard=abs(p);
  float patch=abs(noise(.42*p+.09*b)-.47);
  float road=21*sin((p.y-30)/18);
@@ -58,7 +64,8 @@ half4 frag(V i):SV_Target {
  float wheel=abs(abs(distanceToEdge-2.45)-.78);
  float fade=smoothstep(.22,.72,wheel);
  if(p.y>27 || p.y<-29){
-   base*=.79+.18*fade+.09*b;
+   base*=.74+.25*fade+.11*b;
+   rough=lerp(.49,.84,fade);
    // Match the edge grime to the flared logging turnout. Leave faint paired
    // arcs on the old loading pad where trucks swing back downhill.
    if(p.y>148 && p.y<193){
@@ -68,7 +75,11 @@ half4 frag(V i):SV_Target {
      float tread=abs(abs(radius-7.15+.18*a)-.79);
      base*=1-.24*(1-smoothstep(.04,.5,tread))*smoothstep(.17,.61,b)*smoothstep(165.,170.,p.y);
    }
-   float verge=p.y>27?1:smoothstep(5.5,7,min(abs(p.x),abs(abs(p.x)-57.)));
+   float margin=smoothstep(3.55,5.56,distanceToEdge+.4*(a+b-1));
+   float opening=p.y>27 || p.y< -34?1:smoothstep(5.5,7,min(abs(p.x),abs(abs(p.x)-57.)));
+   float sand=opening*smoothstep(.38,.84,margin*.7+.4*aggregate+.15*b);
+   base=lerp(base,half3(.26,.205,.135)*(.42+.74*c+.24*aggregate),.68*sand);
+   float verge=opening;
    base=lerp(base,half3(.24,.18,.1),verge*.6*smoothstep(4.5,5.45,distanceToEdge+.45*(b-.5)));
  } else {
    float apron=step(13,yard.x)*step(yard.x,40)*step(7,yard.y)*step(yard.y,25.8);
@@ -86,6 +97,10 @@ half4 frag(V i):SV_Target {
    }
    base*=sweep;
  }
+ // Aggregate, repaired tar and the darker polished wheel tracks have
+ // different micro-normal distributions under the same low sun.
+ rough=clamp(rough-.15*repair-.095*b,.36,.91);
+ n=normalize(n+float3(aggregate-.5,0,grime-.5)*.24);
  base*=.97+.1*grime;
  base*=1-.23*smoothstep(.72,.74,noise(p*.175+.04*b));
  base*=1-.36*(1-smoothstep(.002,.021,abs(b*.12+noise(p*.71)-.48)))*step(.66,a);
@@ -103,12 +118,33 @@ half4 frag(V i):SV_Target {
  float2 local=float2(dot(d.xz,_Nose.xz),dot(d.xz,float2(_Nose.z,-_Nose.x)));
  float ao=length(max(abs(local)-float2(1.65,.58),0));
  base*=lerp(.24,1,smoothstep(.02,.91,ao));
- spec=.05*a;
+ float nh=saturate(dot(n,litView));
+ float ag=rough*rough; ag*=ag;
+ float den=nh*nh*(ag-1)+1;
+ float D=ag/(3.14159*den*den+.0001);
+ float F=.034+.966*pow(1-saturate(dot(view,litView)),5);
+ base+=min(.055,D*F*.52)*shadow;
+ spec=.034*(1-rough);
  }else if(i.col.a<.35){
  float grass=noise(p*.28)+.25*noise(p*5.2);
  base=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
  base*=.62+.42*grime+.36*hash(floor(p*31));
- base*=1-.88*aoGround;
+ if(abs(i.col.a-74./255.)<.003){
+   float wet=i.col.r;
+   float incline=1-saturate(n.y);
+   float rock=smoothstep(.12,.38,incline+.16*(grime-.5));
+   float grit=hash(floor(p*41));
+   float verdure=smoothstep(.23,.72,grass+.11*grime-.28*wet);
+   half3 sod=lerp(half3(.105,.142,.043),half3(.39,.32,.081),verdure);
+   half3 mud=half3(.163,.107,.061)*(.57+.55*grime+.32*grit);
+   half3 stone=half3(.32,.276,.235)*(.44+.43*grit+.29*noise(p*2.7));
+   base=lerp(sod*(.51+.58*grime+.34*grit),mud,saturate(.89*wet+.29*(1-verdure)));
+   base=lerp(base,stone,rock);
+   base=lerp(mud,base,saturate(i.col.g*1.4));
+   base*=.76+.31*noise(p*.67)+.19*grass;
+   n=normalize(n+float3(grit-.5,0,grime-.5)*.26);
+ }
+ base*=1-.87*aoGround;
  }else if(i.col.a<.55){
  float2 uv=float2((p.x+p.y)*2.8,i.w.y*6.8);uv.x+=floor(uv.y)*.5;
  base*=.78+.34*hash(floor(uv))+.26*step(.91,max(frac(uv.x),frac(uv.y)));
@@ -120,9 +156,21 @@ half4 frag(V i):SV_Target {
  base=lerp(half3(.023,.16,.15),half3(.076,.29,.34),saturate(rip));
  base=lerp(base,half3(.018,.083,.061),smoothstep(3.,7.8,edge+rip*reflected*4));
  base+=smoothstep(1.17,1.4,rip)*half3(.97,.88,.67);
+   if(p.y>44){
+     float2 flow=float2(p.x-21*sin((p.y-30)/18)+15.6+1.65*sin(p.y*.31)+.59*sin(p.y*.74),p.y);
+     float ripple=noise(flow*float2(6.7,1.6)+float2(0,_Time.y*2.3));
+     float froth=noise(flow*float2(3.4,6.2)+float2(ripple,_Time.y*4.6));
+     float deep=1-smoothstep(.57,2.4,abs(flow.x)+.31*ripple);
+     base=lerp(half3(.029,.069,.056),half3(.035,.186,.174),deep)*(.62+.52*ripple);
+     base+=half3(.033,.06,.076)*smoothstep(.42,.85,noise(p*.56+.29*ripple));
+     base+=half3(.37,.5,.46)*smoothstep(.83,1.15,froth+.25*ripple)*(.26+.74*deep);
+     base*=.71+.29*smoothstep(0,1.1,2.4-abs(flow.x));
+   }
  }else if(leaf){
  float leafNoise=noise((p+i.w.y*.64)*9);
- base*=.26+spray.r*1.23+.62*leafNoise;
+ base*=.35+spray.r*1.07+.59*leafNoise;
+ base*=lerp(half3(.69,.87,.96),half3(1.18,1.08,.88),smoothstep(.02,.88,noise(p*.35+i.w.y*.15)));
+ base+=base*half3(.44,.34,.065)*saturate(dot(-n,sun.direction))*shadow;
  base*=.79+.45*noise(p*1.55+i.w.y*.63);
  n=normalize(float3(n.x*.46,.82,n.z*.46)+float3(grime-.5,0,spray.r-.4));
  } else if(abs(i.col.a-230./255.)<.003){
@@ -134,7 +182,17 @@ half4 frag(V i):SV_Target {
    base*=.61+.39*smoothstep(.005,.046,abs(fault-.54));
    float moss=smoothstep(.53,.87,noise(p*1.46)+.17*grit+.14*n.y);
    base=lerp(base,base*half3(.46,.69,.24),moss);
-   base*=.54+.46*smoothstep(-.1,1.65,elevation);
+   base*=.67+.33*smoothstep(-1.4,1.65,elevation);
+ } else if(abs(i.col.a-205./255.)<.003){
+   // Project a second mullion plane and clerestory lights behind the glazing.
+   float2 glass=float2(p.x,i.w.y);
+   float2 room=glass-.96*view.xy/max(.22,abs(view.z));
+   float2 cell=frac(room*float2(.53,.73));
+   float structure=step(.061,cell.x)*step(.09,cell.y);
+   float lamp=step(.89,cell.y)*step(.41,cell.x)*step(.52,hash(floor(room*.73)));
+   base=base*(.32+.46*structure+.32*grime)+half3(.52,.38,.16)*lamp;
+   base+=half3(.064,.12,.17)*smoothstep(.27,.75,noise(glass*.64+view.xy));
+   spec=.48;
  } else if(i.col.a<.95){spec=.43;if(base.b>base.r*1.6)base+=float3(.025,.055,.09)*smoothstep(.2,.8,noise(p*1.3));}
  else if(_Fade>0) {
  float finish=noise(float2(p.x+p.y,i.w.y)*float2(3.2,.31));
@@ -144,9 +202,12 @@ half4 frag(V i):SV_Target {
    clip(.88-hash(floor(p*37))*noise(p*4));
  }
  }
- half3 col=base*(half3(.31,.38,.53)*(.83+.17*n.y)+half3(1.31,1.095,.795)*saturate(dot(n,sun.direction))*shadow);
+ half3 bounce=lerp(half3(.29,.226,.139),half3(.311,.407,.566),saturate(.55+.45*n.y));
+ half3 col=base*(bounce+half3(1.38,1.13,.804)*saturate(dot(n,sun.direction))*shadow);
  col+=spec*shadow*(pow(saturate(dot(n,normalize(sun.direction+view))),24)+.17*pow(1-saturate(dot(n,view)),3));
- return half4(lerp(col,half3(.63,.77,.83),smoothstep(42,138,distance(_WorldSpaceCameraPos,i.w))),1);
+ float farPath=max(0,distance(_WorldSpaceCameraPos,i.w)-36);
+ half3 transmission=exp(-farPath*farPath*half3(.000114,.000156,.000221));
+ return half4(lerp(half3(.59,.715,.84),col,transmission),1);
 }
 ENDHLSL
 }

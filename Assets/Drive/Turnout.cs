@@ -41,9 +41,9 @@ public partial class Valley
     }
 
     // Layered rock faces alongside the cut, with talus at the foot.
-    void Outcrop(float x, float z, float w, float depth, float height)
+    void Outcrop(float x, float z, float w, float depth, float height, float foot = -.43f)
     {
-        V origin = P(x, z, -.43f);
+        V origin = P(x, z, foot);
         float tilt = R(-.34f, .28f);
         float lean = R(-.18f, .46f);
         V[] ring = new V[9];
