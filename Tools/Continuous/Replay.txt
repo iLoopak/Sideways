@@ -1,0 +1,67 @@
+using UnityEngine;
+using System.IO;
+using System;
+using System.Globalization;
+using System.Diagnostics;
+public partial class Drive
+{
+    readonly Stopwatch driveClock = new Stopwatch();
+    readonly Pilot pilot = new Pilot();
+    StreamWriter trace;
+    string folder;
+    int stepCount, samples, starts;
+    double distance, nextShot = 1;
+    float impact;
+    Vector3 prior;
+    double seconds;
+    partial void CountRestart()
+    {
+        if (trace != null)
+            starts++;
+    }
+    partial void TestStart()
+    {
+        folder = Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+        if (string.IsNullOrEmpty(folder))
+            return;
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        seconds = double.Parse(File.ReadAllText(folder + "/time"));
+        trial.continuous = true;
+        trace = new StreamWriter(folder + "/drive.csv");
+        trace.WriteLine("utc,elapsed,frame,ticks,dt,lap,node,x,z,speed,slip,yaw,gap,throttle,steer,brake,hand,hit,distance,points,links,mode,resets");
+        prior = car.pos;
+        driveClock.Start();
+    }
+    partial void SampleStep(float dt, float hit)
+    {
+        if (trace == null)
+            return;
+        impact = Mathf.Max(impact, hit);
+        distance += Vector3.Distance(prior, car.pos);
+        prior = car.pos;
+        stepCount++;
+    }
+    partial void Replay(ref float turn, ref float gas, ref float brake, ref bool hand, ref float dt)
+    {
+        if (trace == null)
+            return;
+        double elapsed = driveClock.Elapsed.TotalSeconds;
+        pilot.Input(car, dt, out turn, out gas, out brake, out hand);
+        trace.WriteLine(FormattableString.Invariant($"{DateTime.UtcNow:O},{elapsed:F4},{Time.frameCount},{stepCount},{Time.unscaledDeltaTime:F6},{pilot.lap},{pilot.index},{car.pos.x:F4},{car.pos.z:F4},{car.speed:F3},{car.angle:F2},{car.yaw:F3},{car.near:F3},{gas:F3},{turn:F3},{brake:F3},{(hand ? 1 : 0)},{impact:F3},{distance:F3},{trial.score:F1},{trial.links},{trial.mode},{starts}"));
+        impact = 0;
+        if (++samples % 60 == 0)
+            trace.Flush();
+        if (elapsed >= nextShot)
+        {
+            ScreenCapture.CaptureScreenshot(folder + "/" + ((int)elapsed).ToString("D4") + ".png");
+            nextShot += elapsed < 100 ? (elapsed > 45 && elapsed < 65 ? 1 : 2) : 13;
+        }
+        if (stepCount >= seconds * 180 && elapsed >= seconds)
+        {
+            trace.Close();
+            trace = null;
+            File.WriteAllText(folder + "/done", $"{DateTime.UtcNow:O} {elapsed:F4} s {stepCount} ticks {distance:F3} m");
+            Application.Quit();
+        }
+    }
+}

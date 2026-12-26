@@ -1,0 +1,55 @@
+--- Pilot.cs
++++ Pilot.cs
+@@ -8,7 +8,7 @@
+     readonly List<V> line = new();
+     readonly List<float> speeds = new();
+     public int lap, index, zone;
+-    float reverse, slow; float circle; int spun = -1; public int up, top, down;
++    float reverse, slow; float circle; int spun = -1, backed = -1; public int up, top, down;
+     void Add(float x, float z, float speed = 10)
+     {
+         line.Add(new V(x, 0, z));
+@@ -58,13 +58,13 @@
+         for (int z = 25; z <= 157; z += 3)
+             Add(Valley.Road(z), z, 12.8f);
+         top = line.Count;
+-        Add(26, 162, 12);
+-        Add(31, 167, 11);
+-        Add(33, 172, 11);
+-        Add(30, 177, 11);
+-        Add(24, 178, 11);
+-        Add(19, 174, 9);
+-        Add(18, 167, 9);
++        Add(22.8f, 163, 8);
++        Add(25.3f, 168, 5);
++        Add(25, 172, 5);
++        Add(21, 175, 5);
++        Add(17, 173, 5);
++        Add(16.6f, 168, 5);
++        Add(17, 163, 8);
+         down = line.Count;
+         for (int z = 157; z >= 28; z -= 3)
+             Add(Valley.Road(z), z, 12.7f);
+@@ -147,13 +147,18 @@
+             brake = 0;
+             turn = 1;
+         }
+-        if (index >= top + 2 && index <= top + 4)
++        if (index == top + 2 || index == top + 3 || index == top + 4)
+         {
+             turn = -1;
+-            hand = index == top + 2;
+-            gas = 1;
+-            brake = 0;
++            hand = index == top + 2 && m.speed > 5;
+         }
++        if (index >= top + 4 && index <= top + 6 && p.x < 19.1f && m.forward.x < -.55f && backed != lap)
++        {
++            reverse = 1.69f;
++            backed = lap;
++        }
++        if (index >= top + 4 && index <= top + 6 && backed == lap && m.forward.z > -.95f)
++            turn = -1;
+         if (index >= up + 5 && index < top - 4 || index > down + 3 && index < count - 13)
+         {
+             float curve = Abs(Valley.Road(p.z));

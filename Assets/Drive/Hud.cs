@@ -39,7 +39,7 @@ public partial class Drive
             GUI.matrix = old;
         }
         Text(90, 34, "S I D E W A Y S", 17, paper);
-        Text(90, 58, "SVIT   /   " + Trials.titles[id].ToUpper(), 12, mint);
+        Text(90, 58, trial.continuous && id == 4 ? "SVIT   /   PRACTICE" : "SVIT   /   " + Trials.titles[id].ToUpper(), 12, mint);
         RectFill(1044, 27, 208, 75, dark);
         Text(1060, 36, "BEST   " + trial.Best(id).ToString("N0"), 13, mint);
         Text(1056, 51, ((int)trial.score).ToString("N0"), 30, paper, 177, TextAnchor.MiddleRight);
@@ -80,9 +80,20 @@ public partial class Drive
         if (id == 4 && !pause)
         {
             RectFill(236, H - 77, 302, 49, dark);
-            Text(250, H - 71, "01   Orbit     /     02   Switchback", 14, paper);
-            Text(250, H - 52, "03   Clipping point     /     04   Summit", 13, mint);
-            for (int i = 0; i < 4; i++)
+            if (trial.continuous)
+            {
+                int t = (int)trial.practiceSeconds;
+                Text(250, H - 71, $"{t / 60:00}:{t % 60:00}     /     {trial.practiceMetres / 1000:0.00} KM", 15, paper);
+                Text(250, H - 52, $"{trial.links}   TRANSITIONS", 13, mint);
+            }
+            else
+            {
+                Text(250, H - 71, "01   Orbit     /     02   Switchback", 14, paper);
+                Text(250, H - 52, "03   Clipping point     /     04   Summit", 13, mint);
+            }
+            RectFill(236, H - 102, 302, 24, dark);
+            Text(250, H - 100, (pad ? "LB" : "G") + (trial.continuous ? "   Enable drive-in events" : "   Continuous practice"), 13, paper);
+            for (int i = 0; i < 4 && !trial.continuous; i++)
             {
                 var p = Trials.gates[i];
                 p.y = Valley.Height(p.z) + 1;

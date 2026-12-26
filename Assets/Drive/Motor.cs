@@ -34,6 +34,10 @@ public class Motor
         brakePressure = MoveTowards(brakePressure, brake, dt * 8);
         brake = brakePressure;
         float rate = turn * steer < 0 ? 7.5f : Abs(turn) < Abs(steer) ? 5.6f : Lerp(4.1f, 2.8f, InverseLerp(6, 24, speed));
+        // Take up the rack faster on a deliberate catch. The tyres still have
+        // to generate the correcting torque, including with assists disabled.
+        float catchDemand = InverseLerp(.08f, .5f, turn * v / Max(3, Abs(u)));
+        rate += 1.65f * catchDemand * InverseLerp(5, 10, speed);
         steer = MoveTowards(steer, turn, dt * rate);
         float beta = Atan2(v, Max(3, Abs(u)));
         float gain = InverseLerp(2, 10, speed);
@@ -65,6 +69,10 @@ public class Motor
         vel = V.MoveTowards(vel + dt * acc, V.zero, dt * (gas < .03f ? .72f : .23f));
         // Viscous yaw resistance plus a progressively stronger caster return at large slides.
         float damping = Lerp(4.5f, .8f, gain) + Abs(beta) * 1.12f;
+        // Bleed off rotational momentum when the driver asks for opposite
+        // lock. Fade before the car straightens so feints stay responsive.
+        damping += assist * InverseLerp(.09f, .38f, Abs(beta)) *
+            (2.4f * catchDemand + 1.6f * catchInput);
         yaw += dt * ((1.24f * front * Cos(lockAngle) - 1.44f * rear) / 1.62f - yaw * damping +
          beta * gain * (.65f + assist * (1.55f + 1.75f * (1 - Abs(steer)) + 1.65f * catchInput) + Max(0, Abs(beta) - .75f) * 9));
         heading += yaw * dt;

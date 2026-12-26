@@ -6,7 +6,7 @@ public partial class Valley
 {
     void Verge(int i, int side)
     {
-        V At(int z, float offset, float y) => P(Road(z) + side * offset, z, y);
+        V At(int z, float offset, float y) => P(EdgeOrigin(z, side) + side * offset, z, y);
         // Seam-matched continuous gravel verge and a shallow run-off channel.
         void Band(float a, float b, float low, float high, int color)
         {
@@ -60,7 +60,7 @@ public partial class Valley
         for (int j = 0; j < 60 * Max(0, debris - .36f); j++)
         {
             float z = i + R(0, 1);
-            V a = P(Road(z) + side * (5.34f - Pow(Random.value, 3) * 1.62f), z, .037f);
+            V a = P(EdgeOrigin(z, side) + side * (5.34f - Pow(Random.value, 3) * 1.62f), z, .037f);
             V b = Quaternion.Euler(0, R(-180, 180), 0) * V.forward * R(.054f, .165f);
             V w = V.Cross(b, V.up) * .42f;
             Face(j % 3 == 0 ? 0xc78b38 : 0x9c692e, a, a + w + b * .55f, a + b, a - w + b * .56f);

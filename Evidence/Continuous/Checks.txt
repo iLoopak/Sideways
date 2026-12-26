@@ -1,0 +1,29 @@
+continuous 2026-12-26T11:07:54.7039130Z 2026-12-26T11:41:31.8758290Z
+2017.172s UTC span, 2017.171s stopwatch, 324002 physics steps, 106995 consecutive frames
+18826.086m, 21 full loops, 1785.46s over 1 m/s, 276.72s drifting
+Summit under 1 m/s 14.30s, summit reversing above 1 m/s 26.22s
+0 restarts, 0 events, 0 contact frames, 0 above 1 m/s, 0.00s within 30 cm
+Max position delta 0.929m, max wall gap 16.009s including launch, max steps/frame 12
+Stopwatch frame ms after 3s p50/95/99/max 16.7 18.1 48.2 16008.7
+pass 56 pulls, median peak deg 39.78
+
+verify 2026-12-26T11:16:27.9353320Z 2026-12-26T11:22:29.9626770Z
+362.027s UTC span, 362.038s stopwatch, 64802 physics steps, 20271 consecutive frames
+3953.283m, 4 full loops, 359.77s over 1 m/s, 62.36s drifting
+Summit under 1 m/s 0.00s, summit reversing above 1 m/s 0.00s
+0 restarts, 0 events, 0 contact frames, 0 above 1 m/s, 0.00s within 30 cm
+Max position delta 1.128m, max wall gap 1.292s including launch, max steps/frame 13
+Stopwatch frame ms after 3s p50/95/99/max 16.7 25.9 39.4 118.8
+pass 8 pulls, median peak deg 35.0
+summit 4 pulls, median peak deg 37.02
+
+forest 2026-12-26T11:25:34.4086550Z 2026-12-26T11:29:05.9946560Z
+211.586s UTC span, 211.598s stopwatch, 32400 physics steps, 10504 consecutive frames
+1968.558m, 2 full loops, 179.76s over 1 m/s, 34.97s drifting
+Summit under 1 m/s 0.00s, summit reversing above 1 m/s 0.00s
+0 restarts, 0 events, 0 contact frames, 0 above 1 m/s, 0.00s within 30 cm
+Max position delta 0.841m, max wall gap 1.513s including launch, max steps/frame 12
+Stopwatch frame ms after 3s p50/95/99/max 17.0 33.5 51.5 1027.1
+pass 4 pulls, median peak deg 35.55
+summit 2 pulls, median peak deg 37.28
+river 2 pulls, median peak deg 34.09

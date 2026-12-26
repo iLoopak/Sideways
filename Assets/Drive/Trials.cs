@@ -11,10 +11,14 @@ public class Trials
     public float score, time, chain, grace, valid, penalty, orbit;
     public int links;
     public bool results, armed;
+    public bool continuous;
+    public double practiceSeconds, practiceMetres;
     public string flash;
     public float notice;
     readonly int[,] goals = { { 250, 650, 1200 }, { 240, 550, 1000 }, { 220, 500, 950 }, { 180, 420, 820 }, { 500, 1200, 2400 } };
     readonly float[] visited = new float[120 * 160];
+    readonly double[] lastPass = new double[120 * 160];
+    double movingTime;
     float lastSign, run, driftTime, lastTurn, heldTurn, heldPedal, staticTime;
     int impacts;
     public int Goal(int tier) => goals[mode, tier];
@@ -34,11 +38,14 @@ public class Trials
             return;
         }
         mode = id;
+        practiceSeconds = practiceMetres = 0;
         time = id == 3 ? 42 : 30;
         links = 0;
         score = chain = valid = grace = penalty = orbit = lastSign = run = driftTime = lastTurn = notice = 0;
         results = armed = false;
         System.Array.Clear(visited, 0, visited.Length);
+        System.Array.Clear(lastPass, 0, lastPass.Length);
+        movingTime = 0;
         impacts = 0;
         staticTime = 0;
         if (warp)
@@ -73,6 +80,13 @@ public class Trials
         penalty -= dt;
         run += dt;
         if (mode == 4)
+            movingTime += dt * InverseLerp(2, 8, m.speed);
+        if (mode == 4 && continuous)
+        {
+            practiceSeconds += dt;
+            practiceMetres += m.speed * dt;
+        }
+        if (mode == 4 && !continuous)
         {
             bool outside = true;
             for (int i = 0; i < 4; i++)
@@ -89,7 +103,7 @@ public class Trials
             if (outside)
                 armed = true;
         }
-        else if ((time -= dt) <= 0)
+        else if (mode != 4 && (time -= dt) <= 0)
         {
             End(mode != 3);
             return;
@@ -140,18 +154,16 @@ public class Trials
         if (valid < .115f)
             return;
         int cell = Clamp((int)((p.z + 45) / 2) * 120 + (int)((p.x + 92) / 2), 0, visited.Length - 1);
-        // A second pass through a recently scored cell pays progressively less.
+        // A return after a tour of the valley should score like a fresh line.
+        // Revisiting within 20 moving seconds or waiting at rest gives no relief.
+        // Keep the original repeat penalty for the full duration of timed trials.
+        if (mode == 4)
+        {
+            visited[cell] *= 1 - InverseLerp(20, 50, (float)(movingTime - lastPass[cell]));
+            lastPass[cell] = movingTime;
+        }
         visited[cell] += dt;
         float fresh = InverseLerp(6, 3.8f, staticTime) / (1 + Pow(visited[cell] / .75f, 3));
-        if (lastSign != 0 && lastSign != Sign(m.angle) && run - lastTurn > .55f)
-        {
-            links++;
-            lastTurn = run;
-            chain += 1;
-            Tell("Transition   +1");
-        }
-        lastSign = Sign(m.angle);
-        grace = 1.45f;
         if (mode == 0)
         {
             orbit += turn * dt;
@@ -163,6 +175,15 @@ public class Trials
                 Tell("Vary the line or throttle");
             return;
         }
+        if (lastSign != 0 && lastSign != Sign(m.angle) && run - lastTurn > .55f)
+        {
+            links++;
+            lastTurn = run;
+            chain += 1;
+            Tell("Transition   +1");
+        }
+        lastSign = Sign(m.angle);
+        grace = 1.45f;
         chain = Min(5, chain + dt * .32f);
         driftTime += dt;
         float reward = quality * (34 + 2 * m.speed) * (1 + chain * .35f) * (1 + InverseLerp(6, 0, m.near)) * fresh;

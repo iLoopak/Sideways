@@ -83,12 +83,14 @@ public partial class Drive : MonoBehaviour
     }
     void Restart(int id)
     {
+        CountRestart();
         if (!trial.Open(id))
         {
             trial.Tell("Earn a bronze to unlock");
             return;
         }
         trial.Start(id, car);
+        gear = 0;
         accumulator = 0;
         mist.Clear();
         heat = 0;
@@ -96,8 +98,10 @@ public partial class Drive : MonoBehaviour
         pause = false;
         route = id;
     }
+    partial void CountRestart();
     partial void TestStart();
     partial void Replay(ref float turn, ref float gas, ref float brake, ref bool hand, ref float dt);
+    partial void SampleStep(float dt, float impact);
     void Update()
     {
         var k = Keyboard.current;
@@ -107,8 +111,14 @@ public partial class Drive : MonoBehaviour
         int Axis(Key a, Key b) => (Held(a) || Held(b)) ? 1 : 0;
         if (k != null && k.anyKey.wasPressedThisFrame)
             pad = false;
-        if (g != null && (g.wasUpdatedThisFrame && (g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
+        if (g != null && (g.wasUpdatedThisFrame && (g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
             pad = true;
+        if (trial.mode == 4 && !pause && (Press(Key.G) || g?.leftShoulder.wasPressedThisFrame == true))
+        {
+            trial.continuous = !trial.continuous;
+            trial.armed = false;
+            trial.Tell(trial.continuous ? "Continuous practice" : "Drive-in events enabled");
+        }
         if (Press(Key.Escape) || g?.startButton.wasPressedThisFrame == true)
         {
             pause = !pause;
@@ -185,11 +195,15 @@ public partial class Drive : MonoBehaviour
                 if (hit > 2)
                     thud = 1;
                 trial.Tick(step, car, hit);
+                SampleStep(step, hit);
                 accumulator -= step;
             }
             Pose(dt);
             Fx(dt, hand);
         }
+        bool showEvents = trial.mode == 4 && !trial.continuous;
+        if (valley.eventRings.activeSelf != showEvents)
+            valley.eventRings.SetActive(showEvents);
         AudioListener.pause = pause || trial.results;
     }
     void Pose(float dt)

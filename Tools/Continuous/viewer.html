@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sideways / Svit Works · Drive log</title>
+<style>
+*{box-sizing:border-box}body{background:#101b22;color:#eef2ed;font:16px/1.5 system-ui,sans-serif;max-width:1120px;padding:4vw 3vw;margin:auto;font-variant-numeric:tabular-nums}h1{font-size:clamp(28px,5vw,54px);line-height:1.04;letter-spacing:-.04em;margin:12px 0 22px}h2{font-size:19px;margin:26px 0 6px}small,b{color:#69e8c6}small{font-weight:bold;letter-spacing:.14em}p{color:#b4c6cf;margin:8px 0 20px;max-width:74ch}button{border:none;background:#293f4b;color:white;padding:11px 16px;font-size:15px;cursor:pointer;border-radius:4px;margin:0 6px 6px 0}button[aria-pressed=true]{background:#76e3c2;color:#13252b}section{display:grid;grid-template-columns:38% auto;gap:4%;margin-top:24px}canvas{width:100%;background:#172933;border-radius:10px}input{width:100%;accent-color:#76e3c2;margin:20px 0 10px}img{width:100%;display:block;border-radius:6px}figure{margin:0}figcaption{color:#b4c6cf;font-size:14px;margin:8px 0}strong{color:#ffb854}#graph{display:flex;align-items:end;height:108px;gap:5px;border-bottom:1px solid #405662}#graph div{background:#75debf;flex:1;max-width:52px;border-radius:2px 2px 0 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}#meter{font-size:20px}footer{border-top:1px solid #405662;margin-top:30px;padding:15px 0;color:#b4c6cf} @media(max-width:720px){section,.pair{grid-template-columns:1fr;gap:15px}canvas{max-height:420px;object-fit:contain}}
+</style>
+<small>/// &nbsp; SIDEWAYS &nbsp; / &nbsp; SVIT WORKS</small><h1>Thirty minutes in the valley</h1>
+<p>One car, one spawn. An automated driver used steering, pedals and handbrake in the native macOS Unity player. Choose a session and scrub the recorded line.</p>
+<nav><button>Original · 30 min</button><button>Revised · 6 min</button><button>River entry · 3 min</button></nav>
+<section><figure><canvas id="map" width="760" height="1020"></canvas><figcaption><b>Mint</b> shows the recorded line. <strong>Amber</strong> marks 15–65° of slip above 18 km/h. The map shows the route, not road boundaries.</figcaption></figure>
+<div><small id="totals"></small><h2 id="meter"></h2>
+<input type="range" id="slider" aria-label="Drive time" min="0" step="1"><div id="reading"></div><p id="context"></p>
+<h2>Points per completed loop</h2><div id="graph"></div><p id="scores"></p><p id="analysis"></p></div></section>
+<h2>The summit turnaround</h2><p>The original road needed a three-point turn on this line. The timber landing opens the outside of the bend, leaving space for a single forward slide.</p>
+<div class="pair"><figure><img src="Before.jpg" alt="Car reversing at the old guardrail"><figcaption>Original · Reversing at the inside rail</figcaption></figure><figure><img src="After.jpg" alt="Car drifting at the timber landing"><figcaption>Revised · Rotating under power</figcaption></figure></div>
+<div class="pair"><figure><img src="Cut.jpg" alt="Autumn trees over a fractured rock cut"><figcaption>Rock cut and chevrons at the second bend</figcaption></figure><figure><img src="Works.jpg" alt="Mill exit and electrical yard"><figcaption>Transformer yard at the foot of the pass</figcaption></figure></div>
+<footer>Map samples every 0.2 physics seconds. Camera stills come directly from the player. The three tests ran separately, with overlapping wall time. Background throttling and a build stall extended the first test. These sessions measure driving continuity and handling, not isolated frame performance.</footer>
+<script>
+const runs=/*DATA*/;
+const el=id=>document.getElementById(id),ctx=el('map').getContext('2d'),slider=el('slider'),tabs=[...document.querySelectorAll('button')];
+let run;
+function clock(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function draw(){
+ const i=+slider.value,[wall,time,x,z,v,angle,dist,hand,score]=run.path[i];
+ const X=x=>380+x*4.4,Y=z=>793-z*4;
+ ctx.clearRect(0,0,760,1020);ctx.lineCap='round';
+ ctx.font='600 23px system-ui';ctx.fillStyle='#a5bec7';
+ for(const [text,x,y] of [['SUMMIT',165,92],['PASS',468,420],['WEST',40,650],['ORBIT',588,650],['RIVER ROAD',296,987]])ctx.fillText(text,x,y);
+ function segment(j,c,width){let a=run.path[j-1],b=run.path[j];ctx.beginPath();ctx.moveTo(X(a[2]),Y(a[3]));ctx.lineTo(X(b[2]),Y(b[3]));ctx.strokeStyle=c;ctx.lineWidth=width;ctx.stroke()}
+ for(let j=1;j<run.path.length;j++)segment(j,'#304955',16);
+ for(let j=1;j<=i;j++){let a=run.path[j];segment(j,a[9]?'#ffb854':'#69dfc1',6)}
+ ctx.beginPath();ctx.arc(X(x),Y(z),15,0,Math.PI*2);ctx.fillStyle='#ff5a38';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=5;ctx.stroke();
+ el('meter').textContent=clock(time)+' drive   /   '+clock(wall)+' elapsed';
+ el('reading').textContent=v+' km/h   ·   '+angle+'° slip   ·   '+dist+' m   ·   '+score+' pts'+(hand?'   ·   Handbrake':'');
+}
+function select(k){
+ run=runs[k];tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));slider.max=run.path.length-1;slider.value=[312,298,102][k];
+ el('totals').textContent=run.metres.toLocaleString('en-US')+' M   /   '+run.ticks.toLocaleString('en-US')+' TICKS   /   0 RESETS';
+ el('context').textContent=['The driver varies entry speed and handbrake use. Each loop includes an orbit, river road, west yard, ascent and descent.','Same course with a new summit approach, faster countersteer response and line recovery in free drive.','A faster river approach tests the turn between the islands and the guardrail. The final environment pass is active.'][k];
+ el('graph').replaceChildren(...run.laps.map((v,i)=>{const d=document.createElement('div');d.style.height=Math.max(1,v/8)+'%';d.title='Loop '+(i+1)+' · '+v+' points';return d}));
+ el('scores').textContent=run.laps.join('  /  ');
+ el('analysis').textContent=['The original scoring system remembered every visit for the entire session. Even after a full lap, the same drift eventually paid almost nothing.','With the new scoring rule, loops one and four pay almost equally. Repeating a corner immediately still reduces the reward.','The river slide cleared the curb on both completed loops. These runs used different inputs, so the scores are not a controlled comparison.'][k];draw();
+}
+tabs.forEach((b,i)=>b.onclick=()=>select(i));slider.oninput=draw;select(0);
+</script></html>

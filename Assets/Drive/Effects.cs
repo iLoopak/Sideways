@@ -42,7 +42,12 @@ public partial class Drive
     }
     void Fx(float dt, bool hand)
     {
-        int next = (int)(car.speed / 10);
+        // Hysteresis keeps the engine from shifting twice on a small speed dip.
+        int next = gear;
+        if (car.speed >= 10 * (gear + 1))
+            next++;
+        else if (gear > 0 && car.speed < 10 * gear - 1.55f)
+            next--;
         if (next != gear)
         {
             gear = next;

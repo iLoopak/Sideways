@@ -4,6 +4,8 @@ A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the U
 
 [Compare camera views](Evidence/Compare.html) · [Watch the updated valley](Evidence/Valley.mp4) · [Handling tests and measurements](Evidence/Valley.md)
 
+[Explore the continuous player tests](Evidence/Continuous/Drive.html) · [Continuity checks](Evidence/Continuous/Checks.txt) · [Repeat the tests](Tools/Continuous/README.md)
+
 ## First drive
 
 Take the red Vela 240 out of the loading bay. Accelerate for about a second and a half, then steer into a bend. Once the rear steps out, ease the steering back, pulse the throttle and briefly countersteer to bring the car back in line. A short handbrake tap can start a slide. Hold the brake through a stop to reverse.
@@ -12,10 +14,13 @@ Take the red Vela 240 out of the loading bay. Accelerate for about a second and 
 |---|---|---|
 | Drive, brake and steer | WASD or arrows | RT, LT and left stick |
 | Handbrake | Space | South / A |
+| Toggle continuous practice in free drive | G | Left shoulder / LB |
 | Retry | R | North / Y |
 | Return to practice | F | East / B |
 | Routes, car and settings | Esc | Menu / Start |
 | Adjust and confirm | Arrows and Enter | D-pad and A |
+
+For uninterrupted practice press G or LB. The mint rings disappear and the practice panel tracks time, distance and transitions. Follow the river west, then climb past the transformer yard and rock cutting. Sweep wide into the timber landing to turn downhill in a single slide. Toggle again to restore the rings.
 
 Enter a mint ring, select a route in Pit Lane or use the number row during driving. The first bronze opens the descent and Vela RS tune. The RS uses the same chassis with more engine torque and looser rear grip.
 
@@ -26,7 +31,7 @@ Enter a mint ring, select a route in Pit Lane or use the number row during drivi
 | 3 | Clipping point · skim the central loading bays within 5 m | 220 | 500 | 950 |
 | 4 | Summit run · cross the checkered line before time expires | 180 | 420 | 820 |
 
-Slides pay after a short sustained entry. Speed, angle, proximity and transitions raise the rate. Repeated cells and unchanged input lose value. A significant impact breaks the chain and costs 18%. On the descent, clean time remaining adds a finish bonus. Personal bests and settings stay local in PlayerPrefs.
+Slides pay after a short sustained entry. Speed, angle, proximity and transitions raise the rate. Repeated cells and unchanged input lose value. In free drive, previously scored ground recovers after 20–50 moving seconds away. Timed runs retain their repeat penalties throughout. A significant impact breaks the chain and costs 18%. On the descent, clean time remaining adds a finish bonus. Personal bests and settings stay local in PlayerPrefs.
 
 ## Development
 

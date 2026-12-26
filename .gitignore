@@ -14,3 +14,5 @@ UserSettings/
 __pycache__/
 Tools/Handling/bin/
 Tools/Handling/obj/
+
+!Tools/Handling/Handling.csproj

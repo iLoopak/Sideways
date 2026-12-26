@@ -88,10 +88,14 @@ public partial class Valley
             for (int j = 1; j <= 3; j++)
             {
                 float h = size * j / 3;
-                float clearance = (x - .265f * h - Road(z + .65f * h)) * side;
+                float clearance = (x - .265f * h - EdgeOrigin(z + .65f * h, side)) * side;
                 x += side * Max(0, 6.65f + 1.3f * radius - clearance);
             }
         }
+        if (z > 164 && z < 176 && x > 37.6f && x < 42.8f)
+            x = 43 + (x - 37.6f);
+        if (tall && z > 102 && z < 125 && x < Road(z) - 8 && x > Road(z) - 14)
+            x -= 6;
         var root = P(x, z, baseY - .13f);
         Shade(x, z, .1f, .1f, radius * 1.95f, .77f);
         V trunkTop = root + V.up * size * .64f;

@@ -7,12 +7,19 @@ public partial class Valley : MeshBatch
 {
     const int tar = 0x656972, line = 0xffeed1, yellow = 0xffb12d, metal = 0x47535c, red = 0xdf4625;
     public static float Road(float z) => 21 * Sin((z - 30) / 18);
+    // The old logging turnout opens on the east side of the third bend.
+    // Share its taper across the road mesh, drainage, plantings and contact normals.
+    public static float Apron(float z) =>
+        11 * SmoothStep(0, 1, Min(InverseLerp(148, 168, z), InverseLerp(193, 175, z)));
+    static float EdgeOrigin(float z, float side) => Road(z) + (side > 0 ? Apron(z) : 0);
+    static float RoadDistance(float x, float z) => Max(Road(z) - x, x - Road(z) - Apron(z));
     public static float Height(float z) => Max(0, z - 30) * .105f;
     public static float Slope(float z) => z > 30 ? .105f : 0;
     public static V P(float x, float z, float y = 0) => new(x, Height(z) + y, z);
-    public static bool Paved(V p) => p.z > 27 ? Abs(p.x - Road(p.z)) < 5.4f :
+    public static bool Paved(V p) => p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
      (Abs(p.x) < 81 && Abs(p.z) < 26) || (Abs(p.x) < 80 && p.z >= -39 && (p.z < -29 || Abs(p.x) < 6 || Abs(Abs(p.x) - 57) < 6)) || Abs(p.x) < 6;
     public Material solid, cut;
+    public GameObject eventRings;
     readonly List<Bounds> walls = new();
     static float R(float a, float b) => Random.Range(a, b);
     void Wall(float x, float z, float w, float l)
@@ -45,9 +52,13 @@ public partial class Valley : MeshBatch
             Push(V.right, 80 + p.x);
             if (p.z > 28)
             {
-                float slope = 1.1667f * Cos((p.z - 30) / 18), offset = p.x - Road(p.z);
-                float norm = Sqrt(1 + slope * slope);
-                Push(new V(-1, 0, slope) * (Sign(offset) / norm), (6.35f - Abs(offset)) / norm - .91f);
+                float slope = 1.1667f * Cos((p.z - 30) / 18);
+                float offset = p.x - Road(p.z);
+                float extra = Apron(p.z);
+                float outer = slope + (extra > 0 ? Apron(p.z + .5f) - Apron(p.z - .5f) : 0);
+                float left = Sqrt(1 + slope * slope), right = Sqrt(1 + outer * outer);
+                Push(new V(1, 0, -slope) / left, (6.35f + offset) / left - .91f);
+                Push(new V(-1, 0, outer) / right, (6.35f + extra - offset) / right - .91f);
             }
             foreach (var b in walls)
             {
@@ -137,7 +148,7 @@ public partial class Valley : MeshBatch
     {
         for (int i = 26; i < 220; i++)
         {
-            V Edge(float z, float dx, float y = 0) => P(Road(z) + dx, z, y);
+            V Edge(float z, float dx, float y = 0) => P(EdgeOrigin(z, dx) + dx, z, y);
             Segment(line, Edge(i, 0, .03f), Edge(i + 1, 0, .03f), i % 6 < 3 ? .12f : 0);
             for (int s = -1; s <= 1; s += 2)
             {
@@ -161,18 +172,21 @@ public partial class Valley : MeshBatch
                 {
 
                     for (int k = 0; k < 8; k++)
-                        Grass(Road(i) + s * R(6.6f, 9.5f), i + R(0, 1), -.12f);
+                        Grass(EdgeOrigin(i, s) + s * R(6.6f, 9.5f), i + R(0, 1), -.12f);
                     if (i % 2 == 0)
-                        Tree(Road(i) + s * R(11, 17), i, R(5, 11));
+                        Tree(EdgeOrigin(i, s) + s * R(11, 17), i, R(5, 11));
                     if (i % 3 == 0)
-                        Tree(Road(i) + s * R(8, 10), i, R(1, 3));
+                        Tree(EdgeOrigin(i, s) + s * R(8, 10), i, R(1, 3));
                     if (i % 3 == 0)
-                        Tree(Road(i) + s * R(18, 30), i, R(7, 14));
+                        Tree(EdgeOrigin(i, s) + s * R(18, 30), i, R(7, 14));
                 }
             }
             if (i % 12 == 0)
                 Bake("Beech grove", cut);
         }
+        Landing();
+        Cutting();
+        Substation();
         for (int i = -6; i <= 6; i++)
             Box(red, P(Road(211) + i, 211), .95f, .95f, .4f);
     }
@@ -189,9 +203,9 @@ public partial class Valley : MeshBatch
             {
                 V Ground(int u, int v)
                 {
-                    float dist = v > 42 ? Abs(u - Road(v)) - 9 : Max(Abs(u) - 82, -v - 61);
+                    float dist = v > 42 ? RoadDistance(u, v) - 9 : Max(Abs(u) - 82, -v - 61);
                     float hill = SmoothStep(0, 1, InverseLerp(42, 72, v)) * Max(0, dist) * (.13f + .52f * PerlinNoise(u * .035f, v * .04f));
-                    float trench = v > 44 && dist < 1 ? .23f * InverseLerp(4, 6, Abs(u - Road(v))) : 0;
+                    float trench = v > 44 && dist < 1 ? .23f * InverseLerp(4, 6, RoadDistance(u, v)) : 0;
                     return P(u, v, -.09f - trench + hill - (v <= -42 && v >= -56 ? 3 : 0));
                 }
                 Face(0x839347, Ground(x, z), Ground(x, z + 2), Ground(x + 2, z + 2), Ground(x + 2, z));
@@ -295,12 +309,13 @@ public partial class Valley : MeshBatch
             Post(x, 13 * i);
             Ring(x, 13 * i, 3, yellow);
         }
-        foreach (var p in Trials.gates)
-            Ring(p.x, p.z, 3.7f, 0x43fada, .36f);
         Detail();
         YardEquipment();
         Bank();
         Bake("Svit works", cut);
+        foreach (var p in Trials.gates)
+            Ring(p.x, p.z, 3.7f, 0x43fada, .36f);
+        eventRings = Bake("Drive-in events", solid, false).gameObject;
         Pass();
         Bake("Pass", cut);
         FinishGround();

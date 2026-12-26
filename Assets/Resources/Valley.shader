@@ -59,6 +59,15 @@ half4 frag(V i):SV_Target {
  float fade=smoothstep(.22,.72,wheel);
  if(p.y>27 || p.y<-29){
    base*=.79+.18*fade+.09*b;
+   // Match the edge grime to the flared logging turnout. Leave faint paired
+   // arcs on the old loading pad where trucks swing back downhill.
+   if(p.y>148 && p.y<193){
+     float widening=11*smoothstep(0.,1.,min((p.y-148)/20.,(193-p.y)/18.));
+     distanceToEdge=max(road-p.x,p.x-road-widening);
+     float radius=length((p-float2(24.8,170.1))*float2(1.,.96));
+     float tread=abs(abs(radius-7.15+.18*a)-.79);
+     base*=1-.24*(1-smoothstep(.04,.5,tread))*smoothstep(.17,.61,b)*smoothstep(165.,170.,p.y);
+   }
    float verge=p.y>27?1:smoothstep(5.5,7,min(abs(p.x),abs(abs(p.x)-57.)));
    base=lerp(base,half3(.24,.18,.1),verge*.6*smoothstep(4.5,5.45,distanceToEdge+.45*(b-.5)));
  } else {
@@ -80,6 +89,17 @@ half4 frag(V i):SV_Target {
  base*=.97+.1*grime;
  base*=1-.23*smoothstep(.72,.74,noise(p*.175+.04*b));
  base*=1-.36*(1-smoothstep(.002,.021,abs(b*.12+noise(p*.71)-.48)))*step(.66,a);
+ // Pair of worn tyre paths through the river entrance and west chicane.
+ if(p.x>47 && p.y< -23){
+   float radius=length(p-float2(48.5,-25.1));
+   float track=abs(abs(radius-8.55+.18*a)-.8);
+   base*=1-.29*(1-smoothstep(.04,.44,track))*smoothstep(.15,.55,b)*smoothstep(47.,52.,p.x)*smoothstep(23.,26.,-p.y);
+ }
+ if(p.x< -39 && p.y> -8 && p.y<14){
+   float radius=length((p-float2(-51.5,2))*float2(.86,1));
+   float track=abs(abs(radius-8.85+.22*a)-.81);
+   base*=1-.21*(1-smoothstep(.02,.58,track))*smoothstep(.2,.6,a)*smoothstep(-2.,6.,p.y);
+ }
  float2 local=float2(dot(d.xz,_Nose.xz),dot(d.xz,float2(_Nose.z,-_Nose.x)));
  float ao=length(max(abs(local)-float2(1.65,.58),0));
  base*=lerp(.24,1,smoothstep(.02,.91,ao));
@@ -105,6 +125,16 @@ half4 frag(V i):SV_Target {
  base*=.26+spray.r*1.23+.62*leafNoise;
  base*=.79+.45*noise(p*1.55+i.w.y*.63);
  n=normalize(float3(n.x*.46,.82,n.z*.46)+float3(grime-.5,0,spray.r-.4));
+ } else if(abs(i.col.a-230./255.)<.003){
+   float2 stone=float2(p.y+p.x*.72,i.w.y+p.x*.21-p.y*.07);
+   float strata=noise(stone*float2(.85,5.1)+.26*grime);
+   float fault=noise(stone*float2(2.4,.74)+.12*strata);
+   float grit=hash(floor(stone*53));
+   base*=.43+.46*strata+.36*grit+.29*noise(p*6);
+   base*=.61+.39*smoothstep(.005,.046,abs(fault-.54));
+   float moss=smoothstep(.53,.87,noise(p*1.46)+.17*grit+.14*n.y);
+   base=lerp(base,base*half3(.46,.69,.24),moss);
+   base*=.54+.46*smoothstep(-.1,1.65,elevation);
  } else if(i.col.a<.95){spec=.43;if(base.b>base.r*1.6)base+=float3(.025,.055,.09)*smoothstep(.2,.8,noise(p*1.3));}
  else if(_Fade>0) {
  float finish=noise(float2(p.x+p.y,i.w.y)*float2(3.2,.31));
