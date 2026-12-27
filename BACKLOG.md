@@ -62,3 +62,7 @@ First rival event delivered as Summit Duel on the existing descent. Two physical
 ### Wave 11 · Beyond Svit Works
 
 The first connected expansion is complete. Two level crossings link the west apron to the freight sidings, tower hairpin and quay return. Freight Loop is a five-sector mastery line with per-car records. [Native drive, route film and regression checks](Evidence/Freight/Report.md). Other districts and Garage Progression & Personalization remain pending.
+
+### Wave 12 · Tripo fleet integration
+
+Added five playable AI-generated Tripo H2.5 derivatives alongside the five authored vehicles. Ten-car garage, per-profile handling, fitted running gear, mapped paint, damage and repair use the existing game systems. [Native evidence and performance limits](Evidence/Imports/Report.md) · [AI provenance and conversion](Tools/Imports/README.md). Garage Progression & Personalization remains pending.

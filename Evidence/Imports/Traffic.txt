@@ -1,0 +1,18 @@
+freightTraffic 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.8 fps, 16.72 mean, 17.53 p95, 17.87 p99, 41.75 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.9 fps, 16.69 mean, 17.50 p95, 17.78 p99, 28.11 max ms
+Contact frame 294, 28.11 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+60.0 fps, 16.67 mean, 17.51 p95, 17.70 p99, 20.72 max ms
+Contact frame 224, 15.80 ms
+fleetTraffic 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+54.1 fps, 18.49 mean, 33.43 p95, 39.61 p99, 50.15 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+57.5 fps, 17.38 mean, 22.42 p95, 33.82 p99, 38.73 max ms
+Contact frame 294, 16.21 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+58.8 fps, 17.02 mean, 21.60 p95, 33.49 p99, 37.01 max ms
+Contact frame 224, 15.69 ms

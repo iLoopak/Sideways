@@ -1,0 +1,16 @@
+fleetRunnami 1762 intervals 2263 pts 29.411 s
+52.51 fps 19.045 mean 33.260 p95 46.694 p99 63.486 worst ms
+fleetRunruna 1782 intervals 2645 pts 29.739 s
+44.86 fps 22.291 mean 43.517 p95 62.971 p99 100.439 worst ms
+fleetRunflint 1761 intervals 1857 pts 29.4 s
+46.21 fps 21.639 mean 43.687 p95 58.412 p99 83.549 worst ms
+fleetRundvor 1782 intervals 1955 pts 29.744 s
+50.08 fps 19.968 mean 35.192 p95 50.572 p99 69.144 worst ms
+fleetRunvesper 1748 intervals 1882 pts 29.172 s
+49.45 fps 20.221 mean 42.212 p95 50.899 p99 61.156 worst ms
+fleetControl 1775 intervals 1845 pts 29.633 s
+56.07 fps 17.836 mean 33.209 p95 36.535 p99 51.274 worst ms
+fleetRepeat 1782 intervals 2645 pts 29.739 s
+54.54 fps 18.337 mean 27.095 p95 33.765 p99 45.199 worst ms
+fleetControlB 1775 intervals 1845 pts 29.633 s
+54.76 fps 18.262 mean 28.709 p95 34.343 p99 49.895 worst ms

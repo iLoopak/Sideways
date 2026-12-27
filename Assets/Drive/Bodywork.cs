@@ -13,6 +13,8 @@ sealed class Bodywork
     readonly Mesh source,skin;
     readonly V[] vertices,normals;
     readonly Color32[] colors;
+    readonly Vector2[] uv;
+    readonly List<Vector2> mapped=new();
     // One interleaved upload. Adding individual channels to a live Mesh
     // repeatedly reallocates the stream and copies existing attributes.
     struct Vertex
@@ -26,6 +28,10 @@ sealed class Bodywork
         new(VertexAttribute.Normal,VertexAttributeFormat.Float32,3),
         new(VertexAttribute.Color,VertexAttributeFormat.UNorm8,4),
         new(VertexAttribute.TexCoord0,VertexAttributeFormat.Float32,4)
+    };
+    static readonly VertexAttributeDescriptor[] mappedLayout={
+        layout[0],layout[1],layout[2],layout[3],
+        new(VertexAttribute.TexCoord1,VertexAttributeFormat.Float32,2,1)
     };
     readonly List<Vertex> output=new();
     readonly List<int> indices=new();
@@ -49,6 +55,7 @@ sealed class Bodywork
         filter=body.GetComponent<MeshFilter>();
         source=filter.sharedMesh;
         normals=source.normals;vertices=source.vertices;colors=source.colors32;
+        if(source.HasVertexAttribute(VertexAttribute.TexCoord1))uv=source.uv2;
         skin=new Mesh{name="Pressed panels",indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
         skin.MarkDynamic();
     }
@@ -81,7 +88,8 @@ sealed class Bodywork
         work=null;
         int n=output.Count;
         const MeshUpdateFlags flags=MeshUpdateFlags.DontRecalculateBounds|MeshUpdateFlags.DontValidateIndices;
-        skin.SetVertexBufferParams(n,layout);
+        skin.SetVertexBufferParams(n,uv==null?layout:mappedLayout);
+        if(uv!=null)skin.SetVertexBufferData(mapped,0,0,n,1,flags);
         skin.SetVertexBufferData(output,0,0,n,0,flags);
         skin.SetIndexBufferParams(n,IndexFormat.UInt32);
         skin.SetIndexBufferData(indices,0,0,n,flags);
@@ -94,13 +102,14 @@ sealed class Bodywork
     void Build()
     {
         if(output.Capacity==0)output.Capacity=System.Math.Max(32768,vertices.Length*2);
-        output.Clear();
+        output.Clear();mapped.Clear();
         for(int j=0;j<vertices.Length;j+=3)
-            Triangle(vertices[j+2],vertices[j+1],vertices[j],normals[j+2],normals[j+1],normals[j],colors[j],0);
+            Triangle(vertices[j+2],vertices[j+1],vertices[j],normals[j+2],normals[j+1],normals[j],colors[j],0,UV(j+2),UV(j+1),UV(j));
         if(indices.Capacity<output.Count)indices.Capacity=output.Capacity;
         for(int i=indices.Count;i<output.Count;i++)indices.Add(i);
     }
-    void Triangle(V a,V b,V c,V na,V nb,V nc,Color32 paint,int depth)
+    Vector2 UV(int j)=>uv==null?default:uv[j];
+    void Triangle(V a,V b,V c,V na,V nb,V nc,Color32 paint,int depth,Vector2 ua,Vector2 ub,Vector2 uc)
     {
         V center=(a+b+c)/3;
         float ab=(b-a).sqrMagnitude,bc=(b-c).sqrMagnitude,ca=(c-a).sqrMagnitude;
@@ -116,12 +125,12 @@ sealed class Bodywork
         }
         if(near && size>spacing && depth<12)
         {
-            if(size==bc){V old=a;a=b;b=c;c=old;(na,nb,nc)=(nb,nc,na);}
-            else if(size==ca){V old=b;b=a;a=c;c=old;(na,nb,nc)=(nc,na,nb);}
+            if(size==bc){V old=a;a=b;b=c;c=old;(na,nb,nc)=(nb,nc,na);(ua,ub,uc)=(ub,uc,ua);}
+            else if(size==ca){V old=b;b=a;a=c;c=old;(na,nb,nc)=(nc,na,nb);(ua,ub,uc)=(uc,ua,ub);}
             V mid=(a+b)*.5f;
             V nm=(na+nb).normalized;
-            Triangle(a,mid,c,na,nm,nc,paint,depth+1);
-            Triangle(mid,b,c,nm,nb,nc,paint,depth+1);
+            Triangle(a,mid,c,na,nm,nc,paint,depth+1,ua,(ua+ub)*.5f,uc);
+            Triangle(mid,b,c,nm,nb,nc,paint,depth+1,(ua+ub)*.5f,ub,uc);
             return;
         }
         V u=a,v=b,w=c;
@@ -160,6 +169,7 @@ sealed class Bodywork
             float weight=Clamp01((p-bent).sqrMagnitude*120);
             output.Add(new Vertex{point=bent,normal=V.Lerp(n,face,weight).normalized,paint=paint,mark=Mark(p)});
         }
+        if(uv!=null){mapped.Add(ua);mapped.Add(ub);mapped.Add(uc);}
         Emit(a,u,na);Emit(b,v,nb);Emit(c,w,nc);
     }
 }

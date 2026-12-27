@@ -1,5 +1,9 @@
 Shader "Svit/Valley" {
-Properties { _Fade("Cutaway", Float)=0 }
+Properties { _Fade("Cutaway", Float)=0
+_TintCoat("Tint",Vector)=(1,1,1,1)
+_Coat("Paint",2D)="white"{}
+_Finish("Packed finish",2D)="white"{}
+}
 SubShader {
 Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry"}
 Cull Off
@@ -12,6 +16,12 @@ ENDHLSL
 Pass {
 Tags {"LightMode"="UniversalForwardOnly"}
 HLSLPROGRAM
+#pragma multi_compile_local _ FLEET_PBR
+#ifdef FLEET_PBR
+float4 _TintCoat;
+TEXTURE2D(_Coat); SAMPLER(sampler_Coat);
+TEXTURE2D(_Finish); SAMPLER(sampler_Finish);
+#endif
 #pragma vertex vert
 #pragma fragment frag
 #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
@@ -20,8 +30,16 @@ HLSLPROGRAM
 struct V {float4 pos:SV_POSITION; float3 w:TEXCOORD0; half3 n:TEXCOORD1; half4 col:COLOR;float2 uv:TEXCOORD2;float4 panel:TEXCOORD3;};
 float4 _Driver,_Nose;
 float _Fade;
-V vert(float4 panel:TEXCOORD0,float3 p:POSITION,float3 n:NORMAL,half4 c:COLOR,uint id:SV_VertexID){
- V o;o.panel=panel;o.uv=quadUV(id);o.w=TransformObjectToWorld(p);o.pos=TransformWorldToHClip(o.w);o.n=TransformObjectToWorldNormal(n);o.col=c;return o;
+V vert(
+#ifdef FLEET_PBR
+ float2 atlas:TEXCOORD1,
+#endif
+ float4 panel:TEXCOORD0,float3 p:POSITION,float3 n:NORMAL,half4 c:COLOR,uint id:SV_VertexID){
+ V o;o.panel=panel;o.uv=quadUV(id);
+#ifdef FLEET_PBR
+ o.uv=atlas;
+#endif
+ o.w=TransformObjectToWorld(p);o.pos=TransformWorldToHClip(o.w);o.n=TransformObjectToWorldNormal(n);o.col=c;return o;
 }
 float hash(float2 p){float3 q=frac(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}
 float noise(float2 p){
@@ -224,6 +242,21 @@ half4 frag(V i):SV_Target {
    base+=half3(.064,.12,.17)*smoothstep(.27,.75,noise(glass*.64+view.xy));
    spec=.48;
  } else if(finishId>=210 && finishId<=215){
+   #ifdef FLEET_PBR
+   half4 packed=SAMPLE_TEXTURE2D(_Finish,sampler_Finish,i.uv);
+   half3 dye=SAMPLE_TEXTURE2D(_Coat,sampler_Coat,i.uv).rgb;
+   float3 dx=ddx(i.w),dy=ddy(i.w);
+   float2 du=ddx(i.uv),dv=ddy(i.uv);
+   float3 T=cross(dy,n)*du.x+cross(n,dx)*dv.x;
+   float3 B=cross(dy,n)*du.y+cross(n,dx)*dv.y;
+   float scale=rsqrt(max(1e-14,max(dot(T,T),dot(B,B))));
+   if(i.uv.x>=0){
+     float2 bump=packed.rg*2-1;
+     n=normalize(n+.68*scale*(T*bump.x+B*bump.y));
+     half neutral=dot(dye,half3(.2126,.7152,.0722));
+     base=max(0,lerp(neutral.xxx,dye,1.22))*_TintCoat.rgb;
+   }
+   #endif
    float3 r=reflect(-view,n);
    float rim=pow(1-saturate(abs(dot(n,view))),3);
    float sky=smoothstep(.03,.25,r.y);
@@ -240,6 +273,13 @@ half4 frag(V i):SV_Target {
    }
    else if(finishId==213)sheen=base*.39;
    else sheen=env*(.052+.25*rim);
+   #ifdef FLEET_PBR
+   if(i.uv.x>=0){
+     half gloss=1-packed.b;
+     spec=.045+gloss*(.19+.23*packed.a);
+     sheen=env*(.023+.18*rim+.076*packed.a)*(.28+gloss)*lerp(half3(1,1,1),base+.2,.56*packed.a);
+   }
+   #endif
  } else if(i.col.a<.95){spec=.43;if(base.b>base.r*1.6)base+=float3(.025,.055,.09)*smoothstep(.2,.8,noise(p*1.3));}
  else if(abs(i.col.a-248./255.)<.003){
    float enamel=hash(floor(p*49))*.5+noise(p*6.4)*.5;

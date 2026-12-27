@@ -219,11 +219,12 @@ public partial class Drive
         var v=Vehicle.All[slot];bool locked=v==Vehicle.RS&&!trial.Open(3);
         if(!lineup)
         {
-            float y=H*.5f-238;
+            float y=Min(H*.5f-238,H-599);
             RectFill(791,y,437,419,dark);Rail(791,y,437);
-            Type(817,y+19,$"0{slot+1} / 05    "+(locked?"LOCKED":v==car.spec?"SELECTED":"AVAILABLE"),16,locked?amber:mint,389,mono);
+            Type(817,y+19,$"{slot+1:00} / {Vehicle.All.Length:00}    "+(locked?"LOCKED":v==car.spec?"SELECTED":"AVAILABLE"),16,locked?amber:mint,389,mono);
             Type(815,y+43,v.name.ToUpper(),49,paper,380,display);
             Type(817,y+114,v.style,19,paper,389,ui);
+            if(v.textured)Type(817,y+173,"AI-GENERATED BASE   /   TRIPO H2.5",13,soft,388,mono);
             Type(817,y+150,$"{v.mass:0} KG   /   {v.wheelbase:F2} M WHEELBASE",15,soft,388,mono);
             void Stat(int n,string name,float value)
             {
@@ -234,24 +235,24 @@ public partial class Drive
             Stat(0,"Acceleration",(v.thrust-5)*1.5f);Stat(1,"Grip",(v.CornerGrip-11)*3.5f);
             Stat(2,"Agility",v.Agility*1.35f);Stat(3,"Slide stability",v.Stability*2);Stat(4,"Difficulty",v.Difficulty*1.25f);
         }
-        for(int i=0;i<5;i++)
+        for(int i=0;i<Vehicle.All.Length;i++)
         {
-            float x=51+i*237;
-            Plate(x,H-140,228,56,i==slot?paper:ink);
-            if(i==slot)Stripe(x-11,H-140,5,56,red);
-            Type(x+15,H-126,$"0{i+1}",16,i==slot?ink:mint,40,mono);
-            Type(x+56,H-130,Vehicle.All[i].name.ToUpper(),24,i==slot?ink:paper,148,display);
-            Field(x,H-140,229,56,i,6);
+            float x=51+i%5*237, y=H-166+i/5*42;
+            Plate(x,y,228,38,i==slot?paper:ink);
+            if(i==slot)Stripe(x-9,y,5,38,red);
+            Type(x+14,y+7,$"{i+1:00}",15,i==slot?ink:mint,40,mono);
+            Type(x+51,y+3,Vehicle.All[i].name.ToUpper(),21,i==slot?ink:paper,164,display);
+            Field(x,y,228,38,i,6);
         }
         Plate(54,109,217,46,ink);
         Type(70,119,lineup?"SINGLE VIEW":"FLEET VIEW",18,mint,193,ui);
         Field(54,109,217,46,0,5);
         if(!locked){
-            Plate(51,H-212,228,55,red);
-            Type(70,H-203,"SELECT CAR   >",25,ink,185,display);
-            Field(51,H-212,228,55,0,7);
+            Plate(51,H-227,228,46,red);
+            Type(70,H-223,"SELECT CAR   >",25,ink,185,display);
+            Field(51,H-227,228,46,0,7);
         }
-        else Type(51,H-206,Unlock(3),19,amber,700,ui);
+        else Type(51,H-207,Unlock(3),19,amber,700,ui);
         Footer(pad?"LEFT / RIGHT   CAR     UP   VIEW     A   SELECT":"LEFT / RIGHT   CAR     UP   VIEW     ENTER   SELECT");
     }
     void Records()

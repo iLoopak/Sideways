@@ -1,0 +1,76 @@
+{
+  "provider": "Tripo Studio",
+  "generation_model": "H2.5",
+  "date": "2026-12-27",
+  "account_plan": "Free",
+  "public": true,
+  "credits_each": 40,
+  "total_credits": 200,
+  "remaining_credits": 0,
+  "export": "GLB 2.0, 4k PBR",
+  "terms_url": "https://www.tripo3d.ai/terms",
+  "terms_checked": "2026-12-27",
+  "license_note": "Section 5.2.1: Free Outputs are public by default; permits copying, modification, distribution and commercial exploitation to extent rights can lawfully be disposed of; third-party rights and AI-generated content labeling obligations remain. Preserve raw files/provenance and identifiers; no representation that generated outputs are necessarily exclusive or non-infringing. Review visual content before publication.",
+  "assets": [
+    {
+      "filename": "Sideways-Hero-Coupe-Tripo-H25.glb",
+      "asset_id": "28978388-6c69-42f3-978e-ec36b361b0dc",
+      "url": "https://studio.tripo3d.ai/workspace/generate/28978388-6c69-42f3-978e-ec36b361b0dc",
+      "prompt": "A single premium hero vehicle for a realistic stylized racing game: an original fictional late-1990s Japanese-inspired rear-wheel-drive drift coupe, low and wide with a long sculpted hood, compact fastback cabin, sweeping waistline and flared wheel arches. Pearl metallic graphite-teal paint, dark carbon hood with subtle vents, deep front air intake, split angular projector headlamps, unique red rear light signature, tasteful rear wing, realistic bronze forged multi-spoke wheels and rubber tires. Precise flowing curved body surfaces, convincing panel gaps, mirrors, door handles, brake discs and exhaust. Four perfectly round wheels, symmetrical body, correct automotive proportions, wheels clearly distinct from chassis, glass distinct from body. Clean high-detail production 3D geometry with crisp PBR textures and realistic material separation. Entire car isolated on a neutral background, no base, scenery, text, brands, logos, people or extra objects.",
+      "bytes": 29990592,
+      "sha256": "1ec4e30c6966f6b5c56b7ae55b683c2874ae728d680cff0419881430f24459ac",
+      "triangles": 502716,
+      "meshes": 1,
+      "materials": 1,
+      "images": 3
+    },
+    {
+      "filename": "Sideways-Rally-Hatch-Tripo-H25.glb",
+      "asset_id": "8dd5bb77-44e3-4b08-8d50-45ddf575bd27",
+      "url": "https://studio.tripo3d.ai/workspace/generate/8dd5bb77-44e3-4b08-8d50-45ddf575bd27",
+      "prompt": "One original premium hero car for a realistic stylized racing game: an iconic fictional late-1980s European homologation rally hatchback, compact short wheelbase, angular but carefully sculpted three-door body, wide blistered fenders, pronounced front splitter, upright rear hatch, small roof spoiler and functional vents. Deep cobalt blue paint with restrained cream and ochre diagonal racing stripes, white five-spoke rally wheels, realistic black tires, four distinct round headlamps behind inset lenses, precise grilles and crisp rear lamps, side mirrors, door seams and exhaust. Four round separate wheel shapes, visually independent rims and tires, clear wheel wells, symmetrical body, clean curved beveled edges, no melted surfaces. High-detail automotive design, 4K PBR metallic paint, glass, rubber and brushed alloy material differentiation. Entire isolated vehicle, no scenery, base, decals with words, manufacturer logo, branding, people or extra objects.",
+      "bytes": 30286312,
+      "sha256": "8f8db108619544dd49e5455054cf59ef0253c36b4bb78a3abd845614a6e65d2f",
+      "triangles": 502166,
+      "meshes": 1,
+      "materials": 1,
+      "images": 3
+    },
+    {
+      "filename": "Sideways-Muscle-Coupe-Tripo-H25.glb",
+      "asset_id": "91e77604-2800-4d9f-b283-dfaeb3319d4c",
+      "url": "https://studio.tripo3d.ai/workspace/generate/91e77604-2800-4d9f-b283-dfaeb3319d4c",
+      "prompt": "One original premium hero vehicle for a realistic stylized drift racing game: fictional early-1970s American-inspired rear-wheel-drive muscle fastback, low long hood with raised central power bulge, wide shoulders, muscular rear haunches, short swept cabin, sculpted fastback roof and ducktail spoiler. Burnt-orange metallic paint with two dark racing stripes, recessed grille, four small round headlamps, wide low intake, unique triple vertical tail lamps, chrome trim kept restrained, deep-dish gunmetal five-spoke wheels and rubber tires. Accurate automotive proportions, distinctive curved bodywork, shaped wheel openings, precise hood and door gaps, mirrors, handles, brake discs and twin exhausts. Four perfectly round visually distinct wheels, left-right symmetry and separately recognizable running gear. High detail 4K PBR, glossy painted metal, dark glass, metal and rubber. Single entire car isolated, no display stand, scenery, text, real logos, branding, people or extra objects.",
+      "bytes": 29545668,
+      "sha256": "f8a7fe158a68c0f6aad347d97a5944de7672668bbde4f9407c630a0d1e8de2ea",
+      "triangles": 496398,
+      "meshes": 1,
+      "materials": 1,
+      "images": 3
+    },
+    {
+      "filename": "Sideways-Executive-Sedan-Tripo-H25.glb",
+      "asset_id": "cdfcb2c3-048e-4204-a48d-e490678e3d09",
+      "url": "https://studio.tripo3d.ai/workspace/generate/cdfcb2c3-048e-4204-a48d-e490678e3d09",
+      "prompt": "One original luxury executive drift sedan hero for a realistic stylized motorsport game: fictional early-1990s European four-door rear-wheel-drive sports sedan, long wheelbase, planted wide stance, squared-off body softened by real curvature, long hood, upright greenhouse with correct four doors, elegant shoulder line and massive flared rear wheel arches. Deep blackberry burgundy metallic paint, subtle champagne sill stripe, gloss-black grille with original vertical slats and unique narrow rectangular projector headlights, dark smoked red rear light bars, understated trunk lip, silver polished multi-spoke alloy wheels with realistic black tires. Accurate proportions, fine panel gaps, windows and pillars, brake discs, door handles, mirrors and twin exhaust tips. Four perfectly round wheels, distinct rims and body, symmetrical body. Crisp 4K PBR textures and realistic materials, no fake text. Entire isolated car, no stand, scenery, logos, brands, people or extra objects.",
+      "bytes": 30375588,
+      "sha256": "6e1b49d2cbac025135f0de66fbeff4b63cd4da76f6b73361c3b66b9ce8b041ae",
+      "triangles": 502672,
+      "meshes": 1,
+      "materials": 1,
+      "images": 3
+    },
+    {
+      "filename": "Sideways-Midengine-Tripo-H25.glb",
+      "asset_id": "30bf025f-04e7-42d3-a145-70ac5ac2631a",
+      "url": "https://studio.tripo3d.ai/workspace/generate/30bf025f-04e7-42d3-a145-70ac5ac2631a",
+      "prompt": "One original high-end hero vehicle for a realistic stylized racing game: fictional contemporary mid-engine supercar built for drift exhibitions, exotic low wedge, compact teardrop canopy, deeply sculpted aerodynamic side intakes, smooth wide rear shoulders, floating C pillars and integrated rear diffuser. Pearl glacier-white paint with fine electric coral-orange accents, black carbon aero, distinctive boomerang LED blade lights, horizontal red rear light signature, tasteful dual central exhaust, dramatic rear wing and black/copper split-spoke forged wheels. Precision continuous curved surfaces, functional wheel arches, real panel seams, glass and mirrors; automotive proportions, four round wheels, visibly independent tires and rims, no fused wheels, symmetrical body. High-detail 4K PBR materials, crisp carbon weave, realistic paint specular, dark glass and rubber. Entire isolated vehicle, no stand, ground, background props, manufacturer badges, lettering, people or other objects.",
+      "bytes": 32816288,
+      "sha256": "4b068a4cee5044cea24c4b164f86dfe870494a321ac3f0272709104b2e644fda",
+      "triangles": 502970,
+      "meshes": 1,
+      "materials": 1,
+      "images": 3
+    }
+  ]
+}

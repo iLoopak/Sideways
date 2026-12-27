@@ -28,12 +28,27 @@ public partial class Drive
         if(tyres)for(int i=0;i<4;i++) b.Load(RimAsset(v),v.Wheel(i));
         return b;
     }
+    readonly System.Collections.Generic.Dictionary<Vehicle,Material> coats=new();
+    Material Paint(Vehicle v)
+    {
+        if(!v.textured)return valley.solid;
+        if(!coats.TryGetValue(v,out var mat)){
+            mat=new Material(valley.solid){name=v.name+" / mapped paint"};
+            mat.EnableKeyword("FLEET_PBR");
+            mat.SetTexture("_Coat",Resources.Load<Texture2D>(v.body+"Coat"));
+            mat.SetTexture("_Finish",Resources.Load<Texture2D>(v.body+"Finish"));
+            mat.SetVector("_TintCoat",v==Vehicle.Nami?new Vector4(.34f,.85f,.85f,1):
+                v==Vehicle.Dvor?new Vector4(1.38f,.57f,.69f,1):Vector4.one);
+            coats.Add(v,mat);
+        }
+        return mat;
+    }
     void Body()
     {
         var v=car.spec;
         Release(shell);
         root.name=v.name;
-        shell=Model(v,false).Bake(v.name,valley.solid);
+        shell=Model(v,false).Bake(v.name,Paint(v));
         shell.SetParent(root,false);
         for(int i=0;i<4;i++)
         {
@@ -72,7 +87,7 @@ public partial class Drive
         for(int i=0;i<exhibits.Length;i++)
         {
             var v=Vehicle.All[i];
-            exhibits[i]=Model(v,true).Bake(v.name,valley.solid);
+            exhibits[i]=Model(v,true).Bake(v.name,Paint(v));
             exhibits[i].SetParent(studio,false);
         }
     }
@@ -97,11 +112,11 @@ public partial class Drive
         {
             var t=exhibits[i];
             t.gameObject.SetActive(lineup||i==slot);
-            t.localPosition=new V(lineup?(i-(n-1)*.5f)*3.42f:0,.009f,0);
+            t.localPosition=new V(lineup?(i%5-2)*3.42f:0,.009f,lineup?(i<5?2.91f:-2.91f):0);
             t.localRotation=Quaternion.Euler(0,lineup?151:139+turntable,0);
         }
-        cam.transform.rotation=Quaternion.Euler(lineup?43:25,0,0);
-        float distance=(lineup?19.5f:9.35f)*Max(1,1.6f/cam.aspect);
-        cam.transform.position=studio.position+new V(lineup?0:2.08f,.36f,0)-cam.transform.forward*distance;
+        cam.transform.rotation=Quaternion.Euler(lineup?48:25,0,0);
+        float distance=(lineup?25.9f:9.35f)*Max(1,1.6f/cam.aspect);
+        cam.transform.position=studio.position+new V(lineup?0:2.08f,lineup?-.54f:.36f,0)-cam.transform.forward*distance;
     }
 }

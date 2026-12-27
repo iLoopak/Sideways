@@ -9,6 +9,7 @@ public class MeshBatch
     readonly List<Color32> colors = new();
     readonly List<int> indices = new();
     List<V> imported;
+    List<Vector2> atlas;
     public byte surface = 255;
     public static Color32 Ink(int c, byte a = 255)
     {
@@ -65,7 +66,10 @@ public class MeshBatch
     public void Load(string asset, V offset, int civilian=0,int racing=0)
     {
         using var file = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>(asset).bytes));
-        bool pressed=file.ReadUInt32()==0x39565753; // SWV9
+        uint magic=file.ReadUInt32();
+        bool mapped=magic==0x32315653; // SV12, normals + normalized 16-bit UVs
+        if(mapped)atlas??=new List<Vector2>();
+        bool pressed=mapped||magic==0x39565753; // SWV9
         if(pressed) imported??=new List<V>();
         else file.BaseStream.Position=0;
         while (file.BaseStream.Position < file.BaseStream.Length)
@@ -93,7 +97,12 @@ public class MeshBatch
                 {
                     while(imported.Count<points.Count-1)imported.Add(V.zero);
                     imported.Add(new V(file.ReadSByte(),file.ReadSByte(),file.ReadSByte()).normalized);
-                    file.ReadByte();
+                    bool skin=file.ReadByte()!=0;
+                    if(mapped){
+                        var uv=new Vector2(file.ReadUInt16(),file.ReadUInt16())/65535f;
+                        atlas.Add(skin?uv:Vector2.left);
+                    }
+                    else atlas?.Add(Vector2.left);
                 }
             }
         }
@@ -105,6 +114,7 @@ public class MeshBatch
         m.SetVertices(points);
         m.SetTriangles(indices, 0);
         m.SetColors(colors);
+        if(atlas!=null){m.SetUVs(1,atlas);atlas=null;}
         if(imported==null)m.RecalculateNormals();
         else
         {

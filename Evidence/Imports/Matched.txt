@@ -1,0 +1,10 @@
+freightParity 5401 samples 32 shots 1 links 690.7142 points
+all  59.8 fps  16.71 mean  16.67 median  17.97 p95  18.69 p99  49.90 max ms
+orbit  59.8 fps  16.73 mean  16.67 median  17.82 p95  18.49 p99  34.55 max ms
+pass  59.9 fps  16.69 mean  16.67 median  18.02 p95  18.71 p99  22.06 max ms
+peak particles 253 gravel frames 0
+fleetLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  59.2 fps  16.89 mean  16.68 median  17.72 p95  32.61 p99  35.14 max ms
+orbit  59.1 fps  16.92 mean  16.67 median  17.71 p95  33.36 p99  34.34 max ms
+pass  59.0 fps  16.94 mean  16.68 median  17.74 p95  33.20 p99  35.00 max ms
+peak particles 253 gravel frames 0

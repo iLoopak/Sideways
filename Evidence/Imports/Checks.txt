@@ -1,0 +1,134 @@
+PASS requested profile dvor
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car dvor
+PASS applied dvor
+PASS confirm car
+PASS launch
+PASS ordered sector 1 6.817s 375 pts
+PASS ordered sector 2 10.050s 769 pts
+PASS ordered sector 3 18.117s 1214 pts
+PASS ordered sector 4 24.283s 1596 pts
+PASS ordered sector 5 29.744s 1955 pts
+COST dvor mean draw 209.8 peak 452 allocated 181750687
+RUN 1783 frames 5354 steps 351.700m 5.095m nearest 0 impact 0 gravel 0 restarts (-74.34, 0.00, -13.80)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
+PASS requested profile flint
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car flint
+PASS applied flint
+PASS confirm car
+PASS launch
+PASS ordered sector 1 6.600s 353 pts
+PASS ordered sector 2 9.817s 707 pts
+PASS ordered sector 3 17.833s 1164 pts
+PASS ordered sector 4 23.967s 1511 pts
+PASS ordered sector 5 29.400s 1857 pts
+COST flint mean draw 210.0 peak 459 allocated 181674364
+RUN 1762 frames 5292 steps 352.453m 4.885m nearest 0 impact 0 gravel 0 restarts (-74.34, 0.00, -13.80)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
+PASS requested profile nami
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car nami
+PASS applied nami
+PASS confirm car
+PASS launch
+PASS ordered sector 1 6.650s 447 pts
+PASS ordered sector 2 9.850s 903 pts
+PASS ordered sector 3 17.850s 1400 pts
+PASS ordered sector 4 23.967s 1837 pts
+PASS ordered sector 5 29.411s 2263 pts
+COST nami mean draw 209.9 peak 452 allocated 181678572
+RUN 1763 frames 5294 steps 351.605m 5.082m nearest 0 impact 0 gravel 0 restarts (-74.32, 0.00, -13.80)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+PASS ordered sector 1 6.817s 535 pts
+PASS ordered sector 2 10.050s 1073 pts
+PASS ordered sector 3 18.083s 1631 pts
+PASS ordered sector 4 24.250s 2137 pts
+PASS ordered sector 5 29.739s 2645 pts
+COST runa mean draw 210.0 peak 452 allocated 181257284
+RUN 1783 frames 5353 steps 351.196m 5.309m nearest 0 impact 0 gravel 0 restarts (-74.31, 0.00, -13.80)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
+PASS requested profile vesper
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car vesper
+PASS applied vesper
+PASS confirm car
+PASS launch
+PASS ordered sector 1 6.500s 375 pts
+PASS ordered sector 2 9.700s 734 pts
+PASS ordered sector 3 17.650s 1180 pts
+PASS ordered sector 4 23.750s 1531 pts
+PASS ordered sector 5 29.172s 1882 pts
+COST vesper mean draw 209.1 peak 448 allocated 181494492
+RUN 1749 frames 5251 steps 351.153m 5.127m nearest 0 impact 0 gravel 0 restarts (-74.30, 0.00, -13.78)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
+PASS requested profile dvor
+PASS relaunch route + best + ghost + legacy score
+PASS restored splits
+PASS saved car dvor
+PASS requested profile flint
+PASS relaunch route + best + ghost + legacy score
+PASS restored splits
+PASS saved car flint
+PASS requested profile nami
+PASS relaunch route + best + ghost + legacy score
+PASS restored splits
+PASS saved car nami
+PASS requested profile runa
+PASS relaunch route + best + ghost + legacy score
+PASS restored splits
+PASS saved car runa
+PASS requested profile vesper
+PASS relaunch route + best + ghost + legacy score
+PASS restored splits
+PASS saved car vesper
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+PASS ordered sector 1 6.817s 535 pts
+PASS ordered sector 2 10.050s 1073 pts
+PASS ordered sector 3 18.083s 1631 pts
+PASS ordered sector 4 24.250s 2137 pts
+PASS ordered sector 5 29.739s 2645 pts
+COST runa mean draw 209.9 peak 451 allocated 181320676
+RUN 1783 frames 5353 steps 351.196m 5.309m nearest 0 impact 0 gravel 0 restarts (-74.31, 0.00, -13.80)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
