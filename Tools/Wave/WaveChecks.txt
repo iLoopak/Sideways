@@ -81,7 +81,7 @@ static class WaveChecks
         for(int i=0;i<100;i++)a.Step(m,false,0);
         Check(a.node==1 && a.total==0,"out-of-order crossing");
         t.Start(6,m);
-        Check(a.ticks==0 && a.samples.Count==1 && a.total==0 && !t.Open(-1) && !t.Open(10),"retry clears partial state and rejects invalid IDs");
+        Check(a.ticks==0 && a.samples.Count==1 && a.total==0 && !t.Open(-1) && !t.Open(11),"retry clears partial state and rejects invalid IDs");
         for(int i=0;i<3;i++)
             Check(t.Medal(t.Goal(i)-1)==i && t.Medal(t.Goal(i))==i+1,"inclusive medal "+i);
         var good=Segment(-35);

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sideways / Riverside Traffic</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1370px;background:#0d1920;color:#f6f5ea;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+small{color:#65dfc2;letter-spacing:.18em;font-weight:700}h1{font-size:clamp(23px,3vw,40px);margin:8px 0;letter-spacing:-.03em}
+figure{margin:12px 0;position:relative;overflow:hidden;border-radius:8px;background:#21323e;aspect-ratio:1.6}
+img{position:absolute;width:100%;height:100%;inset:0}figure span{position:absolute;bottom:15%;background:#10232ded;padding:3px 12px;border-radius:3px;font-size:13px;font-weight:600;pointer-events:none}
+#bar{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}
+#bar:after{content:"↔";position:absolute;top:48%;left:-18px;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;background:white;color:#0d1920;font-size:22px}
+figure input{width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;position:absolute;inset:0}
+figure:focus-within{outline:2px solid #65dfc2}button,a{font:inherit;border:0;color:white;background:#253846;padding:8px 13px;border-radius:5px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],a{color:#101e24;background:#78e1be}nav{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+p{color:#bccee0;margin:6px 0}footer{margin-top:24px;padding-top:14px;border-top:1px solid #34505e}strong{color:white}
+</style>
+<header><div><small>SIDEWAYS &nbsp; / &nbsp; SVIT WORKS</small><h1>Riverside Traffic</h1></div><a href="Traffic.mp4">Watch all three runs ↗</a></header>
+<p>Drag the divider to compare the original and damaged panels at the same frozen contact pose. Use the arrow keys with the slider focused for fine adjustments.</p>
+<nav></nav>
+<figure><img id="old" alt="Original gameplay camera"><img id="now" alt="Updated gameplay camera"><span style="left:2%">Before</span><span style="right:2%">After</span><div id="bar"></div><input aria-label="Reveal original image" type="range" min="0" max="100" value="50"></figure>
+<p id="caption"></p>
+<footer><small>TEST CONDITIONS &nbsp; / &nbsp; METAL</small><p>Apple M2 · 1280 × 800 · Unity Metal. Before shows the pristine mesh at the recorded post-contact pose. The HUD retains the actual incident. Detail uses a closer test camera. The uninterrupted driving footage uses the normal camera.</p></footer>
+<script>
+const frames=[
+['Front · gameplay','Impact','11.35 m/s closing speed · 337 points deducted · 74% power remaining'],
+['Front · detail','ImpactDetail','Compressed bumper and bonnet, damaged paint and lamps.'],
+['Side · gameplay','Glance','0.71 m/s closing speed · 29 points deducted · full power'],
+['Side · detail','GlanceDetail','Glancing contact along the right front wheel arch.']
+];
+const find=id=>document.getElementById(id), range=document.querySelector('input');
+function show(){find('bar').style.left=range.value+'%';find('now').style.clipPath='inset(0 0 0 '+range.value+'%)'}
+const buttons=frames.map(([name,id,info],i)=>{
+ const b=document.createElement('button');b.textContent=name;document.querySelector('nav').append(b);
+ b.onclick=()=>{buttons.forEach((v,k)=>v.setAttribute('aria-pressed',i===k));find('old').src='Before/'+id+'.jpg';find('now').src='After/'+id+'.jpg';find('caption').textContent=info;show()};return b});
+range.oninput=show;buttons[1].click();
+</script></html>

@@ -5,8 +5,10 @@ using V = UnityEngine.Vector3;
 public class Trials
 {
     public static readonly V[] gates = { new(39, 0, 0), new(-48, 0, -18), new(0, 0, 18), new(Valley.Road(194), 0, 194) };
-    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school" };
+    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic" };
     public static string[] tips = { "Circle the yellow post within 13 m", "Link opposite slides near the west posts", "Slide close to walls in the central yard", "Stay on the pass to the green finish", "Enter a mint ring or choose a route" };
+    public readonly RoadTraffic street=new();
+    public bool openRoad;
     public int mode = 4;
     public float score, time, chain, grace, valid, penalty, orbit;
     public int links;
@@ -74,6 +76,7 @@ public class Trials
             Tell("Earn a bronze to open Summit run");
             return;
         }
+        if(id!=4)openRoad=false;
         active=m.spec;
         mode = id;
         practiceSeconds = practiceMetres = 0;
@@ -86,6 +89,15 @@ public class Trials
         movingTime = 0;
         impacts = 0;
         staticTime = 0;
+        street.active=false;
+        m.powerLoss=0;
+        if(id==10)
+        {
+            m.Reset(new V(65,0,-32.1f),-90);
+            street.Begin(m,true);
+            time=RoadTraffic.Limit;
+            return;
+        }
         if (Ranked)
         {
             mastery.Begin(id,m);
@@ -108,6 +120,7 @@ public class Trials
                 3 => 180 + Atan(1.1667f * Cos(164f / 18)) * Rad2Deg,
                 _ => 28
             });
+        if(openRoad)street.Begin(m,false);
     }
     public void End(bool complete)
     {
@@ -131,6 +144,23 @@ public class Trials
         notice -= dt;
         penalty -= dt;
         run += dt;
+        if(street.active)
+        {
+            street.Progress(m,hand);
+            if(mode==10)
+            {
+                score=street.Score;time=street.left;
+                if(street.expired || street.finished)
+                {
+                    results=true;
+                    string key=street.Key(m.spec);
+                    if(street.expired)score=0;
+                    else if(score>PlayerPrefs.GetInt(key)){PlayerPrefs.SetInt(key,(int)score);PlayerPrefs.Save();}
+                }
+                return;
+            }
+            hit=0;
+        }
         if (Ranked)
         {
             mastery.Step(m,hand,hit);
@@ -152,7 +182,7 @@ public class Trials
             practiceSeconds += dt;
             practiceMetres += m.speed * dt;
         }
-        if (mode == 4 && !continuous)
+        if (mode == 4 && !continuous && !openRoad)
         {
             bool outside = true;
             for (int i = 0; i < 4; i++)
@@ -256,7 +286,7 @@ public class Trials
         score += dt * reward * (mode == 1 && links == 0 ? .24f : 1);
         if (mode == 1 && links == 0)
             score = Min(score, Goal(0) - 1);
-        if (mode == 4)
+        if (mode == 4 && !openRoad)
             Record();
     }
 }

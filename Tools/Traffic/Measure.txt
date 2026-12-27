@@ -1,0 +1,7 @@
+using UnityEditor;
+public class Measure{
+ public static void Pacing(){
+ var r=BuildPipeline.BuildPlayer(new[]{"Assets/Valley.unity"},"Builds/Street/Session.app",BuildTarget.StandaloneOSX,BuildOptions.None);
+ if(r.summary.result!=UnityEditor.Build.Reporting.BuildResult.Succeeded)throw new System.Exception("Pacing build failed");
+ }
+}

@@ -61,12 +61,21 @@ public class MeshBatch
             Face(c, b + r, b + r + y, b - r + y, b - r);
         }
     }
-    public void Load(string asset, V offset, bool club = false)
+    public void Load(string asset, V offset, bool club = false,int civilian=0)
     {
         using var file = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>(asset).bytes));
         while (file.BaseStream.Position < file.BaseStream.Length)
         {
             int id = file.ReadInt32();
+            if(civilian!=0)
+            {
+                if(id==0xffb514 || id==0x2665c8)id=civilian;
+                // Remove the club checks and the saloon's racing stripes.
+                long start=file.BaseStream.Position;
+                file.ReadSingle();float y=file.ReadSingle();
+                file.BaseStream.Position=start;
+                if(y>1.49f || asset=="Regent" && y>.83f && (id==0xfff4dd || id==0x71ddff))id=civilian;
+            }
             var col = Ink(club && id == 0xff391e ? 0x00c5bf : id, surface);
             for (int i = 0; i < 3; i++)
             {

@@ -17,11 +17,11 @@ HLSLPROGRAM
 #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
 #pragma multi_compile_fragment _ _SHADOWS_SOFT
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-struct V {float4 pos:SV_POSITION; float3 w:TEXCOORD0; half3 n:TEXCOORD1; half4 col:COLOR;float2 uv:TEXCOORD2;};
+struct V {float4 pos:SV_POSITION; float3 w:TEXCOORD0; half3 n:TEXCOORD1; half4 col:COLOR;float2 uv:TEXCOORD2;float4 panel:TEXCOORD3;};
 float4 _Driver,_Nose;
 float _Fade;
-V vert(float3 p:POSITION,float3 n:NORMAL,half4 c:COLOR,uint id:SV_VertexID){
- V o;o.uv=quadUV(id);o.w=TransformObjectToWorld(p);o.pos=TransformWorldToHClip(o.w);o.n=TransformObjectToWorldNormal(n);o.col=c;return o;
+V vert(float4 panel:TEXCOORD0,float3 p:POSITION,float3 n:NORMAL,half4 c:COLOR,uint id:SV_VertexID){
+ V o;o.panel=panel;o.uv=quadUV(id);o.w=TransformObjectToWorld(p);o.pos=TransformWorldToHClip(o.w);o.n=TransformObjectToWorldNormal(n);o.col=c;return o;
 }
 float hash(float2 p){float3 q=frac(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}
 float noise(float2 p){
@@ -58,7 +58,7 @@ half4 frag(V i):SV_Target {
  base*=.54+.34*a+.23*b+.35*c+.17*aggregate;
  base*=lerp(half3(.81,.85,.9),half3(1.11,1.05,.95),dry)*(1-.105*repair);
  float2 yard=abs(p);
- float patch=abs(noise(.42*p+.09*b)-.47);
+ float affected=abs(noise(.42*p+.09*b)-.47);
  float road=21*sin((p.y-30)/18);
  float distanceToEdge=p.y>27?abs(p.x-road):abs(p.y+34.5);
  float wheel=abs(abs(distanceToEdge-2.45)-.78);
@@ -227,6 +227,25 @@ half4 frag(V i):SV_Target {
    base*=.62+.4*grime;
    clip(.88-hash(floor(p*37))*noise(p*4));
  }
+ }
+ // Painted-metal transfer, exposed primer and dark compression folds.
+ if(abs(i.col.a-216./255.)<.0019 && i.panel.w>.5){
+   float3 q=i.panel.xyz;
+   float crush=i.panel.w-1;
+   float edge=noise(q.xy*float2(31,83)+q.z*9);
+   float fall=length(q*float3(1.,1.32,1.14));
+   float affected=1-smoothstep(.22,.81+.42*crush,fall+.12*edge);
+   float y=q.y+.085*q.x+.017*sin(q.x*10)+.014*(edge-.5);
+   float rag=noise(float2(q.x*9,y*160));
+   float edgeDistance=min(abs(y-.074),min(abs(y-.119),abs(y+.036)));
+   float tears=(1-smoothstep(.008,.025+.018*crush,edgeDistance))*smoothstep(.15,.43,rag);
+   float dent=crush*(1-smoothstep(.38,1.06,fall+.23*edge));
+   float chips=smoothstep(.57,.74,edge)*dent;
+   half3 metal=lerp(half3(.048,.051,.056),half3(.72,.74,.72),rag);
+   base*=1-.56*dent;
+   base=lerp(base,metal,saturate(tears*affected*1.6+chips));
+   if(crush>.4 && fall<.84 && (base.r>.63 || base.b>.61) && abs(q.z)<.18)base*=.37;
+   spec*=1-.82*max(affected*tears,dent);
  }
  half3 bounce=lerp(half3(.29,.226,.139),half3(.311,.407,.566),saturate(.55+.45*n.y));
  half3 col=base*(bounce+half3(1.38,1.13,.804)*saturate(dot(n,sun.direction))*shadow);

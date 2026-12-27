@@ -11,9 +11,10 @@ public class Motor
     public bool sport { get => spec==Vehicle.RS; set => spec=value?Vehicle.RS:Vehicle.Standard; }
     public bool gravel;
     float handPressure, brakePressure, slideLoad;
-    public float near;
+    public float near, powerLoss;
     public void Reset(V p, float direction)
     {
+        powerLoss=0;
         pos = p;
         heading = direction * Deg2Rad;
         vel = V.zero;
@@ -60,6 +61,7 @@ public class Motor
         float rear = -Clamp(rearSlip * 7, -1, 1) * (spec.gripR + load) * grip *
          Lerp(Max(.14f, 1 - slideLoad * spec.spin - .31f * brake), .075f, handPressure);
         float drive = gas * spec.Pull(u) * Clamp01(1 - Max(0, u) / spec.top) * grip;
+        if(powerLoss>0)drive*=1-powerLoss;
         if (u < .55f && gas < .08f)
             drive -= brake * 5 * Clamp01(1 + u / 7);
         else

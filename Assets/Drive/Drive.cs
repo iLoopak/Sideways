@@ -73,6 +73,7 @@ public partial class Drive : MonoBehaviour
         }
         trial.Start(id, car);
         SetCourse();
+        SetStreet();
         gear = 0;
         accumulator = 0;
         mist.Clear();
@@ -95,10 +96,16 @@ public partial class Drive : MonoBehaviour
         int Axis(Key a, Key b) => (Held(a) || Held(b)) ? 1 : 0;
         if (k != null && k.anyKey.wasPressedThisFrame)
             pad = false;
-        if (g != null && (g.wasUpdatedThisFrame && (g.dpad.IsPressed() || g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.rightShoulder.wasPressedThisFrame || g.buttonNorth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
+        if (g != null && (g.wasUpdatedThisFrame && (g.buttonWest.wasPressedThisFrame || g.dpad.IsPressed() || g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.rightShoulder.wasPressedThisFrame || g.buttonNorth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
             pad = true;
         if(garage){GarageKeys(k,g);return;}
-        if (trial.mode == 4 && !pause && (Press(Key.G) || g?.leftShoulder.wasPressedThisFrame == true))
+        if(!pause && Press(Key.Digit0))Restart(10);
+        if(!pause && trial.mode==4 && (Press(Key.T)||g?.buttonWest.wasPressedThisFrame==true))
+        {
+            trial.openRoad=!trial.openRoad;
+            Restart(4);
+        }
+        if (trial.mode == 4 && !pause && !trial.openRoad && (Press(Key.G) || g?.leftShoulder.wasPressedThisFrame == true))
         {
             trial.continuous = !trial.continuous;
             trial.armed = false;
@@ -183,7 +190,8 @@ public partial class Drive : MonoBehaviour
             while (accumulator >= step && !trial.results)
             {
                 float hit = car.Step(step, turn, gas, brake, hand, valley);
-                if (hit > 2)
+                if (valley.traffic!=null) IncidentFrame();
+                else if (hit > 2)
                     thud = 1;
                 int oldLinks = trial.links;
                 trial.Tick(step, car, hit, hand);
@@ -195,7 +203,8 @@ public partial class Drive : MonoBehaviour
             Fx(dt, hand);
         }
         CourseFrame();
-        bool showEvents = trial.mode == 4 && !trial.continuous;
+        if(valley.traffic!=null) StreetFrame();
+        bool showEvents = trial.mode == 4 && !trial.continuous && !trial.openRoad;
         if (valley.eventRings.activeSelf != showEvents)
             valley.eventRings.SetActive(showEvents);
         AudioListener.pause = pause || trial.results;

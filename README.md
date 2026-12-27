@@ -2,6 +2,8 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+[Riverside Traffic runs](Evidence/Traffic/Traffic.mp4) · [Compare damage](Evidence/Traffic/Compare.html) · [Wave 7 report](Evidence/Traffic/Report.md)
+
 [Fleet garage, films and telemetry](Evidence/Fleet/Fleet.html) · [Wave 6 test report](Evidence/Fleet/Report.md)
 
 [Wave 5 results](Evidence/Wave/Report.md) · [Compare the mill and river](Evidence/Wave/Compare.html) · [Riverside run, retry and ghost](Evidence/Wave/Rhythm.mp4)
@@ -11,6 +13,14 @@ A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the U
 [Compare camera views](Evidence/Compare.html) · [Watch the updated valley](Evidence/Valley.mp4) · [Handling tests and measurements](Evidence/Valley.md)
 
 [Explore the continuous player tests](Evidence/Continuous/Drive.html) · [Continuity checks](Evidence/Continuous/Checks.txt) · [Repeat the tests](Tools/Continuous/README.md)
+
+## Riverside Traffic
+
+Press **0** or open Pit Lane and select **Riverside Traffic** on the Route row. Head west from the east quay and cross all six marks within 31 seconds. Stay right as the first oncoming car goes by. Wait for a gap, pass left and return right with room to spare. Controlled slides on fresh ground earn style. Finish to save a separate local traffic best for your car.
+
+In free drive, **T / X (west face button)** starts or ends traffic practice at the hub. It includes the river and forest loops, with drive-in challenges suspended. Entering any ordinary event, mastery route or school clears traffic and damage. **R / Y** repairs and restarts the current drive, including a fresh traffic seed state. **F / B** returns from the trial to free drive.
+
+A scrape costs a few points. A hard hit can crumple the car and cut power. Check the lower left for the remaining percentage. Damage stays with this attempt. If boxed in, use repair and restart. Garage changes also start a fresh run.
 
 ## Choose a car
 

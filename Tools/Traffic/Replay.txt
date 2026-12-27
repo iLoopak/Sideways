@@ -1,0 +1,193 @@
+using System.IO;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using System.Globalization;
+using static UnityEngine.Mathf;
+using V=UnityEngine.Vector3;
+
+public partial class Drive
+{
+    string path;
+    int frame,stage;
+    bool movie,running;
+    StreamWriter csv;
+    Texture2D tex;
+    readonly WaitForEndOfFrame end=new();
+    readonly System.Diagnostics.Stopwatch clock=new();
+    Keyboard kb;
+    Gamepad controller;
+    Key key;
+    GamepadButton? button;
+    void Check(bool success,string text)
+    {
+        if(!success){Debug.LogError("FAIL "+text);Application.Quit(3);throw new System.Exception(text);}
+        Debug.Log("PASS "+text);
+    }
+    static void Follow(Motor m,RoadTraffic r,int scenario,float offset,float start,out float turn,out float gas,out float brake,out bool hand)
+    {
+        float x=m.pos.x;
+        float lane=-32.1f;
+        float desired=12;
+        bool struck=r.damage.count>0;
+        if(scenario==2){
+            desired=struck?9:16;
+            if(struck)desired=Min(9,r.cars[0].speed+Max(0,x-r.cars[0].pos.x-6)*.6f);
+        }
+        else if(x<start && x>1)lane= -32.1f-offset;
+        if(struck && scenario==1 && x>1)lane=-36.3f;
+        float dist=Clamp(m.speed*.55f,4,8);
+        float aim=Atan2(-dist,lane-m.pos.z)*Rad2Deg;
+        float err=DeltaAngle(m.heading*Rad2Deg,aim);
+        turn=Clamp(err/36-.31f*m.yaw,-1,1);
+        gas=Clamp01((desired-m.speed)*.67f);
+        brake=Clamp01((m.speed-desired-.45f)*.38f);
+        hand=false;
+        if(scenario!=2 && x< -36 && x> -40.8f){hand=true;turn=-.78f;gas=.8f;}
+
+    }
+    bool inspection,zoom;
+    V inspectEye,inspectAim;
+    IEnumerator InspectLens()
+    {
+        while(true){yield return null;if(zoom){cam.transform.position=inspectEye;cam.transform.LookAt(inspectAim);}}
+    }
+    int serial;
+    void Video()
+    {
+        if(movie && ++serial%2==0)Photo($"v{serial/2:D4}",true);
+    }
+    IEnumerator ComparePanels()
+    {
+        // Freeze at a real contact pose. The two states differ only in body mesh.
+        inspection=true;
+        var filter=shell.GetComponent<MeshFilter>();
+        var crushed=filter.sharedMesh;
+        var original=Model(car.spec,false).Bake("Inspection source",valley.solid);
+        original.gameObject.SetActive(false);
+        var pristine=original.GetComponent<MeshFilter>().sharedMesh;
+        string label=stage==1?"Glance":"Impact";
+        var eye=cam.transform.position;var orientation=cam.transform.rotation;
+        Photo(label+"After");
+        filter.sharedMesh=pristine;
+        yield return end;
+        Photo(label+"Before");
+        V aim=root.position+V.up*.61f;
+        V offset=root.TransformDirection(stage==1?new V(5.3f,3.8f,3.7f):new V(-3,4.6f,4.6f));
+        inspectEye=aim+offset;inspectAim=aim;zoom=true;
+        yield return end;
+        Photo(label+"DetailBefore");
+        filter.sharedMesh=crushed;
+        yield return end;
+        Photo(label+"DetailAfter");
+        zoom=false;cam.transform.SetPositionAndRotation(eye,orientation);
+        Release(original);
+        inspection=false;
+    }
+    partial void TestStart()
+    {
+        path=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+        if(string.IsNullOrEmpty(path))return;
+        CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+        movie=File.Exists(path+"/film");
+        ContactChecks();
+        // Fixtures run only in the independently signed QA player.
+        PlayerPrefs.SetInt("best0",412);
+        PlayerPrefs.SetInt("svit.lines.clear",7);
+        PlayerPrefs.SetFloat("assist",car.assist);
+        PlayerPrefs.SetString(Mastery.Key(6,false),JsonUtility.ToJson(new Mastery.Record{
+            score=1730,splits=new[]{300,420,310,400,300},poses=new[]{new V(53,0,9),new V(54,0,9),new V(55,0,9)}}));
+
+        if(File.Exists(path+"/matrix")){Application.Quit();return;}
+        kb=InputSystem.AddDevice<Keyboard>();controller=InputSystem.AddDevice<Gamepad>();
+        InputSystem.onBeforeUpdate+=Keys;
+        Time.captureFramerate=60;
+        tex=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+        csv=new StreamWriter(path+"/drive.csv");
+        csv.WriteLine("stage,frame,ticks,x,z,speed,angle,yaw,clearance,steer,power,brake,hand,gravel,hits,score,passes,leadX,leadZ,loss,cost,style,ms");
+        clock.Start();StartCoroutine(InspectLens());StartCoroutine(Session());
+    }
+    void Keys()
+    {
+        if(InputState.currentUpdateType!=InputUpdateType.Dynamic)return;
+        kb.MakeCurrent();controller.MakeCurrent();
+        InputSystem.QueueStateEvent(kb,key==Key.None?new KeyboardState():new KeyboardState(key));
+        InputSystem.QueueStateEvent(controller,button.HasValue?new GamepadState().WithButton(button.Value):new GamepadState());
+    }
+    IEnumerator Tap(Key k,GamepadButton? b=null)
+    {
+        key=k;button=b;yield return end;
+        key=Key.None;button=null;yield return end;
+    }
+    void Photo(string name,bool jpg=false)
+    {
+        tex.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+        File.WriteAllBytes(path+"/"+name+(jpg?".jpg":".png"),jpg?tex.EncodeToJPG(90):tex.EncodeToPNG());
+    }
+    IEnumerator Session()
+    {
+        for(int i=0;i<15;i++)yield return end;
+        yield return Tap(Key.T);Check(trial.openRoad && valley.traffic!=null,"T traffic on");
+        yield return Tap(Key.None,GamepadButton.West);Check(!trial.openRoad && valley.traffic==null,"gamepad off");
+        yield return Tap(Key.None,GamepadButton.Start);
+        yield return Tap(Key.None,GamepadButton.DpadDown);
+        for(int i=0;i<5;i++)yield return Tap(Key.None,GamepadButton.DpadLeft);
+        yield return Tap(Key.None,GamepadButton.South);
+        Check(trial.mode==10 && trial.street.active,"Pit Lane gamepad trial");
+        var r=trial.street;
+        for(stage=0;stage<3;stage++)
+        {
+            frame=0;running=true;
+            bool shown=false;
+            if(stage==1)button=GamepadButton.North;
+            else key=stage==0?Key.Digit0:Key.R;
+            yield return end;
+            Video();
+            button=null;key=Key.None;
+            Check(frame==1 && r.ticks==3 && r.damage.count==0 && car.powerLoss==0 && panels==null,"clean retry "+stage);
+            while(!trial.results && frame<1900)
+            {
+                yield return end;
+                if(frame==120||frame==210||frame==270||frame==360||frame==480)Photo($"s{stage}-{frame}");
+                Video();
+                if(stage>0 && !shown && r.damage.count>0 && r.ticks-flashTick>=(stage==1?150:330))
+                {
+                    shown=true;
+                    Debug.Log($"INCIDENT {stage} {flashTick} {r.damage.last.local} {r.damage.last.civilian}");
+                    if(movie)yield return ComparePanels();
+                }
+            }
+            running=false;csv.Flush();
+            Photo($"result{stage}");
+            var d=r.damage;var h=d.last;
+            Debug.Log($"RESULT {stage} {r.ticks/180f:F2}s pass {r.passes} hits {d.count} normal {h.speed:F2} tangent {h.tangent:F2} {h.region} cost {d.cost} loss {d.loss:F3} style {r.style:F1} score {trial.score} finish {r.finished}");
+            Check(r.finished && d.count==(stage==0?0:1) && (stage!=0 || r.passes==1) && (stage!=1||d.loss==0) && (stage!=2||d.loss>.2f),"finish "+stage);
+            for(int j=0;j<90;j++){yield return end;Video();}
+        }
+        key=Key.R;yield return end;key=Key.None;
+        Check(panels==null && car.powerLoss==0 && r.damage.count==0 && r.ticks==3,"post-heavy repair");
+        for(int j=0;j<110;j++){yield return end;Video();}
+        Photo("Repaired");
+        yield return Tap(Key.Digit6);
+        Check(trial.mode==6 && valley.traffic==null && !trafficRoot.gameObject.activeSelf && car.powerLoss==0,"mastery clean");
+        Check(trial.mastery.best?.score==1730 && trial.mastery.best.poses.Length==3 && trial.Open(8) && trial.Open(3) && trial.Best(0)==412 && PlayerPrefs.GetFloat("assist")==car.assist,"ghost, PB, settings and unlocks");
+        Check(PlayerPrefs.GetInt(r.Key(car.spec))==1130 && PlayerPrefs.GetInt(r.Key(Vehicle.Pico))==0,"separate traffic PB");
+        yield return Tap(Key.Escape);yield return Tap(Key.DownArrow);yield return Tap(Key.DownArrow);
+        yield return Tap(Key.Enter);yield return Tap(Key.RightArrow);yield return Tap(Key.Enter);
+        Check(car.spec==Vehicle.Pico && !garage && trial.mastery.best==null && valley.traffic==null,"garage and incompatible ghost");
+        yield return Tap(Key.Digit9);Check(trial.mode==9 && valley.traffic==null,"school clean");
+        yield return Tap(Key.Digit1);Check(trial.mode==0 && valley.traffic==null,"event clean");
+        csv.Close();InputSystem.onBeforeUpdate-=Keys;Application.Quit();
+    }
+    partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt)
+    {
+        if(inspection){dt=0;return;}
+        if(!running)return;
+        dt=1f/60;
+        var r=trial.street;
+        Follow(car,r,stage,stage==1?1.65f:4.2f,stage==1?47:43,out turn,out gas,out brake,out hand);
+        csv.WriteLine($"{stage},{frame},{r.ticks},{car.pos.x:R},{car.pos.z:R},{car.speed:R},{car.angle:R},{car.yaw:R},{car.near:R},{turn:R},{gas:R},{brake:R},{hand},{car.gravel},{r.damage.count},{r.Score},{r.passes},{r.cars[0].pos.x},{r.cars[0].pos.z},{r.damage.loss},{r.damage.cost},{r.style},{clock.Elapsed.TotalMilliseconds:F3}");
+        frame++;
+    }
+}

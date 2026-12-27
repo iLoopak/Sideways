@@ -41,8 +41,10 @@ public partial class Drive
         }
         Text(90, 34, "S I D E W A Y S", 17, paper);
         Text(90, 58, id==8 ? "SVIT WORKS   /   FULL RUN" : trial.continuous && id == 4 ? "SVIT   /   PRACTICE" : "SVIT   /   " + Trials.titles[id].ToUpper(), 12, mint);
+        if(trial.street.active && !pause){StreetHud();return;}
         if (trial.Ranked && !pause && trial.results) { FinishBoard(); return; }
-        if (trial.Ranked && !trial.results) Timing();
+        if(id==10){}
+        else if (trial.Ranked && !trial.results) Timing();
         else if (id == 9) School();
         else if (!trial.Ranked) LegacyScore(id);
         RectFill(28, H - 104, 193, 76, dark);
@@ -77,6 +79,10 @@ public partial class Drive
             RectFill(236, H - 102, 302, 24, dark);
             Text(250, H - 100, (pad ? "LB" : "G") + (trial.continuous ? "   Enable drive-in events" : "   Continuous practice"), 13, paper);
             }
+            if(!compact){
+                RectFill(236,H-129,346,26,dark);
+                Text(250,H-127,pad?"X   Traffic practice     Menu   Traffic trial":"T   Traffic practice     0   Riverside Traffic",13,mint);
+            }
             for (int i = 0; i < 4 && !trial.continuous; i++)
             {
                 var p = Trials.gates[i];
@@ -108,7 +114,7 @@ public partial class Drive
                 Text(416, y, items[i], 18, i == row ? dark : paper);
                 Text(520, y, values[i], 17, i == row ? dark : mint, 340, TextAnchor.MiddleRight);
             }
-            Center(top + 401, route == 8 && !trial.Open(8) ? "Bronze all three mastery lines to unlock" : route>=5 ? "Mastery   /   " + (pad ? "RB" : "H") + "   Personal ghost " + (trial.mastery.showGhost ? "on" : "off") : trial.Open(3) ? "Summit run and Vela RS unlocked" : "Earn bronze to unlock Summit run and Vela RS", 15, amber);
+            Center(top + 401, route==10 ? "Overtake cleanly and cross the west finish" : route == 8 && !trial.Open(8) ? "Bronze all three mastery lines to unlock" : route>=5 ? "Mastery   /   " + (pad ? "RB" : "H") + "   Personal ghost " + (trial.mastery.showGhost ? "on" : "off") : trial.Open(3) ? "Summit run and Vela RS unlocked" : "Earn bronze to unlock Summit run and Vela RS", 15, amber);
             Center(top + 448, pad ? "D-pad   Adjust       A   Select       Menu   Back" : "Arrows   Adjust       Enter   Select       Esc   Back", 16, paper);
         }
         else

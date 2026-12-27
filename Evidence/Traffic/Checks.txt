@@ -1,0 +1,78 @@
+PASS no contact pico
+PASS light pico
+PASS sustained pico
+PASS separated heavy pico
+PASS panel damage pico
+PASS pristine mesh pico
+PASS power pico one second 6.394 vs 4.792 m/s
+PASS bounded pico
+PASS repaired pico
+PASS no contact 240
+PASS light 240
+PASS sustained 240
+PASS separated heavy 240
+PASS panel damage 240
+PASS pristine mesh 240
+PASS power 240 one second 6.534 vs 4.906 m/s
+PASS bounded 240
+PASS repaired 240
+PASS no contact regent
+PASS light regent
+PASS sustained regent
+PASS separated heavy regent
+PASS panel damage regent
+PASS pristine mesh regent
+PASS power regent one second 6.089 vs 4.476 m/s
+PASS bounded regent
+PASS repaired regent
+PASS no contact strix
+PASS light strix
+PASS sustained strix
+PASS separated heavy strix
+PASS panel damage strix
+PASS pristine mesh strix
+PASS power strix one second 8.653 vs 6.482 m/s
+PASS bounded strix
+PASS repaired strix
+PASS no contact RS
+PASS light RS
+PASS sustained RS
+PASS separated heavy RS
+PASS panel damage RS
+PASS pristine mesh RS
+PASS power RS one second 7.510 vs 5.671 m/s
+PASS bounded RS
+PASS repaired RS
+PASS stops for obstacle
+PASS repeatable lane 0
+PASS repeatable lane 1
+PASS repeatable lane 2
+PASS repeatable lane 3
+PASS repeatable lane 4
+PASS repeatable lane 5
+PASS repeatable lane 6
+PASS repeatable lane 7
+PASS skipped gates
+PASS stuck prompt
+PASS stuck reset
+PASS T traffic on
+PASS gamepad off
+PASS Pit Lane gamepad trial
+PASS clean retry 0
+RESULT 0 12.33s pass 1 hits 0 normal 0.00 tangent 0.00  cost 0 loss 0.000 style 26.6 score 1130 finish True
+PASS finish 0
+PASS clean retry 1
+INCIDENT 1 882 (0.93, 0.64, 1.29) True
+RESULT 1 12.32s pass 0 hits 1 normal 0.71 tangent 7.49 Right cost 29 loss 0.000 style 26.8 score 871 finish True
+PASS finish 1
+PASS clean retry 2
+INCIDENT 2 670 (0.00, 0.64, 2.15) True
+RESULT 2 26.90s pass 0 hits 1 normal 11.35 tangent 0.00 Front cost 337 loss 0.260 style 0.0 score 318 finish True
+PASS finish 2
+PASS post-heavy repair
+PASS mastery clean
+PASS ghost, PB, settings and unlocks
+PASS separate traffic PB
+PASS garage and incompatible ghost
+PASS school clean
+PASS event clean

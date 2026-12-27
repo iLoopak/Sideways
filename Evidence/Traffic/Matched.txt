@@ -1,0 +1,10 @@
+finalFleetScene 5401 samples 32 shots 1 links 690.7142 points
+all  60.0 fps  16.67 mean  16.67 median  17.45 p95  17.69 p99  39.98 max ms
+orbit  59.8 fps  16.72 mean  16.66 median  17.51 p95  17.67 p99  39.98 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.48 p95  17.71 p99  20.14 max ms
+peak particles 253 gravel frames 0
+riverParity 5401 samples 32 shots 1 links 690.7142 points
+all  60.0 fps  16.68 mean  16.67 median  17.47 p95  17.71 p99  37.32 max ms
+orbit  59.8 fps  16.71 mean  16.66 median  17.52 p95  17.82 p99  37.32 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.48 p95  17.74 p99  22.27 max ms
+peak particles 253 gravel frames 0

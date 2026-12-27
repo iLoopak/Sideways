@@ -1,0 +1,68 @@
+using UnityEngine;
+using V=UnityEngine.Vector3;
+
+public partial class Drive
+{
+    void ContactChecks()
+    {
+        foreach(var v in new[]{Vehicle.Pico,Vehicle.Standard,Vehicle.Regent,Vehicle.Strix,Vehicle.RS})
+        {
+            var m=new Motor{spec=v};var r=new RoadTraffic();var d=r.damage;
+            m.Reset(V.zero,0);r.Begin(m,true);
+            foreach(var a in r.cars)a.enabled=false;
+            var target=r.cars[0];target.enabled=true;
+            target.pos=V.forward*(v.reach+v.width+target.model.width+target.model.reach-.005f);
+            target.forward=V.forward;target.speed=3;
+            void Bump(float speed)
+            {
+                m.pos=V.zero;m.vel=V.forward*(speed+3);
+                r.Resolve(m);d.Commit(m);
+            }
+            d.Commit(m);
+            Check(d.count==0,"no contact "+v.id);
+            Bump(1.2f);
+            Check(d.count==1 && d.loss==0 && d.last.region=="Front","light "+v.id);
+            int before=d.cost;
+            var shellTest=Model(v,false).Bake("Panel test",valley.solid);
+            var mesh=shellTest.GetComponent<MeshFilter>();
+            var original=mesh.sharedMesh;
+            var wear=new Bodywork(shellTest);wear.Dent(d.last);
+            for(int i=0;i<720;i++)Bump(1.2f);
+            Check(d.count==1 && d.cost==before,"sustained "+v.id);
+            for(int i=0;i<60;i++)d.Commit(m);
+            Bump(11);
+            Check(d.count==2 && d.cost>before*5 && d.loss>.24f,"separated heavy "+v.id);
+            wear.Dent(d.last);
+            Check(mesh.sharedMesh!=original && mesh.sharedMesh.vertexCount>original.vertexCount && mesh.sharedMesh.bounds.size.z>3,"panel damage "+v.id);
+            wear.Restore();Check(mesh.sharedMesh==original,"pristine mesh "+v.id);
+            Release(shellTest);
+            var fresh=new Motor{spec=v};fresh.Reset(V.zero,0);
+            m.pos=V.zero;m.vel=V.zero;
+            for(int i=0;i<180;i++){
+                m.Step(1f/180,0,1,0,false,valley);
+                fresh.Step(1f/180,0,1,0,false,valley);
+            }
+            Check(m.speed<fresh.speed*.87f && m.speed>fresh.speed*.55f,$"power {v.id} one second {fresh.speed:F3} vs {m.speed:F3} m/s");
+            for(int i=0;i<60;i++)d.Commit(m);
+            Bump(12);Check(d.loss==.32f,"bounded "+v.id);
+            m.Reset(V.zero,0);r.Begin(m,true);
+            Check(d.count==0 && m.powerLoss==0 && d.cost==0,"repaired "+v.id);
+        }
+        var queue=new RoadTraffic();var obstacle=new Motor();
+        obstacle.Reset(new V(23,0,-32.1f),-90);queue.Begin(obstacle,true);
+        for(int i=0;i<1800;i++)queue.Advance(obstacle);
+        Check(queue.cars[0].brake && queue.cars[0].speed<.1f && queue.cars[0].pos.x>28,"stops for obstacle");
+        var a1=new RoadTraffic();var a2=new RoadTraffic();var test=new Motor();
+        test.Reset(new V(65,0,-32.1f),-90);a1.Begin(test,true);a2.Begin(test,true);
+        for(int i=0;i<5400;i++){a1.Advance(test);a2.Advance(test);}
+        for(int i=0;i<a1.cars.Length;i++)
+            Check(a1.cars[i].pos.Equals(a2.cars[i].pos) && a1.cars[i].speed==a2.cars[i].speed,"repeatable lane "+i);
+        test.pos=new V(-66,0,-32);test.vel=V.left*8;
+        a1.Begin(test,true);a1.Progress(test,false);
+        Check(a1.gate==0 && !a1.finished,"skipped gates");
+        test.vel=V.zero;test.gas=1;
+        for(int i=0;i<500;i++)a1.Progress(test,false);
+        Check(a1.stuck>2,"stuck prompt");
+        a1.Begin(test,true);Check(a1.stuck==0,"stuck reset");
+    }
+}
