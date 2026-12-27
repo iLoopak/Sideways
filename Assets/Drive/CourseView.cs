@@ -4,7 +4,7 @@ using V = UnityEngine.Vector3;
 
 public partial class Drive
 {
-    readonly Transform[][] guides=new Transform[4][];
+    readonly Transform[][] guides=new Transform[5][];
     Transform[] current;
     int visibleNode=-1;
     Transform ghost;
@@ -57,7 +57,7 @@ public partial class Drive
         visibleNode=-1;
         if(ghost)ghost.gameObject.SetActive(false);
         if(!trial.Ranked)return;
-        int id=trial.mode-5;
+        int id=Lines.Slot(trial.mode);
         current=guides[id]??=GuideMeshes(trial.mastery.line);
         if(!ghost)
         {

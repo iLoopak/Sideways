@@ -1,0 +1,42 @@
+Logs/railPace.log:PASS mouse route
+Logs/railPace.log:PASS garage
+Logs/railPace.log:PASS confirm car
+Logs/railPace.log:PASS launch
+Logs/railPace.log:PASS ordered sector 1 6.783s 353 pts
+Logs/railPace.log:PASS ordered sector 2 10.000s 713 pts
+Logs/railPace.log:PASS ordered sector 3 18.033s 1141 pts
+Logs/railPace.log:PASS ordered sector 4 24.183s 1503 pts
+Logs/railPace.log:PASS ordered sector 5 29.633s 1845 pts
+Logs/railPace.log:RUN 1776 frames 5334 steps 351.553m 5.205m nearest 0 impact 0 gravel 0 restarts (-74.35, 0.00, -13.79)
+Logs/railPace.log:PASS no restart or contact
+Logs/railPace.log:PASS five sectors + medal
+Logs/railPace.log:PASS record
+Logs/railPace.log:PASS retry
+Logs/railSaved.log:PASS relaunch route + best + ghost + legacy score
+Logs/railSaved.log:PASS restored splits
+Logs/railSaved.log:PASS fleet 240 29.633s 1845 pts 5.20 m clear 0 impact 0 gravel
+Logs/railSaved.log:PASS fleet pico 29.761s 2283 pts 5.37 m clear 0 impact 0 gravel
+Logs/railSaved.log:PASS fleet regent 29.761s 1078 pts 5.17 m clear 0 impact 0 gravel
+Logs/railSaved.log:PASS fleet strix 29.133s 1972 pts 5.05 m clear 0 impact 0 gravel
+Logs/railSaved.log:PASS fleet RS 29.372s 1876 pts 5.15 m clear 0 impact 0 gravel
+Logs/railLoop.log:PASS mouse route
+Logs/railLoop.log:PASS garage
+Logs/railLoop.log:PASS confirm car
+Logs/railLoop.log:PASS launch
+Logs/railLoop.log:RUN 2847 frames 8544 steps 505.693m 2.728m nearest 0 impact 0 gravel 0 restarts (-9.62, 0.00, -14.74)
+Logs/railLoop.log:PASS no restart or contact
+Logs/railLoop.log:PASS return to hub
+Logs/railCut.log:PASS mouse route
+Logs/railCut.log:PASS garage
+Logs/railCut.log:PASS confirm car
+Logs/railCut.log:PASS launch
+Logs/railCut.log:PASS ordered sector 1 6.783s 353 pts
+Logs/railCut.log:PASS ordered sector 2 10.000s 713 pts
+Logs/railCut.log:PASS ordered sector 3 18.033s 1141 pts
+Logs/railCut.log:PASS ordered sector 4 24.183s 1503 pts
+Logs/railCut.log:PASS ordered sector 5 29.633s 1845 pts
+Logs/railCut.log:RUN 1769 frames 5334 steps 351.553m 5.205m nearest 0 impact 0 gravel 0 restarts (-74.35, 0.00, -13.79)
+Logs/railCut.log:PASS no restart or contact
+Logs/railCut.log:PASS five sectors + medal
+Logs/railCut.log:PASS record
+Logs/railCut.log:PASS retry

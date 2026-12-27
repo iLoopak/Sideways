@@ -57,6 +57,10 @@ public partial class Drive
         }
         if (id == 4 && !pause)
         {
+            if(car.pos.x < -38 && car.pos.x > -97 && Abs(car.pos.z)<26){
+                RectFill(28,94,246,29,dark);
+                Type(42,98,car.pos.x > -81?"WEST   /   FREIGHT LOOP":car.pos.z>0?"01   /   NORTH SIDING":"02   /   SOUTH SIDING",15,amber,226,mono);
+            }
             if(!compact || trial.continuous)
             {
             RectFill(236, H - 77, 302, 49, dark);

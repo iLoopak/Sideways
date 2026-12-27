@@ -1,0 +1,18 @@
+raceSolo 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.4 fps, 16.84 mean, 17.07 p95, 24.16 p99, 42.33 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.7 fps, 16.74 mean, 17.63 p95, 18.66 p99, 33.06 max ms
+Contact frame 294, 25.55 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+59.9 fps, 16.69 mean, 17.71 p95, 17.97 p99, 33.30 max ms
+Contact frame 224, 17.49 ms
+freightTraffic 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.8 fps, 16.72 mean, 17.53 p95, 17.87 p99, 41.75 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.9 fps, 16.69 mean, 17.50 p95, 17.78 p99, 28.11 max ms
+Contact frame 294, 28.11 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+60.0 fps, 16.67 mean, 17.51 p95, 17.70 p99, 20.72 max ms
+Contact frame 224, 15.80 ms

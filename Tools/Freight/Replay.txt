@@ -1,0 +1,159 @@
+using System.Collections.Generic;
+using V=UnityEngine.Vector3;
+using System.IO;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using static UnityEngine.Mathf;
+using B=UnityEngine.InputSystem.LowLevel.GamepadButton;
+public partial class Drive
+{
+    string path;
+    Keyboard kb;Mouse pointer;Gamepad controller;Key key;B? button;
+    Vector2 qaMouse;
+    bool click,movie,racing;
+    int serial;
+    Texture2D tex;
+    readonly WaitForEndOfFrame end=new();
+    void Check(bool success,string text)
+    {
+        if(!success){Debug.LogError("FAIL "+text+" page="+page+" focus="+focus);Application.Quit(3);throw new System.Exception(text);}
+        Debug.Log("PASS "+text);
+    }
+    void Keys()
+    {
+        if(InputState.currentUpdateType!=InputUpdateType.Dynamic)return;
+        kb.MakeCurrent();controller.MakeCurrent();pointer.MakeCurrent();
+        InputSystem.QueueStateEvent(kb,key==Key.None?new KeyboardState():new KeyboardState(key));
+        InputSystem.QueueStateEvent(controller,button.HasValue?new GamepadState().WithButton(button.Value):new GamepadState());
+        InputSystem.QueueStateEvent(pointer,new MouseState{position=qaMouse,buttons=(ushort)(click?1:0)});
+    }
+    partial void TestStart()
+    {
+        path=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");if(string.IsNullOrEmpty(path))return;
+        movie=File.Exists(path+"/film");
+        kb=InputSystem.AddDevice<Keyboard>();controller=InputSystem.AddDevice<Gamepad>();pointer=InputSystem.AddDevice<Mouse>();
+        InputSystem.onBeforeUpdate+=Keys;
+        Time.captureFramerate=60;
+        tex=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+        StartCoroutine(Movie());StartCoroutine(Session());
+    }
+    void Photo(string name,bool clip=false)
+    {
+        tex.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+        File.WriteAllBytes(path+"/"+name+(clip?".jpg":".png"),clip?tex.EncodeToJPG(90):tex.EncodeToPNG());
+    }
+    IEnumerator Movie(){while(movie){yield return end;if(++serial%2==0)Photo($"v{serial/2:D4}",true);}}
+    IEnumerator Wait(int frames=20){for(int i=0;i<frames;i++)yield return end;}
+    IEnumerator Shot(string name){yield return Wait(movie?61:21);Photo(name);}
+    IEnumerator Tap(Key k=Key.None,B? b=null)
+    {
+        key=k;button=b;yield return end;key=Key.None;button=null;yield return Wait(movie?9:2);
+    }
+    IEnumerator Click(float x,float y)
+    {
+        float s=Min(Screen.width/1280f,Screen.height/720f);
+        qaMouse=new Vector2((x-640)*s+Screen.width*.5f,Screen.height-y*s);
+        click=true;yield return end;click=false;yield return Wait(movie?12:3);
+    }
+    Coach driver;
+    bool free;
+    int restarts,steps;
+    float hit,distance,gap=8;
+    int dirt;
+    V lastProbe;
+    partial void CountRestart(){restarts++;}
+    partial void SampleStep(float dt,float impact){
+        if(!racing)return;
+        distance+=V.Distance(lastProbe,car.pos);lastProbe=car.pos;
+        gap=Min(gap,car.near);hit=Max(hit,impact);steps++;
+        if(car.gravel)dirt++;
+    }
+    partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt){
+        if(!racing)return;
+        if(steps==0)lastProbe=car.pos;
+        driver.Input(car,out turn,out gas,out brake,out hand,!free);
+    }
+    IEnumerator Session()
+    {
+        System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+        yield return Shot("Title");
+        var m=trial.mastery;
+        free=File.Exists(path+"/loop");
+        bool timed=File.Exists(path+"/timed");
+        if(File.Exists(path+"/resume")){
+            var rec=Mastery.Read(12,car.spec);
+            Check(Choice.id==12 && rec?.score>0 && rec.poses.Length>400 && PlayerPrefs.GetInt("best1")==345,"relaunch route + best + ghost + legacy score");
+            yield return Tap(Key.Enter);yield return Tap(Key.Enter);yield return Tap(Key.Enter);
+            Check(trial.mode==12 && m.best.score==rec.score && m.best.splits.Length==5,"restored splits");
+            yield return Wait(90);
+            yield return Shot("Ghost");
+            foreach(var v in Vehicle.All){
+                var test=new Motor{spec=v};var pilot=new Coach(false);var line=new Mastery();
+                line.Begin(12,test);
+                float impact=0,clear=8;int gravel=0;
+                while(!line.finished){
+                    pilot.Input(test,out float t,out float g,out float b,out bool h);
+                    for(int i=0;i<3 && !line.finished;i++){
+                        float strike=test.Step(1f/180,t,g,b,h,valley);
+                        line.Step(test,h,strike);
+                        clear=Min(clear,test.near);impact=Max(impact,strike);
+                        if(test.gravel)gravel++;
+                    }
+                }
+                Check(line.sector==5 && !line.failed && gravel==0 && impact==0,
+                    $"fleet {v.id} {line.elapsed:F3}s {line.total} pts {clear:F2} m clear {impact} impact {gravel} gravel");
+            }
+            Application.Quit();yield break;
+        }
+        PlayerPrefs.SetInt("best1",345);
+        driver=new Coach(free);
+        yield return Tap(Key.Enter);
+        int index=free?1:Index(12);
+        for(int i=0;i<index;i++)yield return Tap(Key.DownArrow);
+        yield return Shot("Routes");
+        yield return Click(208,106+(index+.5f)*(H-190)/entries.Length);
+        Check(page==Page.Grid && Choice.id==(free?4:12),"mouse route");
+        yield return Shot("Entry");
+        yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        Check(page==Page.Cars,"garage");
+        yield return Tap(Key.None,B.South);
+        yield return Tap(Key.UpArrow);
+        Check(page==Page.Grid&&focus==0,"confirm car");
+        racing=true;
+        yield return Tap(Key.None,B.South);
+        Check(valley.freightOpen && trial.mode==(free?4:12) && valley.traffic==null,"launch");
+        int n=0,starts=restarts,stage=0,sector=0;
+        var clock=System.Diagnostics.Stopwatch.StartNew();
+        using(var file=new StreamWriter(path+"/frames.csv"))
+        {
+            file.WriteLine("ticks,ms,x,z,slip,speed,metres,sector,points,impact,gravel,restarts");
+            while(page==Page.Drive && n++<4200 && !(free && driver.Done))
+            {
+                yield return end;
+                file.WriteLine($"{steps},{clock.Elapsed.TotalMilliseconds:F4},{car.pos.x:F3},{car.pos.z:F3},{car.angle:F2},{car.speed:F2},{distance:F3},{m.sector},{m.total},{hit},{dirt},{restarts-starts}");
+                if(sector!=m.sector){
+                    Check(m.sector==++sector,$"ordered sector {sector} {m.elapsed:F3}s {m.total} pts");
+                }
+                float x=car.pos.x;
+                if(!timed && (stage switch{0=>x< -78,1=>x< -130,2=>x< -170,3=>x< -232,4=>x> -220,5=>x> -178,6=>x> -83,7=>x> -19,_=>false}))
+                    Photo(new[]{"Crossing","Slide","Sorting","Tower","Train","Diesel","Return","Hub"}[stage++]);
+            }
+        }
+        racing=false;
+        Debug.Log($"RUN {n} frames {steps} steps {distance:F3}m {gap:F3}m nearest {hit} impact {dirt} gravel {restarts-starts} restarts {car.pos}");
+        Check(restarts==starts && hit==0 && dirt==0,"no restart or contact");
+        if(free){
+            Check(driver.Done && stage==8 && trial.continuous && distance>430,"return to hub");
+        }else{
+            int points=m.total;
+            Check(page==Page.Result && m.finished && !m.failed && sector==5 && trial.Medal(points)>0,"five sectors + medal");
+            Check(Mastery.Read(12,car.spec)?.score==points,"record");
+            yield return Shot("Result");yield return Wait(movie?90:1);movie=false;
+            yield return Tap(Key.None,B.North);
+            Check(page==Page.Drive && m.sector==0 && m.best.score==points && m.total==0,"retry");
+        }
+        Application.Quit();
+    }
+}

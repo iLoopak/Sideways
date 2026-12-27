@@ -5,7 +5,7 @@ using V = UnityEngine.Vector3;
 public class Trials
 {
     public static readonly V[] gates = { new(39, 0, 0), new(-48, 0, -18), new(0, 0, 18), new(Valley.Road(194), 0, 194) };
-    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic", "Summit Duel" };
+    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic", "Summit Duel", "Freight Loop" };
     public static string[] tips = { "Circle the yellow post within 13 m", "Link opposite slides near the west posts", "Slide close to walls in the central yard", "Stay on the pass to the green finish", "Enter a mint ring or choose a route" };
     public readonly Duel duel=new();
     public int difficulty;
@@ -18,7 +18,7 @@ public class Trials
     public bool results, armed;
     public bool continuous;
     public readonly Mastery mastery = new();
-    public bool Ranked => mode >= 5 && mode <= 8;
+    public bool Ranked => mode >= 5 && mode <= 8 || mode==Freight.Id;
     public int lesson;
     float lessonTime, lessonSign, switchTime;
     public void Coach(Motor car)
@@ -54,14 +54,14 @@ public class Trials
     public float notice;
     readonly int[,] goals = { { 250, 650, 1200 }, { 240, 550, 1000 }, { 220, 500, 950 }, { 180, 420, 820 }, { 500, 1200, 2400 },
         { 1250, 2350, 3300 }, { 750, 1550, 2350 }, { 950, 2000, 3100 }, { 3600, 6300, 8800 } };
-    readonly float[] visited = new float[120 * 160];
-    readonly double[] lastPass = new double[120 * 160];
+    readonly float[] visited = new float[210 * 160];
+    readonly double[] lastPass = new double[210 * 160];
     double movingTime;
     float lastSign, run, driftTime, lastTurn, heldTurn, heldPedal, staticTime;
     int impacts;
     public float FreeTime => run;
     public int Goal(int tier) => Goal(mode,tier);
-    public int Goal(int id,int tier) => goals[id,tier];
+    public int Goal(int id,int tier) => id==Freight.Id ? (tier==0?550:tier==1?1300:2100) : goals[id,tier];
     public int Medal(float n) => Medal(mode,n);
     public int Medal(int id,float n) => n >= Goal(id,2) ? 3 : n >= Goal(id,1) ? 2 : n >= Goal(id,0) ? 1 : 0;
     Vehicle active=Vehicle.Standard;
@@ -282,7 +282,7 @@ public class Trials
         valid += dt;
         if (valid < .115f)
             return;
-        int cell = Clamp((int)((p.z + 45) / 2) * 120 + (int)((p.x + 92) / 2), 0, visited.Length - 1);
+        int cell = Clamp((int)((p.z + 45) / 2) * 210 + (int)((p.x + 92) / 2)+85, 0, visited.Length - 1);
         // A return after a tour of the valley should score like a fresh line.
         // Revisiting within 20 moving seconds or waiting at rest gives no relief.
         // Keep the original repeat penalty for the full duration of timed trials.

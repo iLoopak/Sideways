@@ -37,3 +37,10 @@ Tools/Duel/bin/
 Tools/Duel/obj/
 Tools/Duel/Road.cs
 !Tools/Duel/Duel.csproj
+
+Tools/Freight/bin/
+Tools/Freight/obj/
+Tools/Freight/Road.cs
+Tools/Freight/Coach.cs
+Tools/Freight/Mastery.cs
+!Tools/Freight/Freight.csproj

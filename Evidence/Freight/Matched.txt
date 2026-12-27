@@ -1,0 +1,10 @@
+raceParity 5401 samples 32 shots 1 links 690.7142 points
+all  59.9 fps  16.69 mean  16.67 median  17.72 p95  18.08 p99  33.42 max ms
+orbit  59.6 fps  16.77 mean  16.67 median  17.72 p95  20.42 p99  31.16 max ms
+pass  60.0 fps  16.68 mean  16.68 median  17.67 p95  17.97 p99  20.01 max ms
+peak particles 253 gravel frames 0
+freightParity 5401 samples 32 shots 1 links 690.7142 points
+all  59.8 fps  16.71 mean  16.67 median  17.97 p95  18.69 p99  49.90 max ms
+orbit  59.8 fps  16.73 mean  16.67 median  17.82 p95  18.49 p99  34.55 max ms
+pass  59.9 fps  16.69 mean  16.67 median  18.02 p95  18.71 p99  22.06 max ms
+peak particles 253 gravel frames 0

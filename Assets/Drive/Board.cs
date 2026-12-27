@@ -28,6 +28,7 @@ public partial class Drive
         new(1,"West apron","Medium",Trials.tips[1]),
         new(2,"Mill yard","Medium",Trials.tips[2]),
         new(3,"Mountain pass","Hard",Trials.tips[3]),
+        new(Freight.Id,"West sidings","Medium","Cross the tracks, clip the tower and return via Gate 2."),
         new(11,"Timber descent","Rivals","Finish all 10 gates. Most style wins. Time breaks ties."),
         new(5,"Mill district","Medium","Clip five apexes. Bank your slides through the exits."),
         new(6,"South quay","Medium","Carry speed between the quays and link five sectors."),
@@ -86,6 +87,7 @@ public partial class Drive
         V anchor=id switch{
             0=>new V(52,0,3),1=>new V(-49,0,5),2=>new V(12,0,-12),
             3 or 7 or 11=>new V(Valley.Road(123),0,123),
+            Freight.Id=>new V(-206,0,-17.3f),
             6 or 10=>new V(24,0,-32),
             9=>new V(43,0,-10),5 or 8=>new V(40,0,2),
             _=>new V(-32,0,-34)};

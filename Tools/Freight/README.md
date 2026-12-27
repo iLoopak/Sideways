@@ -1,0 +1,10 @@
+# Freight Loop checks
+
+Use a disposable checkout, Unity 6000.3.29f1 and an isolated bundle ID for each new test. Tests set old score best1 to 345 and write route records. Use the same ID only when checking restoration.
+
+- Run Blender 4.5 from the project root with `-b --factory-startup --python-exit-code 1 -P Tools/Freight/models.py` to recreate both Blender sources and their Resources exports.
+- After Ship.Mac, run `bash Tools/Freight/run.sh`. This compiles Motor, Vehicle, Freight and Lines with the original contact and mastery code extracted without building obstacles, traffic or saves. The native fleet check covers the full scene.
+- For native runs use `bash Tools/Freight/install.sh Replay`, then Unity with `-batchmode -quit -projectPath "$PWD" -buildTarget OSXUniversal -executeMethod Measure.Pacing`. Assign a fresh identifier to Builds/Freight/Session.app in Contents/Info.plist and ad-hoc sign with codesign. Set SIDEWAYS_TEST to an absolute, existing output folder and run the executable with `-screen-fullscreen 0 -screen-width 1280 -screen-height 800` and a dedicated -logFile.
+- Place one empty file in the output directory before launch. Use **timed** for the measured route, **resume** with that same ID for the saved ghost and in-process fleet checks, **loop** for the hub roundtrip or **film** for the full interactive route sequence. Run `python3 Tools/Freight/pacing.py /path/to/frames.csv` on timed data. Run `bash Tools/Freight/encode.sh /path/to/film-folder` for the continuous 30 fps movie. The driver supplies steering, throttle, brake and handbrake at 60 Hz. Unity advances the motor at 180 Hz.
+- For inspection views only, install Survey instead of Replay. The wide comparison shots used a temporary zero farPath in Valley.shader to see the whole site through distance haze. Survey hides the HUD and sets the inspection camera. Restore the shader and Hud.cs before any other run.
+- Remove injected Replay.cs and Measure.cs with their meta files before changing harnesses or building releases. Ship.Mac and Ship.Windows must run on clean production sources.

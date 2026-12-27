@@ -1,0 +1,48 @@
+using System.Collections;
+using UnityEngine;
+using System.IO;
+using V=UnityEngine.Vector3;
+
+public partial class Drive
+{
+    string path;
+    bool survey;
+    Texture2D tex;
+    readonly WaitForEndOfFrame end=new();
+    partial void TestStart()
+    {
+        path=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+        if(string.IsNullOrEmpty(path))return;
+        Time.captureFramerate=60;
+        tex=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+        StartCoroutine(Survey());
+    }
+    void Photo(string name)
+    {
+        tex.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+        File.WriteAllBytes(path+"/"+name+".png",tex.EncodeToPNG());
+    }
+    IEnumerator Survey()
+    {
+        Launch(1,false);
+        survey=true;
+        for(int i=0;i<30;i++)yield return end;
+        IEnumerator View(string name,float x,float z,float pitch,float yaw,float dist)
+        {
+            yield return null;
+            cam.farClipPlane=460;
+            cam.transform.rotation=Quaternion.Euler(pitch,yaw,0);
+            cam.transform.position=Valley.P(x,z)-cam.transform.forward*dist;
+            yield return end;Photo(name);
+        }
+        yield return View("Plan",-130,-3,90,0,264);
+        yield return View("West",-81,0,57,-22,69);
+        yield return View("Crossing",-81,10,53,-22,32);
+        yield return View("Return",-81,-14,53,-22,32);
+        yield return View("Yard",-165,-2,62,-8,198);
+        yield return View("Tower",-214,-3,33,99,47);
+        yield return View("Freight",-147,-3,28,-47,39);
+        yield return View("River",-169,-27,38,-110,54);
+        Application.Quit();
+    }
+}

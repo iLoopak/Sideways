@@ -58,3 +58,7 @@ Rebuilt the existing fleet with editable curved bodywork, individual wheels, lig
 ### Wave 10 · Finish With Style
 
 First rival event delivered as Summit Duel on the existing descent. Two physical drivers compete across ten timing lines and three field levels with shared scoring, a finish cutoff and separate per-car records. [Race evidence and remaining limits](Evidence/Duel/Report.md). Other rival courses, map expansion and Garage Progression & Personalization remain future work.
+
+### Wave 11 · Beyond Svit Works
+
+The first connected expansion is complete. Two level crossings link the west apron to the freight sidings, tower hairpin and quay return. Freight Loop is a five-sector mastery line with per-car records. [Native drive, route film and regression checks](Evidence/Freight/Report.md). Other districts and Garage Progression & Personalization remain pending.

@@ -139,14 +139,14 @@ public partial class Drive
         int id=entries[i].id;
         if(!trial.Open(id))return "LOCKED";
         if(id==11)return Duel.levels[trial.difficulty].ToUpper();
-        if(scores[i]<=0 || id>=9)return "—";
+        if(scores[i]<=0 || id>=9 && id!=Freight.Id)return "—";
         int level=trial.Medal(id,scores[i]);
         return level==0?"—":medals[level];
     }
-    readonly Lines[] diagrams=new Lines[4];
+    readonly Lines[] diagrams=new Lines[5];
     void Diagram(int id)
     {
-        var route=diagrams[id-5]??=new Lines(id);
+        var route=diagrams[Lines.Slot(id)]??=new Lines(id);
         var bounds=new Bounds(route.points[0],Vector3.zero);
         foreach(var p in route.points)bounds.Encapsulate(p);
         float scale=Min(168/Max(1,bounds.size.x),113/Max(1,bounds.size.z));
@@ -181,7 +181,7 @@ public partial class Drive
                 string tab=e.id==4?"FREE":e.id==9?"LEARN":e.id==11?"RACE":e.id==10?"ROAD":e.id<4?"EVENT":"LINE";
                 Type(65,y+(step-22)/2,tab,14,on?ink:mint,62,mono);
                 Type(143,y+(step-32)/2,e.Name.ToUpper(),22,on?ink:locked?soft:paper,288,display);
-                Type(431,y+(step-20)/2,locked?"LOCK":e.id==4||e.id==11?"":e.id==10?"0":(e.id<4?e.id+1:e.id).ToString(),14,on?ink:locked?amber:soft,55,mono,TextAnchor.MiddleRight);
+                Type(431,y+(step-20)/2,locked?"LOCK":e.id==4||e.id==11||e.id==Freight.Id?"":e.id==10?"0":(e.id<4?e.id+1:e.id).ToString(),14,on?ink:locked?amber:soft,55,mono,TextAnchor.MiddleRight);
                 Field(51,y,466,step,i);
             }
         }
@@ -198,7 +198,7 @@ public partial class Drive
         int id=Choice.id;
         bool open=trial.Open(id);
         if(id==11)DuelCard();
-        if(id>=5 && id<=8)Diagram(id);
+        if(id>=5 && id<=8 || id==Freight.Id)Diagram(id);
         float top=H-306;
         RectFill(580,top,648,220,dark);
         RectFill(580,top,6,220,open?mint:amber);
@@ -276,7 +276,7 @@ public partial class Drive
             Type(67,top+(step-26)/2,entries[i].Name,19,paper,345,ui);
             Type(430,top+(step-23)/2,scores[i]>0?scores[i].ToString("N0"):"—",17,paper,173,mono);
             Type(611,top+(step-23)/2,Award(i),16,amber,150,mono);
-            for(int j=0;j<3;j++)Type(x[3+j],top+(step-23)/2,id>=10?"—":trial.Goal(id,j).ToString("N0"),16,soft,140,mono);
+            for(int j=0;j<3;j++)Type(x[3+j],top+(step-23)/2,id==10||id==11?"—":trial.Goal(id,j).ToString("N0"),16,soft,140,mono);
         }
         Type(54,H-94,Vehicle.All[recordCar].legacy?"Vela tunes share original event bests. Mastery and traffic scores are per car.":"Continuous practice shares the Free Drive best. Traffic practice is unranked.",16,soft,1140,ui);
         Footer("LEFT / RIGHT    CHANGE CAR");

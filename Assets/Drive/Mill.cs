@@ -108,6 +108,7 @@ public partial class Valley
         // inside the outboard verge, leaving the inset yard rails driveable.
         for(int i=-24;i<=23;i++)
         {
+            if(Crossing(i))continue;
             Box(0x72523b,P(-84,i),3.12f,.15f,.23f);
             if(i%8==0)
             {
@@ -115,7 +116,11 @@ public partial class Valley
                 Box(0xffbf3d,P(-80.92f,i,1.33f),.25f,.37f,.26f);
             }
         }
-        foreach(int s in new[]{-1,1})Box(0xabb1a6,P(-84+s*.74f,0,.15f),.14f,.15f,48);
+        foreach(int s in new[]{-1,1})
+            for(int i=-24;i<24;i++){
+                bool flat=Crossing(i+.5f);
+                Box(0xabb1a6,P(-84+s*.74f,i+.5f,flat?.012f:.15f),.14f,flat?.014f:.15f,1);
+            }
         // Flush turntable fragments at the rail siding. Keep the centre
         // open and the old radial bolts visually distinct from active lines.
         foreach(var p in new[]{P(-63,-13),P(-63,13),P(-52,0),P(57,0)})

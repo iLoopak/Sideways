@@ -73,6 +73,7 @@ public partial class Drive : MonoBehaviour
             return;
         }
         trial.Start(id, car);
+        valley.Access(id);
         SetCourse();
         SetStreet();
         SetDuel();
@@ -122,7 +123,9 @@ public partial class Drive : MonoBehaviour
                 else if (hit > 2)
                     thud = 1;
                 int oldLinks = trial.links;
+                int previousMode=trial.mode;
                 trial.Tick(step, car, hit, hand);
+                if(previousMode!=trial.mode)valley.Access(trial.mode);
                 if (trial.links > oldLinks) chime = 1;
                 SampleStep(step, hit);
                 accumulator -= step;

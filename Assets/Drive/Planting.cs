@@ -5,11 +5,11 @@ using V = UnityEngine.Vector3;
 public partial class Valley
 {
     // One world-space mask for ground contact, independent of the shadow camera.
-    const int Width = 1024, Depth = 1536;
+    const int Width = 2048, Depth = 1536;
     byte[] contact = new byte[Width * Depth];
     void Shade(float x, float z, float w, float l, float spread, float darkness)
     {
-        int u = RoundToInt((x + 100) * 5), v = RoundToInt((z + 70) * 5);
+        int u = RoundToInt((x + 100) * 5)+840, v = RoundToInt((z + 70) * 5);
         int rx = CeilToInt((w * .5f + spread) * 5), rz = CeilToInt((l * .5f + spread) * 5);
         for (int j = Max(0, v - rz); j < Min(Depth, v + rz + 1); j++)
             for (int i = Max(0, u - rx); i < Min(Width, u + rx + 1); i++)

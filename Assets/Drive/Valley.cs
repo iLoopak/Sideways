@@ -16,7 +16,7 @@ public partial class Valley : MeshBatch
     public static float Height(float z) => Max(0, z - 30) * .105f;
     public static float Slope(float z) => z > 30 ? .105f : 0;
     public static V P(float x, float z, float y = 0) => new(x, Height(z) + y, z);
-    public static bool Paved(V p) => p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
+    public static bool Paved(V p) => p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
      (Abs(p.x) < 81 && Abs(p.z) < 26) || (Abs(p.x) < 80 && p.z >= -39 && (p.z < -29 || Abs(p.x) < 6 || Abs(Abs(p.x) - 57) < 6)) || Abs(p.x) < 6;
     public Material solid, cut;
     public GameObject eventRings;
@@ -55,7 +55,12 @@ public partial class Valley : MeshBatch
             Push(V.forward, p.z + 38.5f-extraWidth,8);
             Push(V.back, 209 - p.z-extraWidth,9);
             Push(V.left, 80 - p.x-extraWidth,10);
-            Push(V.right, 80 + p.x-extraWidth,11);
+            if(freightOpen && p.x< -72 && p.z> -31)
+            {
+                V gap=Freight.Barrier(p);
+                Push(gap.normalized,gap.magnitude-car.spec.width-.07f,11);
+            }
+            else Push(V.right, 80 + p.x-extraWidth,11);
             if (p.z > 28)
             {
                 float slope = 1.1667f * Cos((p.z - 30) / 18);
@@ -242,7 +247,7 @@ public partial class Valley : MeshBatch
         for (int s = -1; s <= 1; s += 2)
         {
             for (int z = -38; z < 29; z += 2)
-                Rail(P(81 * s, z), P(81 * s, z + 2));
+                if(s>0)Rail(P(81*s,z),P(81*s,z+2));
             for (int j = 0; j < 2; j++)
             {
                 float x = (j == 0 ? 28.5f : 75) * s, w = j == 0 ? 44 : 23;
@@ -269,7 +274,7 @@ public partial class Valley : MeshBatch
                 Mark(s * (4 + i * 2.7f), -23, .11f, 5);
             }
             for (int z = -18; z < 21; z += 3)
-                Mark(78 * s, z, 5, .11f);
+                if(s>0 || !Crossing(z))Mark(78*s,z,5,.11f);
             for (int i = 0; i < 4; i++)
                 Mark(32 * s, -5 + i * 2, 9, .7f, 0xdacdb2);
             for (int t = -1; t <= 1; t += 2)
@@ -287,7 +292,11 @@ public partial class Valley : MeshBatch
                 }
             }
             for (int j = 0; j < 10; j++)
-                Tree(s * 83, R(-38, 25), R(4, 11));
+            {
+                float z=R(-38,25);
+                if(s<0 && z> -23 && z<19)z=z>0?20+z*.22f:-24+z*.11f;
+                Tree(s*83,z,R(4,11));
+            }
         }
         for (int i = -90; i <= 90; i++)
         {
@@ -339,6 +348,7 @@ public partial class Valley : MeshBatch
         Bake("Rill", cut);
         Waterworks();
         Bake("Svit intake",cut);
+        WestDepot();
         FinishGround();
     }
 }

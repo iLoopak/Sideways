@@ -43,7 +43,7 @@ half4 frag(V i):SV_Target {
  float spec=0;
  float rough=.82;
  float3 litView=normalize(view+sun.direction);
- float2 map=(p+float2(100,70))*float2(5./1024.,5./1536.);
+ float2 map=(p+float2(100,70))*float2(5./2048.,5./1536.)+float2(840./2048.,0);
  float aoGround=SAMPLE_TEXTURE2D(_GroundShade,sampler_GroundShade,map).r;
  float groundY=max(0,p.y-30)*.105;
  float elevation=i.w.y-groundY;
@@ -93,6 +93,11 @@ half4 frag(V i):SV_Target {
    slab*=.8+.28*noise(p*.87);
    base=lerp(base,slab*(.64+.36*smoothstep(.0,.018,seam)),apron);
    float sweep=1;
+   if(p.x< -214){
+     float r=length(p-float2(-215,-2));
+     float track=min(abs(abs(r-17.4+.22*a)-.8),abs(abs(r-19.7+.35*a)-.76));
+     sweep-=.26*(1-smoothstep(.04,.61,track))*smoothstep(214.,222.,-p.x)*(.42+.64*b);
+   }
    for(int k=0;k<4;k++){
     float2 center=k<2?float2(57.5,0):float2(-1,1);
     float arc=length(p-center-float2(k*.55,cos(k*3.)*1.3));

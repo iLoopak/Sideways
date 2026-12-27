@@ -14,10 +14,26 @@ public sealed class Lines
     public readonly List<int> direction = new();
     public readonly float heading;
     public readonly int id;
-    public float limit => id == 8 ? 165 : id == 7 ? 68 : 54;
+    public static int Slot(int id)=>id==Freight.Id?4:id-5;
+    public float limit => id==Freight.Id?48: id == 8 ? 165 : id == 7 ? 68 : 54;
     public Lines(int mode)
     {
         id = mode;
+        if(mode==Freight.Id)
+        {
+            heading=-90;
+            To(-71,10);
+            int sector=0;
+            for(int i=0;i<Freight.axis.Count;i++)
+            {
+                V p=Freight.axis[i];
+                if(i==Freight.apex[sector])Clip(Freight.labels[sector],sector%2==0?1:-1,p.x,p.z);
+                else if(sector<4 && i==Freight.exit[sector]){Exit(p.x,p.z);sector++;}
+                else if(i%6==0||i==Freight.axis.Count-1)To(p.x,p.z);
+            }
+            Exit(-74,-14);
+            return;
+        }
         heading = mode == 6 ? 80 : mode == 7 ? 24 : 132;
         if (mode == 5 || mode == 8) Factory();
         if (mode == 6 || mode == 8) River();

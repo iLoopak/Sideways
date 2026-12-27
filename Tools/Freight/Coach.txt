@@ -1,0 +1,54 @@
+using static UnityEngine.Mathf;
+using System.Collections.Generic;
+using V=UnityEngine.Vector3;
+
+public sealed class Coach
+{
+    readonly List<V> line=new();
+    readonly int start;
+    public int current;
+    public bool Done=>current>=line.Count-3;
+    public Coach(bool free)
+    {
+        void To(float x,float z){
+            V a=line[line.Count-1],b=new V(x,0,z);
+            int steps=CeilToInt(V.Distance(a,b));
+            for(int i=1;i<=steps;i++)line.Add(V.Lerp(a,b,i/(float)steps));
+        }
+        if(free){
+            line.Add(new V(-10,0,-17));
+            To(-9,-7);To(-12,-2);To(-19,0);To(-36,0);
+            To(-47,5);To(-55,7);To(-62,7);To(-69,10);
+        }else line.Add(new V(-71,0,10));
+        To(-81,10);
+        start=line.Count-1;
+        for(int i=1;i<Freight.axis.Count;i++)line.Add(Freight.axis[i]);
+        To(-73,-14);
+        if(free){To(-66,-10);To(-61,-7);To(-51,-6);To(-42,0);To(-22,0);To(-14,-3);To(-10,-9);To(-10,-17);}
+        else To(-61,-9);
+    }
+    public void Input(Motor m,out float turn,out float gas,out float brake,out bool hand,bool style=true)
+    {
+        float closest=V.Distance(m.pos,line[current]);
+        for(int i=current+1;i<Min(line.Count,current+12);i++){
+            float distance=V.Distance(m.pos,line[i]);
+            if(distance<closest){current=i;closest=distance;}
+        }
+        int index=current-start;
+        bool hairpin=index>Freight.apex[2]-49 && index<Freight.apex[2]+30;
+        float pace=hairpin?11.2f:index< -14 || index>Freight.axis.Count-30?8.6f:14;
+        int target=Min(line.Count-1,current+RoundToInt(Clamp(.59f*m.speed,4,9)));
+        V delta=line[target]-m.pos;
+        float error=DeltaAngle(m.heading*Rad2Deg,Atan2(delta.x,delta.z)*Rad2Deg);
+        turn=Clamp(error/27-.27f*m.yaw,-1,1);
+        gas=Clamp01((pace-m.speed)*.72f);
+        brake=Clamp01((m.speed-pace-.44f)*.38f);hand=false;
+        if(style)for(int j=0;j<5;j++){
+            int d=Freight.apex[j]-index;
+            if(d<=8&&d>=4&&m.speed>8){
+                turn=j%2==0?-.92f:.92f;
+                gas=.86f;brake=0;hand=d<=6;
+            }
+        }
+    }
+}
