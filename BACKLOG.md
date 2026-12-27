@@ -54,3 +54,7 @@ Rebuilt the existing fleet with editable curved bodywork, individual wheels, lig
 - Build actual modeled, compatible body parts using the Wave 9 fleet's authored Blender meshes; provide live rotating garage preview, clear locked/owned/equipped states, per-car equipped loadouts and restore-to-stock. Match the look on track, including correct damage/repair, without clipping incorrect combinations.
 - Separate cosmetic upgrades from any later mechanical tuning. If introducing functional upgrades, use balanced advantages/tradeoffs and distinct records or stock-class compatibility where necessary; preserve the existing handling baselines and avoid universal best builds.
 - Test real unlocking, selecting, saving/relaunching, garage and gameplay appearance, damage, input parity, original records and native FPS. No new monetization or lootboxes. Schedule as a coherent later wave after the current art overhaul; do not interrupt Wave 9.
+
+### Wave 10 · Finish With Style
+
+First rival event delivered as Summit Duel on the existing descent. Two physical drivers compete across ten timing lines and three field levels with shared scoring, a finish cutoff and separate per-car records. [Race evidence and remaining limits](Evidence/Duel/Report.md). Other rival courses, map expansion and Garage Progression & Personalization remain future work.

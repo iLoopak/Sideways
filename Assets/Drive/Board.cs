@@ -28,6 +28,7 @@ public partial class Drive
         new(1,"West apron","Medium",Trials.tips[1]),
         new(2,"Mill yard","Medium",Trials.tips[2]),
         new(3,"Mountain pass","Hard",Trials.tips[3]),
+        new(11,"Timber descent","Rivals","Finish all 10 gates. Most style wins. Time breaks ties."),
         new(5,"Mill district","Medium","Clip five apexes. Bank your slides through the exits."),
         new(6,"South quay","Medium","Carry speed between the quays and link five sectors."),
         new(7,"Timber road","Hard","Link five downhill sectors and finish in the valley."),
@@ -42,12 +43,13 @@ public partial class Drive
         for(int i=0;i<entries.Length;i++)
         {
             int id=entries[i].id;
-            scores[i]=id==10?PlayerPrefs.GetInt(trial.street.Key(v)):
+            scores[i]=id==11?PlayerPrefs.GetInt(Duel.Key(v,trial.difficulty)):id==10?PlayerPrefs.GetInt(trial.street.Key(v)):
                 id==9 || i==2?0:id>=5?Mastery.Read(id,v)?.score??0:Trials.Best(id,v);
         }
     }
     void BootBoard()
     {
+        trial.difficulty=Clamp(PlayerPrefs.GetInt("svit.duel.level"),0,2);
         LoadType();
         string key=PlayerPrefs.GetString(LastRoute);
         selected=Max(0,System.Array.FindIndex(entries,e=>e.Key==key && trial.Open(e.id)));
@@ -63,6 +65,7 @@ public partial class Drive
         {
             if(panels!=null){panels.Restore();panels=null;}
             valley.eventRings.SetActive(false);
+            if(raceRoot)raceRoot.gameObject.SetActive(false);
             if(trafficRoot)trafficRoot.gameObject.SetActive(false);
             if(current!=null)foreach(var t in current)if(t)t.gameObject.SetActive(false);
             if(ghost)ghost.gameObject.SetActive(false);
@@ -82,7 +85,7 @@ public partial class Drive
         int id=page==Page.Routes || page==Page.Grid?Choice.id:-1;
         V anchor=id switch{
             0=>new V(52,0,3),1=>new V(-49,0,5),2=>new V(12,0,-12),
-            3 or 7=>new V(Valley.Road(123),0,123),
+            3 or 7 or 11=>new V(Valley.Road(123),0,123),
             6 or 10=>new V(24,0,-32),
             9=>new V(43,0,-10),5 or 8=>new V(40,0,2),
             _=>new V(-32,0,-34)};
@@ -142,6 +145,13 @@ public partial class Drive
         trial.mastery.showGhost=!trial.mastery.showGhost;
         PlayerPrefs.SetInt("svit.ghost",trial.mastery.showGhost?1:0);
         PlayerPrefs.Save();
+    }
+    void Level(int delta)
+    {
+        trial.difficulty=(trial.difficulty+delta+3)%3;
+        PlayerPrefs.SetInt("svit.duel.level",trial.difficulty);
+        PlayerPrefs.Save();
+        ReadScores(car.spec);
     }
     void Adjust(int direction)
     {
@@ -204,7 +214,7 @@ public partial class Drive
                 else Request(QuitAction);
                 break;
             case Page.Routes:if(trial.Open(Choice.id))Show(Page.Grid);break;
-            case Page.Grid:if(focus==0)Launch(selected);else Cars();break;
+            case Page.Grid:if(focus==0)Launch(selected);else if(focus==2)Level(1);else Cars();break;
             case Page.Settings:Adjust(1);break;
             case Page.Guide:Back();break;
             case Page.Cars:LeaveCars(true);break;
@@ -228,7 +238,7 @@ public partial class Drive
         recordCar=(recordCar+dir+Vehicle.All.Length)%Vehicle.All.Length;ReadScores(Vehicle.All[recordCar]);
     }
     int Count=>page switch{Page.Routes=>entries.Length,Page.Result=>4,Page.Cars=>Vehicle.All.Length,
-        Page.Confirm or Page.Grid=>2,Page.Guide or Page.Records=>1,_=>5};
+        Page.Confirm=>2,Page.Grid=>Choice.id==11?3:2,Page.Guide or Page.Records=>1,_=>5};
     void Focus(int n)
     {
         focus=(n+Count)%Count;
@@ -292,6 +302,7 @@ public partial class Drive
         }
         if(dy!=0 && page==Page.Cars && !KeyDown(Key.Tab))lineup=!lineup;
         else if(dy!=0)Move(dy);
+        else if(dx!=0 && page==Page.Grid && Choice.id==11)Level(dx);
         else if(dx!=0 && page==Page.Settings && focus<4)Adjust(dx);
         else if(dx!=0)Move(dx);
         if(ok)Choose();

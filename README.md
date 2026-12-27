@@ -22,9 +22,19 @@ A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the U
 
 ## Title and route board
 
-Choose **Play** to browse the valley. Choose a drive and press **Start**, or select **Change Car** on the grid first. The route board remembers the last started choice. The three free modes offer drive-in events, uninterrupted practice, or civilian traffic with damage. School, four events, four mastery routes and the seeded Riverside trial share the same board.
+Choose **Play** to browse the valley. Choose a drive and press **Start**, or select **Change Car** on the grid first. The route board remembers the last started choice. The three free modes offer drive-in events, uninterrupted practice, or civilian traffic with damage. School, four events, four mastery routes, Summit Duel and the seeded Riverside trial share the same board.
 
 Use the mouse, arrow keys and Enter, or the D-pad and A. Esc or B backs out of menus. The keyboard number row starts routes directly from the title, results or road. From a scored run, confirm before changing route or leaving. **R / Y** is the immediate intentional retry. Click the pause mark in the upper left or press **Esc / Menu** to pause. Records lets you compare each vehicle without changing the car in use. Settings includes the driving controls.
+
+## Summit Duel
+
+Choose **Play → Summit Duel**. On the grid, use left/right or the Field row for Club, Sport or Pro. Select any available car. The amber Pico belongs to Iva and the purple Vela RS to Radek. Each competitor drives the existing downhill pass with the same motor and scoring rules.
+
+Cross all ten stripes in order, nose first. Finish by 30 seconds and within seven seconds of the first finisher. Seven seconds without half a metre of new downhill progress ends a run. The highest positive net style among finishers wins. Ties go to the earlier finish and then the original grid order. The live order reflects style. Q means qualified.
+
+Carry a 10–56° slide above 18 km/h along the road. Only new downhill metres count. Aim through amber chevrons for 90 points, then link the opposite drift within eight seconds for 65. Causing contact or hitting the rail costs style and interrupts your chain. There is no civilian traffic or mechanical damage in this event. Retry with R or Y. Records are separate by car and field.
+
+[Watch the uncut native race](Evidence/Duel/Summit.mp4) · [Competition report](Evidence/Duel/Report.md)
 
 ## Riverside Traffic
 

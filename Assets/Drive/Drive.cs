@@ -75,6 +75,7 @@ public partial class Drive : MonoBehaviour
         trial.Start(id, car);
         SetCourse();
         SetStreet();
+        SetDuel();
         gear = 0;
         accumulator = 0;
         mist.Clear();
@@ -114,7 +115,9 @@ public partial class Drive : MonoBehaviour
             const float step = 1f / 180;
             while (accumulator >= step && !trial.results)
             {
-                float hit = car.Step(step, turn, gas, brake, hand, valley);
+                float hit = trial.mode==11
+                    ? trial.duel.Step(valley,new Duel.Input{turn=turn,gas=gas,brake=brake,hand=hand})
+                    : car.Step(step, turn, gas, brake, hand, valley);
                 if (valley.traffic!=null) IncidentFrame();
                 else if (hit > 2)
                     thud = 1;
@@ -128,6 +131,7 @@ public partial class Drive : MonoBehaviour
             Fx(dt, hand);
         }
         CourseFrame();
+        if(trial.mode==11)DuelFrame();
         if(valley.traffic!=null) StreetFrame();
         bool showEvents = trial.mode == 4 && !trial.continuous && !trial.openRoad;
         if (valley.eventRings.activeSelf != showEvents)

@@ -62,7 +62,7 @@ public class MeshBatch
             Face(c, b + r, b + r + y, b - r + y, b - r);
         }
     }
-    public void Load(string asset, V offset, int civilian=0)
+    public void Load(string asset, V offset, int civilian=0,int racing=0)
     {
         using var file = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>(asset).bytes));
         bool pressed=file.ReadUInt32()==0x39565753; // SWV9
@@ -81,6 +81,7 @@ public class MeshBatch
                     if(civilian!=0){file.BaseStream.Position+=48;continue;}
                     finish-=10;
                 }
+                if(racing!=0 && (id==0xffb514 || id==0x04cbb7))id=racing;
                 if(civilian!=0 && (id==0xffb514 || id==0x2257ba))id=civilian;
             }
             var col=Ink(id,finish);

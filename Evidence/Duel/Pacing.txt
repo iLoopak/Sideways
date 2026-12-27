@@ -1,0 +1,3 @@
+1159 intervals, green to final classification, no exclusions
+44.16 fps, 22.643 mean, 17.152 median, 47.647 p95, 52.082 p99, 67.541 max ms
+net scores: 764 673 699

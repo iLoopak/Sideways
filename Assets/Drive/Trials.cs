@@ -5,8 +5,11 @@ using V = UnityEngine.Vector3;
 public class Trials
 {
     public static readonly V[] gates = { new(39, 0, 0), new(-48, 0, -18), new(0, 0, 18), new(Valley.Road(194), 0, 194) };
-    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic" };
+    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic", "Summit Duel" };
     public static string[] tips = { "Circle the yellow post within 13 m", "Link opposite slides near the west posts", "Slide close to walls in the central yard", "Stay on the pass to the green finish", "Enter a mint ring or choose a route" };
+    public readonly Duel duel=new();
+    public int difficulty;
+    public bool duelBest;
     public readonly RoadTraffic street=new();
     public bool openRoad;
     public int mode = 4;
@@ -95,6 +98,12 @@ public class Trials
         staticTime = 0;
         street.active=false;
         m.powerLoss=0;
+        if(id==11)
+        {
+            duel.Begin(m,difficulty);
+            duelBest=false;
+            return;
+        }
         if(id==10)
         {
             m.Reset(new V(65,0,-32.1f),-90);
@@ -148,6 +157,26 @@ public class Trials
         notice -= dt;
         penalty -= dt;
         run += dt;
+        if(mode==11)
+        {
+            var you=duel.You;
+            score=you.Score;links=you.links;
+            time=(duel.deadline-Max(0,duel.ticks))/180f;
+            if(duel.Complete)
+            {
+                results=true;
+                string key=Duel.Key(active,duel.level);
+                if(you.finish>0 && you.Score>0 && (you.Score>PlayerPrefs.GetInt(key) ||
+                    you.Score==PlayerPrefs.GetInt(key) && you.finish<PlayerPrefs.GetInt(key+".ticks",int.MaxValue)))
+                {
+                    duelBest=true;
+                    PlayerPrefs.SetInt(key,you.Score);
+                    PlayerPrefs.SetInt(key+".ticks",you.finish);
+                    PlayerPrefs.Save();
+                }
+            }
+            return;
+        }
         if(street.active)
         {
             street.Progress(m,hand);

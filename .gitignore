@@ -32,3 +32,8 @@ Tools/Fleet/Mix/obj/
 !Tools/Traffic/Mix/Mix.csproj
 Tools/Traffic/Mix/bin/
 Tools/Traffic/Mix/obj/
+
+Tools/Duel/bin/
+Tools/Duel/obj/
+Tools/Duel/Road.cs
+!Tools/Duel/Duel.csproj

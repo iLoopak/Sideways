@@ -1,0 +1,27 @@
+newIconTraffic 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.5 fps, 16.81 mean, 17.77 p95, 18.35 p99, 50.05 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+60.0 fps, 16.67 mean, 17.76 p95, 18.19 p99, 19.11 max ms
+Contact frame 294, 17.01 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+60.0 fps, 16.67 mean, 17.80 p95, 18.07 p99, 22.07 max ms
+Contact frame 224, 16.40 ms
+raceTraffic 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+44.5 fps, 22.49 mean, 37.83 p95, 50.91 p99, 67.60 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.8 fps, 16.71 mean, 17.57 p95, 17.92 p99, 27.90 max ms
+Contact frame 294, 27.90 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+60.0 fps, 16.67 mean, 17.49 p95, 17.76 p99, 21.51 max ms
+Contact frame 224, 16.62 ms
+raceSolo 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.4 fps, 16.84 mean, 17.07 p95, 24.16 p99, 42.33 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.7 fps, 16.74 mean, 17.63 p95, 18.66 p99, 33.06 max ms
+Contact frame 294, 25.55 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+59.9 fps, 16.69 mean, 17.71 p95, 17.97 p99, 33.30 max ms
+Contact frame 224, 17.49 ms

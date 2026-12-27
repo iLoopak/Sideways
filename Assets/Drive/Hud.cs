@@ -37,17 +37,18 @@ public partial class Drive
         Logo(54,37,137);
         for(int i=0;i<2;i++)RectFill(241+7*i,40,4,13,paper);
         Type(54,60,id==8?"SVIT WORKS FULL RUN":trial.continuous && id==4?"CONTINUOUS":Trials.titles[id].ToUpper(),14,mint,222,mono);
+        if(id==11)DuelHud();
         if(trial.street.active){StreetHud();return;}
         if (trial.Ranked && !trial.results) Timing();
         else if (id == 9) School();
-        else if (!trial.Ranked) LegacyScore(id);
+        else if (!trial.Ranked && id!=11) LegacyScore(id);
         RectFill(28, H - 104, 193, 76, dark);
         Type(41,H-101,(car.speed*3.6f).ToString("000"),36,paper,84,mono);
         Text(128, H - 84, "KM/H", 14, mint);
         Text(181, H - 93, Vector3.Dot(car.forward, car.vel) < -.2f ? "R" : (gear + 1).ToString(), 23, amber);
         for (int i = 0; i < 19; i++)
             RectFill(43 + i * 8.6f, H - 48, 6.6f, 6, i > rpm / 10 ? Color.gray : i > 14 ? amber : mint);
-        if ((trial.Ranked || id == 9) && !pause) return;
+        if ((trial.Ranked || id == 9 || id==11) && !pause) return;
         bool compact = id==4 && !pause && car.speed>5 && trial.FreeTime>8;
         if(!compact)
         {

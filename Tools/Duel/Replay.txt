@@ -1,0 +1,142 @@
+using System.IO;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using static UnityEngine.Mathf;
+using B=UnityEngine.InputSystem.LowLevel.GamepadButton;
+public partial class Drive
+{
+    string path;
+    Keyboard kb;Mouse pointer;Gamepad controller;Key key;B? button;
+    Vector2 qaMouse;
+    bool click,movie,racing;
+    int serial;
+    Texture2D tex;
+    readonly WaitForEndOfFrame end=new();
+    void Check(bool success,string text)
+    {
+        if(!success){Debug.LogError("FAIL "+text+" page="+page+" focus="+focus);Application.Quit(3);throw new System.Exception(text);}
+        Debug.Log("PASS "+text);
+    }
+    void Keys()
+    {
+        if(InputState.currentUpdateType!=InputUpdateType.Dynamic)return;
+        kb.MakeCurrent();controller.MakeCurrent();pointer.MakeCurrent();
+        InputSystem.QueueStateEvent(kb,key==Key.None?new KeyboardState():new KeyboardState(key));
+        InputSystem.QueueStateEvent(controller,button.HasValue?new GamepadState().WithButton(button.Value):new GamepadState());
+        InputSystem.QueueStateEvent(pointer,new MouseState{position=qaMouse,buttons=(ushort)(click?1:0)});
+    }
+    partial void TestStart()
+    {
+        path=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");if(string.IsNullOrEmpty(path))return;
+        movie=File.Exists(path+"/film");
+        kb=InputSystem.AddDevice<Keyboard>();controller=InputSystem.AddDevice<Gamepad>();pointer=InputSystem.AddDevice<Mouse>();
+        InputSystem.onBeforeUpdate+=Keys;
+        Time.captureFramerate=60;
+        tex=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+        StartCoroutine(Movie());StartCoroutine(Session());
+    }
+    void Photo(string name,bool clip=false)
+    {
+        tex.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+        File.WriteAllBytes(path+"/"+name+(clip?".jpg":".png"),clip?tex.EncodeToJPG(90):tex.EncodeToPNG());
+    }
+    IEnumerator Movie(){while(movie){yield return end;if(++serial%2==0)Photo($"v{serial/2:D4}",true);}}
+    IEnumerator Wait(int frames=20){for(int i=0;i<frames;i++)yield return end;}
+    IEnumerator Shot(string name){yield return Wait(movie?61:21);Photo(name);}
+    IEnumerator Tap(Key k=Key.None,B? b=null)
+    {
+        key=k;button=b;yield return end;key=Key.None;button=null;yield return Wait(movie?9:2);
+    }
+    IEnumerator Click(float x,float y)
+    {
+        float s=Min(Screen.width/1280f,Screen.height/720f);
+        qaMouse=new Vector2((x-640)*s+Screen.width*.5f,Screen.height-y*s);
+        click=true;yield return end;click=false;yield return Wait(movie?12:3);
+    }
+    IEnumerator Session()
+    {
+        System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+        yield return Shot("Title");
+        var r=trial.duel;
+        string record=Duel.Key(car.spec,1);
+        if(File.Exists(path+"/resume")){
+            Check(Choice.id==11 && trial.difficulty==1 && PlayerPrefs.GetInt(record)>0 && PlayerPrefs.GetInt("best1")==345,"relaunch record + level + old save");
+            yield return Tap(Key.Enter);yield return Tap(Key.Enter);yield return Tap(Key.Enter);
+            yield return Wait(210);
+            yield return Tap(Key.Escape);yield return Tap(Key.UpArrow);yield return Tap(Key.Enter);
+            Check(page==Page.Confirm,"confirm exit");
+            yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+            Check(page==Page.Home && !raceRoot.gameObject.activeSelf,"abandon");
+            yield return Tap(Key.Digit0);
+            Check(trial.street.active && !raceRoot.gameObject.activeSelf,"traffic isolation");
+            Application.Quit();yield break;
+        }
+        PlayerPrefs.SetInt("best1",345);
+        yield return Tap(Key.Enter);
+        for(int i=0;i<Index(11);i++)yield return Tap(Key.DownArrow);
+        yield return Shot("Routes");
+        yield return Click(208,106+(Index(11)+.5f)*(H-190)/entries.Length);
+        Check(page==Page.Grid && Choice.id==11,"pointer select duel");
+        yield return Tap(Key.None,B.DpadRight);
+        Check(trial.difficulty==1,"field selection");
+        yield return Shot("Entry");
+        yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        Check(page==Page.Cars,"garage");
+        yield return Tap(Key.None,B.South);
+        yield return Tap(Key.UpArrow);
+        Check(page==Page.Grid&&focus==0,"confirm car");
+        racing=true;
+        yield return Tap(Key.None,B.South);
+        Check(trial.mode==11 && valley.traffic==null && raceRoot.gameObject.activeSelf,"start race");
+        yield return Shot("Grid");
+        int n=0;
+        bool timed=File.Exists(path+"/timed");
+        var clock=System.Diagnostics.Stopwatch.StartNew();
+        using(var file=new StreamWriter(path+"/frames.csv"))
+        {
+            file.WriteLine("ticks,ms,z,slip,style,iva,radek");
+            while(page==Page.Drive && n++<2150)
+            {
+                yield return end;
+                file.WriteLine($"{r.ticks},{clock.Elapsed.TotalMilliseconds:F4},{car.pos.z:F3},{car.angle:F2},{r.You.Score},{r.grid[1].Score},{r.grid[2].Score}");
+                if(!timed){
+                    if(r.ticks==420)Photo("Approach");
+                    if(r.ticks==549)Photo("Slide");
+                    if(r.ticks==1500)Photo("Mid");
+                    if(r.ticks==2490)Photo("Last");
+                    if(r.You.gate==9 && car.pos.z<33 && !seenFinish){Photo("Finish");seenFinish=true;}
+                }
+            }
+        }
+        racing=false;
+        foreach(var d in r.grid)Debug.Log($"RACER {d.name} {d.finish/180f:F3}s {d.reason} {d.Score} pts {d.slide:F2} m {d.peak:F2} deg {d.clips} clips {d.links} links {d.hits} penalties");
+        Check(r.At(1)==r.You && r.grid[2].finish<r.You.finish && r.You.Score>r.grid[2].Score,"slower style victory");
+        Check(page==Page.Result && r.Complete && r.You.finish>0 && r.You.Score>0,"qualified");
+        yield return Shot("Result");yield return Wait(movie?90:1);movie=false;
+        Check(PlayerPrefs.GetInt(record)==r.You.Score && PlayerPrefs.GetInt(Duel.Key(car.spec,0))==0,"record isolated");
+        if(timed){Application.Quit();yield break;}
+        yield return Tap(Key.None,B.North);
+        Check(r.ticks<0 && r.You.Score==0&&r.You.gate==0,"retry");
+        yield return Click(135,45);
+        int tick=r.ticks;
+        yield return Click(130,457);
+        Check(page==Page.Settings,"settings");
+        yield return Tap(Key.Escape);Check(r.ticks==tick,"pause");
+        yield return Tap(Key.None,B.DpadDown);yield return Tap(Key.None,B.DpadDown);
+        yield return Tap(Key.None,B.South);
+        Check(page==Page.Drive && r.ticks>tick,"resume");
+        for(int i=0;i<1930 && page==Page.Drive;i++)yield return end;
+        Check(page==Page.Result && r.You.finish==0 && PlayerPrefs.GetInt(record)>0,"DNF leaves best");
+        Photo("DNF");
+        Application.Quit();
+    }
+    bool seenFinish;
+    partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt)
+    {
+        if(!racing||trial.mode!=11||trial.duel.ticks<0)return;
+        var c=trial.duel.Pilot(trial.duel.You,2);
+        turn=c.turn;gas=c.gas;brake=c.brake;hand=c.hand;
+    }
+}

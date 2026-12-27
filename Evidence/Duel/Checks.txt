@@ -1,0 +1,20 @@
+PASS pointer select duel
+PASS field selection
+PASS garage
+PASS confirm car
+PASS start race
+RACER YOU 17.456s  764 pts 21.45 m 38.39 deg 3 clips 2 links 0 penalties
+RACER IVA 19.317s  673 pts 22.48 m 41.54 deg 2 clips 2 links 0 penalties
+RACER RADEK 16.878s  699 pts 22.26 m 32.40 deg 2 clips 2 links 0 penalties
+PASS slower style victory
+PASS qualified
+PASS record isolated
+PASS retry
+PASS settings
+PASS pause
+PASS resume
+PASS DNF leaves best
+PASS relaunch record + level + old save
+PASS confirm exit
+PASS abandon
+PASS traffic isolation
