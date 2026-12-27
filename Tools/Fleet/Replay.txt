@@ -1,0 +1,185 @@
+using System.IO;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using System.Globalization;
+public partial class Drive
+{
+    string path;
+    Keyboard keyboard;
+    Gamepad controller;
+    Key key;
+    GamepadButton? button;
+    Pilot pilot;
+    Texture2D tex;
+    readonly WaitForEndOfFrame end=new();
+    int frame;
+    float strike;
+    StreamWriter csv;
+    bool movie;
+    readonly System.Diagnostics.Stopwatch clock=new();
+    void Check(bool success,string item)
+    {
+        if(!success){Debug.LogError("FAIL "+item);Application.Quit(3);throw new System.Exception(item);}
+        Debug.Log("PASS "+item);
+    }
+    void Matrix()
+    {
+        Check(Mastery.Key(5,Vehicle.Standard)=="svit.lines.v1.5.240" && Mastery.Key(6,Vehicle.RS)=="svit.lines.v1.6.RS","original keys");
+        Check(Vehicle.Find("missing")==Vehicle.Standard && Vehicle.Find("RS",false)==Vehicle.Standard,"fallback");
+        foreach(var v in Vehicle.All)
+        {
+            Motor m=new(){spec=v};
+            Trials t=new();
+            foreach(int id in new[]{0,1,2,4,9}){
+                t.Start(id,m); t.Tick(1f/180,m,0);
+                Check(t.mode==id && m.spec==v,v.id+" entry "+id);
+            }
+            float steerCap=v==Vehicle.Pico?.76f:v==Vehicle.Regent||v==Vehicle.Strix?.92f:1;
+            float cap=v==Vehicle.Strix?.76f:1;
+            for(int id=5;id<=8;id++)
+            {
+
+                var driver=new Pilot();driver.Start(id);driver.yardPower=cap;driver.yardTurn=steerCap;
+                var run=new Mastery();run.Begin(id,m);
+                float peak=0;
+                while(!run.finished)
+                {
+                    driver.Input(m,1f/60,out float steer,out float power,out float brake,out bool hand);
+                    for(int i=0;i<3&&!run.finished;i++){
+                        float hit=m.Step(1f/180,steer,power,brake,hand,valley);
+                        if(peak==0 && hit>0 && (id==6 || (id==5 && cap==1 && steerCap==1)))Debug.Log($"HIT {v.id} {m.pos} index {driver.index}");
+                        peak=Mathf.Max(hit,peak);
+                        run.Step(m,hand,hit);
+                    }
+                }
+                Check(!run.failed && run.sector==(id==8?15:5),"finish "+v.id+" "+id);
+                Debug.Log($"ROUTE {v.id} {id} {steerCap} {cap} {run.elapsed:F2} {run.total} {run.links} {run.sector} {peak:F2} {run.failed} {m.pos.x:F2} {m.pos.z:F2}");
+            }
+        }
+    }
+    partial void TestStart()
+    {
+        path=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+        if(string.IsNullOrEmpty(path))return;
+        CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+        Debug.Log("BOOT "+car.spec.id);
+        if(File.Exists(path+"/restore")){Check(car.spec==Vehicle.Strix,"relaunch");Application.Quit();return;}
+        movie=File.Exists(path+"/film");
+        Check(Restore(false)==Vehicle.Standard,"fresh or locked save");
+        PlayerPrefs.SetString(CarKey,"bad-key");
+        Check(Restore(true)==Vehicle.Standard,"invalid stored ID");
+        PlayerPrefs.DeleteKey(CarKey);
+        if(movie)QualitySettings.vSyncCount=0;
+        Matrix();
+        if(File.Exists(path+"/matrix")){Application.Quit();return;}
+        keyboard=InputSystem.AddDevice<Keyboard>();
+        controller=InputSystem.AddDevice<Gamepad>();
+        InputSystem.onBeforeUpdate+=Keys;
+        Time.captureFramerate=60;
+        tex=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+        csv=new StreamWriter(path+"/drive.csv");
+        csv.WriteLine("model,frame,ticks,x,z,speed,angle,yaw,clearance,steer,power,brake,hand,gravel,hit,score,links,cx,cy,cz,ghost,particles,ms");
+        clock.Start();
+        StartCoroutine(Session());
+    }
+    void Keys()
+    {
+        if(InputState.currentUpdateType!=InputUpdateType.Dynamic)return;
+        keyboard.MakeCurrent();controller.MakeCurrent();
+        InputSystem.QueueStateEvent(keyboard,key==Key.None?new KeyboardState():new KeyboardState(key));
+        InputSystem.QueueStateEvent(controller,button.HasValue?new GamepadState().WithButton(button.Value):new GamepadState());
+    }
+    IEnumerator Tap(Key k,GamepadButton? b=null)
+    {
+        key=k;button=b;
+        yield return end;
+        key=Key.None;button=null;
+        yield return end;
+    }
+    void Photo(string name,bool jpg=false)
+    {
+        tex.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+        File.WriteAllBytes(path+"/"+name+(jpg?".jpg":".png"),jpg?tex.EncodeToJPG(90):tex.EncodeToPNG());
+    }
+    IEnumerator Session()
+    {
+        for(int i=0;i<20;i++)yield return end;
+        Check(car.spec==Vehicle.Standard,"fresh profile");
+        for(int n=1;n<=3;n++)
+        {
+            bool g=n==2;
+            IEnumerator Hit(Key k,GamepadButton b)=>g?Tap(Key.None,b):Tap(k);
+            var v=Vehicle.All[n];
+            if(n>1){
+                yield return Tap(Key.R);
+                for(int j=0;j<20;j++)yield return end;
+                Check(trial.mastery.ticks>40 && !trial.results,"partial run");
+            }
+            yield return Hit(Key.Escape,GamepadButton.Start);
+            yield return Hit(Key.DownArrow,GamepadButton.DpadDown);
+            yield return Hit(Key.DownArrow,GamepadButton.DpadDown);
+            yield return Hit(Key.Enter,GamepadButton.South);
+            Check(garage,"open garage");
+            if(n==1)
+            {
+                yield return Tap(Key.LeftArrow);
+                yield return Tap(Key.Enter);
+                Check(garage && car.spec==Vehicle.Standard,"RS locked");
+                yield return Tap(Key.RightArrow);
+                yield return Tap(Key.UpArrow);Photo("Lineup");
+                yield return Tap(Key.DownArrow);
+            }
+            yield return Hit(Key.RightArrow,GamepadButton.DpadRight);
+            for(int j=0;j<10;j++)yield return end;
+            Photo(v.body);
+            Check(slot==n && pad==g,"browse "+v.id);
+            yield return Hit(Key.Enter,GamepadButton.South);
+            Check(!garage && car.spec==v && Restore(true)==v,"confirm "+v.id);
+            if(n>1)Check(trial.mastery.ticks<=6 && trial.mastery.total==0 && trial.mastery.best==null && trial.mastery.samples.Count==1,"clean swap "+v.id);
+            for(int j=0;j<4;j++){
+                var bounds=wheels[j].GetComponent<MeshFilter>().sharedMesh.bounds;
+                Check(wheels[j].localPosition==v.Wheel(j) && Mathf.Abs(bounds.extents.y-v.radius)<.002f,"wheel "+j);
+            }
+            frame=0;strike=0;pilot=new Pilot();pilot.Start(6);
+            key=Key.Digit6;yield return end;key=Key.None;
+            Check(trial.mode==6 && frame==1 && trial.mastery.best==null,"new route and isolated ghost");
+            while(!trial.results && frame<3300)
+            {
+                yield return end;
+                if(frame==240||frame==510||frame==740||frame==1020)Photo(v.body+frame);
+                if(movie && frame>=240 && frame<1080 && frame%2==0)Photo($"{v.body}-{(frame-240)/2:D4}",true);
+            }
+            pilot=null;csv.Flush();
+            Photo(v.body+"Result");
+            Debug.Log($"RESULT {v.id} {trial.mastery.elapsed:F2} {trial.score} {trial.links} {trial.mastery.failed}");
+            Check(!trial.mastery.failed && Mastery.Read(6,v)?.score==trial.score,"record "+v.id);
+        }
+        foreach(var v in new[]{Vehicle.Pico,Vehicle.Regent,Vehicle.Strix})
+        {
+            var saved=Mastery.Read(6,v);
+            Check(saved!=null && saved.poses.Length>300 && saved.splits.Length==5,"ghost retained "+v.id);
+        }
+        Check(Mastery.Read(6,Vehicle.Standard)==null && Mastery.Read(6,Vehicle.RS)==null,"no legacy contamination");
+        var m=new Motor{spec=Vehicle.Pico};
+        var test=new Trials();
+        test.Start(0,m);test.score=test.Goal(0);test.End(true);
+        Check(test.Best(0)==250 && test.Open(3),"event bronze unlock");
+        foreach(var v in Vehicle.All){
+            m.spec=v;test.Start(3,m);
+            Check(test.mode==3 && test.Best(0)==(v==Vehicle.Pico?250:0),"summit and separate event score "+v.id);
+        }
+        csv.Close();InputSystem.onBeforeUpdate-=Keys;Application.Quit();
+    }
+    partial void SampleStep(float dt,float impact){strike=Mathf.Max(strike,impact);}
+    partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt)
+    {
+        if(pilot==null)return;
+        dt=1f/60;
+        pilot.Input(car,dt,out turn,out gas,out brake,out hand);
+        var c=cam.transform.position;
+        csv.WriteLine($"{car.spec.id},{frame},{trial.mastery.ticks},{car.pos.x:R},{car.pos.z:R},{car.speed:R},{car.angle:R},{car.yaw:R},{car.near:R},{turn:R},{gas:R},{brake:R},{hand},{car.gravel},{strike},{trial.score},{trial.links},{c.x},{c.y},{c.z},{ghost.gameObject.activeSelf},{mist.particleCount},{clock.Elapsed.TotalMilliseconds:F3}");
+        strike=0;frame++;
+    }
+}

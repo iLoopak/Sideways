@@ -3,7 +3,7 @@ using static UnityEngine.Mathf;
 
 public partial class Drive
 {
-    volatile float chime;
+    volatile float chime, timbre;
     volatile float rpm = 25, tyre, thud, pedal;
     float phase, tone = 25, band, last, low;
     int seed = 345, rate;
@@ -24,6 +24,7 @@ public partial class Drive
             band += .16f * (noise - last - .19f * band);
             last += .16f * band;
             float engine = (Sin(a) + .45f * Sin(2 * a + .4f) + .28f * Sin(3 * a) + .14f * Sin(5 * a) + low * .75f) * (.054f + .062f * pedal);
+            if(timbre!=0)engine+=timbre*(Sin(4*a)-.65f*Sin(a))*(.012f+.017f*pedal);
             float s = engine + (last * .22f + noise * .034f) * tyre + (low * 2 + .24f * Sin(a)) * thud;
             if (chime > .001f)
             {

@@ -33,7 +33,7 @@ public partial class Valley : MeshBatch
         car.near = 8;
         for (int j = -1; j <= 1; j++)
         {
-            V p = car.pos + j * 1.22f * car.forward;
+            V p = car.pos + j * car.spec.reach * car.forward;
             void Push(V n, float gap)
             {
                 car.near = Min(gap, car.near);
@@ -46,10 +46,11 @@ public partial class Valley : MeshBatch
                 car.yaw *= .88f;
                 impact = Max(impact, closing);
             }
-            Push(V.forward, p.z + 38.5f);
-            Push(V.back, 209 - p.z);
-            Push(V.left, 80 - p.x);
-            Push(V.right, 80 + p.x);
+            float extraWidth=car.spec.width-.93f;
+            Push(V.forward, p.z + 38.5f-extraWidth);
+            Push(V.back, 209 - p.z-extraWidth);
+            Push(V.left, 80 - p.x-extraWidth);
+            Push(V.right, 80 + p.x-extraWidth);
             if (p.z > 28)
             {
                 float slope = 1.1667f * Cos((p.z - 30) / 18);
@@ -57,15 +58,15 @@ public partial class Valley : MeshBatch
                 float extra = Apron(p.z);
                 float outer = slope + (extra > 0 ? Apron(p.z + .5f) - Apron(p.z - .5f) : 0);
                 float left = Sqrt(1 + slope * slope), right = Sqrt(1 + outer * outer);
-                Push(new V(1, 0, -slope) / left, (6.35f + offset) / left - .91f);
-                Push(new V(-1, 0, outer) / right, (6.35f + extra - offset) / right - .91f);
+                Push(new V(1, 0, -slope) / left, (6.35f + offset) / left - (car.spec.legacy?.91f:car.spec.width-.02f));
+                Push(new V(-1, 0, outer) / right, (6.35f + extra - offset) / right - (car.spec.legacy?.91f:car.spec.width-.02f));
             }
             foreach (var b in walls)
             {
                 if (b.SqrDistance(p) > 36)
                     continue;
                 V delta = p - b.ClosestPoint(p);
-                Push(delta.normalized, delta.magnitude - .93f);
+                Push(delta.normalized, delta.magnitude - car.spec.width);
             }
         }
         return impact;

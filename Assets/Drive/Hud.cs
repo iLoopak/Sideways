@@ -28,6 +28,7 @@ public partial class Drive
         float scale = Min(Screen.width / 1280f, Screen.height / 720f);
         H = Screen.height / scale;
         GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - 1280 * scale) / 2, 0), Quaternion.identity, Vector3.one * scale);
+        if(garage){GarageHud();return;}
         int id = trial.mode;
         RectFill(28, 27, 246, 61, dark);
         for (int i = 0; i < 3; i++)
@@ -98,7 +99,7 @@ public partial class Drive
         if (pause)
         {
             string[] items = { "Resume", "Route", "Car", "Steering assist", "Graphics", "Audio", "Quit" };
-            string[] values = { "", Trials.titles[route] + (trial.Open(route) ? "" : "   /   Locked"), trial.Open(3) ? car.sport ? "Vela RS" : "Vela 240" : "Vela 240   /   RS locked", car.assist.ToString("P0"), PlayerPrefs.GetInt("eco") == 1 ? "Eco" : "High", volume.ToString("P0"), "" };
+            string[] values = { "", Trials.titles[route] + (trial.Open(route) ? "" : "   /   Locked"), car.spec.name+"   /   Garage", car.assist.ToString("P0"), PlayerPrefs.GetInt("eco") == 1 ? "Eco" : "High", volume.ToString("P0"), "" };
             for (int i = 0; i < 7; i++)
             {
                 float y = top + 85 + i * 44;

@@ -45,7 +45,7 @@ public partial class Drive
         }
         RectFill(975,27,277,125,dark);
         RectFill(975,27,277,4,mint);
-        Text(990,36,$"{trial.time:0.0} S    /    { (car.sport?"RS":"240") }",14,mint);
+        Text(990,36,$"{trial.time:0.0} S    /    { car.spec.id.ToUpper() }",14,mint);
         Text(986,52,m.total.ToString("N0"),32,paper,249,TextAnchor.MiddleRight);
         Text(990,65,"BANK",13,mint);
         Text(990,101,NextMark(m.total),14,amber);

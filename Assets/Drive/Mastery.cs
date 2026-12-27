@@ -25,9 +25,11 @@ public sealed class Mastery
     string key;
     float handTime, previousSign, heldSign, hold, lastLink, live, entry, arc, recovery, slipDistance;
     bool clipped, awardedLink;
-    public static string Key(int id,bool sport) => $"svit.lines.v1.{id}.{(sport ? "RS" : "240")}";
+    public static string Key(int id,Vehicle v) => $"svit.lines.v1.{id}.{v.id}";
+    public static string Key(int id,bool sport) => Key(id,sport?Vehicle.RS:Vehicle.Standard);
     public static bool Unlocked => PlayerPrefs.GetInt("svit.lines.clear",0)==7;
-    public static Record Read(int id,bool sport)
+    public static Record Read(int id,bool sport) => Read(id,sport?Vehicle.RS:Vehicle.Standard);
+    public static Record Read(int id,Vehicle sport)
     {
         string json=PlayerPrefs.GetString(Key(id,sport),"");
         if(json.Length>0)
@@ -45,8 +47,8 @@ public sealed class Mastery
     public void Begin(int id, Motor m)
     {
         line=new Lines(id);
-        key=Key(id,m.sport);
-        best=Read(id,m.sport);
+        key=Key(id,m.spec);
+        best=Read(id,m.spec);
         node=1;
         sector=ticks=total=links=pending=0;
         failed=finished=newBest=false;

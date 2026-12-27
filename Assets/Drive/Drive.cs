@@ -42,15 +42,8 @@ public partial class Drive : MonoBehaviour
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = new Color(.79f, .89f, .91f);
         valley = new Valley();
-        root = new GameObject("Vela 240").transform;
-        for (int i = 0; i < 4; i++)
-        {
-            var batch = new MeshBatch { surface = 215 };
-            batch.Load("Alloy", V.zero);
-            wheels[i] = batch.Bake("Alloy", valley.solid);
-            wheels[i].SetParent(root, false);
-            wheels[i].localPosition = new V(i % 2 == 0 ? -.878f : .878f, .35f, i < 2 ? 1.34f : -1.34f);
-        }
+        car.spec=Restore(trial.Open(3));
+        root=new GameObject(car.spec.name).transform;
         car.assist = PlayerPrefs.GetFloat("assist", .8f);
         volume = PlayerPrefs.GetFloat("audio", .65f);
         Setup();
@@ -59,18 +52,6 @@ public partial class Drive : MonoBehaviour
         trial.mastery.showGhost = PlayerPrefs.GetInt("svit.ghost",1) != 0;
         Restart(4);
         TestStart();
-    }
-    void Body()
-    {
-        if (shell)
-        {
-            Destroy(shell.GetComponent<MeshFilter>().sharedMesh);
-            Destroy(shell.gameObject);
-        }
-        var b = new MeshBatch { surface = 215 };
-        b.Load("Vela", V.zero, car.sport);
-        shell = b.Bake("Coupe", valley.solid);
-        shell.SetParent(root, false);
     }
     void Setup()
     {
@@ -114,8 +95,9 @@ public partial class Drive : MonoBehaviour
         int Axis(Key a, Key b) => (Held(a) || Held(b)) ? 1 : 0;
         if (k != null && k.anyKey.wasPressedThisFrame)
             pad = false;
-        if (g != null && (g.wasUpdatedThisFrame && (g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.rightShoulder.wasPressedThisFrame || g.buttonNorth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
+        if (g != null && (g.wasUpdatedThisFrame && (g.dpad.IsPressed() || g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.rightShoulder.wasPressedThisFrame || g.buttonNorth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
             pad = true;
+        if(garage){GarageKeys(k,g);return;}
         if (trial.mode == 4 && !pause && (Press(Key.G) || g?.leftShoulder.wasPressedThisFrame == true))
         {
             trial.continuous = !trial.continuous;
@@ -158,12 +140,7 @@ public partial class Drive : MonoBehaviour
                 pause = false;
             if (ok && row == 1)
                 Restart(route);
-            if (row == 2 && (ok || change != 0) && trial.Open(3))
-            {
-                car.sport = !car.sport;
-                Body();
-                Restart(trial.mode);
-            }
+            if (row == 2 && (ok || change != 0)) OpenGarage(change);
             if (row == 3 && change != 0)
             {
                 car.assist = Clamp01(car.assist + change * .1f);
@@ -228,11 +205,11 @@ public partial class Drive : MonoBehaviour
         V p = car.pos + car.vel * accumulator;
         p.y = Valley.Height(p.z) + .037f;
         root.SetPositionAndRotation(p, Quaternion.Euler(-Atan(Valley.Slope(p.z)) * Rad2Deg, 0, 0) * Quaternion.Euler(0, car.heading * Rad2Deg, 0));
-        float settle = snap ? 1 : 1 - Exp(-dt * 12);
+        float settle = snap ? 1 : 1 - Exp(-dt * (car.spec.spring*1.5f));
         pitch = Lerp(pitch, -car.load * 1.56f, settle);
         roll = Lerp(roll, car.lateral * .28f, settle);
         shell.localRotation = Quaternion.Euler(pitch, 0, roll);
-        wheel += dt * (V.Dot(car.forward, car.vel) + car.gas * car.slip * 8) * 166;
+        wheel += dt * (V.Dot(car.forward, car.vel) + car.gas * car.slip * 8) * (car.spec.legacy?166:Rad2Deg/car.spec.radius);
         for (int i = 0; i < 4; i++)
             wheels[i].localRotation = Quaternion.Euler(0, i < 2 ? car.lockAngle * Rad2Deg : 0, 0) * Quaternion.Euler(wheel, 0, 0);
         Shader.SetGlobalVector("_Driver", p);

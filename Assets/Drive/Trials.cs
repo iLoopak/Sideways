@@ -57,8 +57,11 @@ public class Trials
     public float FreeTime => run;
     public int Goal(int tier) => goals[mode, tier];
     public int Medal(float n) => n >= Goal(2) ? 3 : n >= Goal(1) ? 2 : n >= Goal(0) ? 1 : 0;
-    public int Best(int id) => PlayerPrefs.GetInt("best" + id);
-    public bool Open(int id) => id >= 0 && id < titles.Length && (id == 8 ? Mastery.Unlocked : id != 3 || Best(0) >= goals[0, 0] || Best(1) >= goals[1, 0] || Best(2) >= goals[2, 0]);
+    Vehicle active=Vehicle.Standard;
+    string ScoreKey(int id) => active.legacy ? "best"+id : $"svit.event.{active.id}.{id}";
+    public int Best(int id) => PlayerPrefs.GetInt(ScoreKey(id));
+    static bool Summit => PlayerPrefs.GetInt("svit.summit")==1 || PlayerPrefs.GetInt("best0")>=250 || PlayerPrefs.GetInt("best1")>=240 || PlayerPrefs.GetInt("best2")>=220;
+    public bool Open(int id) => id >= 0 && id < titles.Length && (id == 8 ? Mastery.Unlocked : id != 3 || Summit);
     public void Tell(string s)
     {
         flash = s;
@@ -71,6 +74,7 @@ public class Trials
             Tell("Earn a bronze to open Summit run");
             return;
         }
+        active=m.spec;
         mode = id;
         practiceSeconds = practiceMetres = 0;
         time = id == 3 ? 42 : 30;
@@ -118,7 +122,8 @@ public class Trials
     void Record()
     {
         if ((int)score > Best(mode))
-            PlayerPrefs.SetInt("best" + mode, (int)score);
+            PlayerPrefs.SetInt(ScoreKey(mode), (int)score);
+        if(mode<3 && score>=Goal(0) && !Summit) PlayerPrefs.SetInt("svit.summit",1);
     }
     public void Tick(float dt, Motor m, float hit, bool hand=false)
     {

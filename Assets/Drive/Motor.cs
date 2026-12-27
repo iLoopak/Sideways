@@ -6,7 +6,10 @@ public class Motor
 {
     public V pos, vel, forward, right;
     public float heading, yaw, steer, gas, speed, angle, slip, load, lateral, lockAngle, assist = .8f;
-    public bool sport, gravel;
+    public Vehicle spec = Vehicle.Standard;
+    // Compatibility adapter for the original handling and replay tools.
+    public bool sport { get => spec==Vehicle.RS; set => spec=value?Vehicle.RS:Vehicle.Standard; }
+    public bool gravel;
     float handPressure, brakePressure, slideLoad;
     public float near;
     public void Reset(V p, float direction)
@@ -38,31 +41,31 @@ public class Motor
         // to generate the correcting torque, including with assists disabled.
         float catchDemand = InverseLerp(.08f, .5f, turn * v / Max(3, Abs(u)));
         rate += 1.65f * catchDemand * InverseLerp(5, 10, speed);
-        steer = MoveTowards(steer, turn, dt * rate);
+        steer = MoveTowards(steer, turn, dt * rate * spec.rack);
         float beta = Atan2(v, Max(3, Abs(u)));
         float gain = InverseLerp(2, 10, speed);
-        lockAngle = steer * Lerp(.62f, .205f, InverseLerp(3, 24, speed)) + Clamp(beta * .84f * assist, -.52f, .52f) * gain;
+        lockAngle = steer * spec.steering * Lerp(.62f, .205f, InverseLerp(3, 24, speed)) + Clamp(beta * .84f * assist, -.52f, .52f) * gain;
         lockAngle = Clamp(lockAngle, -.76f, .76f);
         // As the driver points the front wheels down the slide, the rear contact patch can hook up.
         float catchInput = InverseLerp(.025f, .26f, steer * beta) * gain;
-        float frontSlip = Atan2(v + 1.24f * yaw, Max(2.4f, Abs(u))) - lockAngle * Clamp(u / 2, -1, 1);
-        float rearSlip = Atan2(v - 1.44f * yaw, Max(2.4f, Abs(u)));
+        float frontSlip = Atan2(v + spec.front * yaw, Max(2.4f, Abs(u))) - lockAngle * Clamp(u / 2, -1, 1);
+        float rearSlip = Atan2(v - spec.rear * yaw, Max(2.4f, Abs(u)));
         float grip = gravel ? .63f : 1;
         // Rear slip builds under power. Unwinding the wheel restores lateral capacity.
         float demand = Clamp01(Min(.42f, Abs(rearSlip) * 1.8f) + Abs(steer) * .88f);
         float spin = gas * gain * demand * Lerp(.41f, 1, InverseLerp(.03f, .89f, Abs(steer)));
         spin *= 1 - .58f * catchInput;
         slideLoad = MoveTowards(slideLoad, spin, dt * (spin > slideLoad ? 7 : 2.6f + 2.5f * catchInput));
-        float front = -Clamp(frontSlip * 6.4f, -1, 1) * (6.6f - load) * grip;
-        float rear = -Clamp(rearSlip * 7, -1, 1) * (6 + load) * grip *
-         Lerp(Max(.14f, 1 - slideLoad * (sport ? .78f : .715f) - .31f * brake), .075f, handPressure);
-        float drive = gas * (sport ? 10 : 8.6f) * Clamp01(1 - Max(0, u) / 39) * grip;
+        float front = -Clamp(frontSlip * 6.4f, -1, 1) * (spec.gripF - load) * grip;
+        float rear = -Clamp(rearSlip * 7, -1, 1) * (spec.gripR + load) * grip *
+         Lerp(Max(.14f, 1 - slideLoad * spec.spin - .31f * brake), .075f, handPressure);
+        float drive = gas * spec.Pull(u) * Clamp01(1 - Max(0, u) / spec.top) * grip;
         if (u < .55f && gas < .08f)
             drive -= brake * 5 * Clamp01(1 + u / 7);
         else
-            drive -= Min(Max(0, u) / dt, brake * 12);
-        drive -= handPressure * Clamp(u / dt, -4.5f, 4.5f);
-        load = Lerp(load, Clamp(drive * .133f - handPressure * 1.12f, -1.45f, 1.1f), dt * 8);
+            drive -= Min(Max(0, u) / dt, brake * spec.brake);
+        drive -= handPressure * Clamp(u / dt, -spec.hand, spec.hand);
+        load = Lerp(load, Clamp(drive * .133f - handPressure * 1.12f, -1.45f, 1.1f), dt * spec.spring);
         lateral = front * Cos(lockAngle) + rear;
         V acc = forward * (drive - front * Sin(lockAngle)) + right * lateral - vel * (.017f + .0033f * speed + (gravel ? .43f : 0));
         acc.z -= 9.81f * Valley.Slope(pos.z);
@@ -73,7 +76,7 @@ public class Motor
         // lock. Fade before the car straightens so feints stay responsive.
         damping += assist * InverseLerp(.09f, .38f, Abs(beta)) *
             (2.4f * catchDemand + 1.6f * catchInput);
-        yaw += dt * ((1.24f * front * Cos(lockAngle) - 1.44f * rear) / 1.62f - yaw * damping +
+        yaw += dt * ((spec.front * front * Cos(lockAngle) - spec.rear * rear) / spec.inertia - yaw * damping +
          beta * gain * (.65f + assist * (1.55f + 1.75f * (1 - Abs(steer)) + 1.65f * catchInput) + Max(0, Abs(beta) - .75f) * 9));
         heading += yaw * dt;
         Axes();

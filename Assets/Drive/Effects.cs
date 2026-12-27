@@ -56,9 +56,9 @@ public partial class Drive
     {
         // Hysteresis keeps the engine from shifting twice on a small speed dip.
         int next = gear;
-        if (car.speed >= 10 * (gear + 1))
+        if (car.speed >= car.spec.gear * (gear + 1))
             next++;
-        else if (gear > 0 && car.speed < 10 * gear - 1.55f)
+        else if (gear > 0 && car.speed < car.spec.gear * gear - 1.55f)
             next--;
         if (next != gear)
         {
@@ -68,7 +68,8 @@ public partial class Drive
         heat = MoveTowards(heat, car.slip, dt * (car.slip > heat ? 2.45f : 3.64f));
         pedal = car.gas;
         tyre = car.slip;
-        rpm = 28 + Min(155, car.speed * 7 / (1 + .38f * gear) + car.gas * 28 + car.slip * 37);
+        timbre=(car.spec.pitch-1)*4;
+        rpm = car.spec.pitch * (28 + Min(155, car.speed * 7 / (1 + .38f * gear) + car.gas * 28 + car.slip * 37));
         float sliding = InverseLerp(.08f, .94f, car.slip) * InverseLerp(2.8f, 10, car.speed);
         airborne = MoveTowards(airborne, sliding, dt * (sliding > airborne ? 1.8f : 5.2f));
         for (int i = 0; i < 2; i++)

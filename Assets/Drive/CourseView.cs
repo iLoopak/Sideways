@@ -61,9 +61,8 @@ public partial class Drive
         current=guides[id]??=GuideMeshes(trial.mastery.line);
         if(!ghost)
         {
-            var batch=new MeshBatch();
-            batch.Load("Vela",V.zero);
-            ghostPaint=new Material(Resources.Load<Shader>("Trace"));
+            var batch=Model(car.spec,true);
+            if(!ghostPaint)ghostPaint=new Material(Resources.Load<Shader>("Trace"));
             ghost=batch.Bake("Local best",ghostPaint,false);
         }
     }

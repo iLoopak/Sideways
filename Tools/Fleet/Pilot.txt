@@ -1,0 +1,224 @@
+using UnityEngine;
+using System.Collections.Generic;
+using static UnityEngine.Mathf;
+using V = UnityEngine.Vector3;
+
+public class Pilot
+{
+    readonly List<V> line = new();
+    readonly List<float> speeds = new();
+    public float yardPower=1, yardTurn=1;
+    public int lap, index, zone;
+    float reverse, slow; float circle; int spun = -1; public int up, top, down;
+    void Add(float x, float z, float speed = 10)
+    {
+        line.Add(new V(x, 0, z));
+        speeds.Add(speed);
+    }
+    public Pilot()
+    {
+        Add(-10, -17);
+        Add(-6, -8, 11);
+        Add(1, -2, 13);
+        Add(13, 0, 14);
+        Add(25, 0, 13);
+        Add(36, 0, 11);
+        Add(43, 3, 11);
+        Add(49, 10, 11);
+        Add(57, 13, 11);
+        Add(66, 10, 11);
+        Add(70, 2, 11);
+        Add(68, -7, 11);
+        Add(60, -13, 9);
+        Add(57, -19, 8);
+        Add(57, -26, 10);
+        Add(56, -31, 10);
+        Add(51, -34, 11);
+        Add(37, -34, 17);
+        Add(10, -34, 19);
+        Add(-17, -34, 16);
+        Add(-35, -34, 11);
+        Add(-49, -34, 8);
+        Add(-55, -32, 7);
+        Add(-57, -27, 8);
+        Add(-57, -19, 9);
+        Add(-56, -11, 10);
+        Add(-60, -3, 10);
+        Add(-62, 4, 9);
+        Add(-57, 10, 9);
+        Add(-50, 10, 9);
+        Add(-46, 5, 9);
+        Add(-45, 1, 10);
+        Add(-39, -1, 12);
+        Add(-30, -1, 13);
+        Add(-20, 0, 12);
+        Add(-12, 4, 10);
+        Add(-8, 10, 9);
+        Add(-8, 18, 9);
+        up = line.Count;
+        for (int z = 25; z <= 157; z += 3)
+            Add(Valley.Road(z), z, 12.8f);
+        top = line.Count;
+        Add(26, 162, 12);
+        Add(31, 167, 11);
+        Add(33, 172, 11);
+        Add(30, 177, 11);
+        Add(24, 178, 11);
+        Add(19, 174, 9);
+        Add(18, 167, 9);
+        down = line.Count;
+        for (int z = 157; z >= 28; z -= 3)
+            Add(Valley.Road(z), z, 12.7f);
+        Add(-8, 20, 10);
+        Add(-10, 11, 10);
+        Add(-7, 4, 11);
+        Add(-1, 0, 11);
+        Add(7, -3, 10);
+        Add(11, -11, 10);
+        Add(9, -18, 10);
+        Add(1, -21, 10);
+        Add(-6, -20, 10);
+        Add(-11, -15, 10);
+    }
+    public void Start(int route)
+    {
+        index = route==6 ? 9 : route==7 ? up : 117;
+        if(route==6) spun=0;
+    }
+    public int count => line.Count;
+    public void Input(Motor m, float dt, out float turn, out float gas, out float brake, out bool hand)
+    {
+        V p = m.pos;
+        if (index == 9 && lap != spun)
+        {
+            spun = lap;
+            circle = 6.28f;
+        }
+        if (circle > 0)
+        {
+            circle -= m.yaw * dt;
+            turn = yardTurn;
+            gas = yardPower;
+            brake = 0;
+            hand = false;
+            if (m.speed < 5)
+                circle = 0;
+            return;
+        }
+        for (int j = 0; j < 8; j++)
+        {
+            var goal = line[index];
+            var prev = line[(index + count - 1) % count];
+            if ((goal - p).magnitude > 3.2f && V.Dot(goal - p, goal - prev) > 0)
+                break;
+            index++;
+            if (index == count)
+            {
+                index = 0;
+                lap++;
+            }
+        }
+        var aim = line[index];
+        float speed = speeds[index], look = Clamp(m.speed * .55f, 4, 8);
+        for (int n = 1; n < 5 && (aim - p).magnitude < look; n++)
+        {
+            int i = (index + n) % count;
+            aim = line[i];
+            speed = Min(speed, speeds[i]);
+        }
+        float error = V.SignedAngle(m.forward, aim - p, V.up);
+        zone = p.z > 27 ? 4 : p.z < -26 ? 2 : p.x < -39 ? 3 : p.x > 39 ? 1 : 0;
+        if (index >= up + 2 && index < top - 3 || index > down + 3 && index < count - 13)
+            speed += .45f * (lap % 4);
+        if (Abs(error) > 48)
+            speed = Min(speed, 6);
+        turn = Clamp(error / 27 - .27f * m.yaw, -1, 1);
+        gas = Clamp01((speed - m.speed) * .72f);
+        brake = Clamp01((m.speed - speed - .6f) * .38f);
+        hand = false;
+        if ((index == 8 || index == 9 || index == 10) && p.z > 1 && (lap>0 || index==8))
+        {
+            gas = m.spec==Vehicle.Strix?.78f:1;
+            brake = 0;
+            turn = 1;
+        }
+        if (index == 15 || index == 16)
+        {
+            gas = .95f;
+            brake = 0;
+            turn = 1;
+            hand = p.z < -25 && p.z > -29;
+        }
+        if (index == 29 || index == 30)
+        {
+            gas = m.spec==Vehicle.Strix?.63f:m.sport?.765f:.91f;
+            brake = 0;
+        }
+        if(index==count-8 && p.z<10 && p.z>5){turn=-1;gas=.8f;hand=true;brake=0;}
+        if (index == count - 6 || index == count - 5)
+        {
+            gas = m.spec==Vehicle.Strix?.78f:1;
+            brake = 0;
+            turn = 1;
+        }
+        if (index >= top + 2 && index <= top + 4)
+        {
+            turn = -1;
+            hand = index == top + 2;
+            gas = 1;
+            brake = 0;
+        }
+        if (index >= up + 5 && index < top - 4 || index > down + 3 && index < count - 13)
+        {
+            float curve = Abs(Valley.Road(p.z));
+            if (curve > 17 && curve < 20.5f && m.vel.z * Cos((p.z - 30) / 18) * Valley.Road(p.z) > 0)
+            {
+                hand = curve > 18.6f;
+                turn = -Sign(m.vel.z * Valley.Road(p.z)) * .88f;
+                gas = .8f;
+            }
+        }
+        if (p.z < -30 && p.x < 38 && p.x > -33)
+        {
+            float phase=(38-p.x)/18;
+            float offset = phase-Floor(phase);
+            float target= -34.3f;
+            float aimYaw=Atan2(-1,(target-p.z)/9);
+            float drift=DeltaAngle(m.heading*Rad2Deg,aimYaw*Rad2Deg);
+            turn=Clamp(drift/23-.22f*m.yaw,-1,1);
+            gas=Clamp01((14-m.speed)*.7f);
+            brake=0;
+            if(offset<.286f){turn=Floor(phase)%2==0?.89f:-.89f;gas=.8f;hand=true;}
+        }
+
+        slow = m.speed < 1.6f ? slow + dt : 0;
+        if (slow > 1 && reverse <= 0)
+        {
+            reverse = 1.45f;
+            if (p.z < -30 && p.x < 38 && p.x > -33)
+        {
+            float phase=(38-p.x)/18;
+            float offset = phase-Floor(phase);
+            float target= -34.3f;
+            float aimYaw=Atan2(-1,(target-p.z)/9);
+            float drift=DeltaAngle(m.heading*Rad2Deg,aimYaw*Rad2Deg);
+            turn=Clamp(drift/23-.22f*m.yaw,-1,1);
+            gas=Clamp01((14-m.speed)*.7f);
+            brake=0;
+            if(offset<.286f){turn=Floor(phase)%2==0?.89f:-.89f;gas=.8f;hand=true;}
+            turn=Sin(phase*PI)*.83f;
+            hand=Abs(turn)>.77f;
+            gas=.58f;
+            brake=0;
+        }
+        slow = 0;
+        }
+        if (reverse > 0)
+        {
+            brake = 1;
+            gas = 0;
+            turn = index >= top && index <= top + 6 ? 1 : -Sign(error);
+            reverse -= dt;
+        }
+    }
+}

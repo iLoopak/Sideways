@@ -14,10 +14,11 @@ public class Valley
         if (!success)
             throw new Exception(failure);
     }
-    static void Main()
+    static void Main(string[] args)
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
         var world = new Valley();
+        if(args.Length>0){ FleetBench.Run(world); return; }
         foreach (bool rs in new[] { false, true })
         {
             Console.WriteLine(rs ? "Vela RS" : "Vela 240");

@@ -1,0 +1,3 @@
+Pico four centred wheel wells, tyre radius 0.302 m, outer lip 0.867 m, disc half-width 0.825 m, longest overhang beyond discs 0.005 m
+Regent four centred wheel wells, tyre radius 0.352 m, outer lip 0.996 m, disc half-width 0.946 m, longest overhang beyond discs 0.069 m
+Strix four centred wheel wells, tyre radius 0.366 m, outer lip 1.072 m, disc half-width 1.000 m, longest overhang beyond discs 0.089 m

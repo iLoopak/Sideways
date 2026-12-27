@@ -24,3 +24,7 @@ Tools/Scene/Mix/obj/
 !Tools/Wave/Mix/Mix.csproj
 Tools/Wave/Mix/bin/
 Tools/Wave/Mix/obj/
+
+!Tools/Fleet/Mix/Mix.csproj
+Tools/Fleet/Mix/bin/
+Tools/Fleet/Mix/obj/

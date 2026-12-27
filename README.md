@@ -2,6 +2,8 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+[Fleet garage, films and telemetry](Evidence/Fleet/Fleet.html) · [Wave 6 test report](Evidence/Fleet/Report.md)
+
 [Wave 5 results](Evidence/Wave/Report.md) · [Compare the mill and river](Evidence/Wave/Compare.html) · [Riverside run, retry and ghost](Evidence/Wave/Rhythm.mp4)
 
 [Environment pass](Evidence/Scene/Report.md) · [Matched gameplay views](Evidence/Scene/Compare.html) · [Watch the uninterrupted route](Evidence/Scene/Route.mp4)
@@ -9,6 +11,20 @@ A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the U
 [Compare camera views](Evidence/Compare.html) · [Watch the updated valley](Evidence/Valley.mp4) · [Handling tests and measurements](Evidence/Valley.md)
 
 [Explore the continuous player tests](Evidence/Continuous/Drive.html) · [Continuity checks](Evidence/Continuous/Checks.txt) · [Repeat the tests](Tools/Continuous/README.md)
+
+## Choose a car
+
+Open Pit Lane with **Esc / Menu**, move down twice to **Car** and press **Enter / A**. Browse with left and right, switch between the rotating model and fleet with up or down, then confirm with Enter or A. Esc or B cancels. Selecting a different car starts a clean attempt in the same mode. The choice is saved locally.
+
+| Car | What to try |
+|---|---|
+| Vela 240 | Start here for a balanced response. |
+| Pico 13 | Short wheelbase and a quick rack. Unwind early through the carousel and link the river turns. |
+| Regent 30 | Set up the rear before the apex and give the heavier body time to change direction. |
+| Strix GT | Lift before the west switch. Feed the throttle back in as the line opens. |
+| Vela RS | A looser Vela with extra torque. Earn a bronze in Orbit, Switchback or Clipping point. |
+
+All three new cars are available immediately. Each has separate event scores, mastery splits and ghosts. Both Vela tunes retain their shared original event records and their separate mastery records. Summit and full-run unlocks apply to the entire fleet.
 
 ## First drive
 
@@ -26,7 +42,7 @@ Take the red Vela 240 out of the loading bay. Accelerate for about a second and 
 
 For uninterrupted practice press G or LB. The mint rings disappear and the practice panel tracks time, distance and transitions. Follow the river west, then climb past the transformer yard and rock cutting. Sweep wide into the timber landing to turn downhill in a single slide. Toggle again to restore the rings.
 
-Enter a mint ring, select a route in Pit Lane or use the number row during driving. The first bronze opens the descent and Vela RS tune. The RS uses the same chassis with more engine torque and looser rear grip.
+Enter a mint ring, select a route in Pit Lane or use the number row during driving. The first bronze in events 1–3 opens Summit Run and the Vela RS tune. The RS uses the same chassis with more engine torque and looser rear grip.
 
 | Key | Line | Bronze | Silver | Gold |
 |---|---|---:|---:|---:|
@@ -53,6 +69,11 @@ Follow the arrows to the amber clip, then unwind across the striped exit. Aim fo
 **R / Y** retries immediately. **H / RB** toggles the translucent ghost. It fades when close and has no collision. Local bests, splits and ghost poses are separate for each line and tune. Either tune can earn the full run unlock. The original four events keep their own records and unlock rules.
 
 ## Development
+
+The five immutable definitions live in `Assets/Drive/Vehicle.cs`. Front and rear distances set the effective axle leverage and static weight bias. Inertia is yaw inertia per unit mass. Tyre coefficients use acceleration units. Wheel sites, tyre size, contact discs, force, ratio spacing, brakes, rack, suspension and sound all use the same definition. The Vela keeps the original visual axle offset and torque response. Stable IDs are persisted independently of garage order.
+
+Run Blender from the repository root with `-b --factory-startup --python-exit-code 1 -P Tools/Fleet/models.py` to regenerate the three new bodies and wheel sets. See [Wave 6 checks](Tools/Fleet/README.md) for native validation.
+
 
 Use the Unity executable with `-batchmode -quit -projectPath "$PWD" -buildTarget OSXUniversal -executeMethod Ship.Mac` or `-buildTarget Win64 -executeMethod Ship.Windows`. The two builds require their corresponding desktop support modules. The scene and renderer settings are included. No Blender installation is needed to play.
 
