@@ -1,0 +1,45 @@
+# SIDEWAYS — Product backlog
+
+Owner ideas collected on 26 December 2026. These are future development priorities, not changes requested for the currently running Perfect Line/mastery wave. Finish and verify that wave before selecting the next one.
+
+## Next development directions
+
+### 1. Distinct vehicles and data-driven handling
+- Expand beyond the Vela 240 and RS tunes with genuinely different cars and original silhouettes: e.g. lightweight coupe, heavier sedan, classic compact, and more powerful sports car.
+- Make vehicle definitions data-driven (e.g. ScriptableObjects or the existing equivalent). Parameterize mass, wheelbase, weight distribution, engine torque/power curve, steering lock and response, grip, brake/handbrake strength, gearing and suspension response.
+- Give cars meaningfully different drift initiation, stability, transition speed, recovery, acceleration and braking characteristics. Avoid cosmetic-only variants or a single universally superior car.
+- Preserve the existing Vela baseline; expose a clear garage comparison and allow future balancing without rewriting Motor.
+
+### 2. Open-road traffic, collision penalties and vehicle damage
+- Add believable civilian traffic to suitable open-road sections: directional lanes, predictable speed and junction behavior, with opportunities to overtake safely. Keep closed-course practice and competitions free of civilian traffic unless the mode explicitly requires it.
+- Expand existing contact/chain penalties into a fair, understandable collision system. Score/time penalties should reflect severity and player responsibility; minor brushes and major impacts should not be equivalent.
+- Develop persistent-per-run vehicle damage: dents/scrapes, damaged bumper/bodywork, lights and other visible signs of impact. Couple significant damage to proportionate handling/performance degradation where it strengthens the game, not random loss of control.
+- Design repair/reset/retry behavior and reasonable protection against unrecoverable runs. Keep damage state separate from vehicle definitions and preserve deterministic physics.
+
+### 3. Rival drift races
+- Race physical AI opponents on existing and future routes. Rivals should drive and drift convincingly under the same underlying vehicle constraints; no teleporting or unfair hidden boosts.
+- Winning is not traditional racing alone: reaching the finish is mandatory, while style quality and placement/time both matter. Explore finish qualification plus style-ranked scoring; ensure neither slow donut farming nor straight-line speed alone is a winning strategy.
+- Reward clean lines, controlled drift, clipping points, transitions and finishing competitively. Show intuitive rival/sector comparisons, finish status and understandable results.
+- Support distinct difficulty levels and test traffic/collision interactions separately from clean closed-course racing.
+
+### 4. Expand the connected world and route network
+- Extend the existing Svit Works valley into new, interconnected parts that supply new playable routes, not just decorative terrain or disconnected arenas.
+- Possible regions (design suggestions, not fixed scope): railway/logistics district, residential outskirts, mountain switchbacks and quarry/industrial service roads. Give each a memorable visual identity and a different drift rhythm.
+- Design new routes as a sequence of deliberate corners, transitions, clipping points and clear finish locations. Include shortcuts or alternate lines where they create authentic choices.
+- Reuse the current terrain, road generation and material pipeline; maintain continuous driveable connections, smooth collider/mesh seams, natural landscape integration, route readability and stable native performance. Open new districts in coherent, polished slices rather than making an enormous empty map.
+
+## Shared guardrails
+- Unity 6 + Blender; preserve the signature elevated gameplay camera, Central European setting, accessible handling and expressive drift feel.
+- Free drive and the current original events remain available. Existing controls, records and basic vehicle behavior should remain compatible.
+- Prefer incremental, independently testable waves. Validate each feature in a real native player, use comparable telemetry and avoid conflating scripted QA with human playtesting.
+- No implementation or commitment to exact balancing values is implied by this backlog. Confirm priorities against the latest playtest before starting each wave.
+
+### Priority update: game shell and menu UX (27 December 2026)
+
+Owner request: after current traffic/endurance work, prioritize making SIDEWAYS feel like a complete game before rival AI. Add a distinctive, polished title/main menu, mode selection (free drive, Drift School, original events, mastery, traffic), location/route selection with readable previews and medals, rendered car selection with actual handling stats, settings and a coherent start/results/retry/return flow. All options must be functional and integrate the existing systems; preserve every saved car/route record, unlock, controller and keyboard support. Use the existing garage and racing/motorsport art direction, do not introduce dummy modes or rework the physics. Rival racing and map expansion remain after this wave.
+
+### Priority update: iconic vehicle design (27 December 2026, 14:14)
+
+Owner feedback: “spíš bych navázal ikonickým designem/modely těch aut... působí to teď trochu low poly, boxy.” After the finished game shell (Wave 8), prioritize a cohesive art overhaul of the five existing cars before rival racing: distinct recognizable silhouettes, intentionally sculpted curved bodywork, shaped wheel arches, glass and pillars, original lights/grilles/rims and motorsport details, actual editable Blender sources and matched gameplay/garage views. Preserve handling/geometry anchors, save IDs, damage, existing modes and performance. No additional cars or new gameplay in this wave.
+
+Owner requested ongoing verified milestones committed and pushed to https://github.com/iLoopak/Sideways (main); preserve history, no force push.
