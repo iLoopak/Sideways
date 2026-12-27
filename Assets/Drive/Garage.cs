@@ -1,12 +1,12 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+
 using static UnityEngine.Mathf;
 using V=UnityEngine.Vector3;
 
 public partial class Drive
 {
     const string CarKey="svit.vehicle";
-    bool garage,lineup;
+    bool lineup;
     int slot;
     Transform studio,dial;
     readonly Transform[] exhibits=new Transform[Vehicle.All.Length];
@@ -80,7 +80,7 @@ public partial class Drive
         Showroom();
         savedEye=cam.transform.position;
         savedRotation=cam.transform.rotation;
-        garage=true;lineup=false;
+        lineup=false;turntable=0;
         slot=System.Array.IndexOf(Vehicle.All,car.spec);
         studio.gameObject.SetActive(true);
         Preview(change);
@@ -100,70 +100,7 @@ public partial class Drive
             t.localRotation=Quaternion.Euler(0,lineup?151:139+turntable,0);
         }
         cam.transform.rotation=Quaternion.Euler(lineup?43:25,0,0);
-        float distance=(lineup?19.5f:9.65f)*Max(1,1.6f/cam.aspect);
-        cam.transform.position=studio.position+new V(lineup?0:1.71f,.52f,0)-cam.transform.forward*distance;
-    }
-    void GarageKeys(Keyboard k,Gamepad g)
-    {
-        bool KeyDown(Key key)=>k!=null && k[key].wasPressedThisFrame;
-        bool cancel=KeyDown(Key.Escape)||g?.buttonEast.wasPressedThisFrame==true||g?.startButton.wasPressedThisFrame==true;
-        bool ok=KeyDown(Key.Enter)||g?.buttonSouth.wasPressedThisFrame==true;
-        if(KeyDown(Key.UpArrow)||KeyDown(Key.DownArrow)||g?.dpad.up.wasPressedThisFrame==true||g?.dpad.down.wasPressedThisFrame==true)lineup=!lineup;
-        Preview(KeyDown(Key.LeftArrow)||g?.dpad.left.wasPressedThisFrame==true?-1:KeyDown(Key.RightArrow)||g?.dpad.right.wasPressedThisFrame==true?1:0);
-        var chosen=Vehicle.All[slot];
-        if(!cancel && (!ok || (chosen==Vehicle.RS&&!trial.Open(3))))return;
-        garage=false;
-        studio.gameObject.SetActive(false);
-        cam.transform.SetPositionAndRotation(savedEye,savedRotation);
-        if(cancel)return;
-        if(chosen!=car.spec)
-        {
-            car.spec=chosen;
-            Body();
-            PlayerPrefs.SetString(CarKey,chosen.id);
-            PlayerPrefs.Save();
-            Restart(trial.mode);
-            Pose(0);
-        }
-        else pause=false;
-        AudioListener.pause=trial.results;
-    }
-    void GarageHud()
-    {
-        var v=Vehicle.All[slot];
-        bool locked=v==Vehicle.RS&&!trial.Open(3);
-        RectFill(0,0,1280,92,dark);
-        Text(50,22,"/ / /    S I D E W A Y S     +     SVIT WORKS",16,mint);
-        Text(50,50,lineup?"FLEET    /    ALL MODELS":"PIT LANE    /    VEHICLE SELECTION",14,paper);
-        Text(808,32,pad?"D-pad up    /    Switch view":"Up arrow    /    Switch view",16,paper,414,TextAnchor.MiddleRight);
-        if(!lineup)
-        {
-            float y=H*.5f-210;
-            RectFill(827,y,398,417,dark);
-            RectFill(827,y,398,4,mint);
-            Text(853,y+22,$"{slot+1:00}   /   05      "+(locked?"LOCKED":v==car.spec?"CURRENT":"AVAILABLE"),14,amber);
-            Text(853,y+46,v.name.ToUpper(),34,paper);
-            Text(853,y+105,v.style,16,mint);
-            Text(853,y+139,$"{v.mass:0} kg     /     {v.wheelbase:F2} m wheelbase",15,paper);
-            void Stat(int n,string label,float raw)
-            {
-                float sy=y+190+n*40;
-                Text(853,sy,label,15,paper);
-                for(int i=0;i<10;i++)RectFill(993+i*20,sy+6,16,10,i<Clamp(RoundToInt(raw),1,10)?(n==4?amber:mint):new Color(.25f,.31f,.37f));
-            }
-            Stat(0,"Acceleration",(v.thrust-5)*1.5f);
-            Stat(1,"Grip",(v.CornerGrip-11)*3.5f);
-            Stat(2,"Agility",v.Agility*1.35f);
-            Stat(3,"Slide stability",v.Stability*2);
-            Stat(4,"Difficulty",v.Difficulty*1.25f);
-        }
-        for(int i=0;i<exhibits.Length;i++)
-        {
-            float x=47+238*i;
-            RectFill(x,H-126,232,51,i==slot?mint:dark);
-            Text(x,H-115,Vehicle.All[i].name,18,i==slot?dark:paper,232,TextAnchor.MiddleCenter);
-        }
-        Center(H-55,locked?"Earn bronze in Orbit, Switchback or Clipping point to unlock RS":pad?
-            "D-pad   Browse      A   Confirm      B   Back":"Left / Right   Browse      Enter   Confirm      Esc   Back",16,locked?amber:paper);
+        float distance=(lineup?19.5f:9.35f)*Max(1,1.6f/cam.aspect);
+        cam.transform.position=studio.position+new V(lineup?0:2.08f,.36f,0)-cam.transform.forward*distance;
     }
 }

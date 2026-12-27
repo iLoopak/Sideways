@@ -117,16 +117,21 @@ public partial class Drive
                 for(int j=0;j<20;j++)yield return end;
                 Check(trial.mastery.ticks>40 && !trial.results,"partial run");
             }
-            yield return Hit(Key.Escape,GamepadButton.Start);
-            yield return Hit(Key.DownArrow,GamepadButton.DpadDown);
+            if(n>1){
+                yield return Hit(Key.Escape,GamepadButton.Start);
+                yield return Hit(Key.UpArrow,GamepadButton.DpadUp);
+                yield return Hit(Key.Enter,GamepadButton.South);
+                yield return Hit(Key.DownArrow,GamepadButton.DpadDown);
+                yield return Hit(Key.Enter,GamepadButton.South);
+            }
             yield return Hit(Key.DownArrow,GamepadButton.DpadDown);
             yield return Hit(Key.Enter,GamepadButton.South);
-            Check(garage,"open garage");
+            Check(page==Page.Cars,"open garage");
             if(n==1)
             {
                 yield return Tap(Key.LeftArrow);
                 yield return Tap(Key.Enter);
-                Check(garage && car.spec==Vehicle.Standard,"RS locked");
+                Check(page==Page.Cars && car.spec==Vehicle.Standard,"RS locked");
                 yield return Tap(Key.RightArrow);
                 yield return Tap(Key.UpArrow);Photo("Lineup");
                 yield return Tap(Key.DownArrow);
@@ -136,14 +141,15 @@ public partial class Drive
             Photo(v.body);
             Check(slot==n && pad==g,"browse "+v.id);
             yield return Hit(Key.Enter,GamepadButton.South);
-            Check(!garage && car.spec==v && Restore(true)==v,"confirm "+v.id);
-            if(n>1)Check(trial.mastery.ticks<=6 && trial.mastery.total==0 && trial.mastery.best==null && trial.mastery.samples.Count==1,"clean swap "+v.id);
+            Check(page==Page.Home && car.spec==v && Restore(true)==v,"confirm "+v.id);
             for(int j=0;j<4;j++){
                 var bounds=wheels[j].GetComponent<MeshFilter>().sharedMesh.bounds;
                 Check(wheels[j].localPosition==v.Wheel(j) && Mathf.Abs(bounds.extents.y-v.radius)<.002f,"wheel "+j);
             }
             frame=0;strike=0;pilot=new Pilot();pilot.Start(6);
-            key=Key.Digit6;yield return end;key=Key.None;
+            key=Key.Digit6;yield return end;key=Key.None;yield return end;
+            if(n>1)Check(trial.mastery.ticks<=6 && trial.mastery.total==0 && trial.mastery.best==null && trial.mastery.samples.Count==1,"clean swap "+v.id);
+
             Check(trial.mode==6 && frame==1 && trial.mastery.best==null,"new route and isolated ghost");
             while(!trial.results && frame<3300)
             {

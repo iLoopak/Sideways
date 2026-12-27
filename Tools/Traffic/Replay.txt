@@ -128,13 +128,18 @@ public partial class Drive
     IEnumerator Session()
     {
         for(int i=0;i<15;i++)yield return end;
+        yield return Tap(Key.Enter);yield return Tap(Key.Enter);yield return Tap(Key.Enter);
         yield return Tap(Key.T);Check(trial.openRoad && valley.traffic!=null,"T traffic on");
         yield return Tap(Key.None,GamepadButton.West);Check(!trial.openRoad && valley.traffic==null,"gamepad off");
         yield return Tap(Key.None,GamepadButton.Start);
-        yield return Tap(Key.None,GamepadButton.DpadDown);
-        for(int i=0;i<5;i++)yield return Tap(Key.None,GamepadButton.DpadLeft);
+        for(int i=0;i<2;i++)yield return Tap(Key.None,GamepadButton.DpadDown);
+        yield return Tap(Key.None,GamepadButton.South);
+        yield return Tap(Key.None,GamepadButton.DpadUp);
+        yield return Tap(Key.None,GamepadButton.South);
         yield return Tap(Key.None,GamepadButton.South);
         Check(trial.mode==10 && trial.street.active,"Pit Lane gamepad trial");
+        yield return Tap(Key.Escape);yield return Tap(Key.UpArrow);yield return Tap(Key.Enter);
+        yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
         var r=trial.street;
         for(stage=0;stage<3;stage++)
         {
@@ -143,8 +148,8 @@ public partial class Drive
             if(stage==1)button=GamepadButton.North;
             else key=stage==0?Key.Digit0:Key.R;
             yield return end;
-            Video();
             button=null;key=Key.None;
+            yield return end;Video();
             Check(frame==1 && r.ticks==3 && r.damage.count==0 && car.powerLoss==0 && panels==null,"clean retry "+stage);
             while(!trial.results && frame<1900)
             {
@@ -165,19 +170,24 @@ public partial class Drive
             Check(r.finished && d.count==(stage==0?0:1) && (stage!=0 || r.passes==1) && (stage!=1||d.loss==0) && (stage!=2||d.loss>.2f),"finish "+stage);
             for(int j=0;j<90;j++){yield return end;Video();}
         }
-        key=Key.R;yield return end;key=Key.None;
+        key=Key.R;yield return end;key=Key.None;yield return end;
         Check(panels==null && car.powerLoss==0 && r.damage.count==0 && r.ticks==3,"post-heavy repair");
         for(int j=0;j<110;j++){yield return end;Video();}
         Photo("Repaired");
-        yield return Tap(Key.Digit6);
+        yield return Tap(Key.Digit6);yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
         Check(trial.mode==6 && valley.traffic==null && !trafficRoot.gameObject.activeSelf && car.powerLoss==0,"mastery clean");
         Check(trial.mastery.best?.score==1730 && trial.mastery.best.poses.Length==3 && trial.Open(8) && trial.Open(3) && trial.Best(0)==412 && PlayerPrefs.GetFloat("assist")==car.assist,"ghost, PB, settings and unlocks");
         Check(PlayerPrefs.GetInt(r.Key(car.spec))==1130 && PlayerPrefs.GetInt(r.Key(Vehicle.Pico))==0,"separate traffic PB");
-        yield return Tap(Key.Escape);yield return Tap(Key.DownArrow);yield return Tap(Key.DownArrow);
-        yield return Tap(Key.Enter);yield return Tap(Key.RightArrow);yield return Tap(Key.Enter);
-        Check(car.spec==Vehicle.Pico && !garage && trial.mastery.best==null && valley.traffic==null,"garage and incompatible ghost");
-        yield return Tap(Key.Digit9);Check(trial.mode==9 && valley.traffic==null,"school clean");
-        yield return Tap(Key.Digit1);Check(trial.mode==0 && valley.traffic==null,"event clean");
+        yield return Tap(Key.Escape);yield return Tap(Key.UpArrow);yield return Tap(Key.Enter);
+        yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        yield return Tap(Key.RightArrow);yield return Tap(Key.Enter);
+        yield return Tap(Key.Digit6);
+        Check(car.spec==Vehicle.Pico && page==Page.Drive && trial.mastery.best==null && valley.traffic==null,"garage and incompatible ghost");
+        yield return Tap(Key.Digit9);yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        Check(trial.mode==9 && valley.traffic==null,"school clean");
+        yield return Tap(Key.Digit1);yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        Check(trial.mode==0 && valley.traffic==null,"event clean");
         csv.Close();InputSystem.onBeforeUpdate-=Keys;Application.Quit();
     }
     partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt)

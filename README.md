@@ -2,6 +2,8 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+[Wave 8 screens](Evidence/Shell/Contact.jpg) · [Watch the menu-to-drive flow](Evidence/Shell/Flow.mp4) · [Shell report](Evidence/Shell/Report.md)
+
 [Collision timing and 30-minute drive](Evidence/Endurance/Performance.html) · [Endurance report](Evidence/Endurance/Report.md)
 
 [Riverside Traffic runs](Evidence/Traffic/Traffic.mp4) · [Compare damage](Evidence/Traffic/Compare.html) · [Wave 7 report](Evidence/Traffic/Report.md)
@@ -16,9 +18,15 @@ A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the U
 
 [Explore the continuous player tests](Evidence/Continuous/Drive.html) · [Continuity checks](Evidence/Continuous/Checks.txt) · [Repeat the tests](Tools/Continuous/README.md)
 
+## Title and route board
+
+Choose **Play** to browse the valley. Choose a drive and press **Start**, or select **Change Car** on the grid first. The route board remembers the last started choice. The three free modes offer drive-in events, uninterrupted practice, or civilian traffic with damage. School, four events, four mastery routes and the seeded Riverside trial share the same board.
+
+Use the mouse, arrow keys and Enter, or the D-pad and A. Esc or B backs out of menus. The keyboard number row starts routes directly from the title, results or road. From a scored run, confirm before changing route or leaving. **R / Y** is the immediate intentional retry. Click the pause mark in the upper left or press **Esc / Menu** to pause. Records lets you compare each vehicle without changing the car in use. Settings includes the driving controls.
+
 ## Riverside Traffic
 
-Press **0** or open Pit Lane and select **Riverside Traffic** on the Route row. Head west from the east quay and cross all six marks within 31 seconds. Stay right as the first oncoming car goes by. Wait for a gap, pass left and return right with room to spare. Controlled slides on fresh ground earn style. Finish to save a separate local traffic best for your car.
+Press **0** or select **Play → Riverside Traffic → Start**. Head west from the east quay and cross all six marks within 31 seconds. Stay right as the first oncoming car goes by. Wait for a gap, pass left and return right with room to spare. Controlled slides on fresh ground earn style. Finish to save a separate local traffic best for your car.
 
 In free drive, **T / X (west face button)** starts or ends traffic practice at the hub. It includes the river and forest loops, with drive-in challenges suspended. Entering any ordinary event, mastery route or school clears traffic and damage. **R / Y** repairs and restarts the current drive, including a fresh traffic seed state. **F / B** returns from the trial to free drive.
 
@@ -26,7 +34,7 @@ A scrape costs a few points. A hard hit can crumple the car and cut power. Check
 
 ## Choose a car
 
-Open Pit Lane with **Esc / Menu**, move down twice to **Car** and press **Enter / A**. Browse with left and right, switch between the rotating model and fleet with up or down, then confirm with Enter or A. Esc or B cancels. Selecting a different car starts a clean attempt in the same mode. The choice is saved locally.
+Open **Garage** from the title, starting grid or results. Browse with left and right, switch between the rotating model and fleet with up or down, then confirm with Enter or A. With a mouse, click a nameplate and **Select Car**. Esc or B cancels. Your confirmed selection is saved locally.
 
 | Car | What to try |
 |---|---|
@@ -54,7 +62,7 @@ Take the red Vela 240 out of the loading bay. Accelerate for about a second and 
 
 For uninterrupted practice press G or LB. The mint rings disappear and the practice panel tracks time, distance and transitions. Follow the river west, then climb past the transformer yard and rock cutting. Sweep wide into the timber landing to turn downhill in a single slide. Toggle again to restore the rings.
 
-Enter a mint ring, select a route in Pit Lane or use the number row during driving. The first bronze in events 1–3 opens Summit Run and the Vela RS tune. The RS uses the same chassis with more engine torque and looser rear grip.
+Enter a mint ring, choose Route Board from pause or use the number row during driving. The first bronze in events 1–3 opens Summit Run and the Vela RS tune. The RS uses the same chassis with more engine torque and looser rear grip.
 
 | Key | Line | Bronze | Silver | Gold |
 |---|---|---:|---:|---:|
@@ -67,7 +75,7 @@ Slides pay after a short sustained entry. Speed, angle, proximity and transition
 
 ## The perfect line
 
-Press **9** for optional Drift School. Initiate a slide, hold it, countersteer until the car settles, then link opposite slides. Enter or A starts Factory Flow once you finish. F or B returns to free drive. On a controller, open Pit Lane with Menu, select Route with the D-pad and confirm with A.
+Press **9** for optional Drift School. Initiate a slide, hold it, countersteer until the car settles, then link opposite slides. Enter or A starts Factory Flow once you finish. F or B returns to free drive. On a controller, choose Play, then Drift school and Start with the D-pad and A.
 
 | Key | Mastery route | Bronze | Silver | Gold |
 |---|---|---:|---:|---:|

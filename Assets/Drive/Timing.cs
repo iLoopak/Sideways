@@ -74,7 +74,7 @@ public partial class Drive
         }
         RectFill(878,H-94,374,66,dark);
         Text(893,H-87,$"PB   {m.best?.score??0:N0}     /     {(pad?"RB":"H")}  GHOST {(m.showGhost?"ON":"OFF")}",14,mint);
-        Text(893,H-62,pad?"Y   Retry       B   Hub       Menu   Pit lane":"R   Retry       F   Hub       Esc   Pit lane",15,paper);
+        Text(893,H-62,pad?"Y   Retry       B   Hub       Menu   Pause":"R   Retry       F   Hub       Esc   Pause",15,paper);
         // North-up overview. Highlight the current leg, not every route at once.
         RectFill(28,190,157,167,dark);
         float extent=path.id==6? .92f:path.id==5?1.18f:path.id==8?.66f:.86f;
@@ -89,35 +89,5 @@ public partial class Drive
         }
         var mark=Map(car.pos);
         RectFill(Clamp(mark.x,32,181)-3,Clamp(mark.y,194,353)-3,7,7,paper);
-    }
-    void FinishBoard()
-    {
-        var m=trial.mastery;
-        RectFill(-1000,0,3280,H,new Color(.02f,.04f,.07f,.46f));
-        int rows=m.splits.Length;
-        float height=302+rows*23, top=(H-height)*.5f;
-        RectFill(315,top,650,height,dark);
-        RectFill(315,top,650,5,mint);
-        Text(344,top+22,Trials.titles[trial.mode].ToUpper(),22,paper,460);
-        Text(686,top+23,m.failed?"TIME UP":medals[trial.Medal(m.total)],20,amber,246,TextAnchor.MiddleRight);
-        Text(344,top+56,m.total.ToString("N0"),42,mint);
-        Text(610,top+69,m.newBest?"PERSONAL BEST":"BEST    "+(m.best?.score??0).ToString("N0"),18,paper,322,TextAnchor.MiddleRight);
-        Text(344,top+124,m.failed?"Incomplete   /   no record":NextMark(m.total),16,amber);
-        Text(682,top+124,$"{m.elapsed:0.00} S    /    {m.links} LINKS",15,mint,250,TextAnchor.MiddleRight);
-        float y=top+167;
-        Text(344,y,"SECTOR",13,mint);Text(590,y,"RESULT",13,mint);Text(762,y,"PTS",13,mint);Text(866,y,"VS PB",13,mint);
-        for(int i=0;i<rows;i++)
-        {
-            y+=23;
-            if(i%2==0)RectFill(337,y,604,22,new Color(.8f,1,1,.065f));
-            Text(344,y,$"{i+1:00}    {m.line.names[i]}",14,paper,240);
-            Text(590,y,m.notes[i]??"—",14,m.notes[i]=="Clean"||m.notes[i]=="Linked"?mint:amber);
-            Text(762,y,m.splits[i].ToString(),14,paper);
-            int diff=m.splits[i]-(m.best?.splits[i]??0);
-            Text(866,y,m.best==null||i>=m.sector?"—":diff.ToString("+0;-0;0"),14,diff<0?amber:mint);
-        }
-        if(m.newBest) RectFill(344,top+113,590,2,mint);
-        Center(y+42,pad?"Y   Retry       B   Hub       Menu   Routes":"R   Retry       F   Hub       Esc   Routes",18,paper);
-        Center(y+78,trial.mode<8 && Mastery.Unlocked?"SVIT WORKS FULL RUN   /   OPEN":"BRONZE  "+trial.Goal(0)+"      SILVER  "+trial.Goal(1)+"      GOLD  "+trial.Goal(2),14,mint);
     }
 }

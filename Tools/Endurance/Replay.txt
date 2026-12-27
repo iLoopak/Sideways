@@ -23,8 +23,7 @@ public partial class Drive
         CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
         seconds=double.Parse(File.ReadAllText(folder+"/time"));
         Application.runInBackground=true;
-        trial.openRoad=true;
-        Restart(4);
+        Launch(2,false);
         if(seconds==0){Preflight();return;}
         prior=car.pos;
         trace=new StreamWriter(folder+"/drive.csv");

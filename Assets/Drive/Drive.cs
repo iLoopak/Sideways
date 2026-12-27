@@ -13,7 +13,7 @@ public partial class Drive : MonoBehaviour
     float wheel, accumulator; V look;
     float cameraPull, roll, pitch;
     bool pause, snap, pad;
-    int row, route = 4;
+
     float volume;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
@@ -51,6 +51,7 @@ public partial class Drive : MonoBehaviour
         Effects();
         trial.mastery.showGhost = PlayerPrefs.GetInt("svit.ghost",1) != 0;
         Restart(4);
+        BootBoard();
         TestStart();
     }
     void Setup()
@@ -81,7 +82,8 @@ public partial class Drive : MonoBehaviour
         heat = 0;
         snap = true;
         pause = false;
-        route = id;
+        page=Page.Drive;
+        AudioListener.pause=false;
     }
     partial void CountRestart();
     partial void TestStart();
@@ -91,91 +93,14 @@ public partial class Drive : MonoBehaviour
     {
         var k = Keyboard.current;
         var g = Gamepad.current;
-        bool Press(Key key) => k != null && k[key].wasPressedThisFrame;
         bool Held(Key key) => k != null && k[key].isPressed;
         int Axis(Key a, Key b) => (Held(a) || Held(b)) ? 1 : 0;
         if (k != null && k.anyKey.wasPressedThisFrame)
             pad = false;
         if (g != null && (g.wasUpdatedThisFrame && (g.buttonWest.wasPressedThisFrame || g.dpad.IsPressed() || g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.rightShoulder.wasPressedThisFrame || g.buttonNorth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
             pad = true;
-        if(garage){GarageKeys(k,g);return;}
-        if(!pause && Press(Key.Digit0))Restart(10);
-        if(!pause && trial.mode==4 && (Press(Key.T)||g?.buttonWest.wasPressedThisFrame==true))
-        {
-            trial.openRoad=!trial.openRoad;
-            Restart(4);
-        }
-        if (trial.mode == 4 && !pause && !trial.openRoad && (Press(Key.G) || g?.leftShoulder.wasPressedThisFrame == true))
-        {
-            trial.continuous = !trial.continuous;
-            trial.armed = false;
-            trial.Tell(trial.continuous ? "Continuous practice" : "Drive-in events enabled");
-        }
-        if (Press(Key.Escape) || g?.startButton.wasPressedThisFrame == true)
-        {
-            pause = !pause;
-            row = 0;
-            route = trial.mode;
-        }
-        if (Press(Key.R) || g?.buttonNorth.wasPressedThisFrame == true)
-            Restart(trial.mode);
-        if (Press(Key.F) || g?.buttonEast.wasPressedThisFrame == true)
-            Restart(4);
-        if (!pause)
-        {
-            for (int i = 0; i < 4; i++)
-                if (Press((Key)((int)Key.Digit1 + i)))
-                    Restart(i);
-            for (int i = 5; i <= 9; i++)
-                if (Press((Key)((int)Key.Digit1 + i - 1))) Restart(i);
-        }
-        bool ok = Press(Key.Enter) || g?.buttonSouth.wasPressedThisFrame == true;
-        if (Press(Key.H) || g?.rightShoulder.wasPressedThisFrame == true)
-        {
-            trial.mastery.showGhost = !trial.mastery.showGhost;
-            PlayerPrefs.SetInt("svit.ghost",trial.mastery.showGhost ? 1 : 0);
-        }
-        if (!pause && trial.mode == 9 && trial.lesson == 4 && ok) Restart(5);
-        if (pause)
-        {
-            int up = Press(Key.UpArrow) || g?.dpad.up.wasPressedThisFrame == true ? -1 : Press(Key.DownArrow) || g?.dpad.down.wasPressedThisFrame == true ? 1 : 0;
-            row = (row + up + 7) % 7;
-            int change = Press(Key.LeftArrow) || g?.dpad.left.wasPressedThisFrame == true ? -1 : Press(Key.RightArrow) || g?.dpad.right.wasPressedThisFrame == true ? 1 : 0;
-            if (row == 1)
-                route = (route + change + Trials.titles.Length) % Trials.titles.Length;
-            if (ok && row == 0)
-                pause = false;
-            if (ok && row == 1)
-                Restart(route);
-            if (row == 2 && (ok || change != 0)) OpenGarage(change);
-            if (row == 3 && change != 0)
-            {
-                car.assist = Clamp01(car.assist + change * .1f);
-                PlayerPrefs.SetFloat("assist", car.assist);
-            }
-            if (row == 4 && (change != 0 || ok))
-            {
-                PlayerPrefs.SetInt("eco", 1 - PlayerPrefs.GetInt("eco"));
-                Setup();
-            }
-            if (row == 5 && change != 0)
-            {
-                volume = Clamp01(volume + change * .1f);
-                PlayerPrefs.SetFloat("audio", volume);
-                Setup();
-            }
-            if (row == 6 && ok)
-            {
-                PlayerPrefs.Save();
-                Application.Quit();
-            }
-        }
-        else if (trial.results)
-        {
-            if (ok)
-                Restart(trial.mode);
-        }
-        else
+        if(Navigate(k,g,Mouse.current))return;
+        if(!trial.results)
         {
             float turn = Axis(Key.D, Key.RightArrow) - Axis(Key.A, Key.LeftArrow);
             if (turn == 0 && g != null)
@@ -208,6 +133,7 @@ public partial class Drive : MonoBehaviour
         if (valley.eventRings.activeSelf != showEvents)
             valley.eventRings.SetActive(showEvents);
         AudioListener.pause = pause || trial.results;
+        if(trial.results)Show(Page.Result);
     }
     void Pose(float dt)
     {

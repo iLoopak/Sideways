@@ -62,6 +62,10 @@ public partial class Drive
         path=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
         if(string.IsNullOrEmpty(path))return;
         CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+        // Match the pre-title first sample before the first gameplay Pose.
+        Launch(1,false);
+        cam.transform.position=Vector3.zero;
+        snap=true;
         InspectTerrain();
         shoulder=File.Exists(path+"/shoulder");
         if(shoulder){

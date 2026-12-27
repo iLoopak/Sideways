@@ -57,10 +57,14 @@ public class Trials
     float lastSign, run, driftTime, lastTurn, heldTurn, heldPedal, staticTime;
     int impacts;
     public float FreeTime => run;
-    public int Goal(int tier) => goals[mode, tier];
-    public int Medal(float n) => n >= Goal(2) ? 3 : n >= Goal(1) ? 2 : n >= Goal(0) ? 1 : 0;
+    public int Goal(int tier) => Goal(mode,tier);
+    public int Goal(int id,int tier) => goals[id,tier];
+    public int Medal(float n) => Medal(mode,n);
+    public int Medal(int id,float n) => n >= Goal(id,2) ? 3 : n >= Goal(id,1) ? 2 : n >= Goal(id,0) ? 1 : 0;
     Vehicle active=Vehicle.Standard;
-    string ScoreKey(int id) => active.legacy ? "best"+id : $"svit.event.{active.id}.{id}";
+    static string ScoreKey(int id,Vehicle v) => v.legacy ? "best"+id : $"svit.event.{v.id}.{id}";
+    string ScoreKey(int id)=>ScoreKey(id,active);
+    public static int Best(int id,Vehicle v)=>PlayerPrefs.GetInt(ScoreKey(id,v));
     public int Best(int id) => PlayerPrefs.GetInt(ScoreKey(id));
     static bool Summit => PlayerPrefs.GetInt("svit.summit")==1 || PlayerPrefs.GetInt("best0")>=250 || PlayerPrefs.GetInt("best1")>=240 || PlayerPrefs.GetInt("best2")>=220;
     public bool Open(int id) => id >= 0 && id < titles.Length && (id == 8 ? Mastery.Unlocked : id != 3 || Summit);

@@ -1,0 +1,189 @@
+using System.IO;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using static UnityEngine.Mathf;
+using B=UnityEngine.InputSystem.LowLevel.GamepadButton;
+public partial class Drive
+{
+    string path;
+    Keyboard kb;Mouse pointer;Gamepad controller;Key key;B? button;
+    Vector2 qaMouse;
+    bool click,movie,racing;
+    int serial;
+    Texture2D tex;
+    readonly WaitForEndOfFrame end=new();
+    void Check(bool success,string text)
+    {
+        if(!success){Debug.LogError("FAIL "+text+" page="+page+" focus="+focus);Application.Quit(3);throw new System.Exception(text);}
+        Debug.Log("PASS "+text);
+    }
+    void Keys()
+    {
+        if(InputState.currentUpdateType!=InputUpdateType.Dynamic)return;
+        kb.MakeCurrent();controller.MakeCurrent();pointer.MakeCurrent();
+        InputSystem.QueueStateEvent(kb,key==Key.None?new KeyboardState():new KeyboardState(key));
+        InputSystem.QueueStateEvent(controller,button.HasValue?new GamepadState().WithButton(button.Value):new GamepadState());
+        InputSystem.QueueStateEvent(pointer,new MouseState{position=qaMouse,buttons=(ushort)(click?1:0)});
+    }
+    partial void TestStart()
+    {
+        path=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");if(string.IsNullOrEmpty(path))return;
+        movie=File.Exists(path+"/film");
+        kb=InputSystem.AddDevice<Keyboard>();controller=InputSystem.AddDevice<Gamepad>();pointer=InputSystem.AddDevice<Mouse>();
+        InputSystem.onBeforeUpdate+=Keys;
+        Time.captureFramerate=60;
+        tex=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+        StartCoroutine(Movie());StartCoroutine(Session());
+    }
+    void Photo(string name,bool clip=false)
+    {
+        tex.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+        File.WriteAllBytes(path+"/"+name+(clip?".jpg":".png"),clip?tex.EncodeToJPG(90):tex.EncodeToPNG());
+    }
+    IEnumerator Movie(){while(movie){yield return end;if(++serial%2==0)Photo($"v{serial/2:D4}",true);}}
+    IEnumerator Wait(int frames=20){for(int i=0;i<frames;i++)yield return end;}
+    IEnumerator Shot(string name){yield return Wait(movie?61:21);Photo(name);}
+    IEnumerator Tap(Key k=Key.None,B? b=null)
+    {
+        key=k;button=b;yield return end;key=Key.None;button=null;yield return Wait(movie?9:2);
+    }
+    IEnumerator Click(float x,float y)
+    {
+        float s=Min(Screen.width/1280f,Screen.height/720f);
+        qaMouse=new Vector2((x-640)*s+Screen.width*.5f,Screen.height-y*s);
+        click=true;yield return end;click=false;yield return Wait(movie?12:3);
+    }
+    IEnumerator Session()
+    {
+        yield return Shot("Title");
+        Check(page==Page.Home && trial.FreeTime==0,"cold launch");
+        if(File.Exists(path+"/scout")){
+            Vector3[] candidates={new(26,0,-2),new(31,0,2),new(62,0,1),new(-60,0,5),new(15,0,-35),new(-32,0,-34),new(17,0,57),new(Valley.Road(123),0,123),new(26,0,171),new(-16,0,0)};
+            int n=0;
+            foreach(var spot in candidates)foreach(float yaw in new[]{-32f,24f})
+            {
+                yield return null;
+                Vector3 p=Valley.P(spot.x,spot.z,.037f);
+                root.SetPositionAndRotation(p,Quaternion.Euler(-Atan(Valley.Slope(p.z))*Rad2Deg,136+yaw,0));
+                Shader.SetGlobalVector("_Driver",p);
+                cam.transform.rotation=Quaternion.Euler(14,yaw,0);
+                cam.transform.position=p+Vector3.up*1.04f-cam.transform.right*2.15f-cam.transform.forward*10.4f;
+                yield return end;Photo($"Test{n++:00}");
+            }
+            Application.Quit();yield break;
+        }
+        if(File.Exists(path+"/resume")){
+            Debug.Log($"RESTORED {car.spec.id} {Choice.id} {car.assist} {volume} {trial.mastery.showGhost} {PlayerPrefs.GetInt("eco")}");
+            Check(car.spec==Vehicle.Pico && Choice.id==6 && Abs(car.assist-.7f)<.01f && !trial.mastery.showGhost && PlayerPrefs.GetInt("eco")==1 && Abs(volume-.55f)<.01f,"remember route car settings");
+            PlayerPrefs.SetString(CarKey,"missing");PlayerPrefs.SetString(LastRoute,"route.999");PlayerPrefs.Save();Application.Quit();yield break;
+        }
+        if(File.Exists(path+"/fallback")){
+            Check(car.spec==Vehicle.Standard && selected==0,"invalid save fallback");Application.Quit();yield break;
+        }
+        yield return Tap(Key.Enter);
+        Check(page==Page.Routes,"keyboard play");
+        yield return Shot("Routes");
+        yield return Tap(Key.UpArrow);
+        yield return Tap(Key.UpArrow);
+        yield return Tap(Key.Enter);
+        Check(page==Page.Routes && Choice.id==8,"locked full run");
+        yield return Shot("Locked");
+        yield return Tap(Key.UpArrow);yield return Shot("Forest");
+        yield return Tap(Key.DownArrow);
+        yield return Tap(Key.DownArrow);
+        yield return Tap(Key.DownArrow);
+        for(int i=0;i<4;i++)yield return Tap(Key.None,B.DpadDown);
+        yield return Tap(Key.None,B.South);
+        Check(page==Page.Grid && Choice.id==0,"gamepad grid");
+        yield return Shot("Grid");
+        yield return Tap(Key.DownArrow);
+        yield return Tap(Key.Enter);
+        Check(page==Page.Cars,"open garage");
+        yield return Shot("Garage");
+        yield return Tap(Key.UpArrow);yield return Shot("Lineup");yield return Tap(Key.DownArrow);
+        yield return Tap(Key.LeftArrow);yield return Tap(Key.Enter);
+        Check(page==Page.Cars && car.spec==Vehicle.Standard,"RS locked");
+        yield return Shot("RS");
+        yield return Tap(Key.RightArrow);yield return Tap(Key.RightArrow);
+        yield return Shot("Pico");
+        yield return Tap(Key.None,B.South);
+        Check(car.spec==Vehicle.Pico && page==Page.Grid,"Pico confirmed");
+        yield return Tap(Key.UpArrow);
+        yield return Tap(Key.Enter);
+        Check(page==Page.Drive && trial.mode==0,"start orbit");
+        racing=true;
+        yield return Shot("Hud");
+        while(page==Page.Drive && trial.FreeTime<35)yield return end;
+        racing=false;
+        Check(page==Page.Result,"timed result");
+        yield return Shot("Results");
+        yield return Tap(Key.None,B.South);
+        Check(page==Page.Drive && trial.FreeTime<1,"retry");
+        yield return Wait(32);yield return Tap(Key.Escape);
+        float hold=trial.FreeTime;
+        yield return Shot("Pause");
+        for(int i=0;i<4;i++)yield return Tap(Key.DownArrow);
+        yield return Tap(Key.Enter);
+        Check(page==Page.Confirm && trial.FreeTime==hold,"exit confirmation");
+        yield return Shot("Confirm");
+        yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        Check(page==Page.Home,"return home");
+        yield return Shot("Return");
+        movie=false;
+        yield return Click(177,H*.21f+151+2*58+20);
+        Check(page==Page.Records,"mouse records");
+        yield return Shot("Records");
+        yield return Click(88,H-28);
+        yield return Click(151,H*.21f+151+3*58+22);
+        Check(page==Page.Settings,"mouse settings");
+        yield return Click(482,270);Check(Abs(car.assist-.7f)<.01f,"mouse adjust");
+        yield return Shot("Settings");
+        yield return Tap(Key.DownArrow);yield return Tap(Key.LeftArrow);
+        yield return Tap(Key.DownArrow);yield return Tap(Key.RightArrow);
+        yield return Tap(Key.DownArrow);yield return Tap(Key.RightArrow);
+        Check(!trial.mastery.showGhost && PlayerPrefs.GetInt("eco")==1 && Abs(volume-.55f)<.01f,"audio graphics ghost adjusted");
+        yield return Tap(Key.DownArrow);yield return Tap(Key.DownArrow);
+        yield return Tap(Key.UpArrow);yield return Tap(Key.Enter);yield return Shot("Guide");
+        yield return Tap(Key.Escape);yield return Tap(Key.Escape);
+        Check(page==Page.Home && focus==3,"settings back");
+        for(int i=0;i<3;i++)yield return Tap(Key.None,B.DpadUp);
+        yield return Tap(Key.None,B.South);
+        yield return Tap(Key.None,B.DpadUp);yield return Tap(Key.None,B.DpadUp);
+        yield return Tap(Key.None,B.South);yield return Tap(Key.None,B.South);
+        Check(trial.openRoad && valley.traffic!=null,"gamepad traffic practice");
+        yield return Tap(Key.None,B.West);
+        Check(valley.traffic==null,"gamepad traffic toggle");
+        yield return Tap(Key.Digit0);
+        Check(page==Page.Drive && trial.street.active,"traffic entry");
+        yield return Shot("Traffic");
+        yield return Tap(Key.Escape);yield return Tap(Key.None,B.South);
+        Check(page==Page.Drive && trial.street.active,"traffic resume");
+        yield return Tap(Key.F);yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        Check(trial.mode==4 && valley.traffic==null && car.powerLoss==0,"traffic cleared");
+        yield return Tap(Key.Digit6);
+        Check(trial.mode==6 && trial.Ranked && valley.traffic==null,"legacy route");
+        yield return Shot("Mastery");
+        yield return Click(238,53);
+        Check(page==Page.Pause,"mouse pause");
+        yield return Click(202,290);
+        Check(page==Page.Drive,"mouse resume");
+        yield return Tap(Key.Escape);
+        yield return Tap(Key.UpArrow);yield return Tap(Key.Enter);
+        yield return Tap(Key.Enter);Check(page==Page.Pause && focus==4,"cancel exit returns focus");
+        yield return Tap(Key.Enter);yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        yield return Click(177,H*.21f+171);
+        yield return Click(145,106+(.5f)*(H-190)/entries.Length);
+        yield return Click(150,H-212);
+        Check(page==Page.Drive && trial.mode==4,"mouse start");
+        yield return Tap(Key.Digit6);
+        Check(page==Page.Drive && trial.mode==6,"route remembered");
+        InputSystem.onBeforeUpdate-=Keys;Application.Quit();
+    }
+    partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt)
+    {
+        if(!racing)return;
+        gas=car.speed<10?1:.4f;turn=trial.FreeTime<1.46f?0:1;
+    }
+}

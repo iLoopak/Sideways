@@ -13,7 +13,7 @@ public partial class Drive
         dir = System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
         if (string.IsNullOrEmpty(dir))
             return;
-        film = File.Exists(dir + "/film");
+        Launch(0,false); film = File.Exists(dir + "/film");
         if (film)
             Time.captureFramerate = 30;
         until = float.Parse(File.ReadAllText(dir + "/time"));

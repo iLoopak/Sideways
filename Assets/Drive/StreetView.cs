@@ -98,19 +98,6 @@ public partial class Drive
     void StreetHud()
     {
         var r=trial.street;var d=r.damage;var h=d.last;
-        if(trial.results)
-        {
-            RectFill(-1000,0,3280,H,new Color(.02f,.04f,.07f,.42f));
-            float y=H*.5f-188;
-            RectFill(338,y,604,376,dark);
-            RectFill(338,y,604,4,mint);
-            Center(y+27,r.finished?"WEST QUAY    /    FINISH":"TIME UP    /    NO RECORD",22,mint);
-            Center(y+70,$"{trial.score:N0}  PTS",43,paper);
-            Center(y+153,$"{r.ticks/180f:F2} s     /     Clean pass   {r.passes}     /     {RoundToInt(r.style)} style",18,paper);
-            Center(y+200,$"Contacts   {d.count}     −{d.cost} pts     /     Power {100*(1-d.loss):0}%",18,amber);
-            Center(y+247,$"{car.spec.name}    /    BEST   {PlayerPrefs.GetInt(r.Key(car.spec)):N0}",17,mint);
-            Center(y+308,pad?"Y   Repair & retry      B   Hub":"R   Repair & retry      F   Hub",18,paper);return;
-        }
         RectFill(28,92,246,86,dark);
         Text(43,101,r.challenge?$"{r.gate+1:00}   {RoadTraffic.labels[r.gate].ToUpper()}   {Max(0,car.pos.x-RoadTraffic.gates[r.gate]):0} m":"OPEN ROAD",16,mint);
         bool missed=r.challenge && car.pos.x<RoadTraffic.gates[r.gate]-1.5f;

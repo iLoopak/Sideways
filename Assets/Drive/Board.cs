@@ -1,0 +1,300 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using static UnityEngine.Mathf;
+using V=UnityEngine.Vector3;
+
+public partial class Drive
+{
+    enum Page { Drive, Home, Routes, Grid, Cars, Records, Settings, Guide, Pause, Result, Confirm }
+    Page page,owner,origin;
+    int focus,selected,backFocus,pendingAction,recordCar;
+    float entered,axisReady;
+    const string LastRoute="svit.board.route";
+    readonly struct Entry
+    {
+        public readonly int id;
+        public readonly string variant,place,difficulty,brief;
+        public string Name=>variant??Trials.titles[id];
+        public string Key=>variant??("route."+id);
+        public Entry(int id,string location,string level,string objective,string name=null)
+        {this.id=id;place=location;difficulty=level;brief=objective;variant=name;}
+    }
+    static readonly Entry[] entries={
+        new(4,"Central yard","Open","Explore the valley or enter a marked event gate."),
+        new(4,"Entire valley","Open","Keep driving without event gates. Track time and distance.","Continuous"),
+        new(4,"Quays + forest","Variable","Drive around traffic. Damage lasts until repair or restart.","Traffic practice"),
+        new(9,"East apron","Beginner","Learn to initiate, hold, catch and link a slide."),
+        new(0,"East cylinder","Easy",Trials.tips[0]),
+        new(1,"West apron","Medium",Trials.tips[1]),
+        new(2,"Mill yard","Medium",Trials.tips[2]),
+        new(3,"Mountain pass","Hard",Trials.tips[3]),
+        new(5,"Mill district","Medium","Clip five apexes. Bank your slides through the exits."),
+        new(6,"South quay","Medium","Carry speed between the quays and link five sectors."),
+        new(7,"Timber road","Hard","Link five downhill sectors and finish in the valley."),
+        new(8,"Entire valley","Expert","Finish fifteen sectors in one uninterrupted run."),
+        new(10,"East to west quay","Hard","Pass cleanly and cross all six marks within 31 seconds.")
+    };
+    static int Index(int id)=>System.Array.FindIndex(entries,e=>e.id==id);
+    Entry Choice=>entries[selected];
+    readonly int[] scores=new int[entries.Length];
+    void ReadScores(Vehicle v)
+    {
+        for(int i=0;i<entries.Length;i++)
+        {
+            int id=entries[i].id;
+            scores[i]=id==10?PlayerPrefs.GetInt(trial.street.Key(v)):
+                id==9 || i==2?0:id>=5?Mastery.Read(id,v)?.score??0:Trials.Best(id,v);
+        }
+    }
+    void BootBoard()
+    {
+        LoadType();
+        string key=PlayerPrefs.GetString(LastRoute);
+        selected=Max(0,System.Array.FindIndex(entries,e=>e.Key==key && trial.Open(e.id)));
+        Show(Page.Home);
+    }
+    void Show(Page next,int at=0)
+    {
+        page=next;focus=at;entered=Time.unscaledTime;
+        pause=next!=Page.Drive;
+        AudioListener.pause=pause;
+        targets.Clear();
+        if(next==Page.Home || next==Page.Routes || next==Page.Grid || next==Page.Records)
+        {
+            if(panels!=null){panels.Restore();panels=null;}
+            valley.eventRings.SetActive(false);
+            if(trafficRoot)trafficRoot.gameObject.SetActive(false);
+            if(current!=null)foreach(var t in current)if(t)t.gameObject.SetActive(false);
+            if(ghost)ghost.gameObject.SetActive(false);
+            mist.Clear();
+            recordCar=System.Array.IndexOf(Vehicle.All,car.spec);
+            ReadScores(car.spec);
+            Backdrop();
+        }
+        if(next==Page.Result)
+        {
+            selected=Index(trial.mode);
+            ReadScores(car.spec);
+        }
+    }
+    void Backdrop()
+    {
+        int id=page==Page.Routes || page==Page.Grid?Choice.id:-1;
+        V anchor=id switch{
+            0=>new V(52,0,3),1=>new V(-49,0,5),2=>new V(12,0,-12),
+            3 or 7=>new V(Valley.Road(123),0,123),
+            6 or 10=>new V(24,0,-32),
+            9=>new V(43,0,-10),5 or 8=>new V(40,0,2),
+            _=>new V(-32,0,-34)};
+        bool title=id<0;
+        float phase=Sin(Time.unscaledTime*.19f);
+        V p=Valley.P(anchor.x,anchor.z,.037f);
+        root.SetPositionAndRotation(p,Quaternion.Euler(-Atan(Valley.Slope(p.z))*Rad2Deg,title?104:115,0));
+        shell.localRotation=Quaternion.identity;
+        for(int i=0;i<4;i++)wheels[i].localRotation=Quaternion.identity;
+        Shader.SetGlobalVector("_Driver",p);
+        Shader.SetGlobalVector("_Nose",root.forward);
+        cam.transform.rotation=Quaternion.Euler(title?14+phase*1.6f:39,title?-32+phase*4:12,0);
+        float dist=title?10.4f:22;
+        cam.transform.position=p+V.up*(title?1.04f:-.48f)-cam.transform.right*(title?2.15f:4.7f)-cam.transform.forward*dist;
+    }
+    void Launch(int index,bool remember=true)
+    {
+        var e=entries[index];
+        if(!trial.Open(e.id))return;
+        selected=index;
+        trial.continuous=index==1;
+        trial.openRoad=index==2;
+        if(remember){PlayerPrefs.SetString(LastRoute,e.Key);PlayerPrefs.Save();}
+        cam.transform.rotation=Quaternion.Euler(53,-22,0);
+        Restart(e.id);
+        Pose(0);
+        valley.eventRings.SetActive(e.id==4 && !trial.continuous && !trial.openRoad);
+        targets.Clear();
+    }
+    int CurrentEntry()=>trial.mode==4?(trial.openRoad?2:trial.continuous?1:0):Index(trial.mode);
+    void Cars()
+    {
+        owner=page;backFocus=focus;
+        OpenGarage(0);
+        Show(Page.Cars,slot);
+    }
+    void LeaveCars(bool save)
+    {
+        var v=Vehicle.All[slot];
+        if(save && v==Vehicle.RS && !trial.Open(3))return;
+        studio.gameObject.SetActive(false);
+        cam.transform.SetPositionAndRotation(savedEye,savedRotation);
+        if(save)
+        {
+            if(car.spec!=v){car.spec=v;Body();}
+            PlayerPrefs.SetString(CarKey,v.id);PlayerPrefs.Save();
+            if(owner==Page.Result){Show(Page.Grid);return;}
+        }
+        Show(owner,backFocus);
+    }
+    void Settings()
+    {
+        origin=page;backFocus=focus;Show(Page.Settings);
+    }
+    void ToggleGhost()
+    {
+        trial.mastery.showGhost=!trial.mastery.showGhost;
+        PlayerPrefs.SetInt("svit.ghost",trial.mastery.showGhost?1:0);
+        PlayerPrefs.Save();
+    }
+    void Adjust(int direction)
+    {
+        switch(focus)
+        {
+            case 0:car.assist=Clamp01(car.assist+direction*.1f);PlayerPrefs.SetFloat("assist",car.assist);break;
+            case 1:volume=Clamp01(volume+direction*.1f);PlayerPrefs.SetFloat("audio",volume);Setup();break;
+            case 2:PlayerPrefs.SetInt("eco",1-PlayerPrefs.GetInt("eco"));Setup();break;
+            case 3:ToggleGhost();break;
+            case 4:Show(Page.Guide);break;
+        }
+        PlayerPrefs.Save();
+    }
+    const int HomeAction=-1, RoutesAction=-2, QuitAction=-3;
+    void Request(int action)
+    {
+        if(action>=0&&!trial.Open(entries[action].id)){trial.Tell("Route locked");return;}
+        if(action==QuitAction || (!trial.results && trial.mode!=4 && trial.FreeTime>0))
+        {
+            pendingAction=action;owner=page;backFocus=focus;Show(Page.Confirm);return;
+        }
+        Execute(action);
+    }
+    void Execute(int action)
+    {
+        if(action==QuitAction){PlayerPrefs.Save();Application.Quit();}
+        else if(action==HomeAction)Show(Page.Home);
+        else if(action==RoutesAction){selected=CurrentEntry();Show(Page.Routes,selected);}
+        else Launch(action);
+    }
+    void Back()
+    {
+        switch(page)
+        {
+            case Page.Home:Request(QuitAction);break;
+            case Page.Cars:LeaveCars(false);break;
+            case Page.Guide:Show(Page.Settings,4);break;
+            case Page.Settings:Show(origin,backFocus);break;
+            case Page.Grid:Show(Page.Routes,selected);break;
+            case Page.Pause:Show(Page.Drive);break;
+            case Page.Confirm:Show(owner,backFocus);break;
+            case Page.Records:Show(Page.Home,2);break;
+            default:Show(Page.Home);break;
+        }
+    }
+    int NextEntry()
+    {
+        for(int i=selected+1;i<entries.Length;i++)if(trial.Open(entries[i].id))return i;
+        return -1;
+    }
+    void Choose()
+    {
+        switch(page)
+        {
+            case Page.Home:
+                if(focus==0)Show(Page.Routes,selected);
+                else if(focus==1)Cars();
+                else if(focus==2)Show(Page.Records);
+                else if(focus==3)Settings();
+                else Request(QuitAction);
+                break;
+            case Page.Routes:if(trial.Open(Choice.id))Show(Page.Grid);break;
+            case Page.Grid:if(focus==0)Launch(selected);else Cars();break;
+            case Page.Settings:Adjust(1);break;
+            case Page.Guide:Back();break;
+            case Page.Cars:LeaveCars(true);break;
+            case Page.Records:ChangeRecord(1);break;
+            case Page.Pause:
+                if(focus==0)Back();
+                else if(focus==3)Settings();
+                else Request(focus==1?CurrentEntry():focus==2?RoutesAction:HomeAction);
+                break;
+            case Page.Confirm:if(focus==0)Back();else Execute(pendingAction);break;
+            case Page.Result:
+                if(focus==0)Launch(selected);
+                else if(focus==1){int n=NextEntry();if(n>=0){selected=n;Show(Page.Grid);}else Show(Page.Routes,selected);}
+                else if(focus==2)Cars();
+                else Show(Page.Home);
+                break;
+        }
+    }
+    void ChangeRecord(int dir)
+    {
+        recordCar=(recordCar+dir+Vehicle.All.Length)%Vehicle.All.Length;ReadScores(Vehicle.All[recordCar]);
+    }
+    int Count=>page switch{Page.Routes=>entries.Length,Page.Result=>4,Page.Cars=>Vehicle.All.Length,
+        Page.Confirm or Page.Grid=>2,Page.Guide or Page.Records=>1,_=>5};
+    void Focus(int n)
+    {
+        focus=(n+Count)%Count;
+        if(page==Page.Routes)selected=focus;
+        if(page==Page.Cars)Preview(focus-slot);
+    }
+    void Move(int dir)
+    {
+        if(page==Page.Records)ChangeRecord(dir);else Focus(focus+dir);
+    }
+    bool Navigate(Keyboard k,Gamepad g,Mouse mouse)
+    {
+        bool KeyDown(Key key)=>k!=null && k[key].wasPressedThisFrame;
+        bool cancel=KeyDown(Key.Escape)||g?.startButton.wasPressedThisFrame==true;
+        bool ok=KeyDown(Key.Enter)||KeyDown(Key.NumpadEnter)||g?.buttonSouth.wasPressedThisFrame==true;
+        bool hub=KeyDown(Key.F)||g?.buttonEast.wasPressedThisFrame==true;
+        if(page==Page.Drive||page==Page.Home||page==Page.Result)
+        {
+            int shortcut=KeyDown(Key.Digit0)?10:-1;
+            for(int i=1;i<=9;i++)if(KeyDown((Key)((int)Key.Digit1+i-1)))shortcut=i<=4?i-1:i;
+            if(shortcut>=0){
+                int n=Index(shortcut);
+                if(page==Page.Drive)Request(n);
+                else if(trial.Open(shortcut))Launch(n);
+                else {selected=n;Show(Page.Routes,n);}
+                return true;
+            }
+        }
+        if(page==Page.Drive||page==Page.Result)
+        {
+            if(KeyDown(Key.R)||g?.buttonNorth.wasPressedThisFrame==true){Launch(CurrentEntry(),false);return true;}
+            if(hub){Request(0);return true;}
+        }
+        if(page==Page.Drive)
+        {
+            if(cancel || (mouse!=null && mouse.leftButton.wasPressedThisFrame &&
+                new Rect(28,27,246,61).Contains(PointerPosition(mouse)))){Show(Page.Pause);return true;}
+            if(trial.mode==4 && (KeyDown(Key.T)||g?.buttonWest.wasPressedThisFrame==true)){Launch(trial.openRoad?0:2);return true;}
+            if(trial.mode==4 && !trial.openRoad && (KeyDown(Key.G)||g?.leftShoulder.wasPressedThisFrame==true)){
+                trial.continuous=!trial.continuous;trial.armed=false;
+                trial.Tell(trial.continuous?"Continuous practice":"Drive-in events enabled");
+                PlayerPrefs.SetString(LastRoute,entries[CurrentEntry()].Key);
+            }
+            if(KeyDown(Key.H)||g?.rightShoulder.wasPressedThisFrame==true)ToggleGhost();
+            if(trial.mode==9 && trial.lesson==4 && ok){Launch(Index(5));return true;}
+            return false;
+        }
+        if(page==Page.Home||page==Page.Grid||page==Page.Routes||page==Page.Records)Backdrop();
+        if(page==Page.Cars)Preview(0);
+        if(cancel||g?.buttonEast.wasPressedThisFrame==true){Back();return true;}
+        if(Pointer(mouse))return true;
+        int dx=KeyDown(Key.LeftArrow)||g?.dpad.left.wasPressedThisFrame==true?-1:KeyDown(Key.RightArrow)||g?.dpad.right.wasPressedThisFrame==true?1:0;
+        int dy=KeyDown(Key.UpArrow)||g?.dpad.up.wasPressedThisFrame==true?-1:KeyDown(Key.DownArrow)||g?.dpad.down.wasPressedThisFrame==true?1:0;
+        if(KeyDown(Key.Tab))dy=k.shiftKey.isPressed?-1:1;
+        Vector2 stick=g?.leftStick.ReadValue()??Vector2.zero;
+        if(stick.magnitude<.38f)axisReady=0;
+        else if(stick.magnitude>.62f && Time.unscaledTime>=axisReady)
+        {
+            if(Abs(stick.x)>Abs(stick.y))dx=(int)Sign(stick.x);else dy=-(int)Sign(stick.y);
+            axisReady=Time.unscaledTime+(axisReady==0?.36f:.16f);
+        }
+        if(dy!=0 && page==Page.Cars && !KeyDown(Key.Tab))lineup=!lineup;
+        else if(dy!=0)Move(dy);
+        else if(dx!=0 && page==Page.Settings && focus<4)Adjust(dx);
+        else if(dx!=0)Move(dx);
+        if(ok)Choose();
+        return true;
+    }
+}

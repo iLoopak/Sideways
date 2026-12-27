@@ -26,7 +26,7 @@ public partial class Drive
             return;
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         seconds = double.Parse(File.ReadAllText(folder + "/time"));
-        trial.continuous = true;
+        Launch(0,false); trial.continuous = true;
         trace = new StreamWriter(folder + "/drive.csv");
         trace.WriteLine("utc,elapsed,frame,ticks,dt,lap,node,x,z,speed,slip,yaw,gap,throttle,steer,brake,hand,hit,distance,points,links,mode,resets");
         prior = car.pos;

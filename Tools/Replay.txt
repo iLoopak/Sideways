@@ -14,7 +14,7 @@ public partial class Drive{
  partial void TestStart(){
   folder=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
   if(string.IsNullOrEmpty(folder))return;
-  StartCoroutine(Finished());
+  Launch(0,false); StartCoroutine(Finished());
   CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
   commands=System.Array.ConvertAll(File.ReadAllLines(folder+"/input"),s=>s.Split(' '));
   trace=new StreamWriter(folder+"/run.csv"){AutoFlush=true};
