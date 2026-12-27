@@ -1,0 +1,10 @@
+PLAYER 240 wheel anchors OK draw 77 scene 1097278
+PLAYER pico wheel anchors OK draw 77 scene 1153402
+PLAYER regent wheel anchors OK draw 77 scene 1159702
+PLAYER strix wheel anchors OK draw 77 scene 1157746
+PLAYER RS wheel anchors OK draw 77 scene 1097278
+GEOMETRY 240 38796 vertices 12932 triangles (2.13, 1.47, 4.54) draw 0 scene 0
+GEOMETRY pico 94920 vertices 31640 triangles (1.92, 1.59, 3.68) draw 0 scene 0
+GEOMETRY regent 101220 vertices 33740 triangles (2.17, 1.58, 5.01) draw 12 scene 127578
+GEOMETRY strix 99264 vertices 33088 triangles (2.26, 1.40, 4.68) draw 25 scene 305696
+GEOMETRY RS 38796 vertices 12932 triangles (2.13, 1.47, 4.54) draw 12 scene 133370

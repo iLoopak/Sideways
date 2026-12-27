@@ -1,0 +1,11 @@
+# Icons of the Road
+
+From the repository root, run Blender 4.5 in background mode with `-b --factory-startup --python-exit-code 1 -P Tools/Icons/models.py`. This replaces ten editable Tools/*.blend files and their matching Resources/*.bytes. The old Fleet entry point delegates here. Tools/models.py now builds only the kiln. Each Blender scene is a collection of named quad patches with object colours and finish/race attributes. The procedural source is authoritative. Edit its curves before regeneration to retain changes. Coordinates are cross-car, forward, up in metres.
+
+SWV9 uses a four-byte ASCII header followed by little-endian 52-byte triangles. Each triangle has one finish byte in the high byte of its RGB integer. The three corners store XYZ float32 positions in Unity axes, signed normalized 8-bit normals and a padding byte. MeshBatch reverses winding. Tags 210–215 select tyre, bright metal, glazing, optics, dark trim and enamel. Add 10 on disk for removable graphics, or 24 at runtime on the dentable copy. The format does not affect the kiln or forklift.
+
+## Repeating the photos
+
+Use a clean disposable checkout for QA. Run `bash Tools/Icons/prepare.sh` there to install the test entry point, photo build method and temporary HUD suppression during inspection only. Build with Unity using `-batchmode -quit -projectPath "$PWD" -buildTarget OSXUniversal -executeMethod Measure.Pacing`. Give Builds/Icons/Session.app a unique CFBundleIdentifier with plutil and ad-hoc sign it before launching. **Use an isolated bundle ID** because the fixture unlocks the RS.
+
+Create Builds/QA/iconFleet with an empty file named film, then run the app executable with SIDEWAYS_TEST set to the absolute directory path and arguments `-screen-fullscreen 0 -screen-width 1280 -screen-height 800`. The QA run uses fixed 60 Hz render steps and writes every second frame for the movie. Check the log for all five wheel, panel and repair lines. For matched sheets, save the original Wave 8 photo run under Builds/QA/carReference (use the same photo routine up to the end of the player loop). Run `bash Tools/Icons/gallery.sh iconFleet` with FFmpeg and `python3 Tools/Icons/profiles.py` for the vector side elevations. Keep the photo, traffic and scene test scripts in separate builds. Production uses Ship.Mac or Ship.Windows with no fixture scripts and no HUD suppression.

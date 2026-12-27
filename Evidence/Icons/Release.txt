@@ -1,0 +1,16 @@
+iconWin.log:Build Finished, Result: Success.
+iconMac.log:Build Finished, Result: Success.
+Builds/Windows/Sideways.exe:                     PE32+ executable (GUI) x86-64, for MS Windows
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture x86_64):	Mach-O 64-bit executable x86_64
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture arm64):	Mach-O 64-bit executable arm64
+Identifier=com.svitworks.sideways
+Format=app bundle with Mach-O universal (x86_64 arm64)
+Signature=adhoc
+Builds/QA/IconArchive/Sideways.app: valid on disk
+Builds/QA/IconArchive/Sideways.app: satisfies its Designated Requirement
+Initialize engine version: 6000.3.29f1 (96d2fe17529c)
+Initializing Metal device caps: Apple M2
+UnloadTime: 1.234750 ms
+9f177396ca353d52a9323a002240d29e9cbb4a83345fba49201f2b6324d41fe3  Builds/Sideways-Windows-x64.zip
+a299c6333c53835a9c734e7d11abef78c3a1ab16bce07a116baf004319a3997e  Builds/Sideways-macOS.zip

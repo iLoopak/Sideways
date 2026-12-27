@@ -29,17 +29,17 @@ public partial class Drive
         {
             var v=trial.street.cars[i].model;
             var b=new MeshBatch{surface=215};
-            b.Load(v.body,V.zero,false,paints[i]);
+            b.Load(v.body,V.zero,paints[i]);
             for(int j=0;j<4;j++)b.Load(v.rim,v.Wheel(j));
             if(i%3==0)
             {
-                for(int s=-1;s<=1;s+=2)b.Box(0x252731,new V(s*.48f,1.51f,-.35f),.055f,.1f,1.46f);
+                for(int s=-1;s<=1;s+=2)b.Box(0x252731,new V(s*.48f,1.445f,-.35f),.055f,.165f,1.46f);
                 b.Box(0x313944,new V(0,1.59f,-.37f),1.04f,.21f,1.29f);
                 b.Box(0x778389,new V(0,1.8f,-.37f),.99f,.035f,1.24f);
             }
             locals[i]=b.Bake("Civilian "+i,valley.solid);locals[i].SetParent(trafficRoot,false);
             var light=new MeshBatch();float z=v==Vehicle.Pico?1.82f:2.48f;
-            for(int s=-1;s<=1;s+=2)light.Box(0xff4021,new V(s*.63f,.67f,-z),.19f,.15f,.07f);
+            for(int s=-1;s<=1;s+=2)light.Box(0xff4021,new V(s*.61f,.71f,-z),.15f,.082f,.048f);
             stops[i]=light.Bake("Brake",valley.solid,false);stops[i].SetParent(locals[i],false);
             light=new MeshBatch();
             for(int s=-1;s<=1;s+=2)light.Box(0xffb400,new V(-v.width+.095f,.71f,s*(z-.10f)),.14f,.10f,.26f);

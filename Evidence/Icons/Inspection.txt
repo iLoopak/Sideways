@@ -1,0 +1,25 @@
+GEOMETRY 240 71022 vertices 23674 triangles (2.21, 1.41, 4.65) draw 0 scene 0
+GEOMETRY pico 71268 vertices 23756 triangles (1.98, 1.55, 3.75) draw 12 scene 95714
+GEOMETRY regent 77808 vertices 25936 triangles (2.26, 1.54, 5.11) draw 12 scene 96042
+GEOMETRY strix 71166 vertices 23722 triangles (2.29, 1.36, 4.76) draw 12 scene 104762
+GEOMETRY RS 77874 vertices 25958 triangles (2.24, 1.37, 4.65) draw 13 scene 119628
+CLEARANCE 240 24.1 mm
+PLAYER 240 wheel anchors OK draw 77 scene 1129504
+CLEARANCE pico 23.2 mm
+PLAYER pico wheel anchors OK draw 77 scene 1129750
+CLEARANCE regent 22.9 mm
+PLAYER regent wheel anchors OK draw 77 scene 1136290
+CLEARANCE strix 23.7 mm
+PLAYER strix wheel anchors OK draw 77 scene 1129648
+CLEARANCE RS 24.1 mm
+PLAYER RS wheel anchors OK draw 77 scene 1136356
+PANEL 240 14.21029 m/s Front
+REPAIR 240
+PANEL pico 13.55193 m/s Front
+REPAIR pico
+PANEL regent 13.9407 m/s Front
+REPAIR regent
+PANEL strix 16.75832 m/s Front
+REPAIR strix
+PANEL RS 15.15889 m/s Front
+REPAIR RS

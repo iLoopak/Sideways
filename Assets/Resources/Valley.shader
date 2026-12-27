@@ -50,6 +50,10 @@ half4 frag(V i):SV_Target {
  float grime=noise(p*2.35);
  if(_Fade>0)base*=1-aoGround*saturate(1.0-max(0,elevation-.1)*.84);
 
+ float finishId=round(i.col.a*255);
+ bool damaged=finishId>=234 && finishId<=239;
+ if(damaged)finishId-=24;
+ half3 sheen=0;
  if(i.col.a<.15){
  float a=noise(p*.47),b=noise(p*3.1),c=hash(floor(p*47));
  float aggregate=noise(p*19.7);
@@ -214,6 +218,23 @@ half4 frag(V i):SV_Target {
    base=base*(.32+.46*structure+.32*grime)+half3(.52,.38,.16)*lamp;
    base+=half3(.064,.12,.17)*smoothstep(.27,.75,noise(glass*.64+view.xy));
    spec=.48;
+ } else if(finishId>=210 && finishId<=215){
+   float3 r=reflect(-view,n);
+   float rim=pow(1-saturate(abs(dot(n,view))),3);
+   float sky=smoothstep(.03,.25,r.y);
+   float band=1-smoothstep(.02,.18,abs(r.y-.31-.08*r.x));
+   half3 env=half3(.33,.56,.81)*sky+half3(.84,.9,1)*band;
+   spec=.31;
+   if(finishId==210 || finishId==214)spec=.044;
+   else if(finishId==211){spec=.65;sheen=env*.19;}
+   else if(finishId==212){
+     spec=.32;
+     sheen=env*(.09+.25*rim)+half3(.005,.011,.016);
+     sheen+=.064*smoothstep(.74,.82,r.y+.24*r.z);
+     base*=.5+.45*smoothstep(.08,.51,r.y);
+   }
+   else if(finishId==213)sheen=base*.39;
+   else sheen=env*(.052+.25*rim);
  } else if(i.col.a<.95){spec=.43;if(base.b>base.r*1.6)base+=float3(.025,.055,.09)*smoothstep(.2,.8,noise(p*1.3));}
  else if(abs(i.col.a-248./255.)<.003){
    float enamel=hash(floor(p*49))*.5+noise(p*6.4)*.5;
@@ -229,7 +250,7 @@ half4 frag(V i):SV_Target {
  }
  }
  // Painted-metal transfer, exposed primer and dark compression folds.
- if(abs(i.col.a-216./255.)<.0019 && i.panel.w>.5){
+ if(damaged && i.panel.w>.5){
    float3 q=i.panel.xyz;
    float crush=i.panel.w-1;
    float edge=noise(q.xy*float2(31,83)+q.z*9);
@@ -245,10 +266,12 @@ half4 frag(V i):SV_Target {
    base*=1-.56*dent;
    base=lerp(base,metal,saturate(tears*affected*1.6+chips));
    if(crush>.4 && fall<.84 && (base.r>.63 || base.b>.61) && abs(q.z)<.18)base*=.37;
+   sheen*=1-saturate(2*dent);
    spec*=1-.82*max(affected*tears,dent);
  }
  half3 bounce=lerp(half3(.29,.226,.139),half3(.311,.407,.566),saturate(.55+.45*n.y));
  half3 col=base*(bounce+half3(1.38,1.13,.804)*saturate(dot(n,sun.direction))*shadow);
+ col+=sheen;
  col+=spec*shadow*(pow(saturate(dot(n,normalize(sun.direction+view))),24)+.17*pow(1-saturate(dot(n,view)),3));
  float farPath=max(0,distance(_WorldSpaceCameraPos,i.w)-36);
  half3 transmission=exp(-farPath*farPath*half3(.000114,.000156,.000221));

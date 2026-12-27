@@ -8,6 +8,8 @@ A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the U
 
 [Riverside Traffic runs](Evidence/Traffic/Traffic.mp4) · [Compare damage](Evidence/Traffic/Compare.html) · [Wave 7 report](Evidence/Traffic/Report.md)
 
+[Wave 9 vehicle art and native tests](Evidence/Icons/Report.md) · [Matched fleet comparison](Evidence/Icons/Comparison.jpg) · [Driving and damage](Evidence/Icons/Drive.mp4)
+
 [Fleet garage, films and telemetry](Evidence/Fleet/Fleet.html) · [Wave 6 test report](Evidence/Fleet/Report.md)
 
 [Wave 5 results](Evidence/Wave/Report.md) · [Compare the mill and river](Evidence/Wave/Compare.html) · [Riverside run, retry and ghost](Evidence/Wave/Rhythm.mp4)
@@ -92,12 +94,12 @@ Follow the arrows to the amber clip, then unwind across the striped exit. Aim fo
 
 The five immutable definitions live in `Assets/Drive/Vehicle.cs`. Front and rear distances set the effective axle leverage and static weight bias. Inertia is yaw inertia per unit mass. Tyre coefficients use acceleration units. Wheel sites, tyre size, contact discs, force, ratio spacing, brakes, rack, suspension and sound all use the same definition. The Vela keeps the original visual axle offset and torque response. Stable IDs are persisted independently of garage order.
 
-Run Blender from the repository root with `-b --factory-startup --python-exit-code 1 -P Tools/Fleet/models.py` to regenerate the three new bodies and wheel sets. See [Wave 6 checks](Tools/Fleet/README.md) for native validation.
+Run Blender from the repository root with `-b --factory-startup --python-exit-code 1 -P Tools/Icons/models.py` to regenerate all five bodies and wheel sets. See [Wave 9 export and photo instructions](Tools/Icons/README.md). See [Wave 6 checks](Tools/Fleet/README.md) for native validation.
 
 
 Use the Unity executable with `-batchmode -quit -projectPath "$PWD" -buildTarget OSXUniversal -executeMethod Ship.Mac` or `-buildTarget Win64 -executeMethod Ship.Windows`. The two builds require their corresponding desktop support modules. The scene and renderer settings are included. No Blender installation is needed to play.
 
 - Motor integrates front and rear lateral forces and yaw at 180 Hz. Valley resolves a three-disc car footprint against yard obstacles and the road corridor. Elevation follows a height profile. Pitch and roll are visual suspension responses.
-- Valley and District generate the road network, workshops, foliage and railway. MeshBatch imports the original Vela, Alloy and Kiln triangles and the yard forklift from Resources. Run Blender 4.5 in the project root with `-b --factory-startup -P Tools/models.py` to regenerate the vehicle, wheel and kiln. Use the same command with `Tools/yard.py` for the forklift. Both generators use `Tools/mesh.py`.
+- Valley and District generate the road network, workshops, foliage and railway. MeshBatch imports the five sculpted vehicle sets, kiln and yard forklift from Resources. Run Blender 4.5 in the project root with `-b --factory-startup -P Tools/models.py` to regenerate the kiln. Use the same command with `Tools/yard.py` for the forklift. Both generators use `Tools/mesh.py`.
 - Drive connects Input System, camera, sound synthesis, effects, HUD and Trials. The steering assist slider adjusts countersteer and yaw correction. Eco reduces rendering resolution and disables MSAA.
 - The layout is fictional. Its modular brick and concrete mill bays draw on [the Baťa complex in Zlín](https://www.batuvregion.cz/en/tips/factory-complex-take-a-tour-of-bata-s-factories-in-zlin). [Czech roadway guidance](https://mestemnakole.cz/2023/08/advocacy-manual-4-designing-roads-in-the-czech-republic/) informed lane proportions. Paved shoulders and the practice courts allow wider drift lines.

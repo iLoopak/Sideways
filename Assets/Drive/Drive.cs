@@ -143,7 +143,11 @@ public partial class Drive : MonoBehaviour
         float settle = snap ? 1 : 1 - Exp(-dt * (car.spec.spring*1.5f));
         pitch = Lerp(pitch, -car.load * 1.56f, settle);
         roll = Lerp(roll, car.lateral * .28f, settle);
-        shell.localRotation = Quaternion.Euler(pitch, 0, roll);
+        // Bound cosmetic travel at the furthest axle inside the cut wheel arches.
+        // Leave the contact positions and simulated load transfer unchanged.
+        float travel=Deg2Rad*(Abs(pitch)*1.61f+Abs(roll)*1.04f);
+        float scale=.032f/Max(.032f,travel);
+        shell.localRotation = Quaternion.Euler(pitch*scale, 0, roll*scale);
         wheel += dt * (V.Dot(car.forward, car.vel) + car.gas * car.slip * 8) * (car.spec.legacy?166:Rad2Deg/car.spec.radius);
         for (int i = 0; i < 4; i++)
             wheels[i].localRotation = Quaternion.Euler(0, i < 2 ? car.lockAngle * Rad2Deg : 0, 0) * Quaternion.Euler(wheel, 0, 0);

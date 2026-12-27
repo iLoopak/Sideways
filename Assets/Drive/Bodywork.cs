@@ -11,7 +11,7 @@ sealed class Bodywork
 {
     readonly MeshFilter filter;
     readonly Mesh source,skin;
-    readonly V[] vertices;
+    readonly V[] vertices,normals;
     readonly Color32[] colors;
     // One interleaved upload. Adding individual channels to a live Mesh
     // repeatedly reallocates the stream and copies existing attributes.
@@ -48,7 +48,7 @@ sealed class Bodywork
     {
         filter=body.GetComponent<MeshFilter>();
         source=filter.sharedMesh;
-        vertices=source.vertices;colors=source.colors32;
+        normals=source.normals;vertices=source.vertices;colors=source.colors32;
         skin=new Mesh{name="Pressed panels",indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
         skin.MarkDynamic();
     }
@@ -96,11 +96,11 @@ sealed class Bodywork
         if(output.Capacity==0)output.Capacity=System.Math.Max(32768,vertices.Length*2);
         output.Clear();
         for(int j=0;j<vertices.Length;j+=3)
-            Triangle(vertices[j+2],vertices[j+1],vertices[j],colors[j],0);
+            Triangle(vertices[j+2],vertices[j+1],vertices[j],normals[j+2],normals[j+1],normals[j],colors[j],0);
         if(indices.Capacity<output.Count)indices.Capacity=output.Capacity;
         for(int i=indices.Count;i<output.Count;i++)indices.Add(i);
     }
-    void Triangle(V a,V b,V c,Color32 paint,int depth)
+    void Triangle(V a,V b,V c,V na,V nb,V nc,Color32 paint,int depth)
     {
         V center=(a+b+c)/3;
         float ab=(b-a).sqrMagnitude,bc=(b-c).sqrMagnitude,ca=(c-a).sqrMagnitude;
@@ -116,11 +116,12 @@ sealed class Bodywork
         }
         if(near && size>spacing && depth<12)
         {
-            if(size==bc){V old=a;a=b;b=c;c=old;}
-            else if(size==ca){V old=b;b=a;a=c;c=old;}
+            if(size==bc){V old=a;a=b;b=c;c=old;(na,nb,nc)=(nb,nc,na);}
+            else if(size==ca){V old=b;b=a;a=c;c=old;(na,nb,nc)=(nc,na,nb);}
             V mid=(a+b)*.5f;
-            Triangle(a,mid,c,paint,depth+1);
-            Triangle(mid,b,c,paint,depth+1);
+            V nm=(na+nb).normalized;
+            Triangle(a,mid,c,na,nm,nc,paint,depth+1);
+            Triangle(mid,b,c,nm,nb,nc,paint,depth+1);
             return;
         }
         V u=a,v=b,w=c;
@@ -139,8 +140,8 @@ sealed class Bodywork
                 V d=p-h.local;
                 float t=1-Clamp01(d.magnitude/(1.05f+.44f*strength));
                 float fold=Sin(d.y*22+5*(d.x+d.z));
-                return t*t*((.023f+strength*(.425f+.062f*fold))*-normal+
-                    V.up*strength*(.18f+.115f*fold));
+                return t*t*((.023f+strength*(.341f+.039f*fold))*-normal+
+                    V.up*strength*(.145f+.069f*fold));
             }
             u+=Bend(a);v+=Bend(b);w+=Bend(c);
         }
@@ -152,9 +153,13 @@ sealed class Bodywork
             bool end=patch.region=="Front"||patch.region=="Rear";
             return new Vector4(end?d.x:d.z,d.y,end?d.z:d.x,1+patch.severity);
         }
-        paint.a=216;
+        paint.a+=24;
         V face=V.Cross(v-u,w-u).normalized;
-        void Emit(V p)=>output.Add(new Vertex{point=p,normal=face,paint=paint,mark=Mark(p)});
-        Emit(a);Emit(b);Emit(c);
+        void Emit(V p,V bent,V n)
+        {
+            float weight=Clamp01((p-bent).sqrMagnitude*120);
+            output.Add(new Vertex{point=bent,normal=V.Lerp(n,face,weight).normalized,paint=paint,mark=Mark(p)});
+        }
+        Emit(a,u,na);Emit(b,v,nb);Emit(c,w,nc);
     }
 }

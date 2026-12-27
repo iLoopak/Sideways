@@ -1,0 +1,142 @@
+using UnityEngine;
+using System.IO;
+using System.Collections;
+using Unity.Profiling;
+using V=UnityEngine.Vector3;
+
+public partial class Drive
+{
+    string path;
+    bool inspecting;
+    Texture2D image;
+    readonly WaitForEndOfFrame end=new();
+    ProfilerRecorder calls,tri;
+    partial void TestStart()
+    {
+        path=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+        if(string.IsNullOrEmpty(path))return;
+        Time.captureFramerate=60;
+        image=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+        calls=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count");
+        tri=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count");
+        StartCoroutine(Photos());
+    }
+    void Shot(string name)
+    {
+        image.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+        File.WriteAllBytes(path+"/"+name+".png",image.EncodeToPNG());
+    }
+    int serial,action,tick;
+    bool movie;
+    partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt)
+    {
+        if(action==1){
+            turn=Mathf.Sin(tick*.054f);gas=.66f;
+        }
+        if(action==2)gas=trial.street.damage.count==0?1:0;
+        if(action==3)dt=0;
+    }
+    void Record()
+    {
+        if(!movie)return;
+        image.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+        File.WriteAllBytes($"{path}/f{serial++:D4}.jpg",image.EncodeToJPG(94));
+    }
+    IEnumerator Detail(string label,int length)
+    {
+        inspecting=true;
+        for(int j=0;j<length;j++){
+            yield return null;
+            var target=root.TransformPoint(new V(0,.60f,.38f));
+            var delta=action==1?new V(-4.3f,1.19f,3.8f):new V(-3.1f,2.4f,4.78f);
+            cam.transform.position=target+root.TransformDirection(delta);
+            cam.transform.LookAt(target);
+            yield return end;
+            if(j==length/2)Shot(car.spec.id+label);
+            if(j%2==0)Record();
+            tick++;
+        }
+        inspecting=false;
+    }
+    IEnumerator Photos()
+    {
+        for(int i=0;i<20;i++)yield return end;
+        PlayerPrefs.SetInt("svit.summit",1);
+        Cars();
+        for(int i=0;i<20;i++)yield return end;
+        for(int i=0;i<5;i++){
+            Focus(i);turntable=0;yield return end;
+            var v=Vehicle.All[i];var model=exhibits[i];
+            var mesh=model.GetComponent<MeshFilter>().sharedMesh;
+            Debug.Log($"GEOMETRY {v.id} {mesh.vertexCount} vertices {mesh.triangles.Length/3} triangles {mesh.bounds.size} draw {calls.LastValue} scene {tri.LastValue}");
+            Shot(v.id+"-garage");
+            inspecting=true;
+            foreach(int angle in new[]{145,90,35}){
+                yield return null;
+                model.localRotation=Quaternion.Euler(0,angle,0);
+                cam.transform.rotation=Quaternion.Euler(angle==90?6:15,0,0);
+                cam.transform.position=studio.position+new V(0,.71f,0)-cam.transform.forward*6.05f;
+                yield return end;
+                Shot(v.id+"-"+angle);
+            }
+            inspecting=false;
+        }
+        lineup=true;yield return end;Shot("Lineup");LeaveCars(false);
+        foreach(var v in Vehicle.All)
+        {
+            car.spec=v;Body();Launch(Index(0),false);
+            for(int j=0;j<20;j++)yield return end;
+            for(int j=0;j<4;j++){
+                var m=wheels[j].GetComponent<MeshFilter>().sharedMesh;
+                if(wheels[j].localPosition!=v.Wheel(j)||Mathf.Abs(m.bounds.extents.y-v.radius)>.006f)throw new System.Exception("wheel "+v.id);
+            }
+            long draws=calls.LastValue, triangles=tri.LastValue;
+            // Sweep the actual imported tyre through steering and visual suspension extremes.
+            var tyre=wheels[0].GetComponent<MeshFilter>().sharedMesh.vertices;
+            float margin=1;
+            foreach(float steering in new[]{-.76f,-.5f,-.25f,0,.25f,.5f,.76f})
+            foreach(float travel in new[]{-1f,-.5f,0,.5f,1})
+            foreach(float sign in new[]{-1f,1})
+            for(int j=0;j<4;j++){
+                var turn=Quaternion.Euler(0,j<2?steering*Mathf.Rad2Deg:0,0);
+                var inv=Quaternion.Inverse(Quaternion.Euler(.032f*travel/1.61f*Mathf.Rad2Deg,0,
+                    sign*.032f*(1-Mathf.Abs(travel))/1.04f*Mathf.Rad2Deg));
+                var hub=v.Wheel(j);
+                foreach(var local in tyre){
+                    var point=inv*(hub+turn*local);
+                    var d=point-hub;
+                    float clearance=v.radius+(v==Vehicle.Pico?.057f:.064f)-.005f-Mathf.Sqrt(d.z*d.z+Mathf.Max(0,d.y)*Mathf.Max(0,d.y));
+                    margin=Mathf.Min(clearance,margin);
+                }
+            }
+            Debug.Log($"CLEARANCE {v.id} {margin*1000:F1} mm");
+            Debug.Log($"PLAYER {v.id} wheel anchors OK draw {draws} scene {triangles}");
+            Shot(v.id+"-drive");
+        }
+        movie=File.Exists(path+"/film");
+        foreach(var v in Vehicle.All)
+        {
+            car.spec=v;Body();Launch(Index(0),false);
+            action=1;tick=0;
+            yield return Detail("-steer",60);
+            Launch(Index(10),false);
+            var original=shell.GetComponent<MeshFilter>().sharedMesh;
+            action=2;
+            int j=0;
+            while((trial.street.damage.count==0 || trial.street.ticks-flashTick<282) && j<600){
+                yield return end;
+                if(j++%2==0)Record();
+            }
+            if(panels==null || panels.Busy || shell.GetComponent<MeshFilter>().sharedMesh==original)
+                throw new System.Exception("No impact "+v.id);
+            Debug.Log($"PANEL {v.id} {trial.street.damage.last.speed} m/s {trial.street.damage.last.region}");
+            action=3;
+            yield return Detail("-dent",60);
+            Launch(Index(10),false);
+            if(panels!=null || shell.GetComponent<MeshFilter>().sharedMesh!=original || car.powerLoss!=0)throw new System.Exception("repair "+v.id);
+            Debug.Log("REPAIR "+v.id);
+            yield return Detail("-repair",60);
+        }
+        calls.Dispose();tri.Dispose();Application.Quit();
+    }
+}

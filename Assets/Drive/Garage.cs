@@ -20,11 +20,12 @@ public partial class Drive
         Destroy(part.GetComponent<MeshFilter>().sharedMesh);
         Destroy(part.gameObject);
     }
+    static string RimAsset(Vehicle v)=>v==Vehicle.RS?"VelaRSRim":v.rim;
     static MeshBatch Model(Vehicle v,bool tyres)
     {
         var b=new MeshBatch{surface=215};
-        b.Load(v.body,V.zero,v==Vehicle.RS);
-        if(tyres)for(int i=0;i<4;i++) b.Load(v.rim,v.Wheel(i));
+        b.Load(v==Vehicle.RS?"VelaRS":v.body,V.zero);
+        if(tyres)for(int i=0;i<4;i++) b.Load(RimAsset(v),v.Wheel(i));
         return b;
     }
     void Body()
@@ -38,8 +39,8 @@ public partial class Drive
         {
             Release(wheels[i]);
             var rim=new MeshBatch{surface=215};
-            rim.Load(v.rim,V.zero);
-            wheels[i]=rim.Bake(v.rim,valley.solid);
+            rim.Load(RimAsset(v),V.zero);
+            wheels[i]=rim.Bake(RimAsset(v),valley.solid);
             wheels[i].SetParent(root,false);
             wheels[i].localPosition=v.Wheel(i);
         }

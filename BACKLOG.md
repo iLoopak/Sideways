@@ -43,3 +43,14 @@ Owner request: after current traffic/endurance work, prioritize making SIDEWAYS 
 Owner feedback: “spíš bych navázal ikonickým designem/modely těch aut... působí to teď trochu low poly, boxy.” After the finished game shell (Wave 8), prioritize a cohesive art overhaul of the five existing cars before rival racing: distinct recognizable silhouettes, intentionally sculpted curved bodywork, shaped wheel arches, glass and pillars, original lights/grilles/rims and motorsport details, actual editable Blender sources and matched gameplay/garage views. Preserve handling/geometry anchors, save IDs, damage, existing modes and performance. No additional cars or new gameplay in this wave.
 
 Owner requested ongoing verified milestones committed and pushed to https://github.com/iLoopak/Sideways (main); preserve history, no force push.
+
+### Completed owner priority · Wave 9, Icons of the Road
+
+Rebuilt the existing fleet with editable curved bodywork, individual wheels, lighting signatures and racing graphics. The RS now has its own shell. Applied the same export to civilian variants and ghosts, bounded cosmetic suspension travel to the cut arches, and corrected the runtime upload of deformed positions. Retained the existing motor, profiles, save identifiers, score rules, camera, menu and geography. See [the review and test evidence](Evidence/Icons/Report.md) and [the matched views](Evidence/Icons/Comparison.jpg). Rival racing and map expansion remain open.
+
+### 5. Garage Progression & Personalization (owner, 27 December 2026, 15:25)
+
+- Unlock model-specific spoilers/wings, side skirts, hoods, bumpers and rims, body paint and original vinyl/livery designs through route medals, drift-school mastery, clean-racing goals and other meaningful achievements. Make unlock requirements visible; avoid grind-only or pay-to-win progression.
+- Build actual modeled, compatible body parts using the Wave 9 fleet's authored Blender meshes; provide live rotating garage preview, clear locked/owned/equipped states, per-car equipped loadouts and restore-to-stock. Match the look on track, including correct damage/repair, without clipping incorrect combinations.
+- Separate cosmetic upgrades from any later mechanical tuning. If introducing functional upgrades, use balanced advantages/tradeoffs and distinct records or stock-class compatibility where necessary; preserve the existing handling baselines and avoid universal best builds.
+- Test real unlocking, selecting, saving/relaunching, garage and gameplay appearance, damage, input parity, original records and native FPS. No new monetization or lootboxes. Schedule as a coherent later wave after the current art overhaul; do not interrupt Wave 9.

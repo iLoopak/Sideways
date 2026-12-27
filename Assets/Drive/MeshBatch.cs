@@ -8,6 +8,7 @@ public class MeshBatch
     readonly List<V> points = new();
     readonly List<Color32> colors = new();
     readonly List<int> indices = new();
+    List<V> imported;
     public byte surface = 255;
     public static Color32 Ink(int c, byte a = 255)
     {
@@ -61,26 +62,38 @@ public class MeshBatch
             Face(c, b + r, b + r + y, b - r + y, b - r);
         }
     }
-    public void Load(string asset, V offset, bool club = false,int civilian=0)
+    public void Load(string asset, V offset, int civilian=0)
     {
         using var file = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>(asset).bytes));
+        bool pressed=file.ReadUInt32()==0x39565753; // SWV9
+        if(pressed) imported??=new List<V>();
+        else file.BaseStream.Position=0;
         while (file.BaseStream.Position < file.BaseStream.Length)
         {
             int id = file.ReadInt32();
-            if(civilian!=0)
+            byte finish=surface;
+            if(pressed)
             {
-                if(id==0xffb514 || id==0x2665c8)id=civilian;
-                // Remove the club checks and the saloon's racing stripes.
-                long start=file.BaseStream.Position;
-                file.ReadSingle();float y=file.ReadSingle();
-                file.BaseStream.Position=start;
-                if(y>1.49f || asset=="Regent" && y>.83f && (id==0xfff4dd || id==0x71ddff))id=civilian;
+                finish=(byte)((uint)id>>24);
+                id&=0xffffff;
+                if(finish>=220)
+                {
+                    if(civilian!=0){file.BaseStream.Position+=48;continue;}
+                    finish-=10;
+                }
+                if(civilian!=0 && (id==0xffb514 || id==0x2257ba))id=civilian;
             }
-            var col = Ink(club && id == 0xff391e ? 0x00c5bf : id, surface);
+            var col=Ink(id,finish);
             for (int i = 0; i < 3; i++)
             {
                 indices.Add(points.Count + 2 - 2 * i);
                 Add(offset + new V(file.ReadSingle(), file.ReadSingle(), file.ReadSingle()), col);
+                if(pressed)
+                {
+                    while(imported.Count<points.Count-1)imported.Add(V.zero);
+                    imported.Add(new V(file.ReadSByte(),file.ReadSByte(),file.ReadSByte()).normalized);
+                    file.ReadByte();
+                }
             }
         }
     }
@@ -91,7 +104,20 @@ public class MeshBatch
         m.SetVertices(points);
         m.SetTriangles(indices, 0);
         m.SetColors(colors);
-        m.RecalculateNormals();
+        if(imported==null)m.RecalculateNormals();
+        else
+        {
+            if(imported.Count!=points.Count || imported.Contains(V.zero))
+            {
+                m.RecalculateNormals();
+                var fallback=m.normals;
+                for(int i=0;i<points.Count;i++)
+                    if(i>=imported.Count)imported.Add(fallback[i]);
+                    else if(imported[i]==V.zero)imported[i]=fallback[i];
+            }
+            m.SetNormals(imported);
+            imported.Clear();
+        }
         obj.AddComponent<MeshFilter>().sharedMesh = m;
         var r = obj.AddComponent<MeshRenderer>();
         r.sharedMaterial = mat;
