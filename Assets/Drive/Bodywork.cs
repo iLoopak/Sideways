@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
+using System.Threading.Tasks;
 using static UnityEngine.Mathf;
 using V=UnityEngine.Vector3;
 
@@ -11,35 +13,92 @@ sealed class Bodywork
     readonly Mesh source,skin;
     readonly V[] vertices;
     readonly Color32[] colors;
-    readonly List<Vector4> marks=new();
-    readonly List<V> points=new();
-    readonly List<Color32> ink=new();
+    // One interleaved upload. Adding individual channels to a live Mesh
+    // repeatedly reallocates the stream and copies existing attributes.
+    struct Vertex
+    {
+        public V point,normal;
+        public Color32 paint;
+        public Vector4 mark;
+    }
+    static readonly VertexAttributeDescriptor[] layout={
+        new(VertexAttribute.Position,VertexAttributeFormat.Float32,3),
+        new(VertexAttribute.Normal,VertexAttributeFormat.Float32,3),
+        new(VertexAttribute.Color,VertexAttributeFormat.UNorm8,4),
+        new(VertexAttribute.TexCoord0,VertexAttributeFormat.Float32,4)
+    };
+    readonly List<Vertex> output=new();
     readonly List<int> indices=new();
-    readonly List<Incidents.Hit> hits=new();
+    readonly List<Incidents.Hit> pending=new(24);
+    Incidents.Hit[] hits;
+    Task work;
+    bool dirty;
+    // The worker owns the output buffers until its task completes. Each shell
+    // has its own job so a repair can discard it without waiting for the CPU.
+    public bool Busy=>work!=null;
+    // Render the same vertex format from traffic entry, so the first impact
+    // doesn't require a new Metal pipeline. Only the player's runtime copy.
+    public static void Prepare(Transform body)
+    {
+        Mesh mesh=body.GetComponent<MeshFilter>().sharedMesh;
+        if(!mesh.HasVertexAttribute(VertexAttribute.TexCoord0))
+            mesh.SetUVs(0,new Vector4[mesh.vertexCount]);
+    }
     public Bodywork(Transform body)
     {
         filter=body.GetComponent<MeshFilter>();
         source=filter.sharedMesh;
         vertices=source.vertices;colors=source.colors32;
         skin=new Mesh{name="Pressed panels",indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
-        filter.sharedMesh=skin;
+        skin.MarkDynamic();
     }
     public void Restore()
     {
         if(filter && filter.sharedMesh==skin)filter.sharedMesh=source;
-        else Object.Destroy(source);
+        else if(filter && filter.sharedMesh!=source)Object.Destroy(source);
         Object.Destroy(skin);
     }
     public void Dent(Incidents.Hit hit)
     {
         // Merge repeated strikes to the same patch.
-        int i=hits.FindIndex(h=>(h.local-hit.local).sqrMagnitude<.19f);
-        if(i>=0){hit.severity=Clamp01(hits[i].severity+hit.severity);hits[i]=hit;}
-        else if(hits.Count<24)hits.Add(hit);
-        marks.Clear();points.Clear();ink.Clear();indices.Clear();
+        int i=pending.FindIndex(h=>(h.local-hit.local).sqrMagnitude<.19f);
+        if(i>=0){hit.severity=Clamp01(pending[i].severity+hit.severity);pending[i]=hit;}
+        else if(pending.Count<24)pending.Add(hit);
+        dirty=true;
+        if(!Busy)Schedule();
+    }
+    void Schedule()
+    {
+        dirty=false;
+        hits=pending.ToArray();
+        work=Task.Run(Build);
+    }
+    // Called only on the main thread. Keep rendering the last complete mesh.
+    public void Publish()
+    {
+        if(work==null || !work.IsCompleted)return;
+        work.GetAwaiter().GetResult();
+        work=null;
+        int n=output.Count;
+        const MeshUpdateFlags flags=MeshUpdateFlags.DontRecalculateBounds|MeshUpdateFlags.DontValidateIndices;
+        skin.SetVertexBufferParams(n,layout);
+        skin.SetVertexBufferData(output,0,0,n,0,flags);
+        skin.SetIndexBufferParams(n,IndexFormat.UInt32);
+        skin.SetIndexBufferData(indices,0,0,n,flags);
+        skin.subMeshCount=1;
+        skin.SetSubMesh(0,new SubMeshDescriptor(0,n){vertexCount=n,bounds=source.bounds},flags);
+        skin.bounds=source.bounds;
+        filter.sharedMesh=skin;
+        if(dirty)Schedule();
+    }
+    void Build()
+    {
+        if(output.Capacity==0)output.Capacity=System.Math.Max(32768,vertices.Length*2);
+        output.Clear();
         for(int j=0;j<vertices.Length;j+=3)
             Triangle(vertices[j+2],vertices[j+1],vertices[j],colors[j],0);
-        skin.Clear();skin.SetVertices(points);skin.SetColors(ink);skin.SetUVs(0,marks);skin.SetTriangles(indices,0);skin.RecalculateNormals();
+        if(indices.Capacity<output.Count)indices.Capacity=output.Capacity;
+        for(int i=indices.Count;i<output.Count;i++)indices.Add(i);
     }
     void Triangle(V a,V b,V c,Color32 paint,int depth)
     {
@@ -47,9 +106,15 @@ sealed class Bodywork
         float ab=(b-a).sqrMagnitude,bc=(b-c).sqrMagnitude,ca=(c-a).sqrMagnitude;
         float size=Max(ab,Max(bc,ca));
         bool near=false;
-        for(int i=0;i<hits.Count;i++)
-            if((hits[i].local-center).magnitude<1.46f+Sqrt(size)){near=true;break;}
-        if(near && size>.013f && depth<12)
+        float spacing=.046f;
+        for(int i=0;i<hits.Length;i++)
+        {
+            float severity=hits[i].severity;
+            if((hits[i].local-center).magnitude>1.06f+.44f*severity+Sqrt(size))continue;
+            near=true;
+            if(severity>.1f){spacing=.013f;break;}
+        }
+        if(near && size>spacing && depth<12)
         {
             if(size==bc){V old=a;a=b;b=c;c=old;}
             else if(size==ca){V old=b;b=a;a=c;c=old;}
@@ -60,7 +125,7 @@ sealed class Bodywork
         }
         V u=a,v=b,w=c;
         float closest=2;Incidents.Hit patch=default;
-        if(near)for(int i=0;i<hits.Count;i++)
+        if(near)for(int i=0;i<hits.Length;i++)
         {
             var h=hits[i];V q=center-h.local;
             bool end=h.region=="Front"||h.region=="Rear";
@@ -87,10 +152,9 @@ sealed class Bodywork
             bool end=patch.region=="Front"||patch.region=="Rear";
             return new Vector4(end?d.x:d.z,d.y,end?d.z:d.x,1+patch.severity);
         }
-        marks.Add(Mark(a));marks.Add(Mark(b));marks.Add(Mark(c));
         paint.a=216;
-        int n=points.Count;points.Add(u);points.Add(v);points.Add(w);
-        indices.Add(n);indices.Add(n+1);indices.Add(n+2);
-        ink.Add(paint);ink.Add(paint);ink.Add(paint);
+        V face=V.Cross(v-u,w-u).normalized;
+        void Emit(V p)=>output.Add(new Vertex{point=p,normal=face,paint=paint,mark=Mark(p)});
+        Emit(a);Emit(b);Emit(c);
     }
 }

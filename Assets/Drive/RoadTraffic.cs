@@ -53,6 +53,7 @@ public sealed class RoadTraffic
     {
         public Lane lane;
         public float station,speed,cruise,target;
+        public int stopLamp;
         public Vehicle model;
         public V pos,forward;
         public bool brake,signal,enabled,passed;
@@ -93,7 +94,28 @@ public sealed class RoadTraffic
             a.enabled=trial||(a.pos-m.pos).sqrMagnitude>38*38;
             a.speed=a.cruise=speeds[i]+.16f*(float)rng.NextDouble();
             a.brake=a.signal=a.passed=false;
+            a.stopLamp=0;
         }
+    }
+    // Check along the curve instead of projecting the tangent across the
+    // opposite lane. A broadside vehicle can occupy a lane with just its nose.
+    static float Obstacle(Auto a,Motor m)
+    {
+        V delta=m.pos-a.pos;
+        if(delta.sqrMagnitude>26*26)return float.PositiveInfinity;
+        float ahead=V.Dot(delta,a.forward);
+        if(!a.signal && Abs(a.forward.x)>.999f && a.pos.z<0)
+            return ahead>0 && Abs(V.Cross(delta,a.forward).y)<2.13f?ahead:float.PositiveInfinity;
+        float radius=a.model.width+m.spec.width+.28f;
+        for(int step=1;step<=8;step++)
+        {
+            float s=2*step;
+            V d=m.pos-a.lane.At(a.station+s);
+            float extension=Clamp(V.Dot(-d,m.forward),-m.spec.reach,m.spec.reach);
+            if((d+m.forward*extension).sqrMagnitude<radius*radius)
+                return s+Abs(extension);
+        }
+        return float.PositiveInfinity;
     }
     // Compute all following targets against the same snapshot.
     public void Advance(Motor m)
@@ -112,17 +134,18 @@ public sealed class RoadTraffic
                 float gap=Repeat(b.station-s,a.lane.length);
                 target=Min(target,Max(0,(gap-6.2f)*.65f));
             }
-            V delta=m.pos-a.pos;
-            float ahead=V.Dot(delta,a.forward);
-            if(ahead>0 && ahead<26 && Abs(V.Cross(delta,a.forward).y)<2.13f)
-                target=Min(target,Max(0,(ahead-5.8f)*.72f));
+            float ahead=Obstacle(a,m);
+            target=Min(target,Max(0,(ahead-5.8f)*.72f));
             a.target=target;
         }
         foreach(var a in cars)
         {
             if(!a.enabled)continue;
-            a.brake=a.target+.24f<a.speed || a.speed<.2f;
-            a.speed=MoveTowards(a.speed,a.target,dt*(a.brake?6.8f:1.55f));
+            bool slowing=a.target+.24f<a.speed || a.speed<.2f;
+            // Keep the lamp on for a readable pulse even when following a queue.
+            a.stopLamp=slowing?63:Max(0,a.stopLamp-1);
+            a.brake=a.stopLamp>0;
+            a.speed=MoveTowards(a.speed,a.target,dt*(slowing?6.8f:1.55f));
             a.Place(a.station+a.speed*dt);
         }
     }

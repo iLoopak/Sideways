@@ -1,0 +1,103 @@
+using UnityEngine;
+using System.IO;
+using System;
+using System.Globalization;
+using System.Diagnostics;
+using V=UnityEngine.Vector3;
+
+public partial class Drive
+{
+    readonly Stopwatch driveClock=new();
+    readonly Pilot pilot=new();
+    StreamWriter trace;
+    string folder;
+    int steps,samples,starts;
+    double distance,seconds,nextShot=5;
+    float peak;
+    V prior;
+    partial void CountRestart(){if(trace!=null)starts++;}
+    partial void TestStart()
+    {
+        folder=Environment.GetEnvironmentVariable("SIDEWAYS_TEST");
+        if(string.IsNullOrEmpty(folder))return;
+        CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+        seconds=double.Parse(File.ReadAllText(folder+"/time"));
+        Application.runInBackground=true;
+        trial.openRoad=true;
+        Restart(4);
+        if(seconds==0){Preflight();return;}
+        prior=car.pos;
+        trace=new StreamWriter(folder+"/drive.csv");
+        trace.WriteLine("utc,elapsed,frame,ticks,lap,node,x,z,speed,slip,gas,steer,brake,hand,peak,distance,mode,resets,flowTicks,enabled,moving,closest,contacts,cost,loss,area,civilian,pending,marked,minHeadway,braking,signal");
+        driveClock.Start();
+    }
+    float wheelInput,powerInput,brakeInput;
+    bool handInput;
+    void EnduranceInput(ref float turn,ref float gas,ref float brake,ref bool hand)
+    {
+        if(folder==null)return;
+        if(steps%3==0)
+            pilot.Input(car,valley.traffic,1f/60,out wheelInput,out powerInput,out brakeInput,out handInput);
+        turn=wheelInput;gas=powerInput;brake=brakeInput;hand=handInput;
+    }
+    // A separate short CPU preflight finds controller deadlocks. No samples
+    // from this mode enter the rendered drive or the timing report.
+    void Preflight()
+    {
+        float turn=0,gas=0,brake=0;bool hand=false;
+        int last=0,idle=0,longest=0;
+        using var log=new StreamWriter(folder+"/preflight.csv");
+        for(steps=0;steps<324000;steps++)
+        {
+            EnduranceInput(ref turn,ref gas,ref brake,ref hand);
+            car.Step(1f/180,turn,gas,brake,hand,valley);
+            if(last==pilot.index)idle++;else idle=0;
+            longest=Mathf.Max(longest,idle);last=pilot.index;
+            if(steps%180==0)log.WriteLine($"{steps/180},{pilot.lap},{pilot.index},{car.pos.x:F2},{car.pos.z:F2},{car.speed:F2},{valley.traffic.damage.count},{idle/180},{longest/180}");
+        }
+        log.Close();Application.Quit();
+    }
+    partial void SampleStep(float dt,float hit)
+    {
+        if(trace==null)return;
+        peak=Mathf.Max(peak,hit);
+        distance+=V.Distance(prior,car.pos);
+        prior=car.pos;
+        steps++;
+    }
+    partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt)
+    {
+        if(trace==null)return;
+        double elapsed=driveClock.Elapsed.TotalSeconds;
+        RoadTraffic flow=valley.traffic;
+        if(flow==null||!flow.active||!trial.openRoad||trial.mode!=4||starts!=0)
+            throw new InvalidOperationException("Traffic drive interrupted");
+        turn=wheelInput;gas=powerInput;brake=brakeInput;hand=handInput;
+        int enabled=0,moving=0,stops=0,signal=0;
+        float closest=500,headway=500;
+        foreach(var a in flow.cars)
+        {
+            if(!a.enabled)continue;
+            enabled++;if(a.speed>.25f)moving++;
+            if(a.brake)stops++;if(a.signal)signal++;
+            closest=Mathf.Min(closest,V.Distance(a.pos,car.pos));
+            foreach(var b in flow.cars)
+                if(b.enabled && a!=b && a.lane==b.lane)
+                    headway=Mathf.Min(headway,Mathf.Repeat(b.station-a.station,a.lane.length));
+        }
+        var d=flow.damage;
+        trace.WriteLine($"{DateTime.UtcNow:O},{elapsed:F6},{Time.frameCount},{steps},{pilot.lap},{pilot.index},{car.pos.x:F4},{car.pos.z:F4},{car.speed:F3},{car.angle:F2},{gas:F3},{turn:F3},{brake:F3},{(hand?1:0)},{peak:F3},{distance:F3},{trial.mode},{starts},{flow.ticks},{enabled},{moving},{closest:F3},{d.count},{d.cost},{d.loss:F3},{d.last.region},{d.last.civilian},{panels?.Busy==true},{panels!=null && !panels.Busy},{headway:F3},{stops},{signal}");
+        peak=0;
+        if(++samples%60==0)trace.Flush();
+        if(elapsed>=nextShot){
+            ScreenCapture.CaptureScreenshot(folder+"/"+((int)elapsed).ToString("D4")+".png");
+            nextShot+=elapsed<35?10:120;
+        }
+        if(steps>=seconds*180 && elapsed>=seconds)
+        {
+            trace.Close();trace=null;
+            File.WriteAllText(folder+"/done",$"{DateTime.UtcNow:O} {elapsed:F6} s {steps} ticks {distance:F3} m");
+            Application.Quit();
+        }
+    }
+}

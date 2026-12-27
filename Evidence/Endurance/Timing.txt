@@ -1,0 +1,24 @@
+riverTiming
+clean  mean 16.82 p95 17.60 p99 18.24 max 50.26
+scrape mean 16.77 p95 17.53 p99 17.87 max 66.12 contact 66.12 max through +12 66.12
+heavy  mean 16.69 p95 17.75 p99 18.23 max 36.20 contact 36.20 max through +12 36.20
+preDent2
+clean  mean 16.81 p95 17.58 p99 18.16 max 50.11
+scrape mean 16.75 p95 17.44 p99 17.89 max 66.64 contact 66.64 max through +12 66.64
+heavy  mean 16.70 p95 17.50 p99 17.87 max 49.87 contact 49.87 max through +12 49.87
+preDent3
+clean  mean 16.77 p95 17.50 p99 17.75 max 48.97
+scrape mean 16.76 p95 17.36 p99 17.82 max 59.48 contact 59.48 max through +12 59.48
+heavy  mean 16.71 p95 17.64 p99 17.94 max 42.82 contact 42.82 max through +12 42.82
+contactA
+clean  mean 16.81 p95 17.63 p99 18.70 max 50.01
+scrape mean 16.69 p95 18.27 p99 19.38 max 24.41 contact 24.41 max through +12 24.41
+heavy  mean 16.67 p95 18.15 p99 19.14 max 25.34 contact 16.97 max through +12 17.67
+contactB
+clean  mean 16.85 p95 17.57 p99 18.23 max 49.88
+scrape mean 16.67 p95 17.50 p99 17.70 max 17.80 contact 16.58 max through +12 17.04
+heavy  mean 16.67 p95 17.47 p99 17.66 max 20.54 contact 16.49 max through +12 17.50
+contactC
+clean  mean 16.79 p95 17.52 p99 18.37 max 50.03
+scrape mean 16.68 p95 17.99 p99 18.94 max 27.06 contact 27.06 max through +12 27.06
+heavy  mean 16.68 p95 18.33 p99 18.97 max 29.66 contact 16.02 max through +12 17.48

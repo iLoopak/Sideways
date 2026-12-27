@@ -2,6 +2,8 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+[Collision timing and 30-minute drive](Evidence/Endurance/Performance.html) · [Endurance report](Evidence/Endurance/Report.md)
+
 [Riverside Traffic runs](Evidence/Traffic/Traffic.mp4) · [Compare damage](Evidence/Traffic/Compare.html) · [Wave 7 report](Evidence/Traffic/Report.md)
 
 [Fleet garage, films and telemetry](Evidence/Fleet/Fleet.html) · [Wave 6 test report](Evidence/Fleet/Report.md)

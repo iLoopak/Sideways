@@ -19,7 +19,7 @@ public partial class Drive
             trafficRoot.gameObject.SetActive(road.active);
             signs.gameObject.SetActive(road.active && road.challenge);
         }
-        if(road.active)StreetFrame();
+        if(road.active){Bodywork.Prepare(shell);StreetFrame();}
     }
     void BuildStreet()
     {
@@ -67,6 +67,7 @@ public partial class Drive
     }
     void StreetFrame()
     {
+        panels?.Publish();
         var road=trial.street;
         for(int i=0;i<locals.Length;i++)
         {

@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sideways / Traffic endurance</title>
+<style>
+*{box-sizing:border-box}body{margin:4vw auto;max-width:920px;padding:0 20px;background:#0e1921;color:#eef6f7;font:16px/1.5 system-ui}p{color:#bbced5}small{color:#65dfce;letter-spacing:.14em;font-weight:700}h1{font-size:clamp(28px,5vw,47px);margin:8px 0;letter-spacing:-.04em}button{border:1px solid #52636a;border-radius:4px;padding:.65rem 1rem;color:#ddd;background:#172a38;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#102029;background:#66e6d3}svg,img,input{width:100%;display:block}input{accent-color:#66e6d3;margin:16px 0}article{padding:18px;background:#162734;border-radius:10px;margin:20px 0 42px}strong,output{font-variant-numeric:tabular-nums}output{color:#acf8eb}svg text{fill:#ccdde5;font:15px system-ui}b{color:#ffb975}a{color:#70edda}
+</style>
+<small>SVIT WORKS &nbsp; / &nbsp; 1280 × 800 &nbsp; / &nbsp; APPLE M2</small>
+<h1>What happened at contact?</h1>
+<p>Each line tracks a native run from four frames before impact to twelve frames after. Lower is faster. The dotted line marks the 16.67 ms budget for 60 fps.</p>
+<button id="scrape">Right scrape</button> <button id="hit">Frontal impact</button>
+<article><strong id="summary"></strong><svg viewBox="0 0 790 300" role="img" aria-label="Frame times across six runs"></svg>
+<b>Before</b> &nbsp; <output>After</output> &nbsp; · &nbsp; Median contact time across three runs per build. <p id="detail"></p></article>
+<small>TRAFFIC + DAMAGE &nbsp; / &nbsp; FREE DRIVE</small>
+<h2>15 circuits without a reset</h2>
+<p>Move through stills from the continuous drive. The distance, power and contact count come from the nearest logged frame.</p>
+<article><img alt="Sideways native drive" id="photo"><input type="range" min="0" value="2" aria-label="Select capture"><output id="stats"></output></article>
+<p><a href="Drive.txt">Drive summary</a> · <a href="Timing.txt">Frame times</a> · <a href="Telemetry.zip">Raw traces</a></p>
+<script>
+const runs=DATA_SERIES, shots=DATA_STILLS;
+const $=s=>document.querySelector(s), slider=$('input');
+function show(mode){
+  const values=runs.map(r=>r[mode]),med=a=>a.map(v=>v[4]).sort((a,b)=>a-b)[1],pre=med(values.slice(0,3)),post=med(values.slice(3));
+  $('#scrape').setAttribute('aria-pressed',mode===0);$('#hit').setAttribute('aria-pressed',mode===1);
+  $('#summary').textContent=pre.toFixed(2)+' ms → '+post.toFixed(2)+' ms   ·   '+Math.round(100*(1-post/pre))+'% less time';
+  const x=i=>58+44*i,y=v=>260-3.25*v;
+  let chart='';
+  for(const ms of [0,16.67,33.33,50,66.67])chart+='<path d="M58 '+y(ms)+'H762" stroke="#79929a" opacity=".6" stroke-dasharray="'+(ms===16.67?'4 5':'0')+'"/><text x="0" y="'+(5+y(ms))+'">'+Math.round(ms*10)/10+'</text>';
+  for(const i of [0,4,8,12,16])chart+='<text x="'+x(i)+'" y="286" text-anchor="middle">'+(i===4?'Hit':i-4)+'</text>';
+  values.forEach((v,k)=>{chart+='<polyline stroke="'+(k<3?'#ffb975':'#67edda')+'" stroke-width="2.5" opacity=".78" fill="none" points="'+v.map((ms,i)=>x(i)+','+y(ms)).join(' ')+'"><title>'+v[4]+' ms at impact</title></polyline>'});
+  $('svg').innerHTML=chart;
+  $('#detail').textContent='Slowest updated frame from contact through +12 was '+Math.max(...values.slice(3).flatMap(v=>v.slice(4))).toFixed(2)+' ms.';
+}
+function still(){
+ const [s,km,n,p]=shots[slider.value];$('#photo').src='Stills/'+String(s).padStart(4,'0')+'.jpg';
+ $('#stats').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'   ·   '+km.toFixed(2)+' km   ·   '+n+' contacts   ·   '+p+'% power';
+}
+slider.max=shots.length-1;slider.oninput=still;$('#scrape').onclick=()=>show(0);$('#hit').onclick=()=>show(1);show(0);still()
+</script></html>

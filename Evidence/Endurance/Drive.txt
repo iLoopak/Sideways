@@ -1,0 +1,32 @@
+2026-12-27T11:13:58.7938480Z to 2026-12-27T11:43:59.9548640Z
+2026-12-27T11:43:59.9681180Z 1801.164557 s 324001 ticks 13854.592 m
+107885 consecutive frames, 15 laps, no restarts or traffic discontinuities
+Forest 862.2s, riverside 249.1s, within 10m of traffic 764.6s
+Below 0.5 m/s 7.3s total, longest 1.2s
+Minimum active 7 moving 6 minimum civilian spacing on lane 9.479 m
+Incidents 20 civilian 20 final loss 0.320
+Effective 59.90 fps
+All intervals including warm-up and screenshots n=107884 mean 16.70 p95 18.26 p99 19.42 max 755.36 ms
+After first 120 frames, including screenshots n=107764 mean 16.69 p95 18.26 p99 19.42 max 516.45 ms
+Contact n=20 mean 16.78 p95 32.58 p99 32.58 max 32.58 ms
+Contact through +12, worst per incident n=20 mean 18.18 p95 32.58 p99 32.58 max 32.58 ms
+23.936541 Front civilian True loss 0.260 32.58 ms
+26.869828 Front civilian True loss 0.320 16.62 ms
+70.069600 Front civilian True loss 0.320 15.66 ms
+182.502409 Front civilian True loss 0.320 17.66 ms
+314.400744 Front civilian True loss 0.320 15.00 ms
+318.918043 Front civilian True loss 0.320 13.33 ms
+427.734132 Front civilian True loss 0.320 14.79 ms
+648.149166 Left civilian True loss 0.320 16.02 ms
+649.849232 Left civilian True loss 0.320 16.26 ms
+710.664704 Front civilian True loss 0.320 15.39 ms
+780.214983 Left civilian True loss 0.320 14.82 ms
+890.580699 Front civilian True loss 0.320 15.86 ms
+987.130147 Front civilian True loss 0.320 16.32 ms
+1019.263813 Front civilian True loss 0.320 15.85 ms
+1187.997608 Left civilian True loss 0.320 16.70 ms
+1242.564243 Front civilian True loss 0.320 16.74 ms
+1350.680896 Front civilian True loss 0.320 16.66 ms
+1482.864266 Front civilian True loss 0.320 16.61 ms
+1705.281027 Front civilian True loss 0.320 16.63 ms
+1710.246981 Front civilian True loss 0.320 16.07 ms
