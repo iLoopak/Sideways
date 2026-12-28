@@ -1,0 +1,115 @@
+Logs/quayLoop.log:PASS requested profile runa
+Logs/quayLoop.log:PASS mouse route
+Logs/quayLoop.log:PASS garage
+Logs/quayLoop.log:PASS keyboard and gamepad garage
+Logs/quayLoop.log:PASS mouse car runa
+Logs/quayLoop.log:PASS applied runa
+Logs/quayLoop.log:PASS confirm car
+Logs/quayLoop.log:PASS launch
+Logs/quayLoop.log:PASS ordered sector 1 8.067s 625 pts
+Logs/quayLoop.log:PASS ordered sector 2 13.633s 1246 pts
+Logs/quayLoop.log:PASS ordered sector 3 29.617s 1904 pts
+Logs/quayLoop.log:PASS ordered sector 4 45.850s 2524 pts
+Logs/quayLoop.log:PASS ordered sector 5 64.522s 3168 pts
+Logs/quayLoop.log:RUN 3863 frames 11614 steps 838.570m 2.581m nearest 0 impact 0 gravel 0 restarts (165.23, 0.00, -13.88)
+Logs/quayLoop.log:PASS no restart or contact
+Logs/quayLoop.log:PASS five sectors + medal
+Logs/quayLoop.log:PASS record
+Logs/quayLoop.log:RETRY page=Drive focus=0 frame=4569 focused=True
+Logs/quayLoop.log:PASS retry
+Logs/quayBest.log:PASS requested profile runa
+Logs/quayBest.log:PASS relaunch route + best + ghost + legacy score
+Logs/quayBest.log:PASS restored splits
+Logs/quayBest.log:PASS visible ghost
+Logs/quayBest.log:PASS workshop saved
+Logs/quayBest.log:PASS saved car runa
+Logs/quayArches.log:PASS requested profile runa
+Logs/quayArches.log:PASS mouse route
+Logs/quayArches.log:PASS garage
+Logs/quayArches.log:PASS keyboard and gamepad garage
+Logs/quayArches.log:PASS mouse car runa
+Logs/quayArches.log:PASS applied runa
+Logs/quayArches.log:PASS confirm car
+Logs/quayArches.log:PASS launch
+Logs/quayArches.log:PASS ordered sector 1 9.417s 650 pts
+Logs/quayArches.log:PASS ordered sector 2 13.433s 1310 pts
+Logs/quayArches.log:PASS ordered sector 3 23.717s 1860 pts
+Logs/quayArches.log:PASS ordered sector 4 34.200s 2407 pts
+Logs/quayArches.log:PASS ordered sector 5 51.683s 3076 pts
+Logs/quayArches.log:RUN 3092 frames 9303 steps 627.699m 0.765m nearest 0 impact 0 gravel 0 restarts (476.29, 0.00, -26.46)
+Logs/quayArches.log:PASS no restart or contact
+Logs/quayArches.log:PASS five sectors + medal
+Logs/quayArches.log:PASS record
+Logs/quayArches.log:RETRY page=Drive focus=0 frame=3808 focused=True
+Logs/quayArches.log:PASS retry
+Logs/quayArches.log:PASS timeout preserves best
+Logs/quayReopen.log:PASS requested profile runa
+Logs/quayReopen.log:PASS relaunch route + best + ghost + legacy score
+Logs/quayReopen.log:PASS restored splits
+Logs/quayReopen.log:PASS visible ghost
+Logs/quayReopen.log:PASS workshop saved
+Logs/quayReopen.log:PASS saved car runa
+Logs/quayLocal.log:PASS requested profile runa
+Logs/quayLocal.log:PASS mouse route
+Logs/quayLocal.log:PASS garage
+Logs/quayLocal.log:PASS keyboard and gamepad garage
+Logs/quayLocal.log:PASS mouse car runa
+Logs/quayLocal.log:PASS applied runa
+Logs/quayLocal.log:PASS confirm car
+Logs/quayLocal.log:PASS launch
+Logs/quayLocal.log:PASS nearby board
+Logs/quaySun.log:PASS requested profile runa
+Logs/quaySun.log:PASS mouse route
+Logs/quaySun.log:PASS garage
+Logs/quaySun.log:PASS keyboard and gamepad garage
+Logs/quaySun.log:PASS mouse car runa
+Logs/quaySun.log:PASS applied runa
+Logs/quaySun.log:PASS confirm car
+Logs/quaySun.log:PASS launch
+Logs/quaySun.log:RUN 7314 frames 21945 steps 1328.233m 0.698m nearest 0 impact 0 gravel 0 restarts (-8.09, 0.00, -17.75)
+Logs/quaySun.log:PASS no event write
+Logs/quaySun.log:PASS no restart or contact
+Logs/quaySun.log:PASS return to forest road
+Logs/quayNight.log:PASS requested profile runa
+Logs/quayNight.log:PASS mouse route
+Logs/quayNight.log:PASS garage
+Logs/quayNight.log:PASS keyboard and gamepad garage
+Logs/quayNight.log:PASS mouse car runa
+Logs/quayNight.log:PASS applied runa
+Logs/quayNight.log:PASS confirm car
+Logs/quayNight.log:PASS launch
+Logs/quayNight.log:RUN 7307 frames 21945 steps 1328.163m 0.758m nearest 0 impact 0 gravel 0 restarts (-8.03, 0.00, -17.77)
+Logs/quayNight.log:PASS no event write
+Logs/quayNight.log:PASS no restart or contact
+Logs/quayNight.log:PASS return to forest road
+Logs/quayCompact.log:PASS requested profile pico
+Logs/quayCompact.log:PASS mouse route
+Logs/quayCompact.log:PASS garage
+Logs/quayCompact.log:PASS keyboard and gamepad garage
+Logs/quayCompact.log:PASS mouse car pico
+Logs/quayCompact.log:PASS applied pico
+Logs/quayCompact.log:PASS confirm car
+Logs/quayCompact.log:PASS launch
+Logs/quayCompact.log:RUN 6989 frames 20970 steps 1286.098m 1.399m nearest 0 impact 0 gravel 0 restarts (-8.08, 0.00, -17.83)
+Logs/quayCompact.log:PASS no event write
+Logs/quayCompact.log:PASS no restart or contact
+Logs/quayCompact.log:PASS return to forest road
+Logs/quayLong.log:PASS requested profile regent
+Logs/quayLong.log:PASS mouse route
+Logs/quayLong.log:PASS garage
+Logs/quayLong.log:PASS keyboard and gamepad garage
+Logs/quayLong.log:PASS mouse car regent
+Logs/quayLong.log:PASS applied regent
+Logs/quayLong.log:PASS confirm car
+Logs/quayLong.log:PASS launch
+Logs/quayLong.log:PASS ordered sector 1 9.500s 441 pts
+Logs/quayLong.log:PASS ordered sector 2 13.517s 921 pts
+Logs/quayLong.log:PASS ordered sector 3 23.817s 1328 pts
+Logs/quayLong.log:PASS ordered sector 4 34.300s 1722 pts
+Logs/quayLong.log:PASS ordered sector 5 51.811s 2178 pts
+Logs/quayLong.log:RUN 3107 frames 9326 steps 628.509m 0.631m nearest 0 impact 0 gravel 0 restarts (476.31, 0.00, -26.47)
+Logs/quayLong.log:PASS no restart or contact
+Logs/quayLong.log:PASS five sectors + medal
+Logs/quayLong.log:PASS record
+Logs/quayLong.log:RETRY page=Drive focus=0 frame=3320 focused=True
+Logs/quayLong.log:PASS retry

@@ -12,6 +12,7 @@ Cull Off
 HLSLINCLUDE
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 TEXTURE2D(_Sprig); SAMPLER(sampler_Sprig);
+TEXTURE2D(_QuayShade);
 TEXTURE2D(_RidgeShade); SAMPLER(sampler_RidgeShade);
 TEXTURE2D(_GroundShade); SAMPLER(sampler_GroundShade);
 float2 quadUV(uint id){return float2((id>>1)&1,(id^(id>>1))&1);}
@@ -68,6 +69,7 @@ half4 frag(V i):SV_Target {
  float3 litView=normalize(view+sun.direction);
  float2 map=(p+float2(100,70))*float2(5./2048.,5./1536.)+float2(840./2048.,0);
  float aoGround=SAMPLE_TEXTURE2D(_GroundShade,sampler_GroundShade,map).r;
+ if(p.x>86 && p.y<55)aoGround=lerp(aoGround,SAMPLE_TEXTURE2D(_QuayShade,sampler_RidgeShade,(p+float2(-80,200))*float2(1./576.,1./256.)).r,smoothstep(86,106,p.x));
  if(p.y>396)aoGround=SAMPLE_TEXTURE2D(_RidgeShade,sampler_RidgeShade,(p+float2(128,-380))*float2(1./256.,1./600.)).r;
  float rise=max(0,p.y-244);
  float groundY=max(0,p.y-30)*.105-.056*(rise>24?rise-12:rise*rise/48);
@@ -81,7 +83,8 @@ half4 frag(V i):SV_Target {
  half3 sheen=0;
  // The ridge uses fresh aggregate, sawn stone and turf. Wear follows the
  // physical shoulder meshes, leaving the central road free of broad stains.
- if(finishId==18 || finishId==19 || (finishId==20 && p.y>436)){
+ bool quayApron=finishId==18 && p.x>=80 && p.x<112 && p.y<0;
+ if((finishId==18&&!quayApron) || finishId==19 || (finishId==20 && (p.y>436 || p.x>=140))){
    float grain=hash(floor(p*46));
    if(finishId==18){
      base*=.886+.15*grain+.085*grime;
@@ -92,10 +95,19 @@ half4 frag(V i):SV_Target {
      base*=.95+.07*grain+.035*noise(float2(p.y*.35,i.w.y*2));
      spec=.012;
    }else{
-     float shoulder=smoothstep(435,467,p.y);
+     float shoulder=max(smoothstep(435,467,p.y),smoothstep(140,167,p.x));
      base*=lerp(.75+.38*grime+.24*grain,.84+.2*noise(.089*p)+.11*grain,shoulder);
+     if(p.x>=140){
+       float grass=noise(p*.28)+.25*noise(p*5.2);
+       half3 verge=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
+       verge*=(.62+.42*grime+.36*hash(floor(p*31)))*(1-.87*aoGround);
+       base=lerp(verge,base,smoothstep(140.,183.,p.x+5.*(grass-.6)));
+       base*=lerp(1.,.87+.22*noise(p*.27)+.05*grain,shoulder);
+     }
    }
  }else if(i.col.a<.15){
+ half3 fresh=base;
+ if(quayApron)base*=half3(.71,.727,.714);
  float a=noise(p*.47),b=noise(p*3.1),c=hash(floor(p*47));
  float aggregate=noise(p*19.7);
  float dry=noise(p*.118+float2(11.9,7.3));
@@ -186,6 +198,12 @@ half4 frag(V i):SV_Target {
  float F=.034+.966*pow(1-saturate(dot(view,litView)),5);
  base+=min(.055,D*F*.52)*shadow;
  spec=.034*(1-rough);
+ if(quayApron){
+   float t=smoothstep(81.,111.,p.x+2.*(a-.5));
+   base=lerp(base,fresh*(.886+.15*hash(floor(p*46))+.085*grime),t);
+   spec=lerp(spec,.032,t);
+   rough=lerp(rough,.82,t);
+ }
  }else if(i.col.a<.35){
  float grass=noise(p*.28)+.25*noise(p*5.2);
  base=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
@@ -218,6 +236,10 @@ half4 frag(V i):SV_Target {
  base=lerp(half3(.023,.16,.15),half3(.076,.29,.34),saturate(rip));
  base=lerp(base,half3(.018,.083,.061),smoothstep(3.,7.8,edge+rip*reflected*4));
  base+=smoothstep(1.17,1.4,rip)*half3(.97,.88,.67);
+   if(p.x>130){
+     float shade=min(min(abs(p.x-215.),abs(p.x-541.)),abs(p.x-365.)*1.6);
+     base*=.55+.45*smoothstep(4.,8.,shade+rip);
+   }
    if(p.y< -40){
      float2 current=float2(p.x-riverTime*1.72,p.y);
      float wake=noise(current*float2(.89,3.8)+rip*.35);
@@ -398,6 +420,10 @@ half4 frag(V i):SV_Target {
      float rear=step(base.b*1.65,base.r);
      col+=base*(dark*1.65+rear*_Weather.z*2.35*step(length(d),3.2));
    }else if(finishId==170){
+     if(p.x>130){
+       float bank=min(abs(p.x-214),abs(p.x-540));
+       col+=night*half3(.21,.105,.038)*smoothstep(.42,.85,grime)*(1-smoothstep(.35,2.1,abs(bank-6.1)));
+     }
      col+=half3(.018,.056,.11)*night*(.66+.48*grime);
    }
    if(finishId>=210&&finishId<=215)col+=base*night*.135;

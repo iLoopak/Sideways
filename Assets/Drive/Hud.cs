@@ -110,7 +110,7 @@ public partial class Drive
             }
         }
         int entry=RidgeEntry();
-        if(entry>=0)hint=(pad?"D-PAD UP":"E")+(entry==Ridge.Works?"   KILN ROAD":"   PINE DIVIDE / RIDGE DUEL")+"   •   DRY DAY";
+        if(entry>=0)hint=(pad?"D-PAD UP":"E")+(Quays.Event(entry)?"   "+Trials.titles[entry].ToUpper():entry==Ridge.Works?"   KILN ROAD":"   PINE DIVIDE / RIDGE DUEL")+"   •   DRY DAY";
         Type(435,60,hint,14,mint,411,mono);
     }
     void LegacyScore(int id)

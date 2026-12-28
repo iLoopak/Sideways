@@ -66,8 +66,8 @@ public partial class Drive
         Text(893,H-62,pad?"Y   Retry       B   Hub       Menu   Pause":"R   Retry       F   Hub       Esc   Pause",15,paper);
         // North-up overview. Highlight the current leg, not every route at once.
         RectFill(28,190,157,167,dark);
-        float extent=path.id==14?.29f:path.id==15?.39f:path.id==Estate.Id?.73f:path.id==Freight.Id?.8f:path.id==6? .92f:path.id==5?1.18f:path.id==8?.66f:.86f;
-        Vector2 Map(Vector3 v)=>new(106+(v.x-(path.id==14?-50:path.id==15?50:path.id==Freight.Id?-152:path.id==5?31:0))*extent,274-(v.z-(path.id==14?594:path.id==15?652:path.id==Estate.Id?329:path.id==Freight.Id?-2:path.id==5?29:path.id==6?-11:path.id==8?71:97))*extent);
+        float extent=Quays.Event(path.id)?.346f:path.id==14?.29f:path.id==15?.39f:path.id==Estate.Id?.73f:path.id==Freight.Id?.8f:path.id==6? .92f:path.id==5?1.18f:path.id==8?.66f:.86f;
+        Vector2 Map(Vector3 v)=>new(106+(v.x-(Quays.Event(path.id)?344:path.id==14?-50:path.id==15?50:path.id==Freight.Id?-152:path.id==5?31:0))*extent,274-(v.z-(Quays.Event(path.id)?-66:path.id==14?594:path.id==15?652:path.id==Estate.Id?329:path.id==Freight.Id?-2:path.id==5?29:path.id==6?-11:path.id==8?71:97))*extent);
         for(int i=1;i<path.points.Count;i++)
         {
             var a=Map(path.points[i-1]);var d=Map(path.points[i])-a;

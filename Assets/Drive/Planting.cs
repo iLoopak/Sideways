@@ -10,6 +10,7 @@ public partial class Valley
     // The original apron atlas ends at 237 m. Use a second, coarser sheet
     // above the reading hall so the factory shadows cannot wrap onto the ridge.
     readonly byte[] ridgeShade=new byte[512*1200];
+    byte[] quayShade=new byte[1152*512];
     void Shade(float x, float z, float w, float l, float spread, float darkness)
     {
         bool upper=z>=390;
@@ -17,6 +18,10 @@ public partial class Valley
         byte[] sheet=upper?ridgeShade:contact;
         int u = upper?RoundToInt((x+128)*2):RoundToInt((x + 100) * 5)+840;
         int v = upper?RoundToInt((z-380)*2):RoundToInt((z + 70) * 5);
+        if(x>95 && z<56){
+            scale=2;width=1152;depth=512;sheet=quayShade;
+            u=RoundToInt((x-80)*2);v=RoundToInt((z+200)*2);
+        }
         int rx = CeilToInt((w * .5f + spread) * scale), rz = CeilToInt((l * .5f + spread) * scale);
         for (int j = Max(0, v - rz); j < Min(depth, v + rz + 1); j++)
             for (int i = Max(0, u - rx); i < Min(width, u + rx + 1); i++)
@@ -39,6 +44,11 @@ public partial class Valley
         ridge.SetPixelData(ridgeShade,0);
         ridge.Apply(false,true);
         Shader.SetGlobalTexture("_RidgeShade",ridge);
+        var quay=new Texture2D(1152,512,TextureFormat.R8,false,true){wrapMode=TextureWrapMode.Clamp};
+        quay.SetPixelData(quayShade,0);
+        quay.Apply(false,true);
+        Shader.SetGlobalTexture("_QuayShade",quay);
+        quayShade=null;
         contact = null;
     }
 

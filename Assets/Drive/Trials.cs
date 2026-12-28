@@ -5,7 +5,7 @@ using V = UnityEngine.Vector3;
 public class Trials
 {
     public static readonly V[] gates = { new(39, 0, 0), new(-48, 0, -18), new(0, 0, 18), new(Valley.Road(194), 0, 194) };
-    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic", "Summit Duel", "Freight Loop", "Brick Terrace", "Kiln Road", "Pine Divide", "Ridge Duel" };
+    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic", "Summit Duel", "Freight Loop", "Brick Terrace", "Kiln Road", "Pine Divide", "Ridge Duel", "Two Banks", "Freight Arches" };
     public static string[] tips = { "Circle the yellow post within 13 m", "Link opposite slides near the west posts", "Slide close to walls in the central yard", "Descend to the twin finish posts", "Approach an event or choose a route" };
     public bool fixedPractice;
     public readonly Duel duel=new();
@@ -19,7 +19,7 @@ public class Trials
     public bool results, armed;
     public bool continuous;
     public readonly Mastery mastery = new();
-    public bool Ranked => mode >= 5 && mode <= 8 || mode==Freight.Id || mode==Estate.Id || mode==Ridge.Works || mode==Ridge.Pass;
+    public bool Ranked => mode >= 5 && mode <= 8 || mode==Freight.Id || mode==Estate.Id || mode==Ridge.Works || mode==Ridge.Pass || Quays.Event(mode);
     public int lesson;
     float lessonTime, lessonSign, switchTime;
     public void Coach(Motor car)
@@ -62,7 +62,7 @@ public class Trials
     int impacts;
     public float FreeTime => run;
     public int Goal(int tier) => Goal(mode,tier);
-    public int Goal(int id,int tier) => id==Ridge.Works?(tier==0?950:tier==1?1900:2900):id==Ridge.Pass?(tier==0?1050:tier==1?2100:3000):id==Estate.Id ? (tier==0?700:tier==1?1500:2300) : id==Freight.Id ? (tier==0?550:tier==1?1300:2100) : goals[id,tier];
+    public int Goal(int id,int tier) => Quays.Event(id)?(tier==0?850:tier==1?1750:2750):id==Ridge.Works?(tier==0?950:tier==1?1900:2900):id==Ridge.Pass?(tier==0?1050:tier==1?2100:3000):id==Estate.Id ? (tier==0?700:tier==1?1500:2300) : id==Freight.Id ? (tier==0?550:tier==1?1300:2100) : goals[id,tier];
     public int Medal(float n) => Medal(mode,n);
     public int Medal(int id,float n) => n >= Goal(id,2) ? 3 : n >= Goal(id,1) ? 2 : n >= Goal(id,0) ? 1 : 0;
     Vehicle active=Vehicle.Standard;

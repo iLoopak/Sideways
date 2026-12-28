@@ -1,0 +1,21 @@
+quayWin.log:Build Finished, Result: Success.
+quayMac.log:Build Finished, Result: Success.
+Builds/Windows/Sideways.exe:                     PE32+ executable (GUI) x86-64, for MS Windows
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture x86_64):	Mach-O 64-bit executable x86_64
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture arm64):	Mach-O 64-bit executable arm64
+Builds/Mac/Sideways.app: valid on disk
+Builds/Mac/Sideways.app: satisfies its Designated Requirement
+Identifier=com.svitworks.sideways
+Format=app bundle with Mach-O universal (x86_64 arm64)
+Signature=adhoc
+TeamIdentifier=not set
+Builds/QA/BanksArchive/Sideways.app: valid on disk
+Builds/QA/BanksArchive/Sideways.app: satisfies its Designated Requirement
+Builds/Sideways-Windows-x64.zip verified contents, Two Banks, Freight Arches, Kiln Road, Pine Divide, Ridge Duel, Living Valley, Brick Terrace, workshop, Freight and imports present. No test hooks.
+Builds/Sideways-macOS.zip verified contents, Two Banks, Freight Arches, Kiln Road, Pine Divide, Ridge Duel, Living Valley, Brick Terrace, workshop, Freight and imports present. No test hooks.
+0bae3ddb64cbea505db95e11067d6bb798a0b534c378218103ccdb1a58629f99  Builds/Sideways-Windows-x64.zip
+e7dfbb3638c8fbe4e86f3ae416285caf17e0535cf96ff8a5699b6fc4dbab0776  Builds/Sideways-macOS.zip
+Initialize engine version: 6000.3.29f1 (96d2fe17529c)
+Initializing Metal device caps: Apple M2
+UnloadTime: 0.719917 ms

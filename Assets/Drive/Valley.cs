@@ -14,9 +14,9 @@ public partial class Valley : MeshBatch
     static float EdgeOrigin(float z, float side) => Road(z) + (side > 0 ? Apron(z) : 0);
     static float RoadDistance(float x, float z) => Max(Road(z) - x, x - Road(z) - Apron(z));
     public static float Height(float z) => Max(0, z - 30) * .105f - .056f*(z>268?z-256:Max(0,z-244)*Max(0,z-244)/48);
-    public static float Slope(float z) => z>244?.105f-.056f*Clamp01((z-244)/24):z > 30 ? .105f : 0;
+    public static float Slope(float z) => z< -39.5f?Quays.Pitch(z):z>244?.105f-.056f*Clamp01((z-244)/24):z > 30 ? .105f : 0;
     public static V P(float x, float z, float y = 0) => new(x, Height(z) + y, z);
-    public static bool Paved(V p) => p.z>=220?Estate.Paved(p)||p.z>=398&&Ridge.Paved(p):p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
+    public static bool Paved(V p) => p.x>=81&&p.z<26?Quays.Paved(p):p.x>=80&&p.z< -29.5f&&p.z> -39.5f?true:p.z>=220?Estate.Paved(p)||p.z>=398&&Ridge.Paved(p):p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
      (Abs(p.x) < 81 && Abs(p.z) < 26) || (Abs(p.x) < 80 && p.z >= -39 && (p.z < -29 || Abs(p.x) < 6 || Abs(Abs(p.x) - 57) < 6)) || Abs(p.x) < 6;
     public Material solid, cut;
     readonly List<Bounds> walls = new();
@@ -27,7 +27,7 @@ public partial class Valley : MeshBatch
         Shade(x, z, w, l, w > 2 ? 2.45f : 1.04f, .78f);
     }
     public RoadTraffic traffic;
-    bool estateRace;
+    bool estateRace,banksOpen;
     public float Resolve(Motor car)
     {
         var street=traffic;
@@ -52,10 +52,15 @@ public partial class Valley : MeshBatch
                 impact = Max(impact, closing);
             }
             float extraWidth=car.spec.width-.93f;
+            if(banksOpen && p.x>=80 && (p.x>87||p.z< -29)){
+                V bank=Quays.Gap(p);
+                Push(bank.normalized,bank.magnitude-car.spec.width,14);
+                continue;
+            }
             Push(V.forward, p.z + 38.5f-extraWidth,8);
             if(!estateOpen)Push(V.back, 209 - p.z-extraWidth,9);
             if(p.z<398 || !estateOpen){
-            Push(V.left, 80 - p.x-extraWidth,10);
+            if(!banksOpen||p.z>= -29)Push(V.left, 80 - p.x-extraWidth,10);
             if(freightOpen && p.x< -72 && p.z> -31)
             {
                 V gap=Freight.Barrier(p);
@@ -251,7 +256,7 @@ public partial class Valley : MeshBatch
         for (int s = -1; s <= 1; s += 2)
         {
             for (int z = -38; z < 29; z += 2)
-                if(s>0)Rail(P(81*s,z),P(81*s,z+2));
+                if(s>0&&z>= -28)Rail(P(81*s,z),P(81*s,z+2));
             for (int j = 0; j < 2; j++)
             {
                 float x = (j == 0 ? 28.5f : 75) * s, w = j == 0 ? 44 : 23;
@@ -299,7 +304,7 @@ public partial class Valley : MeshBatch
             {
                 float z=R(-38,25);
                 if(s<0 && z> -23 && z<19)z=z>0?20+z*.22f:-24+z*.11f;
-                Tree(s*83,z,R(4,11));
+                Tree(s*83,s>0&&z< -23?-20:z,R(4,11));
             }
         }
         for (int i = -90; i <= 90; i++)
@@ -359,6 +364,7 @@ public partial class Valley : MeshBatch
         Bake("Svit intake",cut);
         WestDepot();
         Terraces();
+        Waterfront();
         FinishGround();
     }
 }

@@ -75,7 +75,7 @@ public partial class Drive
         for (int i = 0; i < 2; i++)
         {
             V p = wheels[i + 2].position;
-            p.y = Valley.Height(p.z) + .043f;
+            p.y = Quays.Depth(p.z) + .043f;
             float side = i == 0 ? -1 : 1;
             bool dirt = !Valley.Paved(p);
             float weight = Clamp(1 + car.load * .11f - side * car.lateral * .021f, .63f, 1.3f);

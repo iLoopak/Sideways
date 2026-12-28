@@ -2,6 +2,17 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Two Banks
+
+In **Free Drive**, leave the loading bay through the middle opening onto the river road. Turn east and follow the water past the old works. Cross the teal Lock Bridge or carry on through the market to the red East Arch. Both roads lead back to the works. **E / D-pad up** opens the local board at the marked starts. Continuous practice bypasses drive-in prompts.
+
+| Play menu | Line | Time limit |
+|---|---|---|
+| Two Banks | Sweep through the market, cross East Arch and take the river fork back to Lock Bridge. | 106 s |
+| Freight Arches | Cross Lock Bridge first. Take the outer warehouse fork, straighten for the 3.9 m railway passage and finish beyond East Arch. | 78 s |
+
+Both dry Mastery events have five ordered sectors, per-car ghosts and bronze, silver and gold at 850, 1,750 and 2,750 points. [Native drives, directions and test results](Evidence/Banks/Report.md).
+
 ## Beyond the Valley
 
 Choose **Play → Continuous** for an uninterrupted loop of about 2.31 km from the loading bay. Climb through the forest into the estate. At the reading hall the orange double bars lead to the quarry and the blue sign with three bars leads to the highland road. Both branches meet again at the radio mast. In regular Free Drive, **E / D-pad up** opens the local board near the lower west terrace start or the ridge grid. All three events are also available directly under Play.

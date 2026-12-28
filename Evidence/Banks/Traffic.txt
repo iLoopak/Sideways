@@ -1,0 +1,18 @@
+ridgeStreet 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.6 fps, 16.77 mean, 17.67 p95, 18.47 p99, 39.29 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.9 fps, 16.70 mean, 17.82 p95, 19.14 p99, 26.73 max ms
+Contact frame 294, 26.73 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+60.0 fps, 16.67 mean, 17.92 p95, 18.47 p99, 22.53 max ms
+Contact frame 224, 21.08 ms
+quayStreet 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.5 fps, 16.82 mean, 17.80 p95, 19.07 p99, 50.84 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.8 fps, 16.72 mean, 17.73 p95, 19.21 p99, 29.87 max ms
+Contact frame 294, 29.87 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+59.9 fps, 16.69 mean, 17.72 p95, 18.04 p99, 23.51 max ms
+Contact frame 224, 19.29 ms

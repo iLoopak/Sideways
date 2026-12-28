@@ -1,0 +1,25 @@
+waterDayA COST runa mean draw 126.7 peak 316 allocated 217334951
+whole 6987 FPS mean median p95 p99 worst ms 59.983 16.671 16.674 17.646 18.356 37.92 worst at ('20.565', '-34.563')
+banks 5342 FPS mean median p95 p99 worst ms 60.0 16.667 16.673 17.618 18.238 21.976 worst at ('173.409', '-15.725')
+waterRainA COST runa mean draw 140.6 peak 364 allocated 217266660
+whole 6987 FPS mean median p95 p99 worst ms 59.974 16.674 16.665 18.164 18.85 46.53 worst at ('-9.135', '-15.504')
+banks 5342 FPS mean median p95 p99 worst ms 60.002 16.666 16.658 18.147 18.8 20.28 worst at ('172.822', '-15.565')
+waterDayB COST runa mean draw 126.7 peak 316 allocated 217216799
+whole 6987 FPS mean median p95 p99 worst ms 59.999 16.667 16.672 17.536 17.976 29.341 worst at ('21.058', '-34.555')
+banks 5342 FPS mean median p95 p99 worst ms 60.001 16.666 16.669 17.523 17.94 21.251 worst at ('174.193', '-15.938')
+waterRainB COST runa mean draw 140.6 peak 364 allocated 217217740
+whole 6987 FPS mean median p95 p99 worst ms 59.982 16.672 16.664 17.57 18.092 43.55 worst at ('20.466', '-34.565')
+banks 5342 FPS mean median p95 p99 worst ms 60.001 16.666 16.664 17.559 18.062 20.292 worst at ('173.213', '-15.672')
+waterDayC COST runa mean draw 126.7 peak 316 allocated 217215311
+whole 6987 FPS mean median p95 p99 worst ms 59.991 16.669 16.664 17.584 18.032 31.462 worst at ('20.861', '-34.558')
+banks 5342 FPS mean median p95 p99 worst ms 60.0 16.667 16.664 17.589 18.032 20.188 worst at ('173.801', '-15.832')
+waterRainC COST runa mean draw 140.6 peak 365 allocated 217271455
+whole 6987 FPS mean median p95 p99 worst ms 59.974 16.674 16.668 17.732 18.295 47.53 worst at ('-9.135', '-15.504')
+banks 5342 FPS mean median p95 p99 worst ms 60.001 16.666 16.667 17.761 18.285 23.031 worst at ('292.162', '3.499')
+PASS 6988 identical driving samples per run
+waterDayA unfocused 0 collections 26 >50ms 0 worst (ms, frame, focus, collections, draws) (37.92270000000099, 520, 'True', 0, 82)
+waterRainA unfocused 0 collections 26 >50ms 0 worst (ms, frame, focus, collections, draws) (46.530899999999974, 46, 'True', 0, 122)
+waterDayB unfocused 0 collections 26 >50ms 0 worst (ms, frame, focus, collections, draws) (29.356700000000274, 525, 'True', 0, 82)
+waterRainB unfocused 0 collections 26 >50ms 0 worst (ms, frame, focus, collections, draws) (43.55199999999968, 519, 'True', 0, 100)
+waterDayC unfocused 0 collections 27 >50ms 0 worst (ms, frame, focus, collections, draws) (31.464200000000346, 523, 'True', 0, 82)
+waterRainC unfocused 0 collections 26 >50ms 0 worst (ms, frame, focus, collections, draws) (47.532100000000014, 46, 'True', 0, 244)

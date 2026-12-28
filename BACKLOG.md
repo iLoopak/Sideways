@@ -117,4 +117,8 @@ Free Drive now cycles through day, night, cloud, mist and rain. Six fixed practi
 
 The estate now joins a limestone works and highland pass through two open junctions. Kiln Road links the west terrace to the scales and quarry. Pine Divide and Ridge Duel use the east descent. Variable widths, dry competition and local board entry are live. [Drives, checks, roster and limits](Evidence/Ridge/Report.md).
 
-Next are Two Banks (17), Seamless Districts (18), Surface Identity (19), Depth & Motion (20), then the After Hours opening chapter (21).
+### Wave 17 · Two Banks
+
+The east quay now leads to a market, two working road bridges, a railway viaduct and two south-bank lines. Two Banks and Freight Arches are live Mastery events. [Native drives and measurements](Evidence/Banks/Report.md). Keep the intermittent Wave 16 frame slowdown open for investigation.
+
+Next are Seamless Districts (18), Surface Identity (19), Depth & Motion (20), then the After Hours opening chapter (21).

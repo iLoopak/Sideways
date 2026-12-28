@@ -147,7 +147,7 @@ public partial class Drive
         int level=trial.Medal(id,scores[i]);
         return level==0?"—":medals[level];
     }
-    readonly Lines[] diagrams=new Lines[8];
+    readonly Lines[] diagrams=new Lines[10];
     void Diagram(int id)
     {
         var route=diagrams[Lines.Slot(id)]??=new Lines(id);

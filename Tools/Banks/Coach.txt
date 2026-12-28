@@ -1,0 +1,62 @@
+using static UnityEngine.Mathf;
+using System.Collections.Generic;
+using V=UnityEngine.Vector3;
+
+public sealed class QuayCoach
+{
+    readonly List<V> line=new();
+    readonly Quays.Path course;
+    public int current;
+    public bool Done=>current>=line.Count-3;
+    public QuayCoach(int mode,bool reverse=false,bool outer=false){
+        void To(float x,float z){
+            V b=new V(x,0,z);
+            if(line.Count==0){line.Add(b);return;}
+            V a=line[line.Count-1];int n=CeilToInt(V.Distance(a,b));
+            for(int i=1;i<=n;i++)line.Add(V.Lerp(a,b,i/(float)n));
+        }
+        if(mode!=4){
+            course=mode==17?Quays.circuit:Quays.arcade;
+            line.AddRange(course.axis);
+            for(int x=(int)line[line.Count-1].x-1;x>line[course.axis.Count-1].x-26;x--)To(x,Quays.North(x));
+            return;
+        }
+        To(-10,-17);To(-7,-12);To(-2,-12);To(2,-16);To(2.9f,-23);To(3,-29);To(6,-33);To(11,-34.5f);
+        for(int x=20;x<=165;x++)To(x,Quays.North(x));
+        var loop=new List<V>();
+        for(int x=166;x<227;x++)loop.Add(new V(x,0,Quays.North(x)));
+        foreach(V p in Quays.circuit.axis){
+            float z=p.z;
+            if(outer&&z< -60&&p.x>262&&p.x<494)z=Quays.Lane(p.x);
+            loop.Add(new V(p.x,0,z));
+        }
+        if(reverse)loop.Reverse();
+        foreach(V p in loop)To(p.x,p.z);
+        for(int x=164;x>=10;x--)To(x,Quays.North(x));
+        To(1,-33);To(-3,-29);To(-3,-24);To(-5,-19);To(-10,-17);
+    }
+    public void Input(Motor m,out float turn,out float gas,out float brake,out bool hand,bool style=true){
+        float closest=V.Distance(m.pos,line[current]);
+        for(int i=current+1;i<Min(line.Count,current+25);i++){
+            float distance=V.Distance(m.pos,line[i]);
+            if(distance<closest){current=i;closest=distance;}
+        }
+        float x=m.pos.x,z=m.pos.z;
+        float pace=x<22?6:x<80?10:course==null?12.4f:13.6f;
+        if(z< -108&&x>308&&x<434)pace=10.6f;
+        int target=current;
+        while(target<line.Count-1&&V.Distance(line[target],m.pos)<Clamp(.6f*m.speed,3.8f,9))target++;
+        V delta=line[target]-m.pos;
+        float error=DeltaAngle(m.heading*Rad2Deg,Atan2(delta.x,delta.z)*Rad2Deg);
+        turn=Clamp(error/27-.27f*m.yaw,-1,1);
+        gas=Clamp01((pace-m.speed)*.72f);
+        brake=Clamp01((m.speed-pace-.44f)*.38f);hand=false;
+        if(course!=null&&style)for(int j=0;j<5;j++){
+            int k=course.clips[j];float d=V.Distance(line[k],m.pos);
+            if(current<k&&d<=8.4f&&d>=3&&m.speed>8){
+                turn=-course.signs[j]*.93f;
+                gas=.86f;brake=0;hand=d<=6.5f;
+            }
+        }
+    }
+}

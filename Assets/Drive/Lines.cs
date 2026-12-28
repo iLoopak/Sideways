@@ -14,11 +14,24 @@ public sealed class Lines
     public readonly List<int> direction = new();
     public readonly float heading;
     public readonly int id;
-    public static int Slot(int id)=>id>=Ridge.Works?id-8:id==Estate.Id?5:id==Freight.Id?4:id-5;
-    public float limit => id>=Ridge.Works?72:id==Estate.Id?52:id==Freight.Id?48: id == 8 ? 165 : id == 7 ? 68 : 54;
+    public static int Slot(int id)=>Quays.Event(id)?id-9:id>=Ridge.Works?id-8:id==Estate.Id?5:id==Freight.Id?4:id-5;
+    public float limit => id==Quays.Loop?106:id==Quays.Arcade?78:id>=Ridge.Works?72:id==Estate.Id?52:id==Freight.Id?48: id == 8 ? 165 : id == 7 ? 68 : 54;
     public Lines(int mode)
     {
         id = mode;
+        if(Quays.Event(mode)){
+            var course=mode==Quays.Loop?Quays.circuit:Quays.arcade;
+            V tangent=course.axis[4]-course.axis[0];
+            heading=Atan2(tangent.x,tangent.z)*Rad2Deg;
+            int sector=0;
+            for(int i=0;i<course.axis.Count;i++){
+                V p=course.axis[i];
+                if(i==course.clips[sector])Clip(course.names[sector],course.signs[sector],p.x,p.z);
+                else if(i==course.exits[sector]){Exit(p.x,p.z);sector++;}
+                else if(i%5==0)To(p.x,p.z);
+            }
+            return;
+        }
         if(mode>=Ridge.Works){
             bool up=mode==Ridge.Works;
             int side=up?-1:1,step=-side,first=up?432:Ridge.Grid,last=up?855:Ridge.Finish;

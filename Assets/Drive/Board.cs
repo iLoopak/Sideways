@@ -38,7 +38,9 @@ public partial class Drive
         new(Estate.Id,"Hillside estate","Medium","Take the right fork. Link five bends past the hall."),
         new(Ridge.Works,"West terrace to quarry","Hard","Stay uphill at the hall. Straighten for the 3.7 m scales."),
         new(Ridge.Pass,"Radio ridge","Hard","Descend the east side. Brake before the rock cut."),
-        new(Ridge.Race,"Radio ridge","Rivals","Clear 10 gates in 60 s and within 7 s of first. Style wins.")
+        new(Ridge.Race,"Radio ridge","Rivals","Clear 10 gates in 60 s and within 7 s of first. Style wins."),
+        new(Quays.Loop,"Market quay","Medium","Cross East Arch. Stay by the river. Return over Lock Bridge."),
+        new(Quays.Arcade,"South warehouses","Hard","Take Lock Bridge and the outer fork. Straighten under rail.")
     };
     static int Index(int id)=>System.Array.FindIndex(entries,e=>e.id==id);
     Entry Choice=>entries[selected];
@@ -93,6 +95,8 @@ public partial class Drive
         V anchor=id switch{
             0=>new V(52,0,3),1=>new V(-49,0,5),2=>new V(12,0,-12),
             3 or 7 or 11=>new V(Valley.Road(123),0,123),
+            Quays.Loop=>new V(285,0,Quays.North(285)),
+            Quays.Arcade=>new V(351,0,Quays.Lane(351)),
             Ridge.Works=>new V(-52,0,616),
             Ridge.Pass or Ridge.Race=>new V(Ridge.X(1,829),0,829),
             Estate.Id=>new V(14,0,348),
@@ -129,6 +133,10 @@ public partial class Drive
     int RidgeEntry(){
         if(trial.mode!=4||trial.continuous||trial.openRoad)return -1;
         V p=car.pos;
+        if(p.x>80){
+            if(V.Distance(p,Quays.circuit.axis[0])<21)return Quays.Loop;
+            if(V.Distance(p,Quays.arcade.axis[0])<19)return Quays.Arcade;
+        }
         if(V.Distance(p,new V(Estate.Centre(-1,332),0,332))<16)return Ridge.Works;
         if(V.Distance(p,new V(Ridge.X(1,Ridge.Grid),0,Ridge.Grid))<22)return Ridge.Pass;
         return -1;

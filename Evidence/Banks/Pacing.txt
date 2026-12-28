@@ -1,0 +1,31 @@
+quayOldWarm 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.179 16.898 16.669 17.863 18.606 116.955 draw avg/peak 125.2 328 peak sampled Unity bytes 199439983
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.933 16.668 17.848 18.514 44.574
+quayDayWarm 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.157 16.904 16.696 18.34 19.556 111.291 draw avg/peak 125.3 328 peak sampled Unity bytes 217525639
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.887 16.698 18.325 19.385 48.312
+quayRainWarm 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.167 16.901 16.677 17.705 18.581 115.132 draw avg/peak 126.6 318 peak sampled Unity bytes 217508743
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.906 16.676 17.684 18.447 50.266
+quayOldA 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.156 16.905 16.675 17.68 18.388 116.032 draw avg/peak 125.3 328 peak sampled Unity bytes 199441159
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.933 16.675 17.664 18.297 43.592
+quayDayA 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.203 16.891 16.67 18.013 18.678 115.789 draw avg/peak 125.3 328 peak sampled Unity bytes 217490695
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.942 16.671 18.004 18.567 46.174
+quayRainA 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 58.474 17.102 16.688 18.094 20.55 1000.073 draw avg/peak 126.6 316 peak sampled Unity bytes 217559919
+  worst frame offset from nearest capture -83 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.045 16.687 18.063 19.943 1000.073
+quayOldB 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.166 16.902 16.702 18.394 19.448 114.786 draw avg/peak 125.3 330 peak sampled Unity bytes 199483591
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.907 16.704 18.357 19.323 51.169
+quayDayB 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.132 16.911 16.689 17.78 18.593 116.088 draw avg/peak 125.4 327 peak sampled Unity bytes 217492463
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.916 16.69 17.768 18.486 45.454
+quayRainB 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.155 16.905 16.712 18.611 20.293 109.254 draw avg/peak 126.7 318 peak sampled Unity bytes 217542996
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.833 16.713 18.586 20.008 97.557
+quayOldC 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.274 16.871 16.671 17.564 18.415 99.669 draw avg/peak 125.3 329 peak sampled Unity bytes 199441983
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.94 16.67 17.557 18.237 43.711
+quayDayC 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.16 16.903 16.675 17.839 18.629 115.582 draw avg/peak 125.3 330 peak sampled Unity bytes 217492991
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.927 16.674 17.818 18.544 48.388
+quayRainC 4906 intervals, FPS / mean / median / p95 / p99 / worst ms 59.215 16.888 16.692 18.133 18.865 109.247 draw avg/peak 126.7 318 peak sampled Unity bytes 217508060
+  worst frame offset from nearest capture 0 without capture windows 4839 intervals, FPS / median / p95 / p99 / worst 59.901 16.691 18.116 18.759 52.897
+4907 matching telemetry samples per run including ticks, position, slip, speed, distance, sector, points and incidents
+Old median across three runs 59.166 16.902 16.675 17.68 18.415 114.786
+Day median across three runs 59.16 16.903 16.675 17.839 18.629 115.789
+Rain median across three runs 59.155 16.905 16.692 18.133 20.293 109.254
+Old to Day median 0.001 ms, target + 1 ms PASS
+Old to Day p95 0.158 ms, target + 2 ms PASS
+Day to Rain p95 0.294 ms, target + 3 ms PASS

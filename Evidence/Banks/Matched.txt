@@ -1,0 +1,10 @@
+ridgeLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  59.9 fps  16.68 mean  16.67 median  17.84 p95  18.49 p99  49.89 max ms
+orbit  59.8 fps  16.72 mean  16.68 median  17.70 p95  18.17 p99  32.51 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.88 p95  18.68 p99  20.23 max ms
+peak particles 253 gravel frames 0
+quayLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  60.0 fps  16.68 mean  16.67 median  17.38 p95  17.68 p99  36.73 max ms
+orbit  59.7 fps  16.76 mean  16.66 median  17.45 p95  17.69 p99  36.73 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.46 p95  17.79 p99  21.86 max ms
+peak particles 253 gravel frames 0

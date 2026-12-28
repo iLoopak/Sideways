@@ -1,0 +1,21 @@
+quayOldWarm unfocused 0 longest ms 116.957 frame 2467 3.219 275.255 focus before/after True True GC delta 1
+quayDayWarm unfocused 0 longest ms 111.291 frame 2166 -21.084 230.212 focus before/after True True GC delta 1
+quayRainWarm unfocused 0 longest ms 115.134 frame 4009 -3.227 275.663 focus before/after True True GC delta 1
+quayOldA unfocused 0 longest ms 116.034 frame 3241 -0.251 409.893 focus before/after True True GC delta 1
+quayDayA unfocused 0 longest ms 115.79 frame 2841 14.253 345.355 focus before/after True True GC delta 1
+quayRainA unfocused 0 longest ms 1000.076 frame 2572 17.157 293.091 focus before/after True True GC delta 0
+{'frame': '2569', 'ms': '43183.7061', 'focus': 'True', 'gc': '153', 'draws': '135'} 16.593
+{'frame': '2570', 'ms': '43201.3264', 'focus': 'True', 'gc': '153', 'draws': '135'} 17.62
+{'frame': '2571', 'ms': '43218.1636', 'focus': 'True', 'gc': '153', 'draws': '270'} 16.837
+{'frame': '2572', 'ms': '44218.2394', 'focus': 'True', 'gc': '153', 'draws': '135'} 1000.076
+{'frame': '2573', 'ms': '44246.3129', 'focus': 'True', 'gc': '153', 'draws': '0'} 28.073
+{'frame': '2574', 'ms': '44254.2822', 'focus': 'True', 'gc': '153', 'draws': '270'} 7.969
+{'frame': '2575', 'ms': '44266.9292', 'focus': 'True', 'gc': '153', 'draws': '0'} 12.647
+intervals 2570 FPS, median and p95 ms 59.489 16.667 17.928
+intervals 2335 FPS, median and p95 ms 58.817 16.702 18.32
+quayOldB unfocused 0 longest ms 114.79 frame 4359 -19.209 219.806 focus before/after True True GC delta 1
+quayDayB unfocused 0 longest ms 116.089 frame 3773 -27.670 318.605 focus before/after True True GC delta 1
+quayRainB unfocused 0 longest ms 109.257 frame 4359 -19.209 219.806 focus before/after True True GC delta 1
+quayOldC unfocused 0 longest ms 99.671 frame 2467 3.219 275.255 focus before/after True True GC delta 0
+quayDayC unfocused 0 longest ms 115.583 frame 2841 14.253 345.355 focus before/after True True GC delta 1
+quayRainC unfocused 0 longest ms 109.247 frame 2326 -8.544 249.207 focus before/after True True GC delta 1

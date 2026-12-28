@@ -31,7 +31,7 @@ public partial class Drive
             float fade=InverseLerp(1.6f,4.7f,V.Distance(car.pos,new V(p.x,0,p.z)));
             show=fade>0;
             ghostPaint.SetColor("_Tint",new Color(.14f,1,.75f,.39f*fade));
-            ghost.SetPositionAndRotation(Valley.P(p.x,p.z,.04f),Quaternion.Euler(-Atan(Valley.Slope(p.z))*Rad2Deg,0,0)*Quaternion.Euler(0,p.y*Rad2Deg,0));
+            ghost.SetPositionAndRotation(Valley.P(p.x,p.z,.04f+Quays.Crown(p.z)),Quaternion.Euler(-Atan(Valley.Slope(p.z))*Rad2Deg,0,0)*Quaternion.Euler(0,p.y*Rad2Deg,0));
         }
         if(ghost.gameObject.activeSelf!=show)ghost.gameObject.SetActive(show);
     }

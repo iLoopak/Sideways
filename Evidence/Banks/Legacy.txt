@@ -1,0 +1,134 @@
+Logs/quaySummit.log:PASS Racepointer select duel
+Logs/quaySummit.log:PASS field selection
+Logs/quaySummit.log:PASS garage
+Logs/quaySummit.log:PASS confirm car
+Logs/quaySummit.log:PASS start race
+Logs/quaySummit.log:RACER YOU 17.456s  764 pts 21.45 m 38.39 deg 3 clips 2 links 0 penalties
+Logs/quaySummit.log:RACER IVA 19.317s  673 pts 22.48 m 41.54 deg 2 clips 2 links 0 penalties
+Logs/quaySummit.log:RACER RADEK 16.878s  699 pts 22.26 m 32.40 deg 2 clips 2 links 0 penalties
+Logs/quaySummit.log:PASS slower style victory
+Logs/quaySummit.log:PASS qualified
+Logs/quaySummit.log:PASS record isolated
+Logs/quayProof.log:PASS new save
+Logs/quayProof.log:PASS timeout cannot earn wing
+Logs/quayProof.log:PASS locked preview cannot equip
+Logs/quayProof.log:PASS Freight grid
+Logs/quayProof.log:PASS valid Freight medal 1845
+Logs/quayProof.log:PASS owned preview
+Logs/quayProof.log:PASS equipped 53886 to 55974
+Logs/quayProof.log:PASS garage to grid
+Logs/quayProof.log:PASS retry and ghost
+Logs/quayProof.log:PASS identical score and record
+Logs/quayProof.log:PASS dent
+Logs/quayProof.log:PASS repair keeps wing
+Logs/quayStock.log:PASS relaunch equipped car and route
+Logs/quayStock.log:PASS old medal recovered
+Logs/quayStock.log:PASS stock keeps medal
+Logs/quayWorkshop.log:PASS invalid and locked fallback
+Logs/quayWorkshop.log:PASS pointer and pad paint
+Logs/quayWorkshop.log:PASS per-car vinyl
+Logs/quayWorkshop.log:PASS restore stock
+Logs/quaySky.log:PASS defaults
+Logs/quaySky.log:PASS coach enabled
+Logs/quaySky.log:PASS mouse off
+Logs/quaySky.log:PASS live free
+Logs/quaySky.log:PASS switch 0
+Logs/quaySky.log:PASS switch 1
+Logs/quaySky.log:PASS switch 2
+Logs/quaySky.log:PASS switch 3
+Logs/quaySky.log:PASS switch 4
+Logs/quaySky.log:PASS switch 5
+Logs/quaySky.log:PASS switch 6
+Logs/quaySky.log:PASS switch 7
+Logs/quaySky.log:PASS switch 8
+Logs/quaySky.log:PASS switch 9
+Logs/quaySky.log:PASS switch 10
+Logs/quaySky.log:PASS switch 11
+Logs/quaySky.log:PASS switch 12
+Logs/quaySky.log:PASS switch 13
+Logs/quaySky.log:PASS switch 14
+Logs/quaySky.log:PASS switch 15
+Logs/quaySky.log:PASS switch 16
+Logs/quaySky.log:PASS switch 17
+Logs/quaySky.log:PASS switch 18
+Logs/quaySky.log:PASS switch 19
+Logs/quaySky.log:PASS pause clock
+Logs/quaySky.log:PASS full cycle 0
+Logs/quaySky.log:PASS full cycle 1
+Logs/quaySky.log:PASS storm into dry event
+Logs/quaySky.log:PASS classic finish suspended
+Logs/quaySky.log:PASS dry retry
+Logs/quaySky.log:PASS abandon restores rain
+Logs/quaySky.log:PASS night selected
+Logs/quayEstate.log:PASS requested profile runa
+Logs/quayEstate.log:PASS mouse route
+Logs/quayEstate.log:PASS garage
+Logs/quayEstate.log:PASS keyboard and gamepad garage
+Logs/quayEstate.log:PASS mouse car runa
+Logs/quayEstate.log:PASS applied runa
+Logs/quayEstate.log:PASS confirm car
+Logs/quayEstate.log:PASS launch
+Logs/quayEstate.log:PASS ordered sector 1 8.400s 649 pts
+Logs/quayEstate.log:PASS ordered sector 2 11.517s 1219 pts
+Logs/quayEstate.log:PASS ordered sector 3 17.950s 1762 pts
+Logs/quayEstate.log:PASS ordered sector 4 24.433s 2347 pts
+Logs/quayEstate.log:PASS ordered sector 5 31.628s 2933 pts
+Logs/quayEstate.log:RUN 1896 frames 5693 steps 383.872m 2.904m nearest 0 impact 0 gravel 0 restarts (-8.81, 0.00, 247.77)
+Logs/quayEstate.log:PASS no restart or contact
+Logs/quayEstate.log:PASS five sectors + medal
+Logs/quayEstate.log:PASS record
+Logs/quayEstate.log:PASS retry
+Logs/quayKiln.log:PASS requested profile runa
+Logs/quayKiln.log:PASS mouse route
+Logs/quayKiln.log:PASS garage
+Logs/quayKiln.log:PASS keyboard and gamepad garage
+Logs/quayKiln.log:PASS mouse car runa
+Logs/quayKiln.log:PASS applied runa
+Logs/quayKiln.log:PASS confirm car
+Logs/quayKiln.log:PASS launch
+Logs/quayKiln.log:PASS ordered sector 1 20.583s 703 pts
+Logs/quayKiln.log:PASS ordered sector 2 26.483s 1399 pts
+Logs/quayKiln.log:PASS ordered sector 3 37.917s 2118 pts
+Logs/quayKiln.log:PASS ordered sector 4 44.317s 2822 pts
+Logs/quayKiln.log:PASS ordered sector 5 50.694s 3526 pts
+Logs/quayKiln.log:RUN 3040 frames 9125 steps 601.039m 0.647m nearest 0 impact 0 gravel 0 restarts (-57.23, 0.00, 854.78)
+Logs/quayKiln.log:PASS no restart or contact
+Logs/quayKiln.log:PASS five sectors + medal
+Logs/quayKiln.log:PASS record
+Logs/quayKiln.log:PASS retry
+Logs/quayRival.log:PASS Racepointer select duel
+Logs/quayRival.log:PASS field selection
+Logs/quayRival.log:PASS garage
+Logs/quayRival.log:PASS confirm car
+Logs/quayRival.log:PASS start race
+Logs/quayRival.log:RACER YOU 40.150s  1169 pts 43.04 m 39.05 deg 2 clips 4 links 0 penalties
+Logs/quayRival.log:RACER IVA 43.767s  1074 pts 43.76 m 52.14 deg 2 clips 4 links 1 penalties
+Logs/quayRival.log:RACER RADEK 38.661s  1177 pts 48.11 m 34.06 deg 1 clips 4 links 0 penalties
+Logs/quayRival.log:PASS all three finish
+Logs/quayRival.log:PASS qualified
+Logs/quayRival.log:PASS record isolated
+Logs/quayFreight.log:PASS requested profile runa
+Logs/quayFreight.log:PASS mouse route
+Logs/quayFreight.log:PASS garage
+Logs/quayFreight.log:PASS keyboard and gamepad garage
+Logs/quayFreight.log:PASS mouse car runa
+Logs/quayFreight.log:PASS applied runa
+Logs/quayFreight.log:PASS confirm car
+Logs/quayFreight.log:PASS launch
+Logs/quayFreight.log:PASS ordered sector 1 6.817s 535 pts
+Logs/quayFreight.log:PASS ordered sector 2 10.050s 1073 pts
+Logs/quayFreight.log:PASS ordered sector 3 18.083s 1631 pts
+Logs/quayFreight.log:PASS ordered sector 4 24.250s 2137 pts
+Logs/quayFreight.log:PASS ordered sector 5 29.739s 2645 pts
+Logs/quayFreight.log:RUN 1783 frames 5353 steps 351.196m 5.309m nearest 0 impact 0 gravel 0 restarts (-74.31, 0.00, -13.80)
+Logs/quayFreight.log:PASS no restart or contact
+Logs/quayFreight.log:PASS five sectors + medal
+Logs/quayFreight.log:PASS record
+Logs/quayFreight.log:PASS retry
+quayEstate 0 additional initial samples before reference starts at tick 9
+PASS ridgeEstate quayEstate 1896 identical samples except wall time
+quayKiln 7 additional initial samples before reference starts at tick 30
+PASS quarryFinal quayKiln 3033 identical samples except wall time
+quayRival 47 additional initial samples before reference starts at tick -327
+PASS divideFinal quayRival 2736 identical samples except wall time
+PASS 80 native traffic checks and identical Summit and Ridge Duel racer results

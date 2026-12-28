@@ -157,7 +157,7 @@ public partial class Drive : MonoBehaviour
     void Pose(float dt)
     {
         V p = car.pos + car.vel * accumulator;
-        p.y = Valley.Height(p.z) + .037f;
+        p.y = Quays.Depth(p.z) + .037f;
         root.SetPositionAndRotation(p, Quaternion.Euler(-Atan(Valley.Slope(p.z)) * Rad2Deg, 0, 0) * Quaternion.Euler(0, car.heading * Rad2Deg, 0));
         float settle = snap ? 1 : 1 - Exp(-dt * (car.spec.spring*1.5f));
         pitch = Lerp(pitch, -car.load * 1.56f, settle);

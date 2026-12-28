@@ -51,3 +51,6 @@ Tools/Estate/Road.cs
 Tools/Estate/Coach.cs
 Tools/Estate/Mastery.cs
 !Tools/Estate/Estate.csproj
+
+!Tools/Ridge/Ridge.csproj
+!Tools/Banks/Banks.csproj

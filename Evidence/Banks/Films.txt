@@ -1,0 +1,15 @@
+[FORMAT]
+filename=Evidence/Banks/quayNight.mp4
+duration=127.766667
+size=34769701
+[/FORMAT]
+[FORMAT]
+filename=Evidence/Banks/quayLoop.mp4
+duration=75.900000
+size=26571900
+[/FORMAT]
+[FORMAT]
+filename=Evidence/Banks/quayArches.mp4
+duration=63.233333
+size=22098455
+[/FORMAT]
