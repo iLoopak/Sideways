@@ -104,4 +104,10 @@ Owner: “ale před story určitě rozšíření tratí/světa”.
 
 The north pass now connects to the residential outskirts. Brick Terrace adds a five-sector mastery route through the gardens and around the reading hall, with two-way free exploration. [Native runs, results and limits](Evidence/Estate/Report.md).
 
-Freight and residential outskirts are delivered. Living Valley, the quarry approach and Two Banks remain ahead of the campaign in the owner’s revised sequence above.
+Freight and residential outskirts are delivered.
+
+### Wave 15 · Living Valley and clean navigation
+
+Free Drive now cycles through day, night, cloud, mist and rain. Six fixed practice skies, dry event handoff and return, roadside markers and HUD navigation are playable. Projected driving guides are gone. The opt-in slip coach is confined to practice and school. [Native evidence, performance and limits](Evidence/Climate/Report.md).
+
+Next in the owner’s sequence are Beyond the Valley, Two Banks and then the first After Hours chapter. None of those three is part of this release.

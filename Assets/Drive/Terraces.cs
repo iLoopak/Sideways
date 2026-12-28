@@ -97,7 +97,9 @@ public partial class Valley
                 float x=Estate.Edge(side,z,false)+side*1.7f;
                 Box(iron,P(x,z),.135f,5.6f,.135f);
                 Box(iron,P(x-side*.47f,z,5.54f),1.05f,.14f,.18f);
+                surface=204;
                 Box(line,P(x-side*.91f,z,5.32f),.46f,.23f,.31f);
+                surface=255;
             }
             for(int z=295;z<383;z+=9){
                 float x=Estate.Edge(side,z,true)-side*3.8f;

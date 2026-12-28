@@ -49,6 +49,7 @@ public partial class Drive : MonoBehaviour
         Setup();
         Body();
         Effects();
+        ReadSky();
         trial.mastery.showGhost = PlayerPrefs.GetInt("svit.ghost",1) != 0;
         Restart(4);
         BootBoard();
@@ -81,11 +82,14 @@ public partial class Drive : MonoBehaviour
         gear = 0;
         accumulator = 0;
         mist.Clear();
+        if(mist.isPaused)mist.Play();
         ClearContacts();
         heat = 0;
         snap = true;
         pause = false;
         page=Page.Drive;
+        if(id==4&&preset!=0)weatherTicks=0;
+        LightValley(id==4);
         AudioListener.pause=false;
     }
     partial void CountRestart();
@@ -125,22 +129,28 @@ public partial class Drive : MonoBehaviour
                     thud = 1;
                 int oldLinks = trial.links;
                 int previousMode=trial.mode;
+                if(previousMode==4){
+                    trial.fixedPractice=preset!=0;
+                    if(preset==0)skyTicks++;
+                    weatherTicks++;
+                }
                 trial.Tick(step, car, hit, hand);
-                if(previousMode!=trial.mode)valley.Access(trial.mode);
+                if(previousMode!=trial.mode){
+                    valley.Access(trial.mode);
+                    if(liveSky)mist.Clear();
+                }
                 if (trial.links > oldLinks) chime = 1;
                 if(hit>0)touched=true;
                 SampleStep(step, hit);
                 accumulator -= step;
             }
             Pose(dt);
+            LightValley(trial.mode==4,brake);
             Fx(dt, hand);
         }
         CourseFrame();
         if(trial.mode==11)DuelFrame();
         if(valley.traffic!=null) StreetFrame();
-        bool showEvents = trial.mode == 4 && !trial.continuous && !trial.openRoad;
-        if (valley.eventRings.activeSelf != showEvents)
-            valley.eventRings.SetActive(showEvents);
         AudioListener.pause = pause || trial.results;
         if(trial.results)Show(Page.Result);
     }

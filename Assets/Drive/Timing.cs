@@ -36,7 +36,7 @@ public partial class Drive
         RectFill(28,92,246,94,dark);
         RectFill(28,92,4,94,before?amber:mint);
         Text(42,99,$"S{n+1:00}   {path.names[n].ToUpper()}",15,paper,226);
-        string aim=before ? (path.direction[n]>0?"LEFT CLIP":"RIGHT CLIP") : "EXIT";
+        string aim=before ? (path.direction[n]>0?"LEFT CLIP":"RIGHT CLIP") : n==path.names.Count-1?"FINISH":"EXIT";
         Text(42,125,m.gap>6?"RETURN TO LINE":$"{aim}    {metres:0} M",18,m.gap>6?amber:mint);
         for(int i=0;i<path.names.Count;i++)
         {
@@ -61,17 +61,6 @@ public partial class Drive
             RectFill(975,224,277,36,dark);
             Text(990,230,$"BANK  +{m.splits[n-1]}   /   {m.notes[n-1]}",15,mint);
         }
-        if(m.gap>6 || Vector3.Dot(car.vel,path.points[m.node]-car.pos)<-6)
-        {
-            var v=path.points[m.node]-car.pos;
-            Vector2 dir=new(Vector3.Dot(cam.transform.right,v),-Vector3.Dot(cam.transform.up,v));
-            var old=GUI.matrix;
-            var pivot=new Vector2(640,H*.5f);
-            GUIUtility.RotateAroundPivot(Atan2(dir.y,dir.x)*Rad2Deg,pivot);
-            RectFill(769,H*.5f-3,36,6,amber);
-            for(int j=0;j<9;j++) RectFill(803+2*j,H*.5f-11+j,2,22-j*2,amber);
-            GUI.matrix=old;
-        }
         RectFill(878,H-94,374,66,dark);
         Text(893,H-87,$"PB   {m.best?.score??0:N0}     /     {(pad?"RB":"H")}  GHOST {(m.showGhost?"ON":"OFF")}",14,mint);
         Text(893,H-62,pad?"Y   Retry       B   Hub       Menu   Pause":"R   Retry       F   Hub       Esc   Pause",15,paper);
@@ -87,6 +76,8 @@ public partial class Drive
             RectFill(a.x,a.y-1.3f,d.magnitude+1,2.6f,i<m.node?mint:i<=path.exits[n]?amber:Color.gray);
             GUI.matrix=old;
         }
+        var target=Map(path.points[before?path.clips[n]:path.exits[n]]);
+        RectFill(target.x-4,target.y-4,8,8,amber);
         var mark=Map(car.pos);
         RectFill(Clamp(mark.x,32,181)-3,Clamp(mark.y,194,353)-3,7,7,paper);
     }

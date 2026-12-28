@@ -2,6 +2,8 @@
 **Design pro příští vlny: živé údolí, rozšíření světa a teprve poté závodní kariéra**  
 Návrh, 28. 12. 2026. Podklad: ověřená Wave 13 (`836f0ea`). Hillside Estate je rozpracovaná Wave 14; následující vlny nesmějí záviset na neověřeném výsledku. Následující kapitoly jsou plán, nikoli tvrzení, že už jsou hratelné.
 
+**Stav po Wave 15.** [Hillside Estate](Evidence/Estate/Report.md) a [Living Valley](Evidence/Climate/Report.md) jsou hotové. Následují Beyond the Valley, Two Banks a poté první kapitola After Hours. Původní zadání zůstávají níže.
+
 ## O čem to je — SIDEWAYS: After Hours (pracovní název, pokyn majitele 28. 12. 07:47)
 
 Brácha měl při nočním závodě bouračku. Někdo ho vytlačil ze silnice a ujel. Přežil, ale neví, kdo řídil druhé auto. Hráč nechce pomstu násilím; chce zjistit, kdo to byl, a předat ho policii. Proto se začne účastnit undergroundových závodů a postupně se dostává mezi lidi, kteří o té noci něco vědí. Nikdo z nich zpočátku netuší, proč tam je.

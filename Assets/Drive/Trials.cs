@@ -6,7 +6,8 @@ public class Trials
 {
     public static readonly V[] gates = { new(39, 0, 0), new(-48, 0, -18), new(0, 0, 18), new(Valley.Road(194), 0, 194) };
     public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic", "Summit Duel", "Freight Loop", "Brick Terrace" };
-    public static string[] tips = { "Circle the yellow post within 13 m", "Link opposite slides near the west posts", "Slide close to walls in the central yard", "Stay on the pass to the green finish", "Enter a mint ring or choose a route" };
+    public static string[] tips = { "Circle the yellow post within 13 m", "Link opposite slides near the west posts", "Slide close to walls in the central yard", "Descend to the twin finish posts", "Approach an event or choose a route" };
+    public bool fixedPractice;
     public readonly Duel duel=new();
     public int difficulty;
     public bool duelBest;
@@ -319,7 +320,7 @@ public class Trials
         score += dt * reward * (mode == 1 && links == 0 ? .24f : 1);
         if (mode == 1 && links == 0)
             score = Min(score, Goal(0) - 1);
-        if (mode == 4 && !openRoad)
+        if (mode == 4 && !openRoad && !fixedPractice && !continuous)
             Record();
     }
 }

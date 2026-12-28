@@ -1,0 +1,98 @@
+public partial class Drive
+{
+    bool aimGate;
+    void ApproachGate(ref float turn,ref float gas){
+        V d=Trials.gates[2]-car.pos;
+        turn=Clamp(DeltaAngle(car.heading*Rad2Deg,Atan2(d.x,d.z)*Rad2Deg)/30-.21f*car.yaw,-1,1);
+        gas=Clamp01((7-car.speed)*.67f);
+    }
+    IEnumerator ClimateTour(){
+        yield return FleetWait(20);
+        if(File.Exists(Fleetpath+"/again")){
+            FleetCheck(coaching&&preset==5,"coach and night restored");
+            yield return FleetTap(Key.Enter);yield return FleetTap(Key.Enter);yield return FleetTap(Key.Enter);
+            yield return FleetShot("Restored");
+            FleetCheck(trial.mode==4&&sky.rain==1,"saved practice");
+            Application.Quit();yield break;
+        }
+        FleetCheck(!coaching&&preset==0,"defaults");
+        yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);
+        yield return FleetTap(Key.UpArrow);yield return FleetTap(Key.None,B.DpadRight);
+        FleetCheck(coaching,"coach enabled");yield return FleetShot("Settings");
+        yield return FleetClick(630,589);FleetCheck(!coaching,"mouse off");
+        yield return FleetTap(Key.Enter);yield return FleetTap(Key.Escape);
+        for(int i=0;i<3;i++)yield return FleetTap(Key.UpArrow);
+        yield return FleetTap(Key.Enter);yield return FleetTap(Key.Enter);
+        yield return FleetTap(Key.RightArrow);yield return FleetShot("Grid");
+        yield return FleetTap(Key.None,B.DpadLeft);yield return FleetTap(Key.Enter);
+        FleetCheck(page==Page.Drive&&trial.mode==4&&preset==0,"live free");
+        yield return FleetShot("Coach");
+        for(int i=0;i<20;i++){
+            yield return FleetTap(Key.C);FleetCheck(preset==(i+1)%7,"switch "+i);
+        }
+        yield return FleetTap(Key.C);
+        yield return FleetTap(Key.Escape);
+        long held=skyTicks;
+        yield return FleetWait(24);
+        FleetCheck(held==skyTicks&&page==Page.Pause,"pause clock");
+        yield return FleetTap(Key.Escape);
+        for(int cycle=0;cycle<2;cycle++){
+            int flags=0;
+            for(int j=0;j<240;j++){
+                skyTicks=(cycle*240L+j)*1080;
+                yield return FleetWait(1);
+                flags|=sky.rain>.9f?1:0;flags|=sky.night>.97f?2:0;flags|=sky.night<.01f&&sky.wet==0?4:0;
+                flags|=sky.fog>.96f?8:0;flags|=sky.gold>.85f?16:0;
+                if(cycle==0&&j%20==0)FleetPhoto("Clock"+j);
+            }
+            FleetCheck(flags==31,"full cycle "+cycle);
+        }
+        skyTicks=5*10800;
+        aimGate=true;
+        for(int i=0;i<550&&trial.mode==4;i++)yield return Fleetend;
+        aimGate=false;
+        long storm=skyTicks;
+        Debug.Log($"TRANSITION mode={trial.mode} tick={storm} rain={Atmosphere.Sample(0,storm).rain} {car.pos}");
+        FleetCheck(trial.mode==2&&!liveSky&&Atmosphere.Sample(0,storm).rain>.9f,"storm into dry event");
+        yield return FleetShot("Classic");
+        for(int i=0;i<1900&&!trial.results;i++)yield return Fleetend;
+        FleetCheck(page==Page.Result&&skyTicks==storm,"classic finish suspended");
+        yield return FleetWait(12);yield return FleetTap(Key.R);
+        FleetCheck(trial.mode==2&&page==Page.Drive&&!liveSky&&storm==skyTicks,"dry retry");
+        yield return FleetTap(Key.F);
+        if(page==Page.Confirm){yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);}
+        FleetCheck(trial.mode==4&&liveSky&&skyTicks>=storm&&skyTicks-storm<45&&sky.rain>.9f,"abandon restores rain");
+        yield return FleetShot("Return");
+        for(int i=0;i<5;i++)yield return FleetTap(Key.C);
+        FleetCheck(preset==5,"night selected");
+        yield return FleetTap(Key.Digit9);yield return FleetShot("School");
+        yield return FleetTap(Key.F);
+        if(page==Page.Confirm){yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);}
+        Application.Quit();
+    }
+    IEnumerator Observatory(){
+        yield return FleetWait(15);
+        Launch(1,false);
+        for(int i=1;i<=6;i++){
+            cam.transform.rotation=Quaternion.Euler(53,-22,0);
+            ChangeSky(i-preset);
+            yield return FleetWait(5);
+            FleetPhoto("Bay"+i);
+            yield return null;
+            cam.transform.position=Valley.P(8,-5,4.6f);cam.transform.LookAt(Valley.P(43,27,6));
+            yield return Fleetend;FleetPhoto("Mill"+i);
+            yield return null;
+            cam.transform.position=Valley.P(-20,-53,4.1f);cam.transform.LookAt(Valley.P(23,-42,2));
+            yield return Fleetend;FleetPhoto("River"+i);
+        }
+        Launch(1,false);ChangeSky(5-preset);
+        for(int i=0;i<2;i++){
+            yield return null;
+            LightValley(true,i);
+            cam.transform.position=root.TransformPoint(new V(-3,1.8f,-6));
+            cam.transform.LookAt(root.position+V.up*.55f);
+            yield return Fleetend;FleetPhoto("Brake"+i);
+        }
+        Application.Quit();
+    }
+}

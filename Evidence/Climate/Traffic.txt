@@ -1,0 +1,19 @@
+brickStreet 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+54.0 fps, 18.53 mean, 17.54 p95, 21.81 p99, 983.24 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.7 fps, 16.76 mean, 17.13 p95, 17.61 p99, 33.27 max ms
+Contact frame 294, 33.27 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+59.7 fps, 16.74 mean, 17.17 p95, 17.65 p99, 20.50 max ms
+Contact frame 224, 16.69 ms
+skyStreet 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.6 fps, 16.77 mean, 17.77 p95, 19.11 p99, 33.34 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.8 fps, 16.72 mean, 17.78 p95, 18.40 p99, 29.88 max ms
+Contact frame 294, 29.88 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+60.0 fps, 16.67 mean, 17.74 p95, 18.08 p99, 20.12 max ms
+Contact frame 224, 16.50 ms
+80

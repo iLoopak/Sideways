@@ -1,0 +1,19 @@
+Logs/skyProof.log:PASS new save
+Logs/skyProof.log:PASS timeout cannot earn wing
+Logs/skyProof.log:PASS locked preview cannot equip
+Logs/skyProof.log:PASS Freight grid
+Logs/skyProof.log:PASS valid Freight medal 1845
+Logs/skyProof.log:PASS owned preview
+Logs/skyProof.log:PASS equipped 53886 to 55974
+Logs/skyProof.log:PASS garage to grid
+Logs/skyProof.log:PASS retry and ghost
+Logs/skyProof.log:PASS identical score and record
+Logs/skyProof.log:PASS dent
+Logs/skyProof.log:PASS repair keeps wing
+Logs/skyStock.log:PASS relaunch equipped car and route
+Logs/skyStock.log:PASS old medal recovered
+Logs/skyStock.log:PASS stock keeps medal
+Logs/skyTour.log:PASS invalid and locked fallback
+Logs/skyTour.log:PASS pointer and pad paint
+Logs/skyTour.log:PASS per-car vinyl
+Logs/skyTour.log:PASS restore stock

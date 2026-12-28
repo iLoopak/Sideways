@@ -1,0 +1,35 @@
+Logs/skyLife.log:PASS defaults
+Logs/skyLife.log:PASS coach enabled
+Logs/skyLife.log:PASS mouse off
+Logs/skyLife.log:PASS live free
+Logs/skyLife.log:PASS switch 0
+Logs/skyLife.log:PASS switch 1
+Logs/skyLife.log:PASS switch 2
+Logs/skyLife.log:PASS switch 3
+Logs/skyLife.log:PASS switch 4
+Logs/skyLife.log:PASS switch 5
+Logs/skyLife.log:PASS switch 6
+Logs/skyLife.log:PASS switch 7
+Logs/skyLife.log:PASS switch 8
+Logs/skyLife.log:PASS switch 9
+Logs/skyLife.log:PASS switch 10
+Logs/skyLife.log:PASS switch 11
+Logs/skyLife.log:PASS switch 12
+Logs/skyLife.log:PASS switch 13
+Logs/skyLife.log:PASS switch 14
+Logs/skyLife.log:PASS switch 15
+Logs/skyLife.log:PASS switch 16
+Logs/skyLife.log:PASS switch 17
+Logs/skyLife.log:PASS switch 18
+Logs/skyLife.log:PASS switch 19
+Logs/skyLife.log:PASS pause clock
+Logs/skyLife.log:PASS full cycle 0
+Logs/skyLife.log:PASS full cycle 1
+Logs/skyLife.log:TRANSITION mode=2 tick=54961 rain=1 (-0.95, 0.00, 14.54)
+Logs/skyLife.log:PASS storm into dry event
+Logs/skyLife.log:PASS classic finish suspended
+Logs/skyLife.log:PASS dry retry
+Logs/skyLife.log:PASS abandon restores rain
+Logs/skyLife.log:PASS night selected
+Logs/skySave.log:PASS coach and night restored
+Logs/skySave.log:PASS saved practice

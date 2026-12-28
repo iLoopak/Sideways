@@ -37,6 +37,14 @@ public partial class Drive
         Logo(54,37,137);
         for(int i=0;i<2;i++)RectFill(241+7*i,40,4,13,paper);
         Type(54,60,id==8?"SVIT WORKS FULL RUN":trial.continuous && id==4?"CONTINUOUS":Trials.titles[id].ToUpper(),14,mint,222,mono);
+        if(id==4)SkyPanel();
+        if(coaching && (id==4&&!trial.openRoad||id==9)){
+            RectFill(28,143,246,52,dark);
+            Type(43,149,$"SLIP   {Abs(car.angle):0}°   /   16–58°",15,paper,216,mono);
+            RectFill(43,175,216,4,line);
+            RectFill(81,175,101,4,mint);
+            RectFill(43+216*Clamp01(Abs(car.angle)/90)-2,171,4,12,amber);
+        }
         if(id==11)DuelHud();
         if(trial.street.active){StreetHud();return;}
         if (trial.Ranked && !trial.results) Timing();
@@ -82,23 +90,31 @@ public partial class Drive
                 RectFill(236,H-129,346,26,dark);
                 Text(250,H-127,pad?"X   Traffic practice     Menu   Pause":"T   Traffic practice     0   Riverside Traffic",13,mint);
             }
-            for (int i = 0; i < 4 && !trial.continuous; i++)
-            {
-                var p = Trials.gates[i];
-                p.y = Valley.Height(p.z) + 1;
-                var q = cam.WorldToViewportPoint(p);
-                if (q.z <= 0 || q.x < .08f || q.x > .92f || q.y < .15f || q.y > .84f)
-                    continue;
-                float x = (q.x - .5f) * Screen.width / scale + 640, y = (1 - q.y) * H - 28;
-                RectFill(x - 76, y, 152, 28, dark);
-                Text(x - 76, y + 4, trial.Open(i) ? (i + 1) + "   " + Trials.titles[i].ToUpper() : "LOCKED", 13, mint, 152, TextAnchor.MiddleCenter);
+        }
+    }
+    void SkyPanel(){
+        var s=Atmosphere.Sample(preset,skyTicks);
+        int minutes=(int)(s.hour*60);
+        RectFill(419,27,442,61,dark);
+        Type(435,34,$"{minutes/60:00}:{minutes%60:00}   {s.Weather}    /    "+Atmosphere.Names[preset].ToUpper(),15,paper,410,mono);
+        string hint=(pad?"D-PAD RIGHT":"C")+"   SKY    /    "+(preset==0?"LIVE":"FIXED");
+        if(!trial.continuous&&!trial.openRoad){
+            float nearest=30;
+            for(int i=0;i<Trials.gates.Length;i++){
+                var d=Trials.gates[i]-car.pos;
+                if(d.magnitude>=nearest)continue;
+                nearest=d.magnitude;
+                float a=DeltaAngle(car.heading*Rad2Deg,Atan2(d.x,d.z)*Rad2Deg);
+                string cue=Abs(a)>128?"BEHIND":Abs(a)<24?"AHEAD":a>0?"RIGHT":"LEFT";
+                hint=$"{Trials.titles[i].ToUpper()}   {cue} {nearest:0} M   /   "+(trial.Open(i)?"DRY DAY":"LOCKED");
             }
         }
+        Type(435,60,hint,14,mint,411,mono);
     }
     void LegacyScore(int id)
     {
         RectFill(1044, 27, 208, 75, dark);
-        Text(1060, 36, "BEST   " + trial.Best(id).ToString("N0"), 13, mint);
+        Text(1060, 36, id==4&&(preset!=0||trial.continuous)?"UNRANKED":"BEST   " + trial.Best(id).ToString("N0"), 13, mint);
         Text(1056, 51, ((int)trial.score).ToString("N0"), 30, paper, 177, TextAnchor.MiddleRight);
         if (id < 4)
         {

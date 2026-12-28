@@ -2,6 +2,12 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Living Valley
+
+Choose **Play → Free Drive**. On the start screen use Left / Right to choose a sky, or cycle it while driving with **C / D-pad right**. Living valley starts at 16:00 and runs a full day in 24 driving minutes. Pause, menus and events suspend the clock. Return with **F / B** to pick up the same light and weather. Settings remembers the selected sky across launches. A new session starts a fresh clock.
+
+For repeatable practice, lock Dry day, Amber river, After rain, Blue summit, Night rain or Morning mist. Fixed skies and continuous practice are unranked. Rain changes the view and sound only. Events always use dry daylight. **Settings → Practice coach** enables a slip target in free practice and Drift School. It starts off. [Native comparisons and benchmarks](Evidence/Climate/Report.md)
+
 ## Hillside Estate
 
 Choose **Play → Brick Terrace** for the five-sector mastery line, or choose **Continuous** and head uphill past the old forest gate. Follow the house sign. The right branch climbs past the gardens to the reading hall, then returns down the west terrace. Both directions are open in free drive. No civilian traffic enters the residential loop.
@@ -36,9 +42,9 @@ Use the mouse, arrow keys and Enter, or the D-pad and A. Esc or B backs out of m
 
 Choose **Play → Summit Duel**. On the grid, use left/right or the Field row for Club, Sport or Pro. Select any available car. The amber Pico belongs to Iva and the purple Vela RS to Radek. Each competitor drives the existing downhill pass with the same motor and scoring rules.
 
-Cross all ten stripes in order, nose first. Finish by 30 seconds and within seven seconds of the first finisher. Seven seconds without half a metre of new downhill progress ends a run. The highest positive net style among finishers wins. Ties go to the earlier finish and then the original grid order. The live order reflects style. Q means qualified.
+Pass all ten checkpoints in order, nose first. Finish by 30 seconds and within seven seconds of the first finisher. Seven seconds without half a metre of new downhill progress ends a run. The highest positive net style among finishers wins. Ties go to the earlier finish and then the original grid order. The live order reflects style. Q means qualified.
 
-Carry a 10–56° slide above 18 km/h along the road. Only new downhill metres count. Aim through amber chevrons for 90 points, then link the opposite drift within eight seconds for 65. Causing contact or hitting the rail costs style and interrupts your chain. There is no civilian traffic or mechanical damage in this event. Retry with R or Y. Records are separate by car and field.
+Carry a 10–56° slide above 18 km/h along the road. Only new downhill metres count. Aim between the amber roadside markers for 90 points, then link the opposite drift within eight seconds for 65. Causing contact or hitting the rail costs style and interrupts your chain. There is no civilian traffic or mechanical damage in this event. Retry with R or Y. Records are separate by car and field.
 
 [Watch the uncut native race](Evidence/Duel/Summit.mp4) · [Competition report](Evidence/Duel/Report.md)
 
@@ -78,16 +84,16 @@ Take the red Vela 240 out of the loading bay. Accelerate for about a second and 
 | Routes, car and settings | Esc | Menu / Start |
 | Adjust and confirm | Arrows and Enter | D-pad and A |
 
-For uninterrupted practice press G or LB. The mint rings disappear and the practice panel tracks time, distance and transitions. Follow the river west, then climb past the transformer yard and rock cutting. Sweep wide into the timber landing to turn downhill in a single slide. Toggle again to restore the rings.
+For uninterrupted practice press G or LB. Drive-in starts are suspended and the practice panel tracks time, distance and transitions. Follow the river west, then climb past the transformer yard and rock cutting. Sweep wide into the timber landing to turn downhill in a single slide. Toggle again to restore drive-in starts.
 
-Enter a mint ring, choose Route Board from pause or use the number row during driving. The first bronze in events 1–3 opens Summit Run and the Vela RS tune. The RS uses the same chassis with more engine torque and looser rear grip.
+Follow the nearby event name, bearing and distance on the HUD to within 3.7 m, choose Route Board from pause or use the number row during driving. The first bronze in events 1–3 opens Summit Run and the Vela RS tune. The RS uses the same chassis with more engine torque and looser rear grip.
 
 | Key | Line | Bronze | Silver | Gold |
 |---|---|---:|---:|---:|
 | 1 | Orbit · circle the east post within 13 m | 250 | 650 | 1200 |
 | 2 | Switchback · link opposite slides by the west markers | 240 | 550 | 1000 |
 | 3 | Clipping point · skim the central loading bays within 5 m | 220 | 500 | 950 |
-| 4 | Summit run · cross the checkered line before time expires | 180 | 420 | 820 |
+| 4 | Summit run · pass between the finish posts before time expires | 180 | 420 | 820 |
 
 Slides pay after a short sustained entry. Speed, angle, proximity and transitions raise the rate. Repeated cells and unchanged input lose value. In free drive, previously scored ground recovers after 20–50 moving seconds away. Timed runs retain their repeat penalties throughout. A significant impact breaks the chain and costs 18%. On the descent, clean time remaining adds a finish bonus. Personal bests and settings stay local in PlayerPrefs.
 
@@ -102,7 +108,7 @@ Press **9** for optional Drift School. Initiate a slide, hold it, countersteer u
 | 7 | Forest Descent · climb to the timber landing, turn back and hold the downhill line past the stone wall | 950 | 2000 | 3100 |
 | 8 | Svit Works Full Run · all 15 sectors in sequence after bronze on each individual route | 3600 | 6300 | 8800 |
 
-Follow the arrows to the amber clip, then unwind across the striped exit. Aim for 33–39° and 40–65 km/h where the bend allows. Only fresh forward progress pays. Each sector offers up to 150 for entry, 290 for the arc, 260 for proximity, 110 for recovery, 100 for a link and 90 for a clean clipped sector. Contact costs 55% of the live score and the clean bonus. Holding the handbrake cuts the earning rate.
+Watch the HUD for clip side and distance. The amber square on the route map moves from the clip to the exit as you pass the apex. Unwind through the exit. Aim for 33–39° and 40–65 km/h where the bend allows. Only fresh forward progress pays. Each sector offers up to 150 for entry, 290 for the arc, 260 for proximity, 110 for recovery, 100 for a link and 90 for a clean clipped sector. Contact costs 55% of the live score and the clean bonus. Holding the handbrake cuts the earning rate.
 
 **R / Y** retries immediately. **H / RB** toggles the translucent ghost. It fades when close and has no collision. Local bests, splits and ghost poses are separate for each line and tune. Either tune can earn the full run unlock. The original four events keep their own records and unlock rules.
 

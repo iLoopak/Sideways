@@ -82,6 +82,12 @@ public partial class Drive
             float energy = dirt ? InverseLerp(3, 15, car.speed) * (.54f + .46f * sliding)
                 : Sqrt(sliding * airborne) * weight;
             float distance = V.Distance(prev[i], p);
+            if(liveSky&&!dirt&&sky.wet>.12f&&distance>.066f&&distance<2&&car.speed>5){
+                mist.Emit(new ParticleSystem.EmitParams {
+                    position=p,velocity=car.vel*.19f-car.forward*1.6f+V.up*1.34f+car.right*side,
+                    startSize=.77f,startLifetime=.34f,startColor=new Color(.73f,.84f,.92f,.4f*sky.wet)
+                },1);
+            }
             if (energy > .025f && distance < 2)
             {
                 // Space puffs along each contact path, independent of display rate.

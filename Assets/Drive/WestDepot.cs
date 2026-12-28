@@ -103,11 +103,6 @@ public partial class Valley
                 for(int i=0;i<11;i++)Mark(-84+s*2.78f,z-5+i,.62f,.35f,yellow,.024f);
                 Signal(-87,z+s*7.45f);
             }
-            for(int j=0;j<3;j++){
-                float x=-74-j*2.35f;
-                for(int s=-1;s<=1;s+=2)
-                    Segment(yellow,P(x,z+s*1.78f,.034f),P(x+(z>0?-1.31f:1.31f),z,.034f),.24f);
-            }
         }
         Bake("Siding loop",cut);
     }

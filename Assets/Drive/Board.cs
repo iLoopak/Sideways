@@ -20,7 +20,7 @@ public partial class Drive
         {this.id=id;place=location;difficulty=level;brief=objective;variant=name;}
     }
     static readonly Entry[] entries={
-        new(4,"Central yard","Open","Explore the valley or enter a marked event gate."),
+        new(4,"Central yard","Open","Nearby events start within 3.7 m. Events use dry day."),
         new(4,"Entire valley","Open","Keep driving without event gates. Track time and distance.","Continuous"),
         new(4,"Quays + forest","Variable","Drive around traffic. Damage lasts until repair or restart.","Traffic practice"),
         new(9,"East apron","Beginner","Learn to initiate, hold, catch and link a slide."),
@@ -62,14 +62,15 @@ public partial class Drive
         page=next;focus=at;entered=Time.unscaledTime;
         pause=next!=Page.Drive;
         AudioListener.pause=pause;
+        if(liveSky){if(pause)mist.Pause();else mist.Play();}
         targets.Clear();
         if(next==Page.Home || next==Page.Routes || next==Page.Grid || next==Page.Records)
         {
             if(panels!=null){panels.Restore();panels=null;}
-            valley.eventRings.SetActive(false);
+            LightValley(false);
             if(raceRoot)raceRoot.gameObject.SetActive(false);
             if(trafficRoot)trafficRoot.gameObject.SetActive(false);
-            if(current!=null)foreach(var t in current)if(t)t.gameObject.SetActive(false);
+
             if(ghost)ghost.gameObject.SetActive(false);
             mist.Clear();
             recordCar=System.Array.IndexOf(Vehicle.All,car.spec);
@@ -117,7 +118,7 @@ public partial class Drive
         cam.transform.rotation=Quaternion.Euler(53,-22,0);
         Restart(e.id);
         Pose(0);
-        valley.eventRings.SetActive(e.id==4 && !trial.continuous && !trial.openRoad);
+
         targets.Clear();
     }
     int CurrentEntry()=>trial.mode==4?(trial.openRoad?2:trial.continuous?1:0):Index(trial.mode);
@@ -167,6 +168,8 @@ public partial class Drive
             case 2:PlayerPrefs.SetInt("eco",1-PlayerPrefs.GetInt("eco"));Setup();break;
             case 3:ToggleGhost();break;
             case 4:Show(Page.Guide);break;
+            case 5:ChangeSky(direction);break;
+            case 6:coaching=!coaching;PlayerPrefs.SetInt(Atmosphere.GuideKey,coaching?1:0);break;
         }
         PlayerPrefs.Save();
     }
@@ -219,7 +222,7 @@ public partial class Drive
                 else Request(QuitAction);
                 break;
             case Page.Routes:if(trial.Open(Choice.id))Show(Page.Grid);break;
-            case Page.Grid:if(focus==0)Launch(selected);else if(focus==2)Level(1);else Cars();break;
+            case Page.Grid:if(focus==0)Launch(selected);else if(focus==2){if(Choice.id==4)ChangeSky(1);else Level(1);}else Cars();break;
             case Page.Settings:Adjust(1);break;
             case Page.Guide:Back();break;
             case Page.Cars:if(working)ApplyPart();else LeaveCars(true);break;
@@ -243,7 +246,7 @@ public partial class Drive
         recordCar=(recordCar+dir+Vehicle.All.Length)%Vehicle.All.Length;ReadScores(Vehicle.All[recordCar]);
     }
     int Count=>page switch{Page.Routes=>entries.Length,Page.Result=>4,Page.Cars=>Vehicle.All.Length,
-        Page.Confirm=>2,Page.Grid=>Choice.id==11?3:2,Page.Guide or Page.Records=>1,_=>5};
+        Page.Confirm=>2,Page.Settings=>7,Page.Grid=>Choice.id==11||Choice.id==4?3:2,Page.Guide or Page.Records=>1,_=>5};
     void Focus(int n)
     {
         focus=(n+Count)%Count;
@@ -281,6 +284,7 @@ public partial class Drive
         {
             if(cancel || (mouse!=null && mouse.leftButton.wasPressedThisFrame &&
                 new Rect(28,27,246,61).Contains(PointerPosition(mouse)))){Show(Page.Pause);return true;}
+            if(trial.mode==4 && (KeyDown(Key.C)||g?.dpad.right.wasPressedThisFrame==true))ChangeSky(1);
             if(trial.mode==4 && (KeyDown(Key.T)||g?.buttonWest.wasPressedThisFrame==true)){Launch(trial.openRoad?0:2);return true;}
             if(trial.mode==4 && !trial.openRoad && (KeyDown(Key.G)||g?.leftShoulder.wasPressedThisFrame==true)){
                 trial.continuous=!trial.continuous;trial.armed=false;
@@ -316,7 +320,8 @@ public partial class Drive
         if(dy!=0 && page==Page.Cars && !KeyDown(Key.Tab))lineup=!lineup;
         else if(dy!=0)Move(dy);
         else if(dx!=0 && page==Page.Grid && Choice.id==11)Level(dx);
-        else if(dx!=0 && page==Page.Settings && focus<4)Adjust(dx);
+        else if(dx!=0 && page==Page.Grid && Choice.id==4)ChangeSky(dx);
+        else if(dx!=0 && page==Page.Settings && focus!=4)Adjust(dx);
         else if(dx!=0)Move(dx);
         if(ok)Choose();
         return true;

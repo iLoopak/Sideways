@@ -39,17 +39,6 @@ public partial class Drive
                 bool apex=Duel.Apex(k),finish=k==9;
                 int color=apex?0xffae24:0x50f1cd;
                 V P(float dx,float dz)=>Valley.P(x+dx,z+dz,.063f);
-                for(int j=-10;j<10;j++)
-                    paint.Segment(finish && (j&1)==0?0x101c27:finish?0xffeddb:color,
-                        P(j*.53f,0),P((j+1)*.53f,0),finish?.57f:.15f);
-                if(apex)
-                {
-                    float c=Duel.Target(k)-x;
-                    for(int j=-1;j<=1;j++)for(int s=-1;s<=1;s+=2)
-                        paint.Segment(color,P(c+s*1.1f,j*.77f+.22f),P(c,j*.77f-.22f),.2f);
-                }
-                if(k<0)
-                    for(int j=-1;j<=1;j++)paint.Segment(0xffeddb,P(j*3.42f-.89f,2),P(j*3.42f+.89f,2),.24f);
                 if(finish||apex)for(int s=-1;s<=1;s+=2)
                 {
                     paint.Box(0x18202c,P(s*5.88f,0),.105f,2.7f,.105f);

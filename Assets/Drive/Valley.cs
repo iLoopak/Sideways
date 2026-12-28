@@ -19,7 +19,6 @@ public partial class Valley : MeshBatch
     public static bool Paved(V p) => p.z>=220?Estate.Paved(p):p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
      (Abs(p.x) < 81 && Abs(p.z) < 26) || (Abs(p.x) < 80 && p.z >= -39 && (p.z < -29 || Abs(p.x) < 6 || Abs(Abs(p.x) - 57) < 6)) || Abs(p.x) < 6;
     public Material solid, cut;
-    public GameObject eventRings;
     readonly List<Bounds> walls = new();
     static float R(float a, float b) => Random.Range(a, b);
     void Wall(float x, float z, float w, float l)
@@ -95,13 +94,6 @@ public partial class Valley : MeshBatch
         Box(yellow, P(x, z), .27f, 1, .27f);
         Box(metal, P(x, z, .65f), .28f, .18f, .28f);
         Wall(x, z, .3f, .3f);
-    }
-    void Ring(float x, float z, float r, int c, float width = .12f)
-    {
-        V Pt(int i) => P(x + r * Sin(i * PI / 48), z + r * Cos(i * PI / 48), .032f);
-        for (int i = 0; i < 96; i++)
-            if (i % 6 != 0)
-                Segment(c, Pt(i), Pt(i + 1), width);
     }
     void Factory(float x, float z, int bays, int floors)
     {
@@ -323,19 +315,19 @@ public partial class Valley : MeshBatch
             Box(metal, P(x, -25), .15f, 7, .15f);
             Wall(x, -25, .18f, .18f);
             Box(metal, P(x, -24.3f, 7), .16f, .14f, 1.6f);
+            surface=204;
             Box(line, P(x, -23.6f, 6.86f), .36f, .15f, .65f);
+            surface=255;
             if (x < 72)
                 for (int j = 0; j < 8; j++)
                     Segment(metal, P(x + j * 3, -25, 7 - .7f * Sin(j * PI / 8)), P(x + j * 3 + 3, -25, 7 - .7f * Sin((j + 1) * PI / 8)), .035f, .035f);
         }
         Post(57, 0);
-        Ring(57, 0, 6, yellow);
-        Ring(57, 0, 13, line);
         for (int i = -1; i <= 1; i++)
         {
             float x = i == 0 ? -52 : -63;
             Post(x, 13 * i);
-            Ring(x, 13 * i, 3, yellow);
+
         }
         Detail();
         YardEquipment();
@@ -343,9 +335,14 @@ public partial class Valley : MeshBatch
         LoadingApron();
         Mill();
         Bake("Svit works", cut);
-        foreach (var p in Trials.gates)
-            Ring(p.x, p.z, 3.7f, 0x43fada, .36f);
-        eventRings = Bake("Drive-in events", solid, false).gameObject;
+        // Bay flags stand on the perimeter wall or pass rail, outside the drive.
+        for(int i=0;i<4;i++){
+            V foot=i==3?P(Road(194)+6.48f,194):P(Trials.gates[i].x,i==1?-40:27);
+            Box(metal,foot,.14f,3.8f,.14f);
+            Box(bottle,foot+V.up*2.15f,2.52f,1.3f,.21f);
+            for(int j=0;j<=i;j++)Box(line,foot+new V((j-i*.5f)*.49f,2.37f,-.12f),.2f,.86f,.04f);
+        }
+        Bake("Event bay signs",cut);
         Pass();
         hillGate=Bake("Pass", cut).gameObject;
         Brook();

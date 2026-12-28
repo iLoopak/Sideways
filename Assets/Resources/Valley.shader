@@ -31,7 +31,8 @@ float4 _TeamColor,_Vinyl;
 #pragma multi_compile_fragment _ _SHADOWS_SOFT
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 struct V {float4 pos:SV_POSITION; float3 w:TEXCOORD0; half3 n:TEXCOORD1; half4 col:COLOR;float2 uv:TEXCOORD2;float4 panel:TEXCOORD3;};
-float4 _Driver,_Nose;
+float4 _Driver,_Nose,_Weather,_SkyMix,_Horizon;
+float _RainClock;
 float _Fade;
 V vert(
 #ifdef FLEET_PBR
@@ -192,14 +193,15 @@ half4 frag(V i):SV_Target {
  base*=.78+.34*hash(floor(uv))+.26*step(.91,max(frac(uv.x),frac(uv.y)));
  base*=.84+.16*noise(uv*.12)+.19*noise(float2(uv.x*.57,uv.y*.025));
  }else if(i.col.a<.75){
+ float riverTime=_Weather.w>.5?_RainClock:_Time.y;
  float edge=abs(p.y+49.);
- float rip=noise(p*float2(.55,10.)+_Time.y*.64)+.5*noise(p*float2(2,18)-_Time.y*.47);
+ float rip=noise(p*float2(.55,10.)+riverTime*.64)+.5*noise(p*float2(2,18)-riverTime*.47);
  float reflected=noise(float2(p.x*.27+rip*.16,p.y*.35));
  base=lerp(half3(.023,.16,.15),half3(.076,.29,.34),saturate(rip));
  base=lerp(base,half3(.018,.083,.061),smoothstep(3.,7.8,edge+rip*reflected*4));
  base+=smoothstep(1.17,1.4,rip)*half3(.97,.88,.67);
    if(p.y< -40){
-     float2 current=float2(p.x-_Time.y*1.72,p.y);
+     float2 current=float2(p.x-riverTime*1.72,p.y);
      float wake=noise(current*float2(.89,3.8)+rip*.35);
      float gate=1-smoothstep(.35,2.4,abs(frac((p.y+41.8)/4.65)-.5)*4.65);
      float foam=saturate(1-abs(p.x+9.9-.94*wake)/4.45)*gate;
@@ -211,8 +213,8 @@ half4 frag(V i):SV_Target {
    }
    if(p.y>44){
      float2 flow=float2(p.x-21*sin((p.y-30)/18)+15.6+1.65*sin(p.y*.31)+.59*sin(p.y*.74),p.y);
-     float ripple=noise(flow*float2(6.7,1.6)+float2(0,_Time.y*2.3));
-     float froth=noise(flow*float2(3.4,6.2)+float2(ripple,_Time.y*4.6));
+     float ripple=noise(flow*float2(6.7,1.6)+float2(0,riverTime*2.3));
+     float froth=noise(flow*float2(3.4,6.2)+float2(ripple,riverTime*4.6));
      float deep=1-smoothstep(.57,2.4,abs(flow.x)+.31*ripple);
      base=lerp(half3(.029,.069,.056),half3(.035,.186,.174),deep)*(.62+.52*ripple);
      base+=half3(.033,.06,.076)*smoothstep(.42,.85,noise(p*.56+.29*ripple));
@@ -342,6 +344,48 @@ half4 frag(V i):SV_Target {
  col+=spec*shadow*(pow(saturate(dot(n,normalize(sun.direction+view))),24)+.17*pow(1-saturate(dot(n,view)),3));
  float farPath=max(0,distance(_WorldSpaceCameraPos,i.w)-36);
  half3 transmission=exp(-farPath*farPath*half3(.000114,.000156,.000221));
+ if(_Weather.w>.5){
+   float night=_SkyMix.x,gold=_SkyMix.y,cloud=_SkyMix.z,fog=_SkyMix.w;
+   float wet=_Weather.x;
+   float2 carSpace=float2(dot(d.xz,_Nose.xz),abs(dot(d.xz,float2(_Nose.z,-_Nose.x))));
+   half3 over=lerp(half3(1,1,1),half3(.66,.78,.95),cloud);
+   over*=lerp(half3(1,1,1),half3(1.33,.81,.56),gold);
+   half3 lit=lerp(col,base*half3(.83,.88,.94)+sheen,cloud*.65);
+   col=lit*over*lerp(half3(1,1,1),half3(.105,.18,.35),night);
+   float dark=saturate(night+.24*cloud+.23*gold);
+   if(finishId<38){
+     float f=carSpace.x,side=carSpace.y;
+     float beam=smoothstep(1.68,3.8,f)*(1-smoothstep(7.,20.,f));
+     float width=.81+max(0,f)*.32;
+     beam*=1-smoothstep(.03,1.,abs(side-.72)/width);
+     float tail=saturate(1-abs(side-.65)*.78)*smoothstep(1.6,2.52,-f)*(1-smoothstep(2.6,5.6,-f));
+     col+=half3(.94,.84,.59)*beam*dark*(.16+.64*base);
+     col+=half3(.58,.018,.006)*tail*(.09*dark+.49*_Weather.z);
+     if(abs(p.x)<81 && p.y< -14 && p.y> -33){
+       float2 poolUV=float2(frac(p.x/24+.5)-.5,(p.y+23.6)/24);
+       float lamp=1-smoothstep(.03,.31,length(poolUV));
+       col+=dark*lamp*half3(.22,.122,.043)*(.74+.32*grime);
+     }
+     if(wet>.01){
+       float pool=smoothstep(.32,.68,noise(p*.41)+.22*grime);
+       float glint=smoothstep(.61,.99,noise(p*float2(1.4,6.1)+.09*grime));
+       col*=1-wet*(.25+.29*pool);
+       col+=wet*(.13+.48*pool+.35*glint)*(_Horizon.rgb*.31+half3(.023,.04,.062));
+       col+=wet*pool*beam*half3(.14,.12,.08)*(.55+grime);
+     }
+   }else if(finishId==205 || finishId==204){
+     float pane=hash(floor(float2((p.x+p.y)/2.25,i.w.y/3.9)));
+     if(finishId==204 || pane>.46)col+=dark*dark*half3(1,.51,.17)*(.42+.75*pane);
+   }else if(finishId==213){
+     float rear=step(base.b*1.65,base.r);
+     col+=base*(dark*1.65+rear*_Weather.z*2.35*step(length(d),3.2));
+   }else if(finishId==170){
+     col+=half3(.018,.056,.11)*night*(.66+.48*grime);
+   }
+   if(finishId>=210&&finishId<=215)col+=base*night*.135;
+   float veil=fog*smoothstep(19.,69.,distance(_WorldSpaceCameraPos,i.w))*.77;
+   return half4(lerp(_Horizon.rgb,col,transmission*(1-veil)),1);
+ }
  return half4(lerp(half3(.59,.715,.84),col,transmission),1);
 }
 ENDHLSL

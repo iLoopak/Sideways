@@ -50,15 +50,7 @@ public partial class Drive
         {
             float x=j<0?68:RoadTraffic.gates[j];
             bool finish=j==RoadTraffic.gates.Length-1;
-            for(int k=0;k<16;k++)
             {
-                if(j>=0&&!finish&&k>1&&k<14)continue;
-                paint.Box(k%2==0?0xf9f6ec:finish?0x132331:0x46dfbc,new V(x,.025f,-38.5f+k*.52f),.48f,.012f,.52f);
-            }
-            foreach(float z in new[]{-38.6f,-30.1f})
-                for(int k=-1;k<=1;k+=2)
-                    paint.Segment(finish?0xffb644:0x5be8cd,new V(x+2,.039f,z+k*.28f),new V(x+1.43f,.039f,z),.13f);
-            if(finish||j<0){
                 paint.Box(0x3e4953,new V(x,0,-39.4f),.12f,2.1f,.12f);
                 paint.Box(finish?0xffad33:0x55efcf,new V(x,1.6f,-39.4f),1.5f,.57f,.13f);
             }

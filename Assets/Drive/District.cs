@@ -83,19 +83,10 @@ public partial class Valley
             Mark(-3, z, .11f, 2.1f, yellow);
             Mark(3, z, .11f, 2.1f, yellow);
         }
-        for (int i = 0; i < 3; i++)
-        {
-            float z = -11 + i * 1.3f;
-            Segment(line, P(-1.1f, z, .03f), P(0, z + .62f, .03f), .19f);
-            Segment(line, P(1.1f, z, .03f), P(0, z + .62f, .03f), .19f);
-        }
-        for (int i = 0; i < 18; i++)
-            for (int j = 0; j < 2; j++)
-                Box((i + j) % 2 == 0 ? line : metal, P(-5.4f + i * .6f, 30 + j * .6f, .027f), .6f, .025f, .6f);
         for (int s = -1; s <= 1; s += 2)
         {
             Box(metal, P(s * 5.7f, 30), .1f, 4, .1f);
-            Box(0x12d8aa, P(s * 5.7f, 30, 1.68f), .19f, 2.3f, .23f);
+            Box(0xd49b44, P(s * 5.7f, 30, 1.68f), .19f, 2.3f, .23f);
         }
     }
 }

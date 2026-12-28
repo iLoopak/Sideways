@@ -196,7 +196,8 @@ public partial class Drive
             Type(53,262,"CAR",16,mint,80,mono);
             Type(52,284,car.spec.name.ToUpper(),42,paper,480,display);
             Type(53,355,car.spec.style,19,soft,435,ui);
-            if(Choice.id==11)Actions(53,H-289,430,new[]{"START","CHANGE CAR","FIELD   /   "+Duel.levels[trial.difficulty].ToUpper()});
+            if(Choice.id==4)Actions(53,H-289,430,new[]{"START","CHANGE CAR","SKY   /   "+Atmosphere.Names[preset].ToUpper()});
+            else if(Choice.id==11)Actions(53,H-289,430,new[]{"START","CHANGE CAR","FIELD   /   "+Duel.levels[trial.difficulty].ToUpper()});
             else Actions(53,H-242,374,new[]{"START","CHANGE CAR"});
         }
         int id=Choice.id;
@@ -204,6 +205,8 @@ public partial class Drive
         if(id==11)DuelCard();
         if(id>=5 && id<=8 || id>=Freight.Id)Diagram(id);
         float top=H-306;
+        RectFill(580,top-34,648,32,ink);
+        Type(610,top-30,id==4?"VALLEY    /    "+Atmosphere.Names[preset].ToUpper()+"    /    VISUAL ONLY":"EVENT    /    DRY DAY    /    FIXED CONDITIONS",16,mint,585,mono);
         RectFill(580,top,648,220,dark);
         RectFill(580,top,6,220,open?mint:amber);
         Type(610,top+15,Choice.place.ToUpper()+"    /    "+Choice.difficulty.ToUpper(),16,mint,574,mono);
@@ -212,10 +215,10 @@ public partial class Drive
         RectFill(610,top+149,587,1,line);
         Type(610,top+168,car.spec.name.ToUpper(),20,paper,178,display);
         string pb=scores[selected]>0?scores[selected].ToString("N0"):"—";
-        Type(785,top+170,id==9||selected==2?"UNRANKED":"BEST  "+pb,16,soft,230,mono);
+        Type(785,top+170,id==9||id==4&&(preset!=0||selected!=0)?"UNRANKED":"BEST  "+pb,16,soft,230,mono);
         Type(997,top+170,Award(selected),17,amber,199,mono,TextAnchor.MiddleRight);
         if(page==Page.Routes && open)Field(580,top,648,220,0,7);
-        Footer(page==Page.Grid&&id==11?"LEFT / RIGHT   FIELD      SELECT   CONFIRM":page==Page.Grid?(pad?"A   CONFIRM":"ENTER   CONFIRM"):(pad?"D-PAD   BROWSE     A   CONTINUE":"UP / DOWN   BROWSE     ENTER   CONTINUE"));
+        Footer(page==Page.Grid&&id==4?"LEFT / RIGHT   SKY      SELECT   CONFIRM":page==Page.Grid&&id==11?"LEFT / RIGHT   FIELD      SELECT   CONFIRM":page==Page.Grid?(pad?"A   CONFIRM":"ENTER   CONFIRM"):(pad?"D-PAD   BROWSE     A   CONTINUE":"UP / DOWN   BROWSE     ENTER   CONTINUE"));
     }
     void CarBoard()
     {
@@ -305,23 +308,24 @@ public partial class Drive
             Footer("ENTER / A    RETURN");return;
         }
         Type(53,114,"SETTINGS",66,paper,700,display);
-        string[] names={"Steering assist","Audio volume","Graphics","Personal ghost","Controls"};
-        string[] values={car.assist.ToString("P0"),volume.ToString("P0"),PlayerPrefs.GetInt("eco")==1?"ECO":"HIGH",trial.mastery.showGhost?"ON":"OFF","VIEW"};
-        string[] notes={"Adds countersteer to help catch a slide.","Changes all driving and contact sounds.","Eco reduces render resolution and anti-aliasing.","Show your best compatible drive on mastery lines.","Keyboard and gamepad bindings."};
-        for(int i=0;i<5;i++){
-            float y=242+i*69;bool on=i==focus;
-            Plate(51,y,695,61,on?paper:ink);
-            if(on)Stripe(745,y,8,61,red);
+        string[] names={"Steering assist","Audio volume","Graphics","Personal ghost","Controls","Valley sky","Practice coach"};
+        string[] values={car.assist.ToString("P0"),volume.ToString("P0"),PlayerPrefs.GetInt("eco")==1?"ECO":"HIGH",trial.mastery.showGhost?"ON":"OFF","VIEW",Atmosphere.Names[preset].ToUpper(),coaching?"ON":"OFF"};
+        string[] notes={"Adds countersteer to help catch a slide.","Changes all driving and contact sounds.","Eco reduces render resolution and anti-aliasing.","Show your best compatible drive on mastery lines.","Keyboard and gamepad bindings.","Free drive only. Fixed skies are unranked.","Slip target for free practice and school."};
+        for(int i=0;i<7;i++){
+            float y=209+i*59;bool on=i==focus;
+            Plate(51,y,695,54,on?paper:ink);
+            if(on)Stripe(745,y,8,54,red);
             Type(74,y+12,names[i].ToUpper(),26,on?ink:paper,361,display);
             Type(436,y+16,i==4?"VIEW    >":"<   "+values[i]+"   >",20,on?ink:mint,263,mono,TextAnchor.MiddleCenter);
-            Field(51,y,695,62,i);
-            if(i<4){Field(414,y,151,62,i,2);Field(565,y,176,62,i,3);}
+            Field(51,y,695,55,i);
+            if(i!=4){Field(414,y,151,55,i,2);Field(565,y,176,55,i,3);}
         }
         Type(805,252,"DRIVER NOTES",19,mint,382,mono);
         Type(805,299,notes[focus],18,paper,413,ui);
         Type(805,398,"FREE DRIVE",19,amber,382,mono);
         Type(805,438,"Play  /  Traffic practice enables moving cars",18,paper,420,ui);
         Type(805,469,"and damage. T or X switches at the hub.",18,paper,423,ui);
+        Type(805,516,"C or D-pad right cycles free-drive skies.",18,paper,423,ui);
         Footer("UP / DOWN   SELECT     LEFT / RIGHT   ADJUST");
     }
     void Results()

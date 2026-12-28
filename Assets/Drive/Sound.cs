@@ -26,6 +26,7 @@ public partial class Drive
             float engine = (Sin(a) + .45f * Sin(2 * a + .4f) + .28f * Sin(3 * a) + .14f * Sin(5 * a) + low * .75f) * (.054f + .062f * pedal);
             if(timbre!=0)engine+=timbre*(Sin(4*a)-.65f*Sin(a))*(.012f+.017f*pedal);
             float s = engine + (last * .22f + noise * .034f) * tyre + (low * 2 + .24f * Sin(a)) * thud;
+            s += rainVolume*(noise*.022f+low*.038f+band*.012f);
             if (chime > .001f)
             {
                 float life = chime;
