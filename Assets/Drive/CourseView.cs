@@ -4,7 +4,7 @@ using V = UnityEngine.Vector3;
 
 public partial class Drive
 {
-    readonly Transform[][] guides=new Transform[5][];
+    readonly Transform[][] guides=new Transform[6][];
     Transform[] current;
     int visibleNode=-1;
     Transform ghost;

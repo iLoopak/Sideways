@@ -2,6 +2,12 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Hillside Estate
+
+Choose **Play → Brick Terrace** for the five-sector mastery line, or choose **Continuous** and head uphill past the old forest gate. Follow the house sign. The right branch climbs past the gardens to the reading hall, then returns down the west terrace. Both directions are open in free drive. No civilian traffic enters the residential loop.
+
+Bronze requires 700 points, silver 1,500 and gold 2,300. Finish all five sectors within 52 seconds. Brick Terrace saves its own per-car sector scores and ghost under route 13. [Native drive](Evidence/Estate/brickOut.mp4) · [Scored run](Evidence/Estate/brickFilm.mp4) · [Verification](Evidence/Estate/Report.md)
+
 [Wave 8 screens](Evidence/Shell/Contact.jpg) · [Watch the menu-to-drive flow](Evidence/Shell/Flow.mp4) · [Shell report](Evidence/Shell/Report.md)
 
 [Collision timing and 30-minute drive](Evidence/Endurance/Performance.html) · [Endurance report](Evidence/Endurance/Report.md)

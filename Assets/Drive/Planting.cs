@@ -82,7 +82,7 @@ public partial class Valley
         if (poplar)
             radius *= .56f;
         // Keep the projected crown edge off the driving line, including on blind bends.
-        if (z > 44 && tall)
+        if (z > 44 && z<220 && tall)
         {
             float side = Sign(x - Road(z));
             for (int j = 1; j <= 3; j++)

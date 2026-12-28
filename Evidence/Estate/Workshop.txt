@@ -1,0 +1,21 @@
+Logs/brickProof.log:PASS new save
+Logs/brickProof.log:PASS timeout cannot earn wing
+Logs/brickProof.log:PASS locked preview cannot equip
+Logs/brickProof.log:PASS Freight grid
+Logs/brickProof.log:PASS valid Freight medal 1845
+Logs/brickProof.log:PASS owned preview
+Logs/brickProof.log:PASS equipped 53886 to 55974
+Logs/brickProof.log:PASS garage to grid
+Logs/brickProof.log:PASS retry and ghost
+Logs/brickProof.log:PASS identical score and record
+Logs/brickProof.log:PASS dent
+Logs/brickProof.log:PASS repair keeps wing
+Logs/brickStock.log:PASS relaunch equipped car and route
+Logs/brickStock.log:PASS old medal recovered
+Logs/brickStock.log:PASS stock keeps medal
+Logs/brickTour.log:PASS invalid and locked fallback
+Logs/brickTour.log:FAIL pointer and pad paint page=Home focus=0
+Logs/brickTour2.log:PASS invalid and locked fallback
+Logs/brickTour2.log:PASS pointer and pad paint
+Logs/brickTour2.log:PASS per-car vinyl
+Logs/brickTour2.log:PASS restore stock

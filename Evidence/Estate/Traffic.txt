@@ -1,0 +1,98 @@
+workTraffic 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+30.5 fps, 32.78 mean, 61.78 p95, 96.88 p99, 179.67 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+33.9 fps, 29.52 mean, 58.24 p95, 78.96 p99, 88.36 max ms
+Contact frame 294, 33.43 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+35.1 fps, 28.52 mean, 50.91 p95, 65.53 p99, 92.21 max ms
+Contact frame 224, 23.25 ms
+brickStreet 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+54.0 fps, 18.53 mean, 17.54 p95, 21.81 p99, 983.24 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.7 fps, 16.76 mean, 17.13 p95, 17.61 p99, 33.27 max ms
+Contact frame 294, 33.27 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+59.7 fps, 16.74 mean, 17.17 p95, 17.65 p99, 20.50 max ms
+Contact frame 224, 16.69 ms
+PASS no contact pico
+PASS light pico
+PASS sustained pico
+PASS separated heavy pico
+PASS coalesced mesh completed pico
+PASS panel damage pico
+PASS pristine mesh pico
+PASS power pico one second 6.394 vs 4.792 m/s
+PASS bounded pico
+PASS repaired pico
+PASS no contact 240
+PASS light 240
+PASS sustained 240
+PASS separated heavy 240
+PASS coalesced mesh completed 240
+PASS panel damage 240
+PASS pristine mesh 240
+PASS power 240 one second 6.534 vs 4.906 m/s
+PASS bounded 240
+PASS repaired 240
+PASS no contact regent
+PASS light regent
+PASS sustained regent
+PASS separated heavy regent
+PASS coalesced mesh completed regent
+PASS panel damage regent
+PASS pristine mesh regent
+PASS power regent one second 6.089 vs 4.476 m/s
+PASS bounded regent
+PASS repaired regent
+PASS no contact strix
+PASS light strix
+PASS sustained strix
+PASS separated heavy strix
+PASS coalesced mesh completed strix
+PASS panel damage strix
+PASS pristine mesh strix
+PASS power strix one second 8.653 vs 6.482 m/s
+PASS bounded strix
+PASS repaired strix
+PASS no contact RS
+PASS light RS
+PASS sustained RS
+PASS separated heavy RS
+PASS coalesced mesh completed RS
+PASS panel damage RS
+PASS pristine mesh RS
+PASS power RS one second 7.510 vs 5.671 m/s
+PASS bounded RS
+PASS repaired RS
+PASS stops for obstacle
+PASS forest bend clear stop
+PASS forest queue releases
+PASS repeatable lane 0
+PASS repeatable lane 1
+PASS repeatable lane 2
+PASS repeatable lane 3
+PASS repeatable lane 4
+PASS repeatable lane 5
+PASS repeatable lane 6
+PASS repeatable lane 7
+PASS skipped gates
+PASS stuck prompt
+PASS stuck reset
+PASS T traffic on
+PASS gamepad off
+PASS Pit Lane gamepad trial
+PASS clean retry 0
+PASS finish 0
+PASS clean retry 1
+PASS finish 1
+PASS clean retry 2
+PASS finish 2
+PASS post-heavy repair
+PASS mastery clean
+PASS ghost, PB, settings and unlocks
+PASS separate traffic PB
+PASS garage and incompatible ghost
+PASS school clean
+PASS event clean

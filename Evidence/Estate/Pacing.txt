@@ -1,0 +1,52 @@
+hillWarm 1782 intervals 2645 pts 29.739 s
+28.10 fps 35.588 mean 99.676 p95 159.434 p99 563.393 worst ms
+hillBaseA 1782 intervals 2645 pts 29.739 s
+51.77 fps 19.315 mean 41.098 p95 45.283 p99 60.810 worst ms
+hillBaseB 1782 intervals 2645 pts 29.739 s
+55.52 fps 18.010 mean 29.473 p95 41.853 p99 50.468 worst ms
+brickWarm 1782 intervals 2645 pts 29.739 s
+59.87 fps 16.702 mean 17.722 p95 18.514 p99 41.604 worst ms
+brickBaseA 1782 intervals 2645 pts 29.739 s
+59.91 fps 16.692 mean 17.609 p95 18.264 p99 39.192 worst ms
+brickBaseB 1782 intervals 2645 pts 29.739 s
+59.88 fps 16.700 mean 17.958 p95 18.662 p99 38.232 worst ms
+brickHillWarm 1895 intervals 2933 pts 31.628 s
+59.89 fps 16.698 mean 17.742 p95 18.458 p99 34.258 worst ms
+brickHillA 1895 intervals 2933 pts 31.628 s
+59.86 fps 16.707 mean 18.233 p95 19.128 p99 46.104 worst ms
+brickHillB 1895 intervals 2933 pts 31.628 s
+59.84 fps 16.712 mean 18.109 p95 18.780 p99 39.146 worst ms
+Logs/hillBaseA.log:COST runa mean draw 210.0 peak 451 allocated 181387756
+Logs/hillBaseB.log:COST runa mean draw 210.0 peak 451 allocated 181405804
+Logs/brickBaseA.log:ESTATE build 41 ms
+Logs/brickBaseA.log:COST runa mean draw 209.9 peak 447 allocated 189766628
+Logs/brickBaseB.log:ESTATE build 39 ms
+Logs/brickBaseB.log:COST runa mean draw 210.0 peak 451 allocated 189815668
+Logs/brickHillA.log:ESTATE build 40 ms
+Logs/brickHillA.log:COST runa mean draw 234.1 peak 516 allocated 190139644
+Logs/brickHillB.log:ESTATE build 40 ms
+Logs/brickHillB.log:COST runa mean draw 234.1 peak 515 allocated 190139972
+brickOldWarm 1782 intervals 2645 pts 29.739 s
+57.14 fps 17.500 mean 18.106 p95 22.685 p99 1183.459 worst ms
+brickOldA 1782 intervals 2645 pts 29.739 s
+59.60 fps 16.778 mean 17.685 p95 19.273 p99 39.661 worst ms
+brickOldB 1782 intervals 2645 pts 29.739 s
+57.87 fps 17.279 mean 17.564 p95 18.726 p99 1018.424 worst ms
+brickNewWarm 1782 intervals 2645 pts 29.739 s
+59.69 fps 16.753 mean 17.833 p95 18.675 p99 115.954 worst ms
+brickNewA 1782 intervals 2645 pts 29.739 s
+59.95 fps 16.682 mean 18.065 p95 18.780 p99 33.015 worst ms
+brickNewB 1782 intervals 2645 pts 29.739 s
+59.87 fps 16.703 mean 18.471 p95 19.481 p99 33.373 worst ms
+Logs/brickNewA.log:COST runa mean draw 209.9 peak 448 allocated 189846844
+Logs/brickNewA.log:PASS retry
+Logs/brickNewB.log:COST runa mean draw 210.0 peak 451 allocated 189849836
+Logs/brickNewB.log:FAIL retry page=Result focus=0
+Logs/brickNewWarm.log:COST runa mean draw 209.9 peak 451 allocated 189764972
+Logs/brickNewWarm.log:FAIL retry page=Result focus=0
+Logs/brickOldA.log:COST runa mean draw 209.9 peak 452 allocated 181403348
+Logs/brickOldA.log:PASS retry
+Logs/brickOldB.log:COST runa mean draw 209.9 peak 450 allocated 181319956
+Logs/brickOldB.log:PASS retry
+Logs/brickOldWarm.log:COST runa mean draw 209.9 peak 442 allocated 181403924
+Logs/brickOldWarm.log:FAIL retry page=Result focus=0

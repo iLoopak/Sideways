@@ -1,0 +1,54 @@
+using static UnityEngine.Mathf;
+using System.Collections.Generic;
+using V=UnityEngine.Vector3;
+
+public sealed class EstateCoach
+{
+    readonly List<V> line=new();
+    readonly int start;
+    readonly bool freestyle;
+    public int current;
+    public bool Done=>current>=line.Count-3;
+    public EstateCoach(bool free,bool reverse=false)
+    {
+        freestyle=free&&!reverse;
+        void To(float x,float z){
+            V a=line[line.Count-1],b=new V(x,0,z);
+            int steps=CeilToInt(V.Distance(a,b));
+            for(int i=1;i<=steps;i++)line.Add(V.Lerp(a,b,i/(float)steps));
+        }
+        if(free){
+            line.Add(new V(-10,0,-17));
+            To(-6,-8);To(-3,0);To(-2,26);
+            for(int z=27;z<248;z++)To(Estate.Centre(1,z),z);
+        }
+        start=line.Count;
+        if(reverse){
+            for(int i=Estate.axis.Count-1;i>=0;i--)line.Add(Estate.axis[i]);
+        }else line.AddRange(Estate.axis);
+        for(int z=247;z>=(free?155:229);z--)To(Estate.Centre(1,z),z);
+    }
+    public void Input(Motor m,out float turn,out float gas,out float brake,out bool hand,bool style=true)
+    {
+        float closest=V.Distance(m.pos,line[current]);
+        for(int i=current+1;i<Min(line.Count,current+12);i++){
+            float distance=V.Distance(m.pos,line[i]);
+            if(distance<closest){current=i;closest=distance;}
+        }
+        int index=current-start;
+        float pace=index<0||index>=Estate.axis.Count?9:Abs(index-Estate.apex[2])<45?11.8f:13.4f;
+        int target=Min(line.Count-1,current+RoundToInt(Clamp(.59f*m.speed,4,9)));
+        V delta=line[target]-m.pos;
+        float error=DeltaAngle(m.heading*Rad2Deg,Atan2(delta.x,delta.z)*Rad2Deg);
+        turn=Clamp(error/27-.27f*m.yaw,-1,1);
+        gas=Clamp01((pace-m.speed)*.72f);
+        brake=Clamp01((m.speed-pace-.44f)*.38f);hand=false;
+        if(style||freestyle)for(int j=0;j<5;j++){
+            int d=Estate.apex[j]-index;
+            if(d<=8&&d>=4&&m.speed>8){
+                turn=j==0||j==2||j==3?-.92f:.92f;
+                gas=.86f;brake=0;hand=d<=6;
+            }
+        }
+    }
+}

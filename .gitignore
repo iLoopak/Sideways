@@ -44,3 +44,10 @@ Tools/Freight/Road.cs
 Tools/Freight/Coach.cs
 Tools/Freight/Mastery.cs
 !Tools/Freight/Freight.csproj
+
+Tools/Estate/bin/
+Tools/Estate/obj/
+Tools/Estate/Road.cs
+Tools/Estate/Coach.cs
+Tools/Estate/Mastery.cs
+!Tools/Estate/Estate.csproj

@@ -1,0 +1,128 @@
+brickOut
+ESTATE build 39 ms
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+RUN 4901 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+PASS no restart or contact
+PASS return to forest road
+z 220 [('6285', '-19.205', '220.107'), ('13080', '-19.277', '219.939')]
+z 280 [('7485', '5.907', '280.174'), ('11961', '-6.331', '279.928')]
+z 386 [('9126', '24.179', '386.190'), ('10320', '-24.530', '385.832')]
+Peak absolute slip 32.01 degrees
+brickBack
+ESTATE build 41 ms
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+RUN 4896 frames 14691 steps 827.074m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.98)
+PASS no restart or contact
+PASS return to forest road
+z 220 [('6285', '-19.205', '220.107'), ('13044', '-19.278', '219.946')]
+z 280 [('7488', '-4.950', '280.008'), ('11940', '6.281', '279.852')]
+z 386 [('9141', '-23.519', '386.182'), ('10326', '24.339', '385.887')]
+Peak absolute slip 3.74 degrees
+brickFilm
+ESTATE build 40 ms
+KIT runa 1,1,1,1,1,1
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+PASS ordered sector 1 8.400s 649 pts
+PASS ordered sector 2 11.517s 1219 pts
+PASS ordered sector 3 17.950s 1762 pts
+PASS ordered sector 4 24.433s 2347 pts
+PASS ordered sector 5 31.628s 2933 pts
+RUN 1889 frames 5693 steps 383.872m 2.904m nearest 0 impact 0 gravel 0 restarts (-8.81, 0.00, 247.77)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
+Peak absolute slip 32.88 degrees
+brickRuna
+ESTATE build 41 ms
+KIT runa 1,1,1,1,1,1
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+PASS ordered sector 1 8.400s 649 pts
+PASS ordered sector 2 11.517s 1219 pts
+PASS ordered sector 3 17.950s 1762 pts
+PASS ordered sector 4 24.433s 2347 pts
+PASS ordered sector 5 31.628s 2933 pts
+RUN 1896 frames 5693 steps 383.872m 2.904m nearest 0 impact 0 gravel 0 restarts (-8.81, 0.00, 247.77)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
+Peak absolute slip 40.17 degrees
+brickPico
+ESTATE build 40 ms
+PASS requested profile pico
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car pico
+PASS applied pico
+PASS confirm car
+PASS launch
+PASS ordered sector 1 8.433s 536 pts
+PASS ordered sector 2 11.550s 1042 pts
+PASS ordered sector 3 18.000s 1522 pts
+PASS ordered sector 4 24.483s 2034 pts
+PASS ordered sector 5 31.644s 2536 pts
+RUN 1897 frames 5696 steps 383.764m 3.089m nearest 0 impact 0 gravel 0 restarts (-8.80, 0.00, 247.78)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
+Peak absolute slip 43.26 degrees
+brickRegent
+ESTATE build 41 ms
+PASS requested profile regent
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car regent
+PASS applied regent
+PASS confirm car
+PASS launch
+PASS ordered sector 1 8.483s 410 pts
+PASS ordered sector 2 11.600s 779 pts
+PASS ordered sector 3 18.050s 937 pts
+PASS ordered sector 4 24.533s 1309 pts
+PASS ordered sector 5 31.722s 1669 pts
+RUN 1902 frames 5710 steps 384.028m 2.835m nearest 0 impact 0 gravel 0 restarts (-8.73, 0.00, 247.71)
+PASS no restart or contact
+PASS five sectors + medal
+PASS record
+PASS retry
+Peak absolute slip 47.85 degrees
+brickResume
+ESTATE build 40 ms
+PASS requested profile runa
+PASS relaunch route + best + ghost + legacy score
+PASS restored splits
+PASS visible ghost
+PASS workshop saved
+PASS saved car runa

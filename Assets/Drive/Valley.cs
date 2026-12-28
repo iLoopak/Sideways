@@ -13,10 +13,10 @@ public partial class Valley : MeshBatch
         11 * SmoothStep(0, 1, Min(InverseLerp(148, 168, z), InverseLerp(193, 175, z)));
     static float EdgeOrigin(float z, float side) => Road(z) + (side > 0 ? Apron(z) : 0);
     static float RoadDistance(float x, float z) => Max(Road(z) - x, x - Road(z) - Apron(z));
-    public static float Height(float z) => Max(0, z - 30) * .105f;
-    public static float Slope(float z) => z > 30 ? .105f : 0;
+    public static float Height(float z) => Max(0, z - 30) * .105f - .056f*(z>268?z-256:Max(0,z-244)*Max(0,z-244)/48);
+    public static float Slope(float z) => z>244?.105f-.056f*Clamp01((z-244)/24):z > 30 ? .105f : 0;
     public static V P(float x, float z, float y = 0) => new(x, Height(z) + y, z);
-    public static bool Paved(V p) => p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
+    public static bool Paved(V p) => p.z>=220?Estate.Paved(p):p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
      (Abs(p.x) < 81 && Abs(p.z) < 26) || (Abs(p.x) < 80 && p.z >= -39 && (p.z < -29 || Abs(p.x) < 6 || Abs(Abs(p.x) - 57) < 6)) || Abs(p.x) < 6;
     public Material solid, cut;
     public GameObject eventRings;
@@ -53,7 +53,7 @@ public partial class Valley : MeshBatch
             }
             float extraWidth=car.spec.width-.93f;
             Push(V.forward, p.z + 38.5f-extraWidth,8);
-            Push(V.back, 209 - p.z-extraWidth,9);
+            if(!estateOpen)Push(V.back, 209 - p.z-extraWidth,9);
             Push(V.left, 80 - p.x-extraWidth,10);
             if(freightOpen && p.x< -72 && p.z> -31)
             {
@@ -61,7 +61,11 @@ public partial class Valley : MeshBatch
                 Push(gap.normalized,gap.magnitude-car.spec.width-.07f,11);
             }
             else Push(V.right, 80 + p.x-extraWidth,11);
-            if (p.z > 28)
+            if(estateOpen && p.z>=220){
+                V edge=Estate.Gap(p);
+                Push(edge.normalized,edge.magnitude-car.spec.width,12);
+            }
+            else if (p.z > 28)
             {
                 float slope = 1.1667f * Cos((p.z - 30) / 18);
                 float offset = p.x - Road(p.z);
@@ -203,6 +207,7 @@ public partial class Valley : MeshBatch
         Landing();
         Cutting();
         Substation();
+        Bake("Pass approach",cut);
         for (int i = -6; i <= 6; i++)
             Box(red, P(Road(211) + i, 211), .95f, .95f, .4f);
     }
@@ -342,13 +347,14 @@ public partial class Valley : MeshBatch
             Ring(p.x, p.z, 3.7f, 0x43fada, .36f);
         eventRings = Bake("Drive-in events", solid, false).gameObject;
         Pass();
-        Bake("Pass", cut);
+        hillGate=Bake("Pass", cut).gameObject;
         Brook();
         Banks();
         Bake("Rill", cut);
         Waterworks();
         Bake("Svit intake",cut);
         WestDepot();
+        Terraces();
         FinishGround();
     }
 }

@@ -1,0 +1,21 @@
+estateWin.log:Build Finished, Result: Success.
+estateMac.log:Build Finished, Result: Success.
+Builds/Windows/Sideways.exe:                     PE32+ executable (GUI) x86-64, for MS Windows
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture x86_64):	Mach-O 64-bit executable x86_64
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture arm64):	Mach-O 64-bit executable arm64
+Builds/Mac/Sideways.app: valid on disk
+Builds/Mac/Sideways.app: satisfies its Designated Requirement
+Identifier=com.svitworks.sideways
+Format=app bundle with Mach-O universal (x86_64 arm64)
+Signature=adhoc
+TeamIdentifier=not set
+Builds/QA/EstateArchive/Sideways.app: valid on disk
+Builds/QA/EstateArchive/Sideways.app: satisfies its Designated Requirement
+Builds/Sideways-Windows-x64.zip verified contents, Brick Terrace, workshop, Freight and imports present. No test hooks.
+Builds/Sideways-macOS.zip verified contents, Brick Terrace, workshop, Freight and imports present. No test hooks.
+83ada99cd456e3248e65b9cfe6f87bd942361990fa7498a1ed2e74b519d4c999  Builds/Sideways-Windows-x64.zip
+0ae2231014eefe1be537fd711df0c6858b833ec6e52fb4222e69a08d7086e43d  Builds/Sideways-macOS.zip
+Initialize engine version: 6000.3.29f1 (96d2fe17529c)
+Initializing Metal device caps: Apple M2
+UnloadTime: 1.113875 ms

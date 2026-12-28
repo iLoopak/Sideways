@@ -66,7 +66,8 @@ half4 frag(V i):SV_Target {
  float3 litView=normalize(view+sun.direction);
  float2 map=(p+float2(100,70))*float2(5./2048.,5./1536.)+float2(840./2048.,0);
  float aoGround=SAMPLE_TEXTURE2D(_GroundShade,sampler_GroundShade,map).r;
- float groundY=max(0,p.y-30)*.105;
+ float rise=max(0,p.y-244);
+ float groundY=max(0,p.y-30)*.105-.056*(rise>24?rise-12:rise*rise/48);
  float elevation=i.w.y-groundY;
  float grime=noise(p*2.35);
  if(_Fade>0)base*=1-aoGround*saturate(1.0-max(0,elevation-.1)*.84);
@@ -86,6 +87,7 @@ half4 frag(V i):SV_Target {
  float affected=abs(noise(.42*p+.09*b)-.47);
  float road=21*sin((p.y-30)/18);
  float distanceToEdge=p.y>27?abs(p.x-road):abs(p.y+34.5);
+ if(finishId==11)distanceToEdge=0;
  float wheel=abs(abs(distanceToEdge-2.45)-.78);
  float fade=smoothstep(.22,.72,wheel);
  if(p.y>27 || p.y<-29){

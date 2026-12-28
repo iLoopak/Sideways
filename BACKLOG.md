@@ -70,3 +70,38 @@ Added five playable AI-generated Tripo H2.5 derivatives alongside the five autho
 ### Wave 13 · Garage Progression & Personalization
 
 The ten-car workshop adds fitted rear aero, skirts, hood vents, wheels, three body finishes and two prints per vehicle. Route medals recover old rewards, and a fresh contact-free Freight medal earns Pace Notes. Selections are cosmetic and saved per vehicle. [Native evidence and limitations](Evidence/Workshop/Report.md). Separate bumper replacements, school-specific rewards and mechanical tuning remain outside this release.
+
+### Owner priority update · 28 December 2026, 06:59 — living world and career
+
+Owner: “Do backlogu dej i dynamicky day and night, počasí. Kampaň závodní i s nějakým story ala nfs underground.”
+
+Do not interrupt the current hillside district wave. These are subsequent directions, with a coherent playable slice and native verification for each.
+
+#### 6. Dynamic time of day and weather
+- Give the connected valley a continuous, adjustable day/night cycle in free drive: morning, warm afternoon, golden hour, dusk, dark night and dawn. Smooth sun/sky/ambient/fog transitions, believable city and industrial window lights, street lamps, functioning vehicle headlights and taillights. Preserve clear roads, markings and legibility from the elevated camera; no generic permanent darkness or neon.
+- Add a small weather system with smooth clear, cloudy, rain and mist/fog transitions. Use coherent sky, rain particles, wet asphalt, puddle/reflection cues, tire spray and appropriate audio; prioritize measured native performance and readability. Allow deterministic weather/time selection for practice and photo comparison, avoid sudden unannounced changes during ranked events. Keep stock dry/day physics baseline and records intact; if wet grip is introduced, use bounded, predictable changes and distinct seeded weather variants/categories so medals and ghosts stay fair.
+- Preserve existing route, traffic, damage/repair, workshop and vehicle functionality. Reuse the current Unity URP renderer and world layout, profile representative day, night and rain runs on M2, test transitions and persistence and production builds. Establish an atmospheric, usable first version before expanding weather types.
+
+#### 7. Campaign / racing career — underground-inspired, original SIDEWAYS story
+- Connect the existing races, mastery routes, districts, rival drivers and garage into a real campaign, not a second list of unrelated events. Inspired by the progression and atmosphere of NFS Underground, not a copy: original characters, names, fictional Central-European setting, narrative, dialogue, art, sound and identity.
+- Begin as an unknown local driver with a private personal motive: his brother survived a crash after another racer pushed him off the road, and the player wants to identify that person and hand him over to police. Enter increasingly exclusive fictional underground racing circles by genuinely earning trust through competing and finishing in style. Keep it simple: a small cast, short skippable after-race dialogue (one to three brief lines), rival reactions, invitations, no paperwork/cryptic clues or police mechanics. Progress through story chapters, distinct rivals and race types, escalating stakes, new routes, cars/parts and legitimate meaningful rewards. Use the existing workshop/medal/records systems where appropriate, keep selection and previous saves compatible, and allow non-campaign free drive/practice. Story via concise in-game dialogue, messages, garage scenes and rival personalities; focused driving first, no sprawling cutscenes or excessive exposition.
+- First ship a self-contained playable opening chapter with the personal motive established immediately, varied linked events that buy access to distinct crews, a real rival showdown, a concrete reward and a persistent invitation to the next, more exclusive crew. Winning creates an actual story consequence, not only a rank or trophy. Include actual win/lose/retry, visible objectives and progression, save/relaunch, unlock integrity and meaningful choices where appropriate. Then extend chapter by chapter based on native playtest; no real-world brand replicas, copied characters, dialogue, game assets or music, no monetization or grind-driven gating.
+
+Owner clarification 28 December 07:47: brother was pushed off the road in a race; player wants to identify the driver and hand him to police. Short after-race dialogue, a few characters, no contrived paperwork. Revised design and original four-chapter campaign: [SIDEWAYS: After Hours](ROADMAP-DESIGN.md). The design contains Wave 15 (weather), Wave 16 (map/routes expansion), Wave 17 (riverfront/bridges) and Wave 18 (opening career) briefs.
+
+### Owner priority update · 28 December 2026, 07:49 — more world and tracks before story
+
+Owner: “ale před story určitě rozšíření tratí/světa”.
+
+- Finish the current hillside district wave, then Living Valley lighting/weather (Wave 15). Owner visual correction 07:53: remove projected arrows in front of the car, artificial racing-line/road symbols and debug-looking marks in normal free drive and races. Retain ordinary roadway signage/paint and underlying scoring gates. Subtle real HUD/navigation or roadside cues; optional training aids only, off by default. Verify discoverable routes and score parity.
+- **Wave 16: Beyond the Valley** — another substantial connected district (quarry/service roads and longer highland approach), meaningful actual new roads, at least two substantially different playable courses including a new rival finish-and-style course, plus cross-district routes when useful; high-quality natural terrain/road integration and native verified performance. No isolated chunk or reverse-only route. The campaign needs a sufficient, varied event roster before writing it into the world.
+- Owner addition 07:51: vary the real physical width of road sections; generous drift turns, ordinary roads, narrow service roads and genuinely tight passages or alleys between walls. Smooth width transitions, visible boundaries, intentional technical driving challenges; all ten cars must physically fit and complete the routes.
+- **Wave 17: Two Banks** — a substantial riverfront map expansion connected to existing valley: both banks, multiple functional bridge crossings, quays/promenades, embankment roads, bridge approaches and underpasses, actual variable road widths and two distinct playable routes. Stay connected, preserve the current Riverside Rhythm; verify all ten cars, bridges, lighting/weather, actual new events and native performance before story. (Owner 07:52.)
+- **Wave 18: After Hours** — only after both verified new world/routes expansions. Re-read the actual event roster and use the new geography where appropriate; no repeated menu filler. Keep brother's crash motive and concise after-race dialogue. First playable chapter only, not the whole campaign.
+- Specific implementation briefs are in [ROADMAP-DESIGN.md](ROADMAP-DESIGN.md). No interruption to active Wave 14.
+
+### Wave 14 · Hillside Estate
+
+The north pass now connects to the residential outskirts. Brick Terrace adds a five-sector mastery route through the gardens and around the reading hall, with two-way free exploration. [Native runs, results and limits](Evidence/Estate/Report.md).
+
+Freight and residential outskirts are delivered. Living Valley, the quarry approach and Two Banks remain ahead of the campaign in the owner’s revised sequence above.

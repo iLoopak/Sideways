@@ -6,6 +6,7 @@
   <ItemGroup>
     <Compile Include="../../Assets/Drive/Motor.cs" />
     <Compile Include="../../Assets/Drive/Duel.cs" />
+    <Compile Include="../../Assets/Drive/Estate.cs" />
     <Compile Include="../../Assets/Drive/Freight.cs" />
     <Compile Include="../../Assets/Drive/Vehicle.cs" />
     <Reference Include="UnityEngine.CoreModule">

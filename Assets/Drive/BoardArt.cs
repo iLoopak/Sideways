@@ -143,11 +143,11 @@ public partial class Drive
         int id=entries[i].id;
         if(!trial.Open(id))return "LOCKED";
         if(id==11)return Duel.levels[trial.difficulty].ToUpper();
-        if(scores[i]<=0 || id>=9 && id!=Freight.Id)return "—";
+        if(scores[i]<=0 || id>=9 && id!=Freight.Id && id!=Estate.Id)return "—";
         int level=trial.Medal(id,scores[i]);
         return level==0?"—":medals[level];
     }
-    readonly Lines[] diagrams=new Lines[5];
+    readonly Lines[] diagrams=new Lines[6];
     void Diagram(int id)
     {
         var route=diagrams[Lines.Slot(id)]??=new Lines(id);
@@ -185,7 +185,7 @@ public partial class Drive
                 string tab=e.id==4?"FREE":e.id==9?"LEARN":e.id==11?"RACE":e.id==10?"ROAD":e.id<4?"EVENT":"LINE";
                 Type(65,y+(step-22)/2,tab,14,on?ink:mint,62,mono);
                 Type(143,y+(step-32)/2,e.Name.ToUpper(),22,on?ink:locked?soft:paper,288,display);
-                Type(431,y+(step-20)/2,locked?"LOCK":e.id==4||e.id==11||e.id==Freight.Id?"":e.id==10?"0":(e.id<4?e.id+1:e.id).ToString(),14,on?ink:locked?amber:soft,55,mono,TextAnchor.MiddleRight);
+                Type(431,y+(step-20)/2,locked?"LOCK":e.id==4||e.id==11||e.id>=Freight.Id?"":e.id==10?"0":(e.id<4?e.id+1:e.id).ToString(),14,on?ink:locked?amber:soft,55,mono,TextAnchor.MiddleRight);
                 Field(51,y,466,step,i);
             }
         }
@@ -202,7 +202,7 @@ public partial class Drive
         int id=Choice.id;
         bool open=trial.Open(id);
         if(id==11)DuelCard();
-        if(id>=5 && id<=8 || id==Freight.Id)Diagram(id);
+        if(id>=5 && id<=8 || id>=Freight.Id)Diagram(id);
         float top=H-306;
         RectFill(580,top,648,220,dark);
         RectFill(580,top,6,220,open?mint:amber);

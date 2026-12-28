@@ -1,0 +1,10 @@
+workLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  42.5 fps  23.52 mean  18.07 median  45.20 p95  63.38 p99  124.61 max ms
+orbit  40.8 fps  24.49 mean  19.23 median  46.85 p95  67.40 p99  107.39 max ms
+pass  40.0 fps  24.98 mean  19.44 median  49.17 p95  73.33 p99  124.61 max ms
+peak particles 253 gravel frames 0
+brickLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  60.0 fps  16.68 mean  16.67 median  17.52 p95  17.70 p99  34.72 max ms
+orbit  59.8 fps  16.71 mean  16.67 median  17.59 p95  17.72 p99  34.72 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.51 p95  17.70 p99  20.21 max ms
+peak particles 253 gravel frames 0

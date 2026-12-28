@@ -1,0 +1,17 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.49
+333.33 m between gates, 17680 pavement samples
+240 3564 seam probes + 4 guard hits OK, 29.63s s5 1845 [353,360,428,362,342] Clean,Clean,Clean,Clean,Clean close 5.20 hit 0.000 gravel 0
+pico 3564 seam probes + 4 guard hits OK, 29.76s s5 2283 [450,461,496,449,427] Clean,Clean,Clean,Clean,Clean close 5.37 hit 0.000 gravel 0
+regent 3564 seam probes + 4 guard hits OK, 29.76s s5 1078 [337,132,381,124,104] Clean,Late recovery,Clean,Late recovery,Late recovery close 5.17 hit 0.000 gravel 0
+strix 3564 seam probes + 4 guard hits OK, 29.13s s5 1972 [378,385,470,376,363] Clean,Clean,Clean,Clean,Clean close 5.05 hit 0.000 gravel 0
+RS 3564 seam probes + 4 guard hits OK, 29.37s s5 1876 [367,375,428,358,348] Clean,Clean,Clean,Clean,Clean close 5.15 hit 0.000 gravel 0
+nami 3564 seam probes + 4 guard hits OK, 29.41s s5 2263 [447,456,497,437,426] Clean,Clean,Clean,Clean,Clean close 5.08 hit 0.000 gravel 0
+runa 3564 seam probes + 4 guard hits OK, 29.74s s5 2645 [535,538,558,506,508] Clean,Clean,Clean,Clean,Clean close 5.31 hit 0.000 gravel 0
+flint 3564 seam probes + 4 guard hits OK, 29.40s s5 1857 [353,354,457,347,346] Clean,Clean,Clean,Clean,Clean close 4.89 hit 0.000 gravel 0
+dvor 3564 seam probes + 4 guard hits OK, 29.74s s5 1955 [375,394,445,382,359] Clean,Clean,Clean,Clean,Clean close 5.09 hit 0.000 gravel 0
+vesper 3564 seam probes + 4 guard hits OK, 29.17s s5 1882 [375,359,446,351,351] Clean,Clean,Clean,Clean,Clean close 5.13 hit 0.000 gravel 0

@@ -6,9 +6,12 @@ public partial class Valley
 {
     const int iron=0x303d44, cement=0xb6ab92, brick=0xa45639, bottle=0x246158, tile=0xae4731;
     public bool freightOpen {get;private set;}
-    GameObject closure;
+    GameObject closure,hillGate;
+    bool estateOpen;
     public void Access(int id)
     {
+        estateOpen=id==4||id==Estate.Id;
+        hillGate.SetActive(!estateOpen);
         freightOpen=id==4 || id==Freight.Id;
         closure.SetActive(!freightOpen);
     }
