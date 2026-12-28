@@ -1,5 +1,7 @@
 Shader "Svit/Valley" {
 Properties { _Fade("Cutaway", Float)=0
+_TeamColor("Enamel",Vector)=(0,0,0,0)
+_Vinyl("Print",Vector)=(0,0,0,0)
 _TintCoat("Tint",Vector)=(1,1,1,1)
 _Coat("Paint",2D)="white"{}
 _Finish("Packed finish",2D)="white"{}
@@ -22,6 +24,7 @@ float4 _TintCoat;
 TEXTURE2D(_Coat); SAMPLER(sampler_Coat);
 TEXTURE2D(_Finish); SAMPLER(sampler_Finish);
 #endif
+float4 _TeamColor,_Vinyl;
 #pragma vertex vert
 #pragma fragment frag
 #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
@@ -255,8 +258,25 @@ half4 frag(V i):SV_Target {
      n=normalize(n+.68*scale*(T*bump.x+B*bump.y));
      half neutral=dot(dye,half3(.2126,.7152,.0722));
      base=max(0,lerp(neutral.xxx,dye,1.22))*_TintCoat.rgb;
+     if(_TeamColor.a>0 && finishId==215){
+       half mask=smoothstep(.03,.13,max(dye.r,max(dye.g,dye.b)));
+       base=lerp(base,_TeamColor.rgb*(.62+.58*sqrt(neutral)),mask);
+     }
    }
    #endif
+   if(_Vinyl.x>0 && finishId==215){
+     float3 p=TransformWorldToObject(i.w);
+     float x=p.x/_Vinyl.y;
+     bool door=abs(x)>.76 && abs(p.z)<.88 && p.y>.32 && p.y<.79;
+     bool bonnet=p.z>_Vinyl.z && p.z<_Vinyl.w && abs(x)<.79 && p.y>.59;
+     bool roof=abs(p.z+.23)<.36 && p.y>1.02 && abs(x)<.59;
+     if(door || bonnet || roof){
+       float u=door?p.z-.71*(p.y-.56):x+.26*(p.z-(roof?-.23:_Vinyl.z));
+       float d=_Vinyl.x<1.5?abs(u+.21):abs(abs(u)-.355);
+       float stripe=_Vinyl.x<1.5?.14:.068;
+       if(d<stripe+.066)base=d>stripe+.036?half3(.94,.88,.71):d>stripe?half3(.01,.02,.034):half3(.96,.045,.008);
+     }
+   }
    float3 r=reflect(-view,n);
    float rim=pow(1-saturate(abs(dot(n,view))),3);
    float sky=smoothstep(.03,.25,r.y);

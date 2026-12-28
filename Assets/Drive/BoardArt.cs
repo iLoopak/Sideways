@@ -77,6 +77,10 @@ public partial class Drive
                 case 5:lineup=!lineup;break;
                 case 6:Focus(t.value);break;
                 case 7:Choose();break;
+                case 8:Workshop();break;
+                case 9:SelectPart(t.value,t.value==category?variant+(p.x<1145?-1:1):1);break;
+                case 10:ApplyPart();break;
+                case 11:CycleView();break;
             }
             return true;
         }
@@ -215,6 +219,7 @@ public partial class Drive
     }
     void CarBoard()
     {
+        if(working){WorkBoard();return;}
         Header("GARAGE    /    "+(lineup?"FLEET":"VEHICLE SELECTION"));
         var v=Vehicle.All[slot];bool locked=v==Vehicle.RS&&!trial.Open(3);
         if(!lineup)
@@ -248,6 +253,9 @@ public partial class Drive
         Type(70,119,lineup?"SINGLE VIEW":"FLEET VIEW",18,mint,193,ui);
         Field(54,109,217,46,0,5);
         if(!locked){
+            Plate(299,H-227,230,46,mint);
+            Type(315,H-218,pad?"X   WORKSHOP":"W   WORKSHOP",20,ink,210,display);
+            Field(299,H-227,230,46,0,8);
             Plate(51,H-227,228,46,red);
             Type(70,H-223,"SELECT CAR   >",25,ink,185,display);
             Field(51,H-227,228,46,0,7);
@@ -326,6 +334,8 @@ public partial class Drive
         Type(49,184,$"{(int)trial.score:N0}",67,mint,543,mono);
         Type(55,289,failed?"TIME UP   /   NO RECORD":id==10?"WEST QUAY   /   FINISHED":medals[trial.Medal(trial.score)],23,amber,540,display);
         Type(55,335,$"BEST   {scores[selected]:N0}     /     "+(trial.Ranked&&m.newBest?"NEW BEST":$"{(trial.Ranked?m.links:trial.links)} LINKS"),17,soft,552,mono);
+        if(award!=null)
+            Type(55,369,award,16,mint,535,mono);
         Actions(53,H-313,380,new[]{"RETRY",NextEntry()>=0?"NEXT ROUTE":"ROUTE BOARD","GARAGE","MAIN MENU"},54);
         if(trial.Ranked)
         {

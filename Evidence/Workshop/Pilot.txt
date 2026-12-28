@@ -1,0 +1,15 @@
+Logs/firstWing.log:PASS new save
+Logs/firstWing.log:PASS timeout cannot earn wing
+Logs/firstWing.log:PASS locked preview cannot equip
+Logs/firstWing.log:PASS Freight grid
+Logs/firstWing.log:PASS valid Freight medal 1845
+Logs/firstWing.log:PASS owned preview
+Logs/firstWing.log:PASS equipped 53886 to 55974
+Logs/firstWing.log:PASS garage to grid
+Logs/firstWing.log:PASS retry and ghost
+Logs/firstWing.log:PASS identical score and record
+Logs/firstWing.log:PASS dent
+Logs/firstWing.log:PASS repair keeps wing
+Logs/firstWingSaved.log:PASS relaunch equipped car and route
+Logs/firstWingSaved.log:PASS old medal recovered
+Logs/firstWingSaved.log:PASS stock keeps medal

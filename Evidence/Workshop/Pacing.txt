@@ -1,0 +1,22 @@
+beforeShopWarm 1782 intervals 2645 pts 29.739 s
+41.83 fps 23.904 mean 45.501 p95 61.843 p99 92.529 worst ms
+beforeShopA 1782 intervals 2645 pts 29.739 s
+39.06 fps 25.603 mean 49.953 p95 64.816 p99 97.416 worst ms
+beforeShopB 1782 intervals 2645 pts 29.739 s
+40.16 fps 24.902 mean 47.443 p95 65.890 p99 105.281 worst ms
+afterShopWarm 1782 intervals 2645 pts 29.739 s
+47.60 fps 21.010 mean 40.660 p95 53.740 p99 99.683 worst ms
+afterShopA 1782 intervals 2645 pts 29.739 s
+49.66 fps 20.136 mean 38.227 p95 49.414 p99 86.813 worst ms
+afterShopB 1782 intervals 2645 pts 29.739 s
+48.70 fps 20.533 mean 37.618 p95 50.324 p99 75.088 worst ms
+workFitA 1782 intervals 2645 pts 29.739 s
+46.44 fps 21.533 mean 40.096 p95 51.567 p99 72.757 worst ms
+workFitB 1782 intervals 2645 pts 29.739 s
+47.63 fps 20.996 mean 41.482 p95 49.534 p99 72.983 worst ms
+Logs/beforeShopA.log:COST runa mean draw 210.0 peak 450 allocated 181258260
+Logs/beforeShopB.log:COST runa mean draw 209.9 peak 451 allocated 181206364
+Logs/afterShopA.log:COST runa mean draw 210.0 peak 451 allocated 181310148
+Logs/afterShopB.log:COST runa mean draw 210.0 peak 451 allocated 181309356
+Logs/workFitA.log:COST runa mean draw 210.0 peak 451 allocated 182749135
+Logs/workFitB.log:COST runa mean draw 210.0 peak 451 allocated 182842727

@@ -20,12 +20,14 @@ public partial class Drive
         Destroy(part.GetComponent<MeshFilter>().sharedMesh);
         Destroy(part.gameObject);
     }
-    static string RimAsset(Vehicle v)=>v==Vehicle.RS?"VelaRSRim":v.rim;
-    static MeshBatch Model(Vehicle v,bool tyres)
+    static string RimAsset(Vehicle v,int[] kit=null)=>kit!=null&&kit[3]!=0?"Works"+v.id:v==Vehicle.RS?"VelaRSRim":v.rim;
+    MeshBatch Model(Vehicle v,bool tyres,int[] build=null)
     {
         var b=new MeshBatch{surface=215};
-        b.Load(v==Vehicle.RS?"VelaRS":v.body,V.zero);
-        if(tyres)for(int i=0;i<4;i++) b.Load(RimAsset(v),v.Wheel(i));
+        build??=LoadBuild(v);
+        b.Load(v==Vehicle.RS?"VelaRS":v.body,V.zero,plain:build[5]!=0,dye:colors[build[4]]);
+        b.Fittings(v,build);
+        if(tyres)for(int i=0;i<4;i++) b.Load(RimAsset(v,build),v.Wheel(i));
         return b;
     }
     readonly System.Collections.Generic.Dictionary<Vehicle,Material> coats=new();
@@ -43,19 +45,32 @@ public partial class Drive
         }
         return mat;
     }
+    static readonly int[] colors={0,0xeee7d4,0x00bca3,0xffa525};
+    static void FinishPaint(Transform model,Vehicle v,int[] build)
+    {
+        if(build[4]==0&&build[5]==0)return;
+        var props=new MaterialPropertyBlock();
+        int rgb=colors[build[4]];
+        if(rgb!=0)props.SetColor("_TeamColor",new Color((rgb>>16)/255f,((rgb>>8)&255)/255f,(rgb&255)/255f).linear);
+        var fit=Mount.For(v);
+        props.SetVector("_Vinyl",new Vector4(build[5],v.width,fit.start,fit.end));
+        model.GetComponent<Renderer>().SetPropertyBlock(props);
+    }
     void Body()
     {
         var v=car.spec;
         Release(shell);
         root.name=v.name;
-        shell=Model(v,false).Bake(v.name,Paint(v));
+        var kit=LoadBuild(v);
+        shell=Model(v,false,kit).Bake(v.name,Paint(v));
+        FinishPaint(shell,v,kit);
         shell.SetParent(root,false);
         for(int i=0;i<4;i++)
         {
             Release(wheels[i]);
             var rim=new MeshBatch{surface=215};
-            rim.Load(RimAsset(v),V.zero);
-            wheels[i]=rim.Bake(RimAsset(v),valley.solid);
+            rim.Load(RimAsset(v,kit),V.zero);
+            wheels[i]=rim.Bake(RimAsset(v,kit),valley.solid);
             wheels[i].SetParent(root,false);
             wheels[i].localPosition=v.Wheel(i);
         }
@@ -87,7 +102,9 @@ public partial class Drive
         for(int i=0;i<exhibits.Length;i++)
         {
             var v=Vehicle.All[i];
-            exhibits[i]=Model(v,true).Bake(v.name,Paint(v));
+            var kit=LoadBuild(v);
+            exhibits[i]=Model(v,true,kit).Bake(v.name,Paint(v));
+            FinishPaint(exhibits[i],v,kit);
             exhibits[i].SetParent(studio,false);
         }
     }
@@ -115,8 +132,8 @@ public partial class Drive
             t.localPosition=new V(lineup?(i%5-2)*3.42f:0,.009f,lineup?(i<5?2.91f:-2.91f):0);
             t.localRotation=Quaternion.Euler(0,lineup?151:139+turntable,0);
         }
-        cam.transform.rotation=Quaternion.Euler(lineup?48:25,0,0);
-        float distance=(lineup?25.9f:9.35f)*Max(1,1.6f/cam.aspect);
-        cam.transform.position=studio.position+new V(lineup?0:2.08f,lineup?-.54f:.36f,0)-cam.transform.forward*distance;
+        cam.transform.rotation=Quaternion.Euler(lineup?48:working&&turntable>75?58:25,0,0);
+        float distance=(lineup?25.9f:working?10.3f:9.35f)*Max(1,1.6f/cam.aspect);
+        cam.transform.position=studio.position+new V(lineup?0:working?1.86f:2.08f,lineup?-.54f:.36f,0)-cam.transform.forward*distance;
     }
 }

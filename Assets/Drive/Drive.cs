@@ -72,6 +72,7 @@ public partial class Drive : MonoBehaviour
             trial.Tell(id == 8 ? "Bronze all three lines first" : "Earn a bronze to unlock");
             return;
         }
+        touched=false;
         trial.Start(id, car);
         valley.Access(id);
         SetCourse();
@@ -127,6 +128,7 @@ public partial class Drive : MonoBehaviour
                 trial.Tick(step, car, hit, hand);
                 if(previousMode!=trial.mode)valley.Access(trial.mode);
                 if (trial.links > oldLinks) chime = 1;
+                if(hit>0)touched=true;
                 SampleStep(step, hit);
                 accumulator -= step;
             }

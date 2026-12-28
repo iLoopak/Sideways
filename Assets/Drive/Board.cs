@@ -77,6 +77,7 @@ public partial class Drive
         }
         if(next==Page.Result)
         {
+            WorkshopResult();
             selected=Index(trial.mode);
             ReadScores(car.spec);
         }
@@ -189,7 +190,7 @@ public partial class Drive
         switch(page)
         {
             case Page.Home:Request(QuitAction);break;
-            case Page.Cars:LeaveCars(false);break;
+            case Page.Cars:if(working)CloseWorkshop();else LeaveCars(false);break;
             case Page.Guide:Show(Page.Settings,4);break;
             case Page.Settings:Show(origin,backFocus);break;
             case Page.Grid:Show(Page.Routes,selected);break;
@@ -219,7 +220,7 @@ public partial class Drive
             case Page.Grid:if(focus==0)Launch(selected);else if(focus==2)Level(1);else Cars();break;
             case Page.Settings:Adjust(1);break;
             case Page.Guide:Back();break;
-            case Page.Cars:LeaveCars(true);break;
+            case Page.Cars:if(working)ApplyPart();else LeaveCars(true);break;
             case Page.Records:ChangeRecord(1);break;
             case Page.Pause:
                 if(focus==0)Back();
@@ -249,7 +250,7 @@ public partial class Drive
     }
     void Move(int dir)
     {
-        if(page==Page.Records)ChangeRecord(dir);else Focus(focus+dir);
+        if(working)SelectPart(category+dir,1);else if(page==Page.Records)ChangeRecord(dir);else Focus(focus+dir);
     }
     bool Navigate(Keyboard k,Gamepad g,Mouse mouse)
     {
@@ -302,6 +303,14 @@ public partial class Drive
             if(Abs(stick.x)>Abs(stick.y))dx=(int)Sign(stick.x);else dy=-(int)Sign(stick.y);
             axisReady=Time.unscaledTime+(axisReady==0?.36f:.16f);
         }
+        if(working){
+            if(KeyDown(Key.V)||g?.buttonNorth.wasPressedThisFrame==true)CycleView();
+            if(dy!=0)Move(dy);
+            else if(dx!=0)SelectPart(category,variant+dx);
+            if(ok)ApplyPart();
+            return true;
+        }
+        if(page==Page.Cars&&(KeyDown(Key.W)||g?.buttonWest.wasPressedThisFrame==true)){Workshop();return true;}
         if(dy!=0 && page==Page.Cars && !KeyDown(Key.Tab))lineup=!lineup;
         else if(dy!=0)Move(dy);
         else if(dx!=0 && page==Page.Grid && Choice.id==11)Level(dx);

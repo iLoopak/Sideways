@@ -66,3 +66,7 @@ The first connected expansion is complete. Two level crossings link the west apr
 ### Wave 12 · Tripo fleet integration
 
 Added five playable AI-generated Tripo H2.5 derivatives alongside the five authored vehicles. Ten-car garage, per-profile handling, fitted running gear, mapped paint, damage and repair use the existing game systems. [Native evidence and performance limits](Evidence/Imports/Report.md) · [AI provenance and conversion](Tools/Imports/README.md). Garage Progression & Personalization remains pending.
+
+### Wave 13 · Garage Progression & Personalization
+
+The ten-car workshop adds fitted rear aero, skirts, hood vents, wheels, three body finishes and two prints per vehicle. Route medals recover old rewards, and a fresh contact-free Freight medal earns Pace Notes. Selections are cosmetic and saved per vehicle. [Native evidence and limitations](Evidence/Workshop/Report.md). Separate bumper replacements, school-specific rewards and mechanical tuning remain outside this release.

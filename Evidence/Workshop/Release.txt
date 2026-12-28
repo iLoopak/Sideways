@@ -1,0 +1,21 @@
+workWin.log:Build Finished, Result: Success.
+workMac.log:Build Finished, Result: Success.
+Builds/Windows/Sideways.exe:                     PE32+ executable (GUI) x86-64, for MS Windows
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture x86_64):	Mach-O 64-bit executable x86_64
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture arm64):	Mach-O 64-bit executable arm64
+Builds/Mac/Sideways.app: valid on disk
+Builds/Mac/Sideways.app: satisfies its Designated Requirement
+Identifier=com.svitworks.sideways
+Format=app bundle with Mach-O universal (x86_64 arm64)
+Signature=adhoc
+TeamIdentifier=not set
+Builds/QA/ShopArchive/Sideways.app: valid on disk
+Builds/QA/ShopArchive/Sideways.app: satisfies its Designated Requirement
+Builds/Sideways-Windows-x64.zip verified contents, workshop, Freight and imports present. No test hooks.
+Builds/Sideways-macOS.zip verified contents, workshop, Freight and imports present. No test hooks.
+0d8d0d53cd7921b46ece1881a484112a86d886b3f6d629c6ca4b840edef59791  Builds/Sideways-Windows-x64.zip
+2d439a3b8637446612c7c8aac643de5c0b0ef10de47f136bc8243f3549f9b263  Builds/Sideways-macOS.zip
+Initialize engine version: 6000.3.29f1 (96d2fe17529c)
+Initializing Metal device caps: Apple M2
+UnloadTime: 2.449375 ms

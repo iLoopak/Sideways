@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using V = UnityEngine.Vector3;
 
-public class MeshBatch
+public partial class MeshBatch
 {
     readonly List<V> points = new();
     readonly List<Color32> colors = new();
@@ -63,7 +63,7 @@ public class MeshBatch
             Face(c, b + r, b + r + y, b - r + y, b - r);
         }
     }
-    public void Load(string asset, V offset, int civilian=0,int racing=0)
+    public void Load(string asset, V offset, int civilian=0,int racing=0,bool plain=false,int dye=0)
     {
         using var file = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>(asset).bytes));
         uint magic=file.ReadUInt32();
@@ -80,9 +80,10 @@ public class MeshBatch
             {
                 finish=(byte)((uint)id>>24);
                 id&=0xffffff;
+                if(dye!=0 && finish==215 && (id==0xf43321||id==0x04cbb7||id==0xffb514||id==0x2257ba||id==0xc0ec28))id=dye;
                 if(finish>=220)
                 {
-                    if(civilian!=0){file.BaseStream.Position+=48;continue;}
+                    if(civilian!=0||plain&&!mapped){file.BaseStream.Position+=48;continue;}
                     finish-=10;
                 }
                 if(racing!=0 && (id==0xffb514 || id==0x04cbb7))id=racing;

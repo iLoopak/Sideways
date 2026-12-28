@@ -1,0 +1,60 @@
+KIT 240 1,1,1,1,1,1
+KIT pico 1,1,1,1,2,2
+KIT regent 1,1,1,1,3,1
+KIT strix 1,1,1,1,1,2
+KIT RS 1,1,1,1,2,1
+KIT nami 1,1,1,1,3,2
+KIT runa 1,1,1,1,1,1
+KIT flint 1,1,1,1,2,2
+KIT dvor 1,1,1,1,3,1
+KIT vesper 1,1,1,1,1,2
+GEOMETRY 240 70278 vertices 23426 triangles (2.21, 1.47, 4.65) draw 492 scene 238408
+GEOMETRY pico 70974 vertices 23658 triangles (1.98, 1.71, 3.75) draw 12 scene 94722
+GEOMETRY regent 73104 vertices 24368 triangles (2.26, 1.52, 5.11) draw 12 scene 95650
+GEOMETRY strix 68478 vertices 22826 triangles (2.29, 1.58, 4.76) draw 13 scene 122858
+GEOMETRY RS 76158 vertices 25386 triangles (2.24, 1.57, 4.65) draw 25 scene 207470
+GEOMETRY nami 75972 vertices 25324 triangles (2.12, 1.52, 4.58) draw 13 scene 127948
+GEOMETRY runa 77865 vertices 25955 triangles (1.84, 1.56, 3.83) draw 12 scene 102314
+GEOMETRY flint 80016 vertices 26672 triangles (2.20, 1.44, 4.91) draw 12 scene 104838
+GEOMETRY dvor 76755 vertices 25585 triangles (2.02, 1.54, 4.62) draw 12 scene 107706
+GEOMETRY vesper 77976 vertices 25992 triangles (2.34, 1.49, 4.59) draw 12 scene 103358
+CLEARANCE 240 24.1 mm
+PLAYER 240 wheel anchors OK draw 156 scene 2327072
+CLEARANCE pico 23.2 mm
+PLAYER pico wheel anchors OK draw 78 scene 1164232
+CLEARANCE regent 22.9 mm
+PLAYER regent wheel anchors OK draw 156 scene 2332724
+CLEARANCE strix 23.7 mm
+PLAYER strix wheel anchors OK draw 78 scene 1161736
+CLEARANCE RS 24.1 mm
+PLAYER RS wheel anchors OK draw 78 scene 1169416
+CLEARANCE nami 27.1 mm
+PLAYER nami wheel anchors OK draw 78 scene 1169230
+CLEARANCE runa 28.0 mm
+PLAYER runa wheel anchors OK draw 156 scene 2342246
+CLEARANCE flint 24.4 mm
+PLAYER flint wheel anchors OK draw 78 scene 1173274
+CLEARANCE dvor 23.7 mm
+PLAYER dvor wheel anchors OK draw 78 scene 1170013
+CLEARANCE vesper 26.8 mm
+PLAYER vesper wheel anchors OK draw 78 scene 1171234
+PANEL 240 14.21029 m/s Front
+REPAIR 240
+PANEL pico 13.55193 m/s Front
+REPAIR pico
+PANEL regent 13.9407 m/s Front
+REPAIR regent
+PANEL strix 16.75832 m/s Front
+REPAIR strix
+PANEL RS 15.15889 m/s Front
+REPAIR RS
+PANEL nami 14.99244 m/s Front
+REPAIR nami
+PANEL runa 13.61169 m/s Front
+REPAIR runa
+PANEL flint 15.56182 m/s Front
+REPAIR flint
+PANEL dvor 14.10313 m/s Front
+REPAIR dvor
+PANEL vesper 16.4682 m/s Front
+REPAIR vesper

@@ -1,0 +1,146 @@
+using System.Collections.Generic;
+using V=UnityEngine.Vector3;
+using System.IO;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using static UnityEngine.Mathf;
+using B=UnityEngine.InputSystem.LowLevel.GamepadButton;
+public partial class Drive
+{
+    string path;
+    Keyboard kb;Mouse pointer;Gamepad controller;Key key;B? button;
+    Vector2 qaMouse;
+    bool click,movie,racing;
+    int serial;
+    Texture2D tex;
+    readonly WaitForEndOfFrame end=new();
+    void Check(bool success,string text)
+    {
+        if(!success){Debug.LogError("FAIL "+text+" page="+page+" focus="+focus);Application.Quit(3);throw new System.Exception(text);}
+        Debug.Log("PASS "+text);
+    }
+    void Keys()
+    {
+        if(InputState.currentUpdateType!=InputUpdateType.Dynamic)return;
+        kb.MakeCurrent();controller.MakeCurrent();pointer.MakeCurrent();
+        InputSystem.QueueStateEvent(kb,key==Key.None?new KeyboardState():new KeyboardState(key));
+        InputSystem.QueueStateEvent(controller,button.HasValue?new GamepadState().WithButton(button.Value):new GamepadState());
+        InputSystem.QueueStateEvent(pointer,new MouseState{position=qaMouse,buttons=(ushort)(click?1:0)});
+    }
+    partial void TestStart()
+    {
+        path=System.Environment.GetEnvironmentVariable("SIDEWAYS_TEST");if(string.IsNullOrEmpty(path))return;
+        movie=File.Exists(path+"/film");
+        kb=InputSystem.AddDevice<Keyboard>();controller=InputSystem.AddDevice<Gamepad>();pointer=InputSystem.AddDevice<Mouse>();
+        InputSystem.onBeforeUpdate+=Keys;
+        Time.captureFramerate=60;
+        tex=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+        StartCoroutine(Movie());StartCoroutine(Session());
+    }
+    void Photo(string name,bool clip=false)
+    {
+        tex.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0,false);
+        File.WriteAllBytes(path+"/"+name+(clip?".jpg":".png"),clip?tex.EncodeToJPG(90):tex.EncodeToPNG());
+    }
+    IEnumerator Movie(){while(movie){yield return end;if(++serial%2==0)Photo($"v{serial/2:D4}",true);}}
+    IEnumerator Wait(int frames=20){for(int i=0;i<frames;i++)yield return end;}
+    IEnumerator Shot(string name){yield return Wait(movie?61:21);Photo(name);}
+    IEnumerator Tap(Key k=Key.None,B? b=null)
+    {
+        key=k;button=b;yield return end;key=Key.None;button=null;yield return Wait(movie?9:2);
+    }
+    IEnumerator Click(float x,float y)
+    {
+        float s=Min(Screen.width/1280f,Screen.height/720f);
+        qaMouse=new Vector2((x-640)*s+Screen.width*.5f,Screen.height-y*s);
+        click=true;yield return end;click=false;yield return Wait(movie?12:3);
+    }
+    Coach driver;
+    bool free;
+    int restarts,steps;
+    float hit,distance,gap=8;
+    int dirt;
+    V lastProbe;
+    partial void CountRestart(){restarts++;}
+    partial void SampleStep(float dt,float impact){
+        if(!racing)return;
+        distance+=V.Distance(lastProbe,car.pos);lastProbe=car.pos;
+        gap=Min(gap,car.near);hit=Max(hit,impact);steps++;
+        if(car.gravel)dirt++;
+    }
+    partial void Replay(ref float turn,ref float gas,ref float brake,ref bool hand,ref float dt){
+        if(keyDown)gas=1;if(!racing)return;
+        if(steps==0)lastProbe=car.pos;
+        driver.Input(car,out turn,out gas,out brake,out hand,!free);
+    }
+    int Vertices()=>shell.GetComponent<MeshFilter>().sharedMesh.vertexCount;
+    IEnumerator Session(){
+        yield return Shot("Title");
+        var v=Vehicle.Standard;
+        string key=Mastery.Key(12,v);
+        if(File.Exists(path+"/resume")){
+            Check(car.spec==v&&LoadBuild(v)[0]==1&&Choice.id==12,"relaunch equipped car and route");
+            yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);yield return Tap(Key.W);
+            Check(working&&fitted[0]==1&&owned,"old medal recovered");
+            yield return Shot("Restored");
+            yield return Tap(Key.LeftArrow);yield return Tap(Key.Enter);
+            Check(LoadBuild(v)[0]==0&&PlayerPrefs.HasKey(key),"stock keeps medal");
+            yield return Shot("Stock");
+            Application.Quit();yield break;
+        }
+        int count=Vertices();
+        Check(!Own(v,0,1)&&LoadBuild(v)[0]==0,"new save");
+        var run=new Mastery();var idle=new Motor();run.Begin(12,idle);
+        for(int i=0;i<9000&&!run.finished;i++)run.Step(idle,false,0);
+        run.Save(3);
+        Check(run.failed&&!Own(v,0,1)&&!PlayerPrefs.HasKey(key),"timeout cannot earn wing");
+        yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        yield return Shot("Original");
+        yield return Tap(Key.W);yield return Tap(Key.Enter);
+        Check(working&&!owned&&LoadBuild(v)[0]==0,"locked preview cannot equip");
+        yield return Shot("Locked");
+        yield return Tap(Key.Escape);yield return Tap(Key.Escape);
+        yield return Tap(Key.UpArrow);yield return Tap(Key.Enter);
+        for(int i=0;i<Index(12);i++)yield return Tap(Key.DownArrow);
+        yield return Tap(Key.Enter);
+        Check(page==Page.Grid&&Choice.id==12,"Freight grid");
+        driver=new Coach(false);racing=true;
+        yield return Tap(Key.Enter);
+        var m=trial.mastery;
+        for(int i=0;i<3100 && page==Page.Drive;i++)yield return end;
+        racing=false;
+        Check(page==Page.Result&&!m.failed&&m.sector==5&&Own(v,0,1),"valid Freight medal "+m.total);
+        string record=PlayerPrefs.GetString(key);
+        yield return Shot("Earned");
+        yield return Tap(Key.DownArrow);yield return Tap(Key.DownArrow);yield return Tap(Key.Enter);
+        yield return Tap(Key.None,B.West);
+        Check(working&&owned&&fitted[0]==0,"owned preview");
+        yield return Shot("Owned");
+        yield return Tap(Key.None,B.South);
+        Check(LoadBuild(v)[0]==1&&Vertices()>count,"equipped "+count+" to "+Vertices());
+        yield return Shot("Fitted");
+        yield return Tap(Key.Escape);yield return Tap(Key.Enter);
+        Check(page==Page.Grid,"garage to grid");
+        yield return Tap(Key.Enter);yield return Tap(Key.R);
+        Check(page==Page.Drive&&Vertices()>count&&trial.mode==12&&m.best?.score==m.total+1845,"retry and ghost");
+        driver=new Coach(false);racing=true;steps=0;
+        yield return Wait(336);yield return Shot("Drive");
+        for(int i=0;i<2100&&page==Page.Drive;i++)yield return end;
+        racing=false;
+        Check(m.total==1845&&PlayerPrefs.GetString(key)==record,"identical score and record");
+        yield return Tap(Key.Digit0);
+        var shellMesh=shell.GetComponent<MeshFilter>().sharedMesh;
+        keyDown=true;
+        for(int i=0;i<550&&trial.street.damage.count==0;i++)yield return end;
+        keyDown=false;
+        yield return Wait(70);
+        Check(panels!=null&&!panels.Busy&&shell.GetComponent<MeshFilter>().sharedMesh!=shellMesh,"dent");
+        yield return Shot("Dent");yield return Tap(Key.R);yield return Shot("Repair");
+        Check(Vertices()>count&&panels==null&&car.powerLoss==0&&shell.GetComponent<MeshFilter>().sharedMesh==shellMesh,"repair keeps wing");
+        Launch(Index(12));
+        Application.Quit();
+    }
+    bool keyDown;
+}
