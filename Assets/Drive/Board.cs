@@ -35,7 +35,10 @@ public partial class Drive
         new(7,"Timber road","Hard","Link five downhill sectors and finish in the valley."),
         new(8,"Entire valley","Expert","Finish fifteen sectors in one uninterrupted run."),
         new(10,"East to west quay","Hard","Pass cleanly and cross all six marks within 31 seconds."),
-        new(Estate.Id,"Hillside estate","Medium","Take the right fork. Link five bends past the hall.")
+        new(Estate.Id,"Hillside estate","Medium","Take the right fork. Link five bends past the hall."),
+        new(Ridge.Works,"West terrace to quarry","Hard","Stay uphill at the hall. Straighten for the 3.7 m scales."),
+        new(Ridge.Pass,"Radio ridge","Hard","Descend the east side. Brake before the rock cut."),
+        new(Ridge.Race,"Radio ridge","Rivals","Clear 10 gates in 60 s and within 7 s of first. Style wins.")
     };
     static int Index(int id)=>System.Array.FindIndex(entries,e=>e.id==id);
     Entry Choice=>entries[selected];
@@ -45,7 +48,7 @@ public partial class Drive
         for(int i=0;i<entries.Length;i++)
         {
             int id=entries[i].id;
-            scores[i]=id==11?PlayerPrefs.GetInt(Duel.Key(v,trial.difficulty)):id==10?PlayerPrefs.GetInt(trial.street.Key(v)):
+            scores[i]=Ridge.Rival(id)?PlayerPrefs.GetInt(Duel.Key(v,trial.difficulty,id==Ridge.Race)):id==10?PlayerPrefs.GetInt(trial.street.Key(v)):
                 id==9 || i==2?0:id>=5?Mastery.Read(id,v)?.score??0:Trials.Best(id,v);
         }
     }
@@ -90,6 +93,8 @@ public partial class Drive
         V anchor=id switch{
             0=>new V(52,0,3),1=>new V(-49,0,5),2=>new V(12,0,-12),
             3 or 7 or 11=>new V(Valley.Road(123),0,123),
+            Ridge.Works=>new V(-52,0,616),
+            Ridge.Pass or Ridge.Race=>new V(Ridge.X(1,829),0,829),
             Estate.Id=>new V(14,0,348),
             Freight.Id=>new V(-206,0,-17.3f),
             6 or 10=>new V(24,0,-32),
@@ -120,6 +125,13 @@ public partial class Drive
         Pose(0);
 
         targets.Clear();
+    }
+    int RidgeEntry(){
+        if(trial.mode!=4||trial.continuous||trial.openRoad)return -1;
+        V p=car.pos;
+        if(V.Distance(p,new V(Estate.Centre(-1,332),0,332))<16)return Ridge.Works;
+        if(V.Distance(p,new V(Ridge.X(1,Ridge.Grid),0,Ridge.Grid))<22)return Ridge.Pass;
+        return -1;
     }
     int CurrentEntry()=>trial.mode==4?(trial.openRoad?2:trial.continuous?1:0):Index(trial.mode);
     void Cars()
@@ -246,7 +258,7 @@ public partial class Drive
         recordCar=(recordCar+dir+Vehicle.All.Length)%Vehicle.All.Length;ReadScores(Vehicle.All[recordCar]);
     }
     int Count=>page switch{Page.Routes=>entries.Length,Page.Result=>4,Page.Cars=>Vehicle.All.Length,
-        Page.Confirm=>2,Page.Settings=>7,Page.Grid=>Choice.id==11||Choice.id==4?3:2,Page.Guide or Page.Records=>1,_=>5};
+        Page.Confirm=>2,Page.Settings=>7,Page.Grid=>Ridge.Rival(Choice.id)||Choice.id==4?3:2,Page.Guide or Page.Records=>1,_=>5};
     void Focus(int n)
     {
         focus=(n+Count)%Count;
@@ -284,6 +296,10 @@ public partial class Drive
         {
             if(cancel || (mouse!=null && mouse.leftButton.wasPressedThisFrame &&
                 new Rect(28,27,246,61).Contains(PointerPosition(mouse)))){Show(Page.Pause);return true;}
+            int nearby=RidgeEntry();
+            if(nearby>=0&&(KeyDown(Key.E)||g?.dpad.up.wasPressedThisFrame==true)){
+                selected=Index(nearby);Show(Page.Routes,selected);return true;
+            }
             if(trial.mode==4 && (KeyDown(Key.C)||g?.dpad.right.wasPressedThisFrame==true))ChangeSky(1);
             if(trial.mode==4 && (KeyDown(Key.T)||g?.buttonWest.wasPressedThisFrame==true)){Launch(trial.openRoad?0:2);return true;}
             if(trial.mode==4 && !trial.openRoad && (KeyDown(Key.G)||g?.leftShoulder.wasPressedThisFrame==true)){
@@ -319,7 +335,7 @@ public partial class Drive
         if(page==Page.Cars&&(KeyDown(Key.W)||g?.buttonWest.wasPressedThisFrame==true)){Workshop();return true;}
         if(dy!=0 && page==Page.Cars && !KeyDown(Key.Tab))lineup=!lineup;
         else if(dy!=0)Move(dy);
-        else if(dx!=0 && page==Page.Grid && Choice.id==11)Level(dx);
+        else if(dx!=0 && page==Page.Grid && Ridge.Rival(Choice.id))Level(dx);
         else if(dx!=0 && page==Page.Grid && Choice.id==4)ChangeSky(dx);
         else if(dx!=0 && page==Page.Settings && focus!=4)Adjust(dx);
         else if(dx!=0)Move(dx);

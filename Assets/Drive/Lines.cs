@@ -14,11 +14,31 @@ public sealed class Lines
     public readonly List<int> direction = new();
     public readonly float heading;
     public readonly int id;
-    public static int Slot(int id)=>id==Estate.Id?5:id==Freight.Id?4:id-5;
-    public float limit => id==Estate.Id?52:id==Freight.Id?48: id == 8 ? 165 : id == 7 ? 68 : 54;
+    public static int Slot(int id)=>id>=Ridge.Works?id-8:id==Estate.Id?5:id==Freight.Id?4:id-5;
+    public float limit => id>=Ridge.Works?72:id==Estate.Id?52:id==Freight.Id?48: id == 8 ? 165 : id == 7 ? 68 : 54;
     public Lines(int mode)
     {
         id = mode;
+        if(mode>=Ridge.Works){
+            bool up=mode==Ridge.Works;
+            int side=up?-1:1,step=-side,first=up?432:Ridge.Grid,last=up?855:Ridge.Finish;
+            int[] apex=up?Ridge.west:Ridge.east;
+            int sector=0;
+            if(up){
+                for(int k=332;k<386;k+=3)To(Estate.Centre(-1,k),k);
+                for(int k=0;k<=16;k+=2){V p=Estate.Arc(k,24);To(-p.x,p.z);}
+                To(-21,407);To(-24,415);To(-27,426);
+                heading=Atan2(points[1].x-points[0].x,3)*Rad2Deg;
+            }else heading=Atan2(Ridge.X(side,first+step)-Ridge.X(side,first),step)*Rad2Deg;
+            for(int z=first;;z+=step){
+                float x=Ridge.X(side,z);
+                if(z==apex[sector])Clip((up?Ridge.pit:Ridge.hill)[sector],(up?x< -52:x<50)?-step:step,x,z);
+                else if(z==last){Exit(x,z);break;}
+                else if(sector<4&&z==apex[sector]+step*23){Exit(x,z);sector++;}
+                else if((z-first)%4==0)To(x,z);
+            }
+            return;
+        }
         if(mode==Estate.Id){
             V first=Estate.axis[0],d=Estate.axis[1]-first;
             heading=Atan2(d.x,d.z)*Rad2Deg;

@@ -7,18 +7,25 @@ public partial class Valley
     // One world-space mask for ground contact, independent of the shadow camera.
     const int Width = 2048, Depth = 1536;
     byte[] contact = new byte[Width * Depth];
+    // The original apron atlas ends at 237 m. Use a second, coarser sheet
+    // above the reading hall so the factory shadows cannot wrap onto the ridge.
+    readonly byte[] ridgeShade=new byte[512*1200];
     void Shade(float x, float z, float w, float l, float spread, float darkness)
     {
-        int u = RoundToInt((x + 100) * 5)+840, v = RoundToInt((z + 70) * 5);
-        int rx = CeilToInt((w * .5f + spread) * 5), rz = CeilToInt((l * .5f + spread) * 5);
-        for (int j = Max(0, v - rz); j < Min(Depth, v + rz + 1); j++)
-            for (int i = Max(0, u - rx); i < Min(Width, u + rx + 1); i++)
+        bool upper=z>=390;
+        int scale=upper?2:5,width=upper?512:Width,depth=upper?1200:Depth;
+        byte[] sheet=upper?ridgeShade:contact;
+        int u = upper?RoundToInt((x+128)*2):RoundToInt((x + 100) * 5)+840;
+        int v = upper?RoundToInt((z-380)*2):RoundToInt((z + 70) * 5);
+        int rx = CeilToInt((w * .5f + spread) * scale), rz = CeilToInt((l * .5f + spread) * scale);
+        for (int j = Max(0, v - rz); j < Min(depth, v + rz + 1); j++)
+            for (int i = Max(0, u - rx); i < Min(width, u + rx + 1); i++)
             {
-                float a = Max(0, Abs(i - u) * .2f - w * .5f);
-                float b = Max(0, Abs(j - v) * .2f - l * .5f);
+                float a = Max(0, Abs(i - u) / (float)scale - w * .5f);
+                float b = Max(0, Abs(j - v) / (float)scale - l * .5f);
                 float f = Clamp01(1 - Sqrt(a * a + b * b) / spread);
-                int k = j * Width + i;
-                contact[k] = (byte)Max(contact[k], 255 * darkness * f * f);
+                int k = j * width + i;
+                sheet[k] = (byte)Max(sheet[k], 255 * darkness * f * f);
             }
     }
 
@@ -28,6 +35,10 @@ public partial class Valley
         tex.SetPixelData(contact, 0);
         tex.Apply(false, true);
         Shader.SetGlobalTexture("_GroundShade", tex);
+        var ridge=new Texture2D(512,1200,TextureFormat.R8,false,true){wrapMode=TextureWrapMode.Clamp};
+        ridge.SetPixelData(ridgeShade,0);
+        ridge.Apply(false,true);
+        Shader.SetGlobalTexture("_RidgeShade",ridge);
         contact = null;
     }
 

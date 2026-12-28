@@ -1,0 +1,19 @@
+highDayA COST runa mean draw 114.8 peak 296 allocated 199167959
+whole 12721 FPS mean median p95 p99 worst ms 59.951 16.68 16.672 17.889 18.692 52.028 worst at ('71.056', '704.023')
+ridge 6562 FPS mean median p95 p99 worst ms 59.946 16.682 16.678 17.802 18.607 52.028 worst at ('71.056', '704.023')
+highRainA COST runa mean draw 116.6 peak 310 allocated 199176308
+whole 12721 FPS mean median p95 p99 worst ms 59.962 16.677 16.672 18.179 18.929 57.526 worst at ('71.056', '704.023')
+ridge 6562 FPS mean median p95 p99 worst ms 59.955 16.679 16.669 18.19 18.899 57.526 worst at ('71.056', '704.023')
+highDayB COST runa mean draw 114.8 peak 296 allocated 199189519
+whole 12721 FPS mean median p95 p99 worst ms 59.929 16.686 16.667 17.998 18.882 52.311 worst at ('71.056', '704.023')
+ridge 6562 FPS mean median p95 p99 worst ms 59.941 16.683 16.662 17.983 18.882 52.311 worst at ('71.056', '704.023')
+highRainB COST runa mean draw 116.6 peak 310 allocated 199177615
+whole 12721 FPS mean median p95 p99 worst ms 59.976 16.673 16.675 17.682 18.33 59.876 worst at ('71.056', '704.023')
+ridge 6562 FPS mean median p95 p99 worst ms 59.973 16.674 16.677 17.64 18.268 59.876 worst at ('71.056', '704.023')
+highDayC COST runa mean draw 114.8 peak 296 allocated 199188863
+whole 12721 FPS mean median p95 p99 worst ms 31.306 31.943 22.862 75.013 83.305 1008.01 worst at ('-10.897', '285.832')
+ridge 6562 FPS mean median p95 p99 worst ms 30.928 32.333 24.599 75.243 79.723 110.308 worst at ('70.739', '476.164')
+highRainC COST runa mean draw 116.6 peak 310 allocated 199218564
+whole 12721 FPS mean median p95 p99 worst ms 59.962 16.677 16.712 18.592 19.703 62.237 worst at ('71.056', '704.023')
+ridge 6562 FPS mean median p95 p99 worst ms 59.964 16.677 16.704 18.561 19.677 62.237 worst at ('71.056', '704.023')
+PASS 12722 identical driving samples per run

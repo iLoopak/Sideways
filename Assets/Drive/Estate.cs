@@ -63,7 +63,7 @@ public static class Estate
         return p.x>=Edge(-1,p.z,false)&&p.x<=Edge(1,p.z,false)
             &&(p.z<Fork||Abs(p.x)>=Edge(p.x>0?1:-1,p.z,true)*Sign(p.x));
     }
-    public static V Gap(V p){
+    public static V Gap(V p,bool open=false){
         p.y=0;
         V best=V.right*50;
         void Test(V a,V b){
@@ -80,7 +80,7 @@ public static class Estate
         if(z>=Crown-4){
             float angle=Clamp(Atan2(Max(0,p.z-Crown),p.x)*80/PI,0,80);
             for(int i=Max(0,(int)angle-2);i<Min(80,(int)angle+3);i++)
-            for(int j=0;j<2;j++)Test(rim[j][i],rim[j][i+1]);
+            for(int j=0;j<2;j++)if(!open||j==0||!Ridge.Open(i))Test(rim[j][i],rim[j][i+1]);
         }
         return best;
     }

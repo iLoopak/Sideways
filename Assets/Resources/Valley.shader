@@ -12,6 +12,7 @@ Cull Off
 HLSLINCLUDE
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 TEXTURE2D(_Sprig); SAMPLER(sampler_Sprig);
+TEXTURE2D(_RidgeShade); SAMPLER(sampler_RidgeShade);
 TEXTURE2D(_GroundShade); SAMPLER(sampler_GroundShade);
 float2 quadUV(uint id){return float2((id>>1)&1,(id^(id>>1))&1);}
 ENDHLSL
@@ -67,6 +68,7 @@ half4 frag(V i):SV_Target {
  float3 litView=normalize(view+sun.direction);
  float2 map=(p+float2(100,70))*float2(5./2048.,5./1536.)+float2(840./2048.,0);
  float aoGround=SAMPLE_TEXTURE2D(_GroundShade,sampler_GroundShade,map).r;
+ if(p.y>396)aoGround=SAMPLE_TEXTURE2D(_RidgeShade,sampler_RidgeShade,(p+float2(128,-380))*float2(1./256.,1./600.)).r;
  float rise=max(0,p.y-244);
  float groundY=max(0,p.y-30)*.105-.056*(rise>24?rise-12:rise*rise/48);
  float elevation=i.w.y-groundY;
@@ -77,7 +79,23 @@ half4 frag(V i):SV_Target {
  bool damaged=finishId>=234 && finishId<=239;
  if(damaged)finishId-=24;
  half3 sheen=0;
- if(i.col.a<.15){
+ // The ridge uses fresh aggregate, sawn stone and turf. Wear follows the
+ // physical shoulder meshes, leaving the central road free of broad stains.
+ if(finishId==18 || finishId==19 || (finishId==20 && p.y>436)){
+   float grain=hash(floor(p*46));
+   if(finishId==18){
+     base*=.886+.15*grain+.085*grime;
+     float seam=abs(frac((p.x+.13*p.y)*.19)-.5);
+     base*=1-.045*smoothstep(.494,.5,seam);
+     spec=.032;
+   }else if(finishId==19){
+     base*=.95+.07*grain+.035*noise(float2(p.y*.35,i.w.y*2));
+     spec=.012;
+   }else{
+     float shoulder=smoothstep(435,467,p.y);
+     base*=lerp(.75+.38*grime+.24*grain,.84+.2*noise(.089*p)+.11*grain,shoulder);
+   }
+ }else if(i.col.a<.15){
  float a=noise(p*.47),b=noise(p*3.1),c=hash(floor(p*47));
  float aggregate=noise(p*19.7);
  float dry=noise(p*.118+float2(11.9,7.3));
@@ -353,7 +371,7 @@ half4 frag(V i):SV_Target {
    half3 lit=lerp(col,base*half3(.83,.88,.94)+sheen,cloud*.65);
    col=lit*over*lerp(half3(1,1,1),half3(.105,.18,.35),night);
    float dark=saturate(night+.24*cloud+.23*gold);
-   if(finishId<38){
+   if(finishId<38&&finishId!=19&&finishId!=20){
      float f=carSpace.x,side=carSpace.y;
      float beam=smoothstep(1.68,3.8,f)*(1-smoothstep(7.,20.,f));
      float width=.81+max(0,f)*.32;

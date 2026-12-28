@@ -13,8 +13,8 @@ public partial class Drive
 
     void SetDuel()
     {
-        if(raceRoot)raceRoot.gameObject.SetActive(trial.mode==11);
-        if(trial.mode!=11)return;
+        if(raceRoot)raceRoot.gameObject.SetActive(Ridge.Rival(trial.mode));
+        if(!Ridge.Rival(trial.mode))return;
         if(!raceRoot)
         {
             raceRoot=new GameObject("Summit Duel").transform;
@@ -73,10 +73,10 @@ public partial class Drive
     {
         RectFill(580,112,648,200,dark);
         Stripe(580,112,7,48,red);
-        Type(610,128,"01   /   SUMMIT     •     3 CARS     •     30 S LIMIT",17,mint,590,mono);
+        Type(610,128,Choice.id==Ridge.Race?"02   /   RIDGE     •     3 CARS     •     60 S LIMIT":"01   /   SUMMIT     •     3 CARS     •     30 S LIMIT",17,mint,590,mono);
         Type(610,166,"IVA    /    13    PICO",22,apricot,270,display);
         Type(883,166,"RADEK    /    71    VELA RS",22,violet,331,display);
-        Type(610,212,"Finish within 7 s of the leader and before 30 s.",19,paper,595,ui);
+        Type(610,212,Choice.id==Ridge.Race?"Finish within 7 s of the leader and before 60 s.":"Finish within 7 s of the leader and before 30 s.",19,paper,595,ui);
         Type(610,251,"Link slides through amber clips. Causing contact costs style.",18,soft,590,ui);
     }
     void DuelHud()
@@ -88,7 +88,7 @@ public partial class Drive
         RectFill(28,92,246,92,dark);
         Type(43,99,$"SECTOR {Min(3,gate/3+1)}   /   {p.gate:00} OF 10",16,soft,224,mono);
         string next=gate==9?"FINISH":apex?"CLIP":"GATE";
-        Type(43,134,p.Done?p.finish>0?"QUALIFIED":"DNF":$"{next}   {Max(0,p.m.pos.z-Duel.marks[gate]):0} M",22,apex?amber:mint,222,display);
+        Type(43,134,p.Done?p.finish>0?"QUALIFIED":"DNF":$"{next}   {Max(0,p.m.pos.z-r.Mark(gate)):0} M",22,apex?amber:mint,222,display);
         RectFill(976,27,276,155,dark);
         Type(993,38,"LIVE    /    NET STYLE",16,soft,249,mono);
         for(int i=1;i<=3;i++)
@@ -98,7 +98,7 @@ public partial class Drive
             Type(1164,y,d.Score.ToString(),18,paper,69,mono,TextAnchor.MiddleRight);
         }
         RectFill(440,27,400,72,dark);
-        Type(448,34,r.deadline<Duel.Limit?"FINISH WINDOW":"TIME LEFT",15,soft,384,mono,TextAnchor.MiddleCenter);
+        Type(448,34,r.deadline<r.Cap?"FINISH WINDOW":"TIME LEFT",15,soft,384,mono,TextAnchor.MiddleCenter);
         Type(448,53,$"{left:0.00} S",24,left<7?amber:paper,384,mono,TextAnchor.MiddleCenter);
         if(r.ticks<=0 || p.Done)
         {
@@ -118,7 +118,7 @@ public partial class Drive
     {
         var r=trial.duel;var p=r.You;var winner=r.At(1);
         bool won=winner.finish>0 && winner.Score>0;
-        Type(52,119,"SUMMIT DUEL",54,paper,512,display);
+        Type(52,119,r.ridge?"RIDGE DUEL":"SUMMIT DUEL",54,paper,512,display);
         Rail(52,207,396);
         Type(52,234,won?winner.name+"   /   WINNER":"NO WINNER",39,mint,530,display);
         Type(54,306,$"{Duel.levels[r.level].ToUpper()}   /   BEST {scores[selected]}"+(trial.duelBest?"   NEW BEST":""),17,amber,518,mono);

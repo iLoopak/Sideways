@@ -1,0 +1,85 @@
+Logs/ridgeSummit.log:PASS Racepointer select duel
+Logs/ridgeSummit.log:PASS field selection
+Logs/ridgeSummit.log:PASS garage
+Logs/ridgeSummit.log:PASS confirm car
+Logs/ridgeSummit.log:PASS start race
+Logs/ridgeSummit.log:RACER YOU 17.456s  764 pts 21.45 m 38.39 deg 3 clips 2 links 0 penalties
+Logs/ridgeSummit.log:RACER IVA 19.317s  673 pts 22.48 m 41.54 deg 2 clips 2 links 0 penalties
+Logs/ridgeSummit.log:RACER RADEK 16.878s  699 pts 22.26 m 32.40 deg 2 clips 2 links 0 penalties
+Logs/ridgeSummit.log:PASS slower style victory
+Logs/ridgeSummit.log:PASS qualified
+Logs/ridgeSummit.log:PASS record isolated
+Logs/ridgeProof.log:PASS new save
+Logs/ridgeProof.log:PASS timeout cannot earn wing
+Logs/ridgeProof.log:PASS locked preview cannot equip
+Logs/ridgeProof.log:PASS Freight grid
+Logs/ridgeProof.log:PASS valid Freight medal 1845
+Logs/ridgeProof.log:PASS owned preview
+Logs/ridgeProof.log:PASS equipped 53886 to 55974
+Logs/ridgeProof.log:PASS garage to grid
+Logs/ridgeProof.log:PASS retry and ghost
+Logs/ridgeProof.log:PASS identical score and record
+Logs/ridgeProof.log:PASS dent
+Logs/ridgeProof.log:PASS repair keeps wing
+Logs/ridgeStock.log:PASS relaunch equipped car and route
+Logs/ridgeStock.log:PASS old medal recovered
+Logs/ridgeStock.log:PASS stock keeps medal
+Logs/ridgeWorkshop.log:PASS invalid and locked fallback
+Logs/ridgeWorkshop.log:PASS pointer and pad paint
+Logs/ridgeWorkshop.log:PASS per-car vinyl
+Logs/ridgeWorkshop.log:PASS restore stock
+Logs/ridgeSky.log:PASS defaults
+Logs/ridgeSky.log:PASS coach enabled
+Logs/ridgeSky.log:PASS mouse off
+Logs/ridgeSky.log:PASS live free
+Logs/ridgeSky.log:PASS switch 0
+Logs/ridgeSky.log:PASS switch 1
+Logs/ridgeSky.log:PASS switch 2
+Logs/ridgeSky.log:PASS switch 3
+Logs/ridgeSky.log:PASS switch 4
+Logs/ridgeSky.log:PASS switch 5
+Logs/ridgeSky.log:PASS switch 6
+Logs/ridgeSky.log:PASS switch 7
+Logs/ridgeSky.log:PASS switch 8
+Logs/ridgeSky.log:PASS switch 9
+Logs/ridgeSky.log:PASS switch 10
+Logs/ridgeSky.log:PASS switch 11
+Logs/ridgeSky.log:PASS switch 12
+Logs/ridgeSky.log:PASS switch 13
+Logs/ridgeSky.log:PASS switch 14
+Logs/ridgeSky.log:PASS switch 15
+Logs/ridgeSky.log:PASS switch 16
+Logs/ridgeSky.log:PASS switch 17
+Logs/ridgeSky.log:PASS switch 18
+Logs/ridgeSky.log:PASS switch 19
+Logs/ridgeSky.log:PASS pause clock
+Logs/ridgeSky.log:PASS full cycle 0
+Logs/ridgeSky.log:PASS full cycle 1
+Logs/ridgeSky.log:TRANSITION mode=2 tick=54961 rain=1 (-0.95, 0.00, 14.54)
+Logs/ridgeSky.log:PASS storm into dry event
+Logs/ridgeSky.log:PASS classic finish suspended
+Logs/ridgeSky.log:PASS dry retry
+Logs/ridgeSky.log:PASS abandon restores rain
+Logs/ridgeSky.log:PASS night selected
+Logs/ridgeEstate.log:PASS requested profile runa
+Logs/ridgeEstate.log:PASS mouse route
+Logs/ridgeEstate.log:PASS garage
+Logs/ridgeEstate.log:PASS keyboard and gamepad garage
+Logs/ridgeEstate.log:PASS mouse car runa
+Logs/ridgeEstate.log:PASS applied runa
+Logs/ridgeEstate.log:PASS confirm car
+Logs/ridgeEstate.log:PASS launch
+Logs/ridgeEstate.log:PASS ordered sector 1 8.400s 649 pts
+Logs/ridgeEstate.log:PASS ordered sector 2 11.517s 1219 pts
+Logs/ridgeEstate.log:PASS ordered sector 3 17.950s 1762 pts
+Logs/ridgeEstate.log:PASS ordered sector 4 24.433s 2347 pts
+Logs/ridgeEstate.log:PASS ordered sector 5 31.628s 2933 pts
+Logs/ridgeEstate.log:RUN 1896 frames 5693 steps 383.872m 2.904m nearest 0 impact 0 gravel 0 restarts (-8.81, 0.00, 247.77)
+Logs/ridgeEstate.log:PASS no restart or contact
+Logs/ridgeEstate.log:PASS five sectors + medal
+Logs/ridgeEstate.log:PASS record
+Logs/ridgeEstate.log:RETRY page=Drive focus=0 frame=2094 focused=True
+Logs/ridgeEstate.log:PASS retry
+PASS skyRoute ridgeEstate 1896 identical samples except wall time
+PASS kilnRun quarryFinal 3033 identical samples except wall time
+PASS pineRace divideFinal 2736 identical samples except wall time

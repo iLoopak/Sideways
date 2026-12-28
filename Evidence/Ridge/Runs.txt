@@ -1,0 +1,129 @@
+Logs/quarryFinal.log:ESTATE build 129 ms
+Logs/quarryFinal.log:PASS requested profile runa
+Logs/quarryFinal.log:PASS mouse route
+Logs/quarryFinal.log:PASS garage
+Logs/quarryFinal.log:PASS keyboard and gamepad garage
+Logs/quarryFinal.log:PASS mouse car runa
+Logs/quarryFinal.log:PASS applied runa
+Logs/quarryFinal.log:PASS confirm car
+Logs/quarryFinal.log:PASS launch
+Logs/quarryFinal.log:PASS ordered sector 1 20.583s 703 pts
+Logs/quarryFinal.log:PASS ordered sector 2 26.483s 1399 pts
+Logs/quarryFinal.log:PASS ordered sector 3 37.917s 2118 pts
+Logs/quarryFinal.log:PASS ordered sector 4 44.317s 2822 pts
+Logs/quarryFinal.log:PASS ordered sector 5 50.694s 3526 pts
+Logs/quarryFinal.log:COST runa mean draw 274.9 peak 612 allocated 203434215
+Logs/quarryFinal.log:RUN 3033 frames 9125 steps 601.039m 0.647m nearest 0 impact 0 gravel 0 restarts (-57.23, 0.00, 854.78)
+Logs/quarryFinal.log:PASS no restart or contact
+Logs/quarryFinal.log:PASS five sectors + medal
+Logs/quarryFinal.log:PASS record
+Logs/quarryFinal.log:RETRY page=Drive focus=0 frame=3709 focused=True
+Logs/quarryFinal.log:PASS retry
+Logs/kilnGhost.log:ESTATE build 106 ms
+Logs/kilnGhost.log:PASS requested profile runa
+Logs/kilnGhost.log:PASS relaunch route + best + ghost + legacy score
+Logs/kilnGhost.log:PASS restored splits
+Logs/kilnGhost.log:PASS visible ghost
+Logs/kilnGhost.log:PASS workshop saved
+Logs/kilnGhost.log:PASS saved car runa
+Logs/pineRun.log:ESTATE build 106 ms
+Logs/pineRun.log:PASS requested profile regent
+Logs/pineRun.log:PASS mouse route
+Logs/pineRun.log:PASS garage
+Logs/pineRun.log:PASS keyboard and gamepad garage
+Logs/pineRun.log:PASS mouse car regent
+Logs/pineRun.log:PASS applied regent
+Logs/pineRun.log:PASS confirm car
+Logs/pineRun.log:PASS launch
+Logs/pineRun.log:PASS ordered sector 1 4.433s 374 pts
+Logs/pineRun.log:PASS ordered sector 2 10.567s 876 pts
+Logs/pineRun.log:PASS ordered sector 3 16.550s 1436 pts
+Logs/pineRun.log:PASS ordered sector 4 26.633s 1958 pts
+Logs/pineRun.log:PASS ordered sector 5 38.111s 2540 pts
+Logs/pineRun.log:COST regent mean draw 226.6 peak 504 allocated 202070908
+Logs/pineRun.log:RUN 2285 frames 6860 steps 489.741m 2.047m nearest 0 impact 0 gravel 0 restarts (57.56, 0.00, 460.38)
+Logs/pineRun.log:PASS no restart or contact
+Logs/pineRun.log:PASS five sectors + medal
+Logs/pineRun.log:PASS record
+Logs/pineRun.log:RETRY page=Drive focus=0 frame=2489 focused=True
+Logs/pineRun.log:PASS retry
+Logs/pineGhost.log:ESTATE build 103 ms
+Logs/pineGhost.log:PASS requested profile regent
+Logs/pineGhost.log:PASS relaunch route + best + ghost + legacy score
+Logs/pineGhost.log:PASS restored splits
+Logs/pineGhost.log:PASS visible ghost
+Logs/pineGhost.log:PASS saved car regent
+Logs/divideFinal.log:ESTATE build 129 ms
+Logs/divideFinal.log:PASS Racepointer select duel
+Logs/divideFinal.log:PASS field selection
+Logs/divideFinal.log:PASS garage
+Logs/divideFinal.log:PASS confirm car
+Logs/divideFinal.log:PASS start race
+Logs/divideFinal.log:RACER YOU 40.150s  1169 pts 43.04 m 39.05 deg 2 clips 4 links 0 penalties
+Logs/divideFinal.log:RACER IVA 43.767s  1074 pts 43.76 m 52.14 deg 2 clips 4 links 1 penalties
+Logs/divideFinal.log:RACER RADEK 38.661s  1177 pts 48.11 m 34.06 deg 1 clips 4 links 0 penalties
+Logs/divideFinal.log:PASS all three finish
+Logs/divideFinal.log:PASS qualified
+Logs/divideFinal.log:PASS record isolated
+Logs/divideFinal.log:PASS retry
+Logs/divideFinal.log:PASS settings
+Logs/divideFinal.log:PASS pause
+Logs/divideFinal.log:PASS resume
+Logs/divideFinal.log:PASS DNF leaves best
+Logs/pineResume.log:ESTATE build 105 ms
+Logs/pineResume.log:PASS relaunch record + level + old save
+Logs/pineResume.log:PASS confirm exit
+Logs/pineResume.log:PASS abandon
+Logs/pineResume.log:PASS traffic isolation
+Logs/kilnLocal.log:ESTATE build 109 ms
+Logs/kilnLocal.log:PASS requested profile pico
+Logs/kilnLocal.log:PASS mouse route
+Logs/kilnLocal.log:PASS garage
+Logs/kilnLocal.log:PASS keyboard and gamepad garage
+Logs/kilnLocal.log:PASS mouse car pico
+Logs/kilnLocal.log:PASS applied pico
+Logs/kilnLocal.log:PASS confirm car
+Logs/kilnLocal.log:PASS launch
+Logs/kilnLocal.log:PASS local board
+Logs/ridgeCircuit.log:ESTATE build 130 ms
+Logs/ridgeCircuit.log:PASS requested profile runa
+Logs/ridgeCircuit.log:PASS mouse route
+Logs/ridgeCircuit.log:PASS garage
+Logs/ridgeCircuit.log:PASS keyboard and gamepad garage
+Logs/ridgeCircuit.log:PASS mouse car runa
+Logs/ridgeCircuit.log:PASS applied runa
+Logs/ridgeCircuit.log:PASS confirm car
+Logs/ridgeCircuit.log:PASS launch
+Logs/ridgeCircuit.log:COST runa mean draw 114.8 peak 296 allocated 199140103
+Logs/ridgeCircuit.log:RUN 12716 frames 38172 steps 2308.791m 0.760m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/ridgeCircuit.log:PASS no event write
+Logs/ridgeCircuit.log:PASS no restart or contact
+Logs/ridgeCircuit.log:PASS return to forest road
+Logs/ridgeNight.log:ESTATE build 130 ms
+Logs/ridgeNight.log:PASS requested profile runa
+Logs/ridgeNight.log:PASS mouse route
+Logs/ridgeNight.log:PASS garage
+Logs/ridgeNight.log:PASS keyboard and gamepad garage
+Logs/ridgeNight.log:PASS mouse car runa
+Logs/ridgeNight.log:PASS applied runa
+Logs/ridgeNight.log:PASS confirm car
+Logs/ridgeNight.log:PASS launch
+Logs/ridgeNight.log:COST runa mean draw 116.7 peak 310 allocated 199249639
+Logs/ridgeNight.log:RUN 12724 frames 38175 steps 2308.942m 0.546m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/ridgeNight.log:PASS no event write
+Logs/ridgeNight.log:PASS no restart or contact
+Logs/ridgeNight.log:PASS return to forest road
+Logs/ridgeStorm.log:ESTATE build 130 ms
+Logs/ridgeStorm.log:PASS requested profile runa
+Logs/ridgeStorm.log:PASS mouse route
+Logs/ridgeStorm.log:PASS garage
+Logs/ridgeStorm.log:PASS keyboard and gamepad garage
+Logs/ridgeStorm.log:PASS mouse car runa
+Logs/ridgeStorm.log:PASS applied runa
+Logs/ridgeStorm.log:PASS confirm car
+Logs/ridgeStorm.log:PASS launch
+Logs/ridgeStorm.log:COST runa mean draw 116.6 peak 310 allocated 199179991
+Logs/ridgeStorm.log:RUN 12723 frames 38172 steps 2308.791m 0.760m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/ridgeStorm.log:PASS no event write
+Logs/ridgeStorm.log:PASS no restart or contact
+Logs/ridgeStorm.log:PASS return to forest road

@@ -1,0 +1,75 @@
+using static UnityEngine.Mathf;
+using System.Collections.Generic;
+using V=UnityEngine.Vector3;
+
+public sealed class RidgeCoach
+{
+    readonly List<V> line=new();
+    readonly int mode;
+    public int current;
+    public bool Done=>current>=line.Count-3;
+    public RidgeCoach(int route,bool reverse=false){
+        mode=route;
+        void To(float x,float z){
+            V b=new V(x,0,z);
+            if(line.Count==0){line.Add(b);return;}
+            V a=line[line.Count-1];
+            int steps=CeilToInt(V.Distance(a,b)-.0001f);
+            for(int i=1;i<=steps;i++)line.Add(V.Lerp(a,b,i/(float)steps));
+        }
+        void EstateLeg(int s,bool up){
+            int d=up?1:-1;
+            if(up)for(int z=27;z<=386;z+=2)To(Estate.Centre(s,z),z);
+            for(int i=up?0:16;i>=0&&i<=16;i+=d){
+                var p=Estate.Arc(i,24);
+                To(s*p.x,p.z);
+            }
+            if(!up)for(int z=386;z>=27;z-=2)To(Estate.Centre(s,z),z);
+        }
+        if(mode==4){
+            To(-10,-17);To(-6,-8);To(-3,0);To(-2,26);
+            int s=reverse?1:-1;
+            EstateLeg(s,true);
+            To(s*21,407);To(s*24,415);
+            for(int z=426;z<=882;z+=2)To(Ridge.X(s,z),z);
+            for(int i=1;i<=160;i++){
+                V a=Ridge.Crest(i,0);To(s*a.x,a.z);
+            }
+            for(int z=880;z>=426;z-=2)To(Ridge.X(-s,z),z);
+            To(-s*24,415);To(-s*21,407);
+            EstateLeg(-s,false);
+            To(0,20);To(-3,1);To(-10,-17);
+        }else{
+            if(mode==14){
+                for(int z=332;z<386;z+=2)To(Estate.Centre(-1,z),z);
+                for(int i=0;i<=16;i++){V a=Estate.Arc(i,24);To(-a.x,a.z);}
+                To(-21,407);To(-24,415);To(-27,426);
+            }
+            int s=mode==14?-1:1;
+            for(int z=mode==14?432:843;z>=440&&s>0||s<0&&z<=868;z-=s)To(Ridge.X(s,z),z);
+        }
+    }
+    public void Input(Motor m,out float turn,out float gas,out float brake,out bool hand,bool style=true){
+        float closest=V.Distance(m.pos,line[current]);
+        for(int i=current+1;i<Min(line.Count,current+16);i++){
+            float distance=V.Distance(m.pos,line[i]);
+            if(distance<closest){current=i;closest=distance;}
+        }
+        float z=m.pos.z;
+        float pace=mode==14&&z<430?9:mode==4?(z<380?10:z<434?7:13):13.7f;
+        int target=current;
+        while(target<line.Count-1&&V.Distance(line[target],m.pos)<Clamp(.6f*m.speed,4,9))target++;
+        V delta=line[target]-m.pos;
+        float error=DeltaAngle(m.heading*Rad2Deg,Atan2(delta.x,delta.z)*Rad2Deg);
+        turn=Clamp(error/27-.27f*m.yaw,-1,1);
+        gas=Clamp01((pace-m.speed)*.72f);
+        brake=Clamp01((m.speed-pace-.44f)*.38f);hand=false;
+        if(mode!=4&&style)foreach(int apex in mode==14?Ridge.west:Ridge.east){
+            float d=mode==14?apex-z:z-apex;
+            if(d<=9&&d>=3&&m.speed>8){
+                turn=mode==14?(Ridge.X(-1,apex)< -52?.95f:-.95f):Sign(Ridge.Wave(apex))*.95f;
+                gas=.86f;brake=0;hand=d<=7;
+            }
+        }
+    }
+}

@@ -25,7 +25,7 @@ public partial class Valley
             return P(x,z,Lerp(old,loft-.074f,SmoothStep(0,1,(z-244)/16f)));
         }
         surface=60;
-        for(int z=244;z<504;z+=2){
+        for(int z=244;z<436;z+=2){
             for(int x=-140;x<140;x+=2)
                 Face(0x929e56,Ground(x,z),Ground(x,z+2),Ground(x+2,z+2),Ground(x+2,z));
             if(z%52==50)Bake("Orchard bank",cut);
@@ -80,7 +80,7 @@ public partial class Valley
         }
         for(int i=0;i<80;i++){
             V A(int k,int s)=>Estate.Arc(k,Estate.Radius+s*Estate.Width);
-            Street(A(i,-1),A(i+1,-1),A(i+1,1),A(i,1),386+i);
+            Street(A(i,-1),A(i+1,-1),A(i+1,1),A(i,1),386+i,true,!Ridge.Open(i));
         }
         Bake("Hall crescent",cut);
         for(int side=-1;side<=1;side+=2){
@@ -135,15 +135,16 @@ public partial class Valley
         }
         Box(line,P(signX+.87f,237.78f,1.85f),.14f,1.12f,.09f);
         Square();
-        for(int z=253;z<469;z+=8){
+        for(int z=253;z<426;z+=8){
             for(int s=-1;s<=1;s+=2){
                 int x=s*(65+RoundToInt(R(0,24)));
                 Tree(x,z,R(6,13),Ground(x,z).y-Height(z));
-                if(z>428)Tree(s*R(6,61),z,R(6,12),Ground(0,z).y-Height(z));
+
             }
             if(z%48==45)Bake("Hill orchard",cut);
         }
         Bake("Upper gardens",cut);
+        Highlands();
         Random.state=saved;
     }
     void Garden(float x,float z,int side,bool villa,bool central=false)
@@ -182,9 +183,9 @@ public partial class Valley
             Tree(s*11,420,6);
             Tree(s*14,386,5);
             for(int i=0;i<3;i++){
-                Tree(s*(17+9*i),422-i*6,7);
-                Box(brick,P(s*(12+3*i),418-i*1.1f,-.21f),3.12f,1.04f,1.06f);
-                Box(cement,P(s*(12+3*i),418-i*1.1f,.83f),3.13f,.106f,1.11f);
+                if(i==2)Tree(s*39,416,7);
+                Box(brick,P(s*(11+1.23f*i),418-i*1.1f,-.21f),1.29f,1.04f,1.06f);
+                Box(cement,P(s*(11+1.23f*i),418-i*1.1f,.83f),1.31f,.106f,1.11f);
             }
             if(s==1)for(int j=0;j<8;j++){
                 V a=Estate.Arc(32+j*2,30.96f);

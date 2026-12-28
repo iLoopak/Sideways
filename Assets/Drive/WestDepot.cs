@@ -10,8 +10,10 @@ public partial class Valley
     bool estateOpen;
     public void Access(int id)
     {
-        estateOpen=id==4||id==Estate.Id;
+        estateRace=id==Estate.Id;
+        estateOpen=id==4||id>=Estate.Id;
         hillGate.SetActive(!estateOpen);
+        if(estateFences)estateFences.SetActive(id==Estate.Id);
         freightOpen=id==4 || id==Freight.Id;
         closure.SetActive(!freightOpen);
     }

@@ -2,6 +2,18 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Beyond the Valley
+
+Choose **Play → Continuous** for an uninterrupted loop of about 2.31 km from the loading bay. Climb through the forest into the estate. At the reading hall the orange double bars lead to the quarry and the blue sign with three bars leads to the highland road. Both branches meet again at the radio mast. In regular Free Drive, **E / D-pad up** opens the local board near the lower west terrace start or the ridge grid. All three events are also available directly under Play.
+
+| Event | Driving notes | Result |
+|---|---|---|
+| Kiln Road | Continue up the west terrace past the hall. Link the apron bends, straighten for the 3.68 m weighbridge, then climb to Stone Gate. | 5 sectors in 72 s, medals at 950 / 1,900 / 2,900 |
+| Pine Divide | Take the east descent from the mast. Set up for the narrow rock cut before the last switchbacks. | 5 sectors in 72 s, medals at 1,050 / 2,100 / 3,000 |
+| Ridge Duel | Race Iva and Radek downhill on the east road. | 10 gates, 60 s cap and 7 s finish window. Highest qualified net style wins, then earliest time. |
+
+[Native drives, score checks, measurements and limits](Evidence/Ridge/Report.md)
+
 ## Living Valley
 
 Choose **Play → Free Drive**. On the start screen use Left / Right to choose a sky, or cycle it while driving with **C / D-pad right**. Living valley starts at 16:00 and runs a full day in 24 driving minutes. Pause, menus and events suspend the clock. Return with **F / B** to pick up the same light and weather. Settings remembers the selected sky across launches. A new session starts a fresh clock.

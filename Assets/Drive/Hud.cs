@@ -45,18 +45,18 @@ public partial class Drive
             RectFill(81,175,101,4,mint);
             RectFill(43+216*Clamp01(Abs(car.angle)/90)-2,171,4,12,amber);
         }
-        if(id==11)DuelHud();
+        if(Ridge.Rival(id))DuelHud();
         if(trial.street.active){StreetHud();return;}
         if (trial.Ranked && !trial.results) Timing();
         else if (id == 9) School();
-        else if (!trial.Ranked && id!=11) LegacyScore(id);
+        else if (!trial.Ranked && !Ridge.Rival(id)) LegacyScore(id);
         RectFill(28, H - 104, 193, 76, dark);
         Type(41,H-101,(car.speed*3.6f).ToString("000"),36,paper,84,mono);
         Text(128, H - 84, "KM/H", 14, mint);
         Text(181, H - 93, Vector3.Dot(car.forward, car.vel) < -.2f ? "R" : (gear + 1).ToString(), 23, amber);
         for (int i = 0; i < 19; i++)
             RectFill(43 + i * 8.6f, H - 48, 6.6f, 6, i > rpm / 10 ? Color.gray : i > 14 ? amber : mint);
-        if ((trial.Ranked || id == 9 || id==11) && !pause) return;
+        if ((trial.Ranked || id == 9 || Ridge.Rival(id)) && !pause) return;
         bool compact = id==4 && !pause && car.speed>5 && trial.FreeTime>8;
         if(!compact)
         {
@@ -109,6 +109,8 @@ public partial class Drive
                 hint=$"{Trials.titles[i].ToUpper()}   {cue} {nearest:0} M   /   "+(trial.Open(i)?"DRY DAY":"LOCKED");
             }
         }
+        int entry=RidgeEntry();
+        if(entry>=0)hint=(pad?"D-PAD UP":"E")+(entry==Ridge.Works?"   KILN ROAD":"   PINE DIVIDE / RIDGE DUEL")+"   •   DRY DAY";
         Type(435,60,hint,14,mint,411,mono);
     }
     void LegacyScore(int id)

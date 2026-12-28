@@ -1,0 +1,10 @@
+skyLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  59.9 fps  16.70 mean  16.67 median  17.79 p95  18.10 p99  50.00 max ms
+orbit  59.6 fps  16.76 mean  16.67 median  17.83 p95  19.46 p99  36.89 max ms
+pass  59.9 fps  16.68 mean  16.68 median  17.78 p95  18.14 p99  26.51 max ms
+peak particles 253 gravel frames 0
+ridgeLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  59.9 fps  16.68 mean  16.67 median  17.84 p95  18.49 p99  49.89 max ms
+orbit  59.8 fps  16.72 mean  16.68 median  17.70 p95  18.17 p99  32.51 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.88 p95  18.68 p99  20.23 max ms
+peak particles 253 gravel frames 0

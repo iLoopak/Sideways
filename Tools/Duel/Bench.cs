@@ -108,8 +108,9 @@ static class Bench
                     penalties+=d.hits;clips+=d.clips;links+=d.links;slide+=d.slide;
                 }
             }
-            Check(finished==30,"both rivals qualified for every fleet and skill combination");
-            Console.WriteLine($"Field {i} finishes {finished}/30, penalties {penalties}, clips {clips}, links {links}, mean slide {slide/30:F2} m");
+            int expected=Vehicle.All.Length*3*2;
+            Check(finished==expected,"both rivals qualified for every fleet and skill combination");
+            Console.WriteLine($"Field {i} finishes {finished}/{expected}, penalties {penalties}, clips {clips}, links {links}, mean slide {slide/expected:F2} m");
         }
         Rules();
         Duel reverse=new();

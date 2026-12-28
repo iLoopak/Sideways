@@ -142,12 +142,12 @@ public partial class Drive
     {
         int id=entries[i].id;
         if(!trial.Open(id))return "LOCKED";
-        if(id==11)return Duel.levels[trial.difficulty].ToUpper();
-        if(scores[i]<=0 || id>=9 && id!=Freight.Id && id!=Estate.Id)return "—";
+        if(Ridge.Rival(id))return Duel.levels[trial.difficulty].ToUpper();
+        if(scores[i]<=0 || id>=9 && id<Freight.Id)return "—";
         int level=trial.Medal(id,scores[i]);
         return level==0?"—":medals[level];
     }
-    readonly Lines[] diagrams=new Lines[6];
+    readonly Lines[] diagrams=new Lines[8];
     void Diagram(int id)
     {
         var route=diagrams[Lines.Slot(id)]??=new Lines(id);
@@ -182,10 +182,10 @@ public partial class Drive
                 bool locked=!trial.Open(e.id);
                 if(on){Plate(51,y,469,step-2,paper);Stripe(519,y,6,step-2,red);}
                 else RectFill(51,y+step-1,454,1,line);
-                string tab=e.id==4?"FREE":e.id==9?"LEARN":e.id==11?"RACE":e.id==10?"ROAD":e.id<4?"EVENT":"LINE";
+                string tab=e.id==4?"FREE":e.id==9?"LEARN":Ridge.Rival(e.id)?"RACE":e.id==10?"ROAD":e.id<4?"EVENT":"LINE";
                 Type(65,y+(step-22)/2,tab,14,on?ink:mint,62,mono);
                 Type(143,y+(step-32)/2,e.Name.ToUpper(),22,on?ink:locked?soft:paper,288,display);
-                Type(431,y+(step-20)/2,locked?"LOCK":e.id==4||e.id==11||e.id>=Freight.Id?"":e.id==10?"0":(e.id<4?e.id+1:e.id).ToString(),14,on?ink:locked?amber:soft,55,mono,TextAnchor.MiddleRight);
+                Type(431,y+(step-20)/2,locked?"LOCK":e.id==4||Ridge.Rival(e.id)||e.id>=Freight.Id?"":e.id==10?"0":(e.id<4?e.id+1:e.id).ToString(),14,on?ink:locked?amber:soft,55,mono,TextAnchor.MiddleRight);
                 Field(51,y,466,step,i);
             }
         }
@@ -197,13 +197,13 @@ public partial class Drive
             Type(52,284,car.spec.name.ToUpper(),42,paper,480,display);
             Type(53,355,car.spec.style,19,soft,435,ui);
             if(Choice.id==4)Actions(53,H-289,430,new[]{"START","CHANGE CAR","SKY   /   "+Atmosphere.Names[preset].ToUpper()});
-            else if(Choice.id==11)Actions(53,H-289,430,new[]{"START","CHANGE CAR","FIELD   /   "+Duel.levels[trial.difficulty].ToUpper()});
+            else if(Ridge.Rival(Choice.id))Actions(53,H-289,430,new[]{"START","CHANGE CAR","FIELD   /   "+Duel.levels[trial.difficulty].ToUpper()});
             else Actions(53,H-242,374,new[]{"START","CHANGE CAR"});
         }
         int id=Choice.id;
         bool open=trial.Open(id);
-        if(id==11)DuelCard();
-        if(id>=5 && id<=8 || id>=Freight.Id)Diagram(id);
+        if(Ridge.Rival(id))DuelCard();
+        else if(id>=5 && id<=8 || id>=Freight.Id)Diagram(id);
         float top=H-306;
         RectFill(580,top-34,648,32,ink);
         Type(610,top-30,id==4?"VALLEY    /    "+Atmosphere.Names[preset].ToUpper()+"    /    VISUAL ONLY":"EVENT    /    DRY DAY    /    FIXED CONDITIONS",16,mint,585,mono);
@@ -218,7 +218,7 @@ public partial class Drive
         Type(785,top+170,id==9||id==4&&(preset!=0||selected!=0)?"UNRANKED":"BEST  "+pb,16,soft,230,mono);
         Type(997,top+170,Award(selected),17,amber,199,mono,TextAnchor.MiddleRight);
         if(page==Page.Routes && open)Field(580,top,648,220,0,7);
-        Footer(page==Page.Grid&&id==4?"LEFT / RIGHT   SKY      SELECT   CONFIRM":page==Page.Grid&&id==11?"LEFT / RIGHT   FIELD      SELECT   CONFIRM":page==Page.Grid?(pad?"A   CONFIRM":"ENTER   CONFIRM"):(pad?"D-PAD   BROWSE     A   CONTINUE":"UP / DOWN   BROWSE     ENTER   CONTINUE"));
+        Footer(page==Page.Grid&&id==4?"LEFT / RIGHT   SKY      SELECT   CONFIRM":page==Page.Grid&&Ridge.Rival(id)?"LEFT / RIGHT   FIELD      SELECT   CONFIRM":page==Page.Grid?(pad?"A   CONFIRM":"ENTER   CONFIRM"):(pad?"D-PAD   BROWSE     A   CONTINUE":"UP / DOWN   BROWSE     ENTER   CONTINUE"));
     }
     void CarBoard()
     {
@@ -288,9 +288,9 @@ public partial class Drive
             Type(67,top+(step-26)/2,entries[i].Name,19,paper,345,ui);
             Type(430,top+(step-23)/2,scores[i]>0?scores[i].ToString("N0"):"—",17,paper,173,mono);
             Type(611,top+(step-23)/2,Award(i),16,amber,150,mono);
-            for(int j=0;j<3;j++)Type(x[3+j],top+(step-23)/2,id==10||id==11?"—":trial.Goal(id,j).ToString("N0"),16,soft,140,mono);
+            for(int j=0;j<3;j++)Type(x[3+j],top+(step-23)/2,id==10||Ridge.Rival(id)?"—":trial.Goal(id,j).ToString("N0"),16,soft,140,mono);
         }
-        Type(54,H-94,Vehicle.All[recordCar].legacy?"Vela tunes share original event bests. Mastery and traffic scores are per car.":"Continuous practice shares the Free Drive best. Traffic practice is unranked.",16,soft,1140,ui);
+        Type(54,H-94,Vehicle.All[recordCar].legacy?"Vela tunes share original event bests. Mastery and traffic scores are per car.":"Fixed skies, continuous and traffic practice are unranked.",16,soft,1140,ui);
         Footer("LEFT / RIGHT    CHANGE CAR");
     }
     void Options()
@@ -332,7 +332,7 @@ public partial class Drive
     {
         Header("FINISH    /    "+car.spec.name.ToUpper());
         int id=trial.mode;var m=trial.mastery;var road=trial.street;
-        if(id==11){DuelResult();return;}
+        if(Ridge.Rival(id)){DuelResult();return;}
         bool failed=id==10?!road.finished:trial.Ranked?m.failed:id==3&&trial.time<=0;
         Type(51,111,Trials.titles[id].ToUpper(),51,paper,580,display);
         Type(49,184,$"{(int)trial.score:N0}",67,mint,543,mono);

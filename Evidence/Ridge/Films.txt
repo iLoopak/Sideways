@@ -1,0 +1,15 @@
+[FORMAT]
+filename=Evidence/Ridge/ridgeCircuit.mp4
+duration=217.900000
+size=65890455
+[/FORMAT]
+[FORMAT]
+filename=Evidence/Ridge/quarryFinal.mp4
+duration=61.566667
+size=23921360
+[/FORMAT]
+[FORMAT]
+filename=Evidence/Ridge/divideFinal.mp4
+duration=56.566667
+size=21541873
+[/FORMAT]

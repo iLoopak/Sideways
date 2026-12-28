@@ -16,7 +16,7 @@ public partial class Valley : MeshBatch
     public static float Height(float z) => Max(0, z - 30) * .105f - .056f*(z>268?z-256:Max(0,z-244)*Max(0,z-244)/48);
     public static float Slope(float z) => z>244?.105f-.056f*Clamp01((z-244)/24):z > 30 ? .105f : 0;
     public static V P(float x, float z, float y = 0) => new(x, Height(z) + y, z);
-    public static bool Paved(V p) => p.z>=220?Estate.Paved(p):p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
+    public static bool Paved(V p) => p.z>=220?Estate.Paved(p)||p.z>=398&&Ridge.Paved(p):p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
      (Abs(p.x) < 81 && Abs(p.z) < 26) || (Abs(p.x) < 80 && p.z >= -39 && (p.z < -29 || Abs(p.x) < 6 || Abs(Abs(p.x) - 57) < 6)) || Abs(p.x) < 6;
     public Material solid, cut;
     readonly List<Bounds> walls = new();
@@ -27,6 +27,7 @@ public partial class Valley : MeshBatch
         Shade(x, z, w, l, w > 2 ? 2.45f : 1.04f, .78f);
     }
     public RoadTraffic traffic;
+    bool estateRace;
     public float Resolve(Motor car)
     {
         var street=traffic;
@@ -53,6 +54,7 @@ public partial class Valley : MeshBatch
             float extraWidth=car.spec.width-.93f;
             Push(V.forward, p.z + 38.5f-extraWidth,8);
             if(!estateOpen)Push(V.back, 209 - p.z-extraWidth,9);
+            if(p.z<398 || !estateOpen){
             Push(V.left, 80 - p.x-extraWidth,10);
             if(freightOpen && p.x< -72 && p.z> -31)
             {
@@ -60,8 +62,13 @@ public partial class Valley : MeshBatch
                 Push(gap.normalized,gap.magnitude-car.spec.width-.07f,11);
             }
             else Push(V.right, 80 + p.x-extraWidth,11);
+            }
             if(estateOpen && p.z>=220){
-                V edge=Estate.Gap(p);
+                V edge=p.z>431?Ridge.Gap(p):Estate.Gap(p,!estateRace);
+                if(!estateRace&&p.z>=394&&p.z<=431){
+                    V other=Ridge.Gap(p);
+                    if(other.sqrMagnitude<edge.sqrMagnitude)edge=other;
+                }
                 Push(edge.normalized,edge.magnitude-car.spec.width,12);
             }
             else if (p.z > 28)

@@ -13,18 +13,22 @@ public sealed class Duel
     public static bool Apex(int gate)=>gate==1||gate==4||gate==7;
     public static float Line(float z)=>Valley.Road(z);
     public static float Target(int gate)=>Line(marks[gate])-(Apex(gate)?Sign(Line(marks[gate]))*1.6f:0);
-    public static string Key(Vehicle v,int level)=>$"svit.duel.summit.1.{v.id}.{level}";
+    public bool ridge;
+    public int Cap=>ridge?60*Hz:Limit;
+    public int Mark(int gate)=>ridge?Ridge.marks[gate]:marks[gate];
+    public static string Key(Vehicle v,int level,bool high=false)=>high?$"svit.duel.ridge.1.{v.id}.{level}":$"svit.duel.summit.1.{v.id}.{level}";
     public sealed class Driver
     {
         public readonly Motor m;
         public readonly int id;
         public readonly string name;
         public Driver(int index,Motor motor,string label){id=index;m=motor;name=label;}
+        public bool high;
         public int gate,finish,cost,clips,links,hits,stale,drifting,cleanUntil,flash;
         public string reason="",note="";
         public float bank,peak,low=194,lastZ=194,slide,offset;
         int hold,direction,lastSlide,lastDirection,wallClear;
-        float previousAngle,checkpoint=194;
+        float previousAngle;public float checkpoint=194;
         bool wall;
         public int Score=>Max(0,RoundToInt(bank)-cost);
         public bool Done=>finish>0 || reason.Length!=0;
@@ -41,15 +45,16 @@ public sealed class Duel
             if(m.near>.45f){if(++wallClear>=36)wall=false;}else wallClear=0;
             if(wallHit>.8f&&!wall){Penalty(ticks,wallHit,"RAIL");wall=true;}
             float z=m.pos.z,x=m.pos.x;
-            float fresh=Max(0,low-Max(30,z));
-            if(fresh>0)low=Max(30,z);
+            float end=high?Ridge.Finish:30;
+            float fresh=Max(0,low-Max(end,z));
+            if(fresh>0)low=Max(end,z);
             if(low<=checkpoint-.5f){checkpoint=low;stale=0;}else stale++;
             if(stale>Hz*7){reason="Stalled";return;}
             float a=Abs(m.angle);
-            float slope=1.166667f*Cos((z-30)/18);
+            float slope=high?Ridge.Gradient(z):1.166667f*Cos((z-30)/18);
             float speed=-(m.vel.z+slope*m.vel.x)/Sqrt(1+slope*slope);
             bool drift=fresh>0 && ticks>cleanUntil && a>=10 && a<=56 && m.speed>5 &&
-                speed>m.speed*.63f && Abs(m.yaw)<2.7f && !m.gravel && Abs(x-Line(z))<5.4f;
+                speed>m.speed*.63f && Abs(m.yaw)<2.7f && !m.gravel && (high?Abs(x-Ridge.X(1,z))<Ridge.Half(1,z)*Sqrt(1+slope*slope):Abs(x-Line(z))<5.4f);
             int sign=m.angle>0?1:-1;
             if(!drift || sign!=direction)hold=0;
             direction=sign;
@@ -67,12 +72,12 @@ public sealed class Duel
                 lastDirection=sign;lastSlide=ticks;
             }
             previousAngle=m.angle;
-            int mark=marks[gate];
+            int mark=(high?Ridge.marks:marks)[gate];
             if(lastZ>mark && z<=mark)
             {
-                if(lastZ-z>.5f || Abs(x-Line(mark))>5.4f || speed<=0 || V.Dot(m.vel,m.forward)<=0)
+                if(lastZ-z>.5f || (high?Abs(x-Ridge.X(1,mark))>Ridge.Half(1,mark)*Sqrt(1+slope*slope):Abs(x-Line(mark))>5.4f) || speed<=0 || V.Dot(m.vel,m.forward)<=0)
                 {reason="Missed "+(gate+1);return;}
-                if(controlled && Apex(gate) && Abs(x-Target(gate))<3.2f)
+                if(controlled && Apex(gate) && Abs(x-(high?Ridge.X(1,mark)-Sign(Ridge.Wave(mark))*1.6f:Target(gate)))<3.2f)
                 {bank+=90;clips++;Note(ticks,"APEX  +90");}
                 if(++gate==marks.Length)finish=ticks;
             }
@@ -85,15 +90,18 @@ public sealed class Duel
     readonly int[] clear=new int[9];
     public Driver You=>grid[0];
     public bool Complete=>You.Done && grid[1].Done && grid[2].Done;
-    public void Begin(Motor player,int difficulty)
+    public void Begin(Motor player,int difficulty,bool high=false)
     {
-        ticks=-3*Hz;deadline=Limit;level=Clamp(difficulty,0,2);
+        ridge=high;ticks=-3*Hz;deadline=Cap;level=Clamp(difficulty,0,2);
         System.Array.Clear(touching,0,9);System.Array.Clear(clear,0,9);
         grid=new[]{new Driver(0,player,"YOU"),new Driver(1,new Motor{spec=Vehicle.Pico},"IVA"),new Driver(2,new Motor{spec=Vehicle.RS},"RADEK")};
         foreach(var d in grid)
         {
             d.offset=d.id==0?0:d.id==1?-3.42f:3.42f;
-            d.m.Reset(new V(Line(194)+d.offset,0,194),180+Atan(1.166667f*Cos(164f/18))*Rad2Deg);
+            if(ridge){
+                d.high=true;d.low=d.lastZ=d.checkpoint=Ridge.Grid;
+                d.m.Reset(new V(Ridge.X(1,Ridge.Grid)+d.offset,0,Ridge.Grid),180+Atan(Ridge.Gradient(Ridge.Grid))*Rad2Deg);
+            }else d.m.Reset(new V(Line(194)+d.offset,0,194),180+Atan(1.166667f*Cos(164f/18))*Rad2Deg);
         }
     }
     public static bool Ahead(Driver a,Driver b)
@@ -115,17 +123,18 @@ public sealed class Duel
     {
         Motor m=d.m;
         if(d.id==1 && ticks<78)return default;
-        float z=m.pos.z,side=m.pos.x-Line(z);
-        float curve=Line(z),slope=1.166667f*Cos((z-30)/18);
+        float Road(float k)=>ridge?Ridge.X(1,k):Line(k);
+        float z=m.pos.z,side=m.pos.x-Road(z);
+        float curve=ridge?Ridge.Wave(z):Line(z),slope=ridge?Ridge.Gradient(z):1.166667f*Cos((z-30)/18);
         float pace=10.1f+skill*.83f+(d.id==2?1.1f:0)+2.5f*(1-Abs(curve)/21);
         float target=(d.id==1?-1:1)*.52f+Sin(z*.16f+d.id*LineSeed)*(.57f-.17f*skill);
         bool boxed=false;
-        if(z>184)target=d.offset;
+        if(z>(ridge?Ridge.Grid-10:184))target=d.offset;
         foreach(var o in grid)
         {
             if(o==d||o.Done)continue;
             float gap=z-o.m.pos.z;
-            float lane=o.m.pos.x-Line(o.m.pos.z);
+            float lane=o.m.pos.x-Road(o.m.pos.z);
             if(gap< -5.7f || gap>12)continue;
             if(Abs(gap)<7 && o.m.speed<10.7f && Abs(lane-side)<3.9f)boxed=true;
             float pass=side>lane?1:-1;
@@ -139,9 +148,13 @@ public sealed class Duel
             if(gap>1.6f && gap<7 && Abs(lane-side)<3.15f)
                 pace=Min(pace,Max(2,o.m.speed+gap-5.8f));
         }
+        if(ridge){
+            float room=Min(Ridge.Half(1,z),Ridge.Half(1,z-12))-1.55f;
+            target=Clamp(target,-room,room);
+        }
         d.offset=MoveTowards(d.offset,target,.024f);
         float look=Clamp(m.speed*.61f,4.4f,9)/Sqrt(1+slope*slope);
-        float aim=Atan2(Line(z-look)+d.offset-m.pos.x,-look)*Rad2Deg;
+        float aim=Atan2(Road(z-look)+d.offset-m.pos.x,-look)*Rad2Deg;
         float error=DeltaAngle(m.heading*Rad2Deg,aim);
         if(Abs(error)>51)pace=Min(6,pace);
         Input cmd=new(){turn=Clamp(error/27-.27f*m.yaw,-1,1),gas=Clamp01((pace-m.speed)*.72f),brake=Clamp01((m.speed-pace-.5f)*.38f)};
