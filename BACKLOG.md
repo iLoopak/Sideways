@@ -129,4 +129,12 @@ The graded forest drain, orchard halt and garden walls lead into Brick Terrace. 
 
 The valley uses a shared road-edge distance field, wear along wheel paths and repairs, filtered aggregate, fitted grass and masonry finishes. The contact masks retain drainage and fade at their outer edges. [Native comparisons and hitch investigation](Evidence/Finish/Report.md).
 
-Next are Depth & Motion (20) and the After Hours opening chapter (21).
+### Wave 20 · Depth & Motion
+
+Depth now follows the crane and the sunlight. Selected windows show recessed lighting, the tire wake responds to slip and rain, and grouped skid strips reuse their meshes. The first draw of the tire effects happens during startup. [Visual comparisons, hitch diagnosis and performance](Evidence/Depth/Report.md).
+
+The next planned work is the After Hours opening chapter (21).
+
+### Living Valley Traffic · after Wave 21
+
+Owner request, 29 December 13:21 CET. Give the existing railway an occasional moving passenger train, an original unbranded Czech regional motor railcar. Add small vessels navigating the actual river with a wake. Let both travel at natural intervals and in both directions where plausible. Verify track alignment, water height, bridge clearances, continuous arrivals and departures without pop-in, original ambient sound, pooling and LOD. Keep roads and scored routes clear, with no collision or scoring effects. Validate both in motion as a separate wave after First Shift.

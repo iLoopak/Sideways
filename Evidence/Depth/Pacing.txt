@@ -1,0 +1,104 @@
+finishplayHill1A 4907 FPS median p95 p99 max ms | draws peak bytes 59.944 16.672 18.362 19.39 51.279 126.7 336.0 222008815.0
+unfocused 0 collections 19 worst frame 384
+local 384 p99 max 19.634 51.279 frames 379 384 16.464 51.279
+estate max 18.362
+finishplayHill1B 4907 FPS median p95 p99 max ms | draws peak bytes 59.95 16.691 17.863 19.137 45.726 126.7 336.0 222042391.0
+unfocused 0 collections 19 worst frame 384
+local 384 p99 max 20.521 45.726 frames 379 384 16.838 45.726
+estate max 18.466
+finishplayHill1C 4907 FPS median p95 p99 max ms | draws peak bytes 59.913 16.668 17.982 18.695 50.1 126.8 334.0 222007623.0
+unfocused 0 collections 19 worst frame 384
+local 384 p99 max 21.203 50.1 frames 379 384 16.786 50.1
+estate max 18.312
+SUMMARY Hill1 before 59.944 16.672 17.982 19.137 50.1 126.7 336.0 222008815.0 absolute worst 51.279
+dFinalHill1A 4907 FPS median p95 p99 max ms | draws peak bytes 59.986 16.663 17.754 18.538 36.029 128.3 313.0 221921594.0
+unfocused 0 collections 25 worst frame 510
+triangles mean 687996 peak particles 68
+local 384 p99 max 18.011 18.163 frames 379 384 16.498 16.439
+estate max 18.307
+dFinalHill1B 4907 FPS median p95 p99 max ms | draws peak bytes 59.938 16.673 17.704 18.749 42.993 128.4 313.0 221935287.0
+unfocused 0 collections 25 worst frame 514
+triangles mean 688102 peak particles 68
+local 384 p99 max 18.211 18.732 frames 379 384 17.159 17.675
+estate max 18.075
+dFinalHill1C 4907 FPS median p95 p99 max ms | draws peak bytes 59.914 16.674 17.79 18.962 43.764 128.3 313.0 221936967.0
+unfocused 0 collections 24 worst frame 514
+triangles mean 687996 peak particles 68
+local 384 p99 max 18.18 18.73 frames 379 384 16.51 16.119
+estate max 17.78
+SUMMARY Hill1 after 59.938 16.673 17.754 18.749 42.993 128.3 313.0 221935287.0 absolute worst 43.764
+finishplayHill5A 4907 FPS median p95 p99 max ms | draws peak bytes 59.951 16.671 17.983 18.702 46.068 128.1 328.0 222017215.0
+unfocused 0 collections 19 worst frame 384
+local 384 p99 max 18.304 46.068 frames 379 384 17.009 46.068
+estate max 18.76
+finishplayHill5B 4907 FPS median p95 p99 max ms | draws peak bytes 59.925 16.678 18.314 19.854 50.881 128.2 328.0 222024004.0
+unfocused 0 collections 19 worst frame 384
+local 384 p99 max 21.104 50.881 frames 379 384 17.105 50.881
+estate max 18.491
+finishplayHill5C 4907 FPS median p95 p99 max ms | draws peak bytes 59.927 16.683 18.451 20.327 53.003 128.1 326.0 222023868.0
+unfocused 0 collections 19 worst frame 384
+local 384 p99 max 19.167 53.003 frames 379 384 17.434 53.003
+estate max 17.671
+SUMMARY Hill5 before 59.927 16.678 18.314 19.854 50.881 128.1 328.0 222023868.0 absolute worst 53.003
+dFinalHill5A 4907 FPS median p95 p99 max ms | draws peak bytes 59.975 16.658 17.717 18.331 37.156 129.3 330.0 221932090.0
+unfocused 0 collections 25 worst frame 511
+triangles mean 728000 peak particles 81
+local 384 p99 max 18.161 19.447 frames 379 384 17.055 16.014
+estate max 19.008
+dFinalHill5B 4907 FPS median p95 p99 max ms | draws peak bytes 59.986 16.674 17.812 18.663 45.851 129.3 328.0 221967074.0
+unfocused 0 collections 25 worst frame 510
+triangles mean 728126 peak particles 81
+local 384 p99 max 18.216 20.738 frames 379 384 17.036 16.084
+estate max 19.691
+dFinalHill5C 4907 FPS median p95 p99 max ms | draws peak bytes 59.988 16.697 18.93 20.337 30.85 129.3 330.0 221946196.0
+unfocused 0 collections 25 worst frame 511
+triangles mean 728000 peak particles 81
+local 384 p99 max 18.302 19.909 frames 379 384 17.799 15.273
+estate max 20.221
+SUMMARY Hill5 after 59.986 16.674 17.812 18.663 37.156 129.3 330.0 221946196.0 absolute worst 45.851
+surfNewProbeA 12722 FPS median p95 p99 max ms | draws peak bytes 59.915 16.659 18.151 19.026 95.886 116.2 300.0 221736903.0
+unfocused 0 collections 45 worst frame 11043
+local 7740 p99 max 18.718 55.427 frames 7735 7740 41.629 55.427
+surfNewProbeB 12722 FPS median p95 p99 max ms | draws peak bytes 59.96 16.683 18.389 19.619 53.951 116.2 301.0 221751455.0
+unfocused 0 collections 45 worst frame 7740
+local 7740 p99 max 21.295 53.951 frames 7735 7740 44.492 53.951
+surfNewProbeC 12722 FPS median p95 p99 max ms | draws peak bytes 59.967 16.656 17.952 18.678 55.41 116.2 300.0 221731631.0
+unfocused 0 collections 45 worst frame 7740
+local 7740 p99 max 18.254 55.41 frames 7735 7740 44.744 55.41
+SUMMARY Ridge1 before 59.96 16.659 18.151 19.026 55.41 116.2 300.0 221736903.0 absolute worst 95.886
+dFinalRidge1A 12722 FPS median p95 p99 max ms | draws peak bytes 59.917 16.668 17.505 18.105 42.125 117.5 301.0 221941223.0
+unfocused 0 collections 59 worst frame 507
+triangles mean 498276 peak particles 4
+local 7740 p99 max 18.042 33.356 frames 7735 7740 16.907 16.818
+dFinalRidge1B 12722 FPS median p95 p99 max ms | draws peak bytes 59.947 16.672 17.82 18.649 36.675 117.5 300.0 221908151.0
+unfocused 0 collections 58 worst frame 514
+triangles mean 498276 peak particles 4
+local 7740 p99 max 18.951 23.921 frames 7735 7740 16.918 17.69
+dFinalRidge1C 12722 FPS median p95 p99 max ms | draws peak bytes 59.979 16.68 18.826 20.241 29.485 117.5 298.0 221941655.0
+unfocused 0 collections 59 worst frame 509
+triangles mean 498276 peak particles 4
+local 7740 p99 max 20.805 25.659 frames 7735 7740 17.246 15.788
+SUMMARY Ridge1 after 59.947 16.672 17.82 18.649 36.675 117.5 300.0 221941223.0 absolute worst 42.125
+finishplayRidge5 12722 FPS median p95 p99 max ms | draws peak bytes 59.929 16.683 17.945 18.855 62.42 118.0 310.0 221744308.0
+unfocused 0 collections 45 worst frame 7740
+local 7740 p99 max 18.723 62.42 frames 7735 7740 15.845 62.42
+SUMMARY Ridge5 before 59.929 16.683 17.945 18.855 62.42 118.0 310.0 221744308.0 absolute worst 62.42
+dFinalRidge5A 12722 FPS median p95 p99 max ms | draws peak bytes 59.686 16.675 17.801 19.206 41.249 119.0 332.0 221922956.0
+unfocused 0 collections 59 worst frame 509
+triangles mean 520173 peak particles 54
+local 7740 p99 max 18.78 32.922 frames 7735 7740 16.168 16.842
+SUMMARY Ridge5 after 59.686 16.675 17.801 19.206 41.249 119.0 332.0 221922956.0 absolute worst 41.249
+finishplayPort1 7313 FPS median p95 p99 max ms | draws peak bytes 59.983 16.692 18.242 19.164 31.291 126.3 326.0 221815591.0
+unfocused 0 collections 27 worst frame 521
+SUMMARY Port1 before 59.983 16.692 18.242 19.164 31.291 126.3 326.0 221815591.0 absolute worst 31.291
+dFinalPort1A 7313 FPS median p95 p99 max ms | draws peak bytes 59.939 16.695 18.639 20.006 32.812 129.8 326.0 222006711.0
+unfocused 0 collections 35 worst frame 4203
+triangles mean 540022 peak particles 2
+SUMMARY Port1 after 59.939 16.695 18.639 20.006 32.812 129.8 326.0 222006711.0 absolute worst 32.812
+finishplayPort5 7313 FPS median p95 p99 max ms | draws peak bytes 59.941 16.66 18.036 18.957 45.121 139.6 370.0 221781695.0
+unfocused 0 collections 27 worst frame 46
+SUMMARY Port5 before 59.941 16.66 18.036 18.957 45.121 139.6 370.0 221781695.0 absolute worst 45.121
+dFinalPort5A 7313 FPS median p95 p99 max ms | draws peak bytes 59.958 16.716 19.085 20.577 40.506 143.7 364.0 222000983.0
+unfocused 0 collections 35 worst frame 508
+triangles mean 762916 peak particles 51
+SUMMARY Port5 after 59.958 16.716 19.085 20.577 40.506 143.7 364.0 222000983.0 absolute worst 40.506

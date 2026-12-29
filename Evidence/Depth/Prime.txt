@@ -1,0 +1,11 @@
+depthcoldHill 640 matched | local p99 max 22.956 40.416 focus losses 0
+379 14.984 partition 12.494 0.294 2.153 0.044 draws 0 slip live cursor marks gear visible verts triangles 0.10839 0 0 0 1 0 0 0 0
+384 40.416 partition 12.783 1.034 26.567 0.032 draws 123 slip live cursor marks gear visible verts triangles 0.11058 0 1 0 1 0 0 1284755 0
+depthwarmHill 640 matched | local p99 max 18.949 21.699 focus losses 0
+318 21.699 partition 15.049 0.36 6.23 0.061 draws 246 slip live cursor marks gear visible verts triangles 0.00000 0 0 0 1 0 0 1280693 0
+379 16.171 partition 14.234 0.292 1.603 0.042 draws 123 slip live cursor marks gear visible verts triangles 0.10839 0 0 0 1 0 0 0 0
+384 15.63 partition 14.487 0.192 0.932 0.019 draws 0 slip live cursor marks gear visible verts triangles 0.11058 0 1 0 1 0 0 0 0
+depthwarmRidge 7900 matched | local p99 max 18.107 18.415 focus losses 0
+7735 15.58 partition 13.879 0.26 1.399 0.043 draws 98 slip live cursor marks gear visible verts triangles 0.09983 0 0 0 1 0 0 178953 0
+7740 16.178 partition 14.496 0.36 1.286 0.036 draws 98 slip live cursor marks gear visible verts triangles 0.10138 0 1 0 1 0 0 178953 0
+7755 18.415 partition 14.969 0.325 3.023 0.098 draws 194 slip live cursor marks gear visible verts triangles 0.08150 0 2 0 1 0 0 351350 0

@@ -247,6 +247,9 @@ public partial class Valley : MeshBatch
             Mark(x, -28, 12, 5, tar, .006f);
         for (int i = 0; i < 62; i++)
             Mark(R(-79, 79), R(-25, 25), R(.25f, 2), R(.4f, 4), i % 2 == 0 ? 0x585b64 : 0x6a6e75, .008f + i * .00004f);
+        // The flat apron receives shadows. Keep the distant railway and
+        // workshops independently culled from the road and each other.
+        Bake("Svit works",cut,false);
         surface = 255;
         for (int i = -80; i < 80; i += 6)
             Mark(i, -34.5f, 3, .14f);
@@ -306,6 +309,7 @@ public partial class Valley : MeshBatch
                 if(s<0 && z> -23 && z<19)z=z>0?20+z*.22f:-24+z*.11f;
                 Tree(s*83,s>0&&z< -23?-20:z,R(4,11));
             }
+            Bake(s<0?"West workshops":"East workshops",cut);
         }
         for (int i = -90; i <= 90; i++)
         {
@@ -322,6 +326,7 @@ public partial class Valley : MeshBatch
             Box(metal, P(0, -60 + s * .75f, .18f), 184, .13f, .12f);
         for (int j = 0; j < 6; j++)
             Box(j % 2 == 0 ? 0x983f27 : 0x286065, P(-42 + j * 11, -60, .5f), 10, 3, 3);
+        Bake("Rail embankment",cut);
         for (int x = -72; x <= 72; x += 24)
         {
             Box(metal, P(x, -25), .15f, 7, .15f);
@@ -346,7 +351,7 @@ public partial class Valley : MeshBatch
         Bank();
         LoadingApron();
         Mill();
-        Bake("Svit works", cut);
+        Bake("Mill service pipes",cut);
         // Bay flags stand on the perimeter wall or pass rail, outside the drive.
         for(int i=0;i<4;i++){
             V foot=i==3?P(Road(194)+6.48f,194):P(Trials.gates[i].x,i==1?-40:27);

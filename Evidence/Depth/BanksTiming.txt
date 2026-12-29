@@ -1,0 +1,19 @@
+finishplayPort5 7313 FPS median p95 p99 max ms | draws peak bytes 59.941 16.66 18.036 18.957 45.121 139.6 370.0 221781695.0
+unfocused 0 collections 27 worst frame 46
+dQuaybaseB 7313 FPS median p95 p99 max ms | draws peak bytes 59.962 16.673 18.223 19.494 48.332 139.6 368.0 221818471.0
+unfocused 0 collections 27 worst frame 513
+triangles mean 1021989 peak particles 40
+dQuaybaseC 7313 FPS median p95 p99 max ms | draws peak bytes 59.975 16.693 18.356 19.857 33.002 139.6 368.0 221818687.0
+unfocused 0 collections 27 worst frame 514
+triangles mean 1021989 peak particles 40
+SUMMARY PORT5 base 59.962 16.673 18.223 19.494 45.121 139.6 368.0 221818471.0 absolute worst 48.332
+dFinalPort5A 7313 FPS median p95 p99 max ms | draws peak bytes 59.958 16.716 19.085 20.577 40.506 143.7 364.0 222000983.0
+unfocused 0 collections 35 worst frame 508
+triangles mean 762916 peak particles 51
+dQuayplayB 7313 FPS median p95 p99 max ms | draws peak bytes 59.979 16.692 18.661 20.166 33.85 143.7 363.0 222036236.0
+unfocused 0 collections 35 worst frame 506
+triangles mean 762916 peak particles 51
+dQuayplayC 7313 FPS median p95 p99 max ms | draws peak bytes 59.987 16.667 17.819 18.727 33.015 143.7 365.0 222003687.0
+unfocused 0 collections 35 worst frame 515
+triangles mean 762729 peak particles 51
+SUMMARY PORT5 play 59.979 16.692 18.661 20.166 33.85 143.7 364.0 222003687.0 absolute worst 40.506

@@ -9,7 +9,6 @@ public partial class Drive
     readonly V[] prev = new V[2];
     readonly V[] edge = new V[2];
     readonly float[] emissionCarry = new float[2];
-    readonly MeshBatch marks = new();
     float airborne;
     void ClearContacts()
     {
@@ -18,10 +17,10 @@ public partial class Drive
             edge[i] = prev[i] = V.zero;
             emissionCarry[i] = 0;
         }
+        count=0;
         airborne = 0;
+        ResetWake();
     }
-    readonly Transform[] rubber = new Transform[160];
-    int cursor, count, gear;
     void Effects()
     {
         tread = new Material(Resources.Load<Shader>("Rubber"));
@@ -38,6 +37,8 @@ public partial class Drive
         main.simulationSpace = ParticleSystemSimulationSpace.World;
         main.startLifetime = 1.3f;
         main.startSpeed = 0;
+        main.maxParticles=VapourLimit;
+        main.cullingMode=ParticleSystemCullingMode.AlwaysSimulate;
         var emission = mist.emission;
         emission.enabled = false;
         var gradient = new Gradient();
@@ -47,7 +48,7 @@ public partial class Drive
         fade.color = gradient;
         var size = mist.sizeOverLifetime;
         size.enabled = true;
-        size.size = new ParticleSystem.MinMaxCurve(1, AnimationCurve.EaseInOut(-.18f, .08f, .92f, 1));
+        size.size = new ParticleSystem.MinMaxCurve(1, new AnimationCurve(new Keyframe(0,.15f,1.9f,1.9f),new Keyframe(.37f,.73f,1,1),new Keyframe(1,1,0,0)));
         var mat = new Material(Resources.Load<Shader>("Mist"));
         mist.GetComponent<ParticleSystemRenderer>().sharedMaterial = mat;
         mist.Play();
@@ -70,6 +71,8 @@ public partial class Drive
         tyre = car.slip;
         timbre=(car.spec.pitch-1)*4;
         rpm = car.spec.pitch * (28 + Min(155, car.speed * 7 / (1 + .38f * gear) + car.gas * 28 + car.slip * 37));
+        LiftWake(dt);
+        Exhaust(dt);
         float sliding = InverseLerp(.08f, .94f, car.slip) * InverseLerp(2.8f, 10, car.speed);
         airborne = MoveTowards(airborne, sliding, dt * (sliding > airborne ? 1.8f : 5.2f));
         for (int i = 0; i < 2; i++)
@@ -82,39 +85,15 @@ public partial class Drive
             float energy = dirt ? InverseLerp(3, 15, car.speed) * (.54f + .46f * sliding)
                 : Sqrt(sliding * airborne) * weight;
             float distance = V.Distance(prev[i], p);
-            if(liveSky&&!dirt&&sky.wet>.12f&&distance>.066f&&distance<2&&car.speed>5){
-                mist.Emit(new ParticleSystem.EmitParams {
-                    position=p,velocity=car.vel*.19f-car.forward*1.6f+V.up*1.34f+car.right*side,
-                    startSize=.77f,startLifetime=.34f,startColor=new Color(.73f,.84f,.92f,.4f*sky.wet)
-                },1);
-            }
-            if (energy > .025f && distance < 2)
-            {
-                // Space puffs along each contact path, independent of display rate.
-                emissionCarry[i] += (19 + 26 * energy) * dt + distance * 1.25f;
-                int n = FloorToInt(emissionCarry[i]);
-                emissionCarry[i] -= n;
-                for (int j = 0; j < n; j++)
-                {
-                    V pos = V.Lerp(prev[i], p, (j + .5f) / n);
-                    V wake = car.vel * .085f + car.right * (side * .46f) + V.up * (.47f + .38f * energy);
-                    var tint = dirt ? new Color(.83f, .65f, .43f) : new Color(.94f, .96f, 1);
-                    tint.a = Clamp01(.64f * energy);
-                    mist.Emit(new ParticleSystem.EmitParams {
-                        position = pos + V.up * .09f, velocity = wake + Random.insideUnitSphere * .77f,
-                        startSize = (.98f + 3.65f * energy) * Random.Range(.77f, 1.24f),
-                        startLifetime = (.52f + 1.36f * energy) * Random.Range(.77f, 1.16f),
-                        rotation = Random.Range(0, 360), angularVelocity = Random.Range(-65f, 65f),
-                        startColor = tint }, 1);
-                }
-            }
+            WheelWake(i,p,side,dt,distance,energy,dirt);
             if (distance < .026f) continue;
             if (distance < 1.85f && sliding > .025f && !dirt && Valley.Paved(prev[i]))
             {
                 V across = V.Cross(V.up, p - prev[i]).normalized * (.102f + .038f * weight);
                 V last = V.Dot(edge[i], across) > 0 ? edge[i] : across;
-                marks.surface = (byte)(Clamp01((.69f * sliding + .31f * heat) * weight) * 218);
-                marks.Face(0xffffff, prev[i] - last, p - across, p + across, prev[i] + last);
+                byte alpha = (byte)(Clamp01((.69f * sliding + .31f * heat) * weight) * 218);
+                var page=rubber[cursor/Group]??=new TreadPage(tread);
+                page.Add(cursor%Group,count,alpha, prev[i] - last, p - across, p + across, prev[i] + last);
                 edge[i] = across;
                 count++;
             }
@@ -123,13 +102,8 @@ public partial class Drive
         }
         if (count >= 8 || count > 0 && sliding <= .025f)
         {
-            if (rubber[cursor])
-            {
-                Destroy(rubber[cursor].GetComponent<MeshFilter>().sharedMesh);
-                Destroy(rubber[cursor].gameObject);
-            }
-            rubber[cursor] = marks.Bake("Rubber", tread, false);
-            cursor = (cursor + 1) % rubber.Length;
+            rubber[cursor/Group].Flush(cursor%Group,count);
+            cursor=(cursor+1)%Flushes;
             count = 0;
         }
     }

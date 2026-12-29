@@ -1,0 +1,6 @@
+smoke 330 identical driving telemetry except wall time 110 decoded frames 5.5 seconds 3910009 bytes
+rain 330 identical driving telemetry except wall time 110 decoded frames 5.5 seconds 3978845 bytes
+dust 330 identical driving telemetry except wall time 110 decoded frames 5.5 seconds 3508336 bytes
+Run1 4907 identical driving telemetry except wall time 1636 decoded frames 81.8 seconds 36659372 bytes
+Run2 4907 identical driving telemetry except wall time 1636 decoded frames 81.8 seconds 36717540 bytes
+Run5 4907 identical driving telemetry except wall time 1636 decoded frames 81.8 seconds 36321363 bytes

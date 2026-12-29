@@ -53,6 +53,7 @@ public partial class Drive : MonoBehaviour
         trial.mastery.showGhost = PlayerPrefs.GetInt("svit.ghost",1) != 0;
         Restart(4);
         BootBoard();
+        StartCoroutine(PrimeTyres());
         TestStart();
     }
     void Setup()

@@ -1,0 +1,12 @@
+dLightbase 4907 FPS median p95 p99 max ms | draws peak bytes 59.89 16.67 18.013 19.008 44.259 138.9 358.0 222045623.0
+unfocused 0 collections 19 worst frame 384
+triangles mean 1022372 peak particles 85
+dAirHill 4907 FPS median p95 p99 max ms | draws peak bytes 59.913 16.65 17.933 18.569 51.572 138.9 358.0 222100655.0
+unfocused 0 collections 19 worst frame 384
+triangles mean 1022372 peak particles 85
+dLightplay 4907 FPS median p95 p99 max ms | draws peak bytes 59.927 16.694 18.577 19.903 49.098 138.9 358.0 222118623.0
+unfocused 0 collections 19 worst frame 384
+triangles mean 1022372 peak particles 85
+dLoopAmber 4907 FPS median p95 p99 max ms | draws peak bytes 59.975 16.641 17.943 18.736 42.633 141.3 336.0 221923810.0
+unfocused 0 collections 25 worst frame 514
+triangles mean 867015 peak particles 68

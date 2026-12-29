@@ -1,0 +1,20 @@
+dFastbaseA 640 FPS median p95 p99 max ms | draws peak bytes 216.082 4.031 7.977 9.711 26.542 101.7 224.0 221695351.0
+unfocused 0 collections 4 worst frame 384
+triangles mean 1473049 peak particles 6
+dFastbaseB 640 FPS median p95 p99 max ms | draws peak bytes 205.812 4.367 8.593 9.947 26.274 101.6 224.0 221695615.0
+unfocused 0 collections 4 worst frame 384
+triangles mean 1470529 peak particles 6
+dFastbaseC 640 FPS median p95 p99 max ms | draws peak bytes 209.873 4.148 8.388 9.136 31.423 101.6 222.0 221646351.0
+unfocused 0 collections 4 worst frame 384
+triangles mean 1470529 peak particles 6
+SUMMARY base 209.873 4.148 8.388 9.711 26.542 101.6 224.0 221695351.0 1470529.37 absolute worst 31.423
+dFastplayA 640 FPS median p95 p99 max ms | draws peak bytes 190.312 4.939 8.517 10.339 13.224 120.6 254.0 221933431.0
+unfocused 0 collections 6 worst frame 27
+triangles mean 1240899 peak particles 4
+dFastplayB 640 FPS median p95 p99 max ms | draws peak bytes 191.123 5.018 8.602 9.803 10.785 120.8 254.0 221882423.0
+unfocused 0 collections 6 worst frame 270
+triangles mean 1240899 peak particles 4
+dFastplayC 640 FPS median p95 p99 max ms | draws peak bytes 190.207 4.779 8.715 10.362 12.247 120.8 254.0 221881703.0
+unfocused 0 collections 6 worst frame 18
+triangles mean 1242942 peak particles 4
+SUMMARY play 190.312 4.939 8.602 10.339 12.247 120.8 254.0 221882423.0 1240898.992 absolute worst 13.224

@@ -8,6 +8,7 @@ Shader "Svit/Mist"{
  #pragma vertex v
  #pragma fragment f
  #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+ float4 _SkyMix;
  struct O{float4 p:SV_POSITION;float2 uv:TEXCOORD0;half4 c:COLOR;};
  O v(float3 p:POSITION,float2 uv:TEXCOORD0,half4 c:COLOR){O o;o.p=TransformObjectToHClip(p);o.c=c;o.uv=uv;return o;}
  float random2(float2 v){
@@ -23,10 +24,19 @@ Shader "Svit/Mist"{
  }
  half4 f(O i):SV_Target{
    float2 p=i.uv*2-1;
-   float cloud=billow(p*3.1)+.52*billow(p*7.4)+.23*billow(p*16);
+   // Twist the fine breakup around a coherent core. The emitter spins
+   // left and right wakes in opposite directions as they expand.
+   float2 q=p+float2(-p.y,p.x)*(.68*dot(p,p));
+   float core=billow(q*2.6);
+   float cloud=core+.44*billow(q*6.8+core)+.14*billow(p*14);
    float weight=saturate(1-dot(p,p));
-   float density=weight*weight*smoothstep(.29,1.26,cloud);
-   return half4(i.c.rgb*(.82+.17*cloud),i.c.a*density*.76);
+   float density=weight*sqrt(weight)*smoothstep(.21,1.06,cloud);
+   half3 air=lerp(half3(1,1,1),half3(.24,.38,.54),_SkyMix.x);
+   air*=lerp(half3(1,1,1),half3(1.13,.91,.72),_SkyMix.y);
+   // Cool droplets catch more light than the neutral rubber plume.
+   half water=smoothstep(.12,.29,i.c.b-i.c.r);
+   air=lerp(air,half3(.81,.91,1.),water*_SkyMix.x);
+   return half4(i.c.rgb*(.73+.31*cloud)*air,i.c.a*density*.81);
  }
  ENDHLSL
  }

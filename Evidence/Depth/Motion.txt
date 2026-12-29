@@ -1,0 +1,57 @@
+d19smokenocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.458 16.662 18.258 20.17 47.843 108.3 252.0 221886340.0
+unfocused 0 collections 3 worst frame 100
+triangles mean 1332065 peak particles 101
+peak slip 1.0 first particle 99 peak contact 11.0556
+dWakesmokenocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.428 16.706 19.295 20.784 50.625 108.9 252.0 222034068.0
+unfocused 0 collections 3 worst frame 101
+triangles mean 1335902 peak particles 85
+rear wheel unpaved frames 0
+peak slip 1.0 first particle 45 peak contact 11.0556
+d20smokenocapture 330 FPS median p95 p99 max ms | draws peak bytes 60.001 16.713 17.815 19.175 19.439 120.1 252.0 222055740.0
+unfocused 0 collections 5 worst frame 267
+triangles mean 1164278 peak particles 85
+rear wheel unpaved frames 0
+peak slip 1.0 first particle 45 peak contact 11.0556
+dReleasesmokenocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.98 16.729 18.237 19.341 21.735 112.2 234.0 221981268.0
+unfocused 0 collections 5 worst frame 212
+triangles mean 1205078 peak particles 85
+rear wheel unpaved frames 0
+peak slip 1.0 first particle 45 peak contact 11.0556
+d19rainnocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.443 16.769 19.159 21.102 52.083 138.5 310.0 221851588.0
+unfocused 0 collections 3 worst frame 101
+triangles mean 1705357 peak particles 141
+peak slip 1.0 first particle 47 peak contact 11.0556
+dWakerainnocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.269 16.76 18.626 20.394 51.851 138.4 310.0 222044292.0
+unfocused 0 collections 3 worst frame 101
+triangles mean 1705259 peak particles 69
+rear wheel unpaved frames 0
+peak slip 1.0 first particle 45 peak contact 11.0556
+d20rainnocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.99 16.666 17.912 18.744 19.821 144.1 300.0 221985639.0
+unfocused 0 collections 5 worst frame 212
+triangles mean 1394346 peak particles 83
+rear wheel unpaved frames 0
+peak slip 1.0 first particle 44 peak contact 11.0556
+dReleaserainnocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.987 16.684 18.017 18.675 19.395 137.6 284.0 221911975.0
+unfocused 0 collections 5 worst frame 18
+triangles mean 1472580 peak particles 83
+rear wheel unpaved frames 0
+peak slip 1.0 first particle 44 peak contact 11.0556
+dLightdustnocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.434 16.648 18.272 19.99 53.433 151.8 343.0 222174276.0
+unfocused 0 collections 3 worst frame 42
+triangles mean 1098064 peak particles 207
+peak slip 1.0 first particle 3 peak contact 3.721566
+dWakedustnocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.804 16.716 19.612 21.409 36.123 151.8 342.0 222280084.0
+unfocused 0 collections 3 worst frame 42
+triangles mean 1098012 peak particles 162
+rear wheel unpaved frames 46
+peak slip 1.0 first particle 3 peak contact 3.721566
+d20dustnocapture 330 FPS median p95 p99 max ms | draws peak bytes 59.886 16.676 18.603 19.442 21.234 132.1 270.0 222119348.0
+unfocused 0 collections 5 worst frame 168
+triangles mean 719426 peak particles 162
+rear wheel unpaved frames 46
+peak slip 1.0 first particle 3 peak contact 3.721566
+dReleasedustnocapture 330 FPS median p95 p99 max ms | draws peak bytes 60.003 16.692 17.771 18.331 20.972 132.1 270.0 222128892.0
+unfocused 0 collections 5 worst frame 168
+triangles mean 719494 peak particles 162
+rear wheel unpaved frames 46
+peak slip 1.0 first particle 3 peak contact 3.721566

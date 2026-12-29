@@ -53,6 +53,7 @@ float noise(float2 p){
  return lerp(lerp(hash(i),hash(i+float2(1,0)),f.x),lerp(hash(i+float2(0,1)),hash(i+1),f.x),f.y);
 }
 #include "../Surface/Finish.hlsl"
+#include "../Surface/Air.hlsl"
 half4 frag(V i):SV_Target {
  bool leaf=abs(i.col.a-195./255.)<.003;
  half4 spray=SAMPLE_TEXTURE2D(_Sprig,sampler_Sprig,i.uv);
@@ -94,7 +95,7 @@ half4 frag(V i):SV_Target {
  float finishId=round(i.col.a*255);
  bool damaged=finishId>=234 && finishId<=239;
  if(damaged)finishId-=24;
- half3 sheen=0;
+ half3 sheen=0,interior=0;
  float pixel=max(.0001,max(length(ddx(i.w)),length(ddy(i.w))));
  float roadTrack=0,repair=0;
  float2 wallUV=float2(abs(n.z)>abs(n.x)?p.x:p.y,i.w.y);
@@ -239,16 +240,9 @@ half4 frag(V i):SV_Target {
    float moss=smoothstep(.53,.87,noise(p*1.46)+.17*grit+.14*n.y);
    base=lerp(base,base*half3(.46,.69,.24),moss);
    base*=.67+.33*smoothstep(-1.4,1.65,elevation);
- } else if(abs(i.col.a-205./255.)<.003){
-   // Project a second mullion plane and clerestory lights behind the glazing.
-   float2 glass=float2(p.x,i.w.y);
-   float2 room=glass-.96*view.xy/max(.22,abs(view.z));
-   float2 cell=frac(room*float2(.53,.73));
-   float structure=step(.061,cell.x)*step(.09,cell.y);
-   float lamp=step(.89,cell.y)*step(.41,cell.x)*step(.52,hash(floor(room*.73)));
-   base=base*(.32+.46*structure+.32*grime)+half3(.52,.38,.16)*lamp;
-   base+=half3(.064,.12,.17)*smoothstep(.27,.75,noise(glass*.64+view.xy));
-   spec=.48;
+ } else if(finishId==205||finishId==206){
+   if(abs(n.y)<.45)base=WindowLight(i.w,n,view,base,finishId==206,interior);
+   spec=.41;
  } else if(finishId>=210 && finishId<=215){
    #ifdef FLEET_PBR
    half4 packed=SAMPLE_TEXTURE2D(_Finish,sampler_Finish,i.uv);
@@ -350,8 +344,6 @@ half4 frag(V i):SV_Target {
  half3 col=base*(bounce+half3(1.38,1.13,.804)*saturate(dot(n,sun.direction))*shadow);
  col+=sheen;
  col+=spec*shadow*(pow(saturate(dot(n,normalize(sun.direction+view))),24)+.17*pow(1-saturate(dot(n,view)),3));
- float farPath=max(0,distance(_WorldSpaceCameraPos,i.w)-36);
- half3 transmission=exp(-farPath*farPath*half3(.000114,.000156,.000221));
  if(_Weather.w>.5){
    float night=_SkyMix.x,gold=_SkyMix.y,cloud=_SkyMix.z,fog=_SkyMix.w;
    float wet=_Weather.x;
@@ -382,9 +374,10 @@ half4 frag(V i):SV_Target {
        col+=wet*(.13+.48*pool+.35*glint)*(_Horizon.rgb*.31+half3(.023,.04,.062));
        col+=wet*pool*beam*half3(.14,.12,.08)*(.55+grime);
      }
-   }else if(finishId==205 || finishId==204){
-     float pane=hash(floor(float2((p.x+p.y)/2.25,i.w.y/3.9)));
-     if(finishId==204 || pane>.46)col+=dark*dark*half3(1,.51,.17)*(.42+.75*pane);
+   }else if(finishId==205||finishId==206){
+     col+=dark*dark*interior;
+   }else if(finishId==204){
+     col+=dark*dark*half3(1,.51,.17)*(.42+.75*hash(floor(float2((p.x+p.y)/2.25,i.w.y/3.9))));
    }else if(finishId==213){
      float rear=step(base.b*1.65,base.r);
      col+=base*(dark*1.65+rear*_Weather.z*2.35*step(length(d),3.2));
@@ -396,10 +389,8 @@ half4 frag(V i):SV_Target {
      col+=half3(.018,.056,.11)*night*(.66+.48*grime);
    }
    if(finishId>=210&&finishId<=215)col+=base*night*.135;
-   float veil=fog*smoothstep(19.,69.,distance(_WorldSpaceCameraPos,i.w))*.77;
-   return half4(lerp(_Horizon.rgb,col,transmission*(1-veil)),1);
  }
- return half4(lerp(half3(.59,.715,.84),col,transmission),1);
+ return half4(ValleyAir(col,i.w,view,sun.direction,shadow),1);
 }
 ENDHLSL
 }

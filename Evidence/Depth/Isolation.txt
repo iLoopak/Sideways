@@ -1,0 +1,32 @@
+depthsurveycostHill 640 matched | local p99 max 26.117 45.759 focus losses 0
+379 16.589 partition 15.695 0.139 0.72 0.034 draws 107 slip live cursor marks gear visible verts triangles 0.10839 3 0 0 1 17 772934 1592901
+384 45.759 partition 15.672 0.24 29.799 0.047 draws 107 slip live cursor marks gear visible verts triangles 0.11058 5 1 0 1 17 772934 1566131
+Visibility changes
+depthblankHill 640 matched | local p99 max 18.552 19.062 focus losses 0
+295 19.062 partition 15.858 0.647 2.478 0.08 draws 52 slip live cursor marks gear visible verts triangles 0.00000 0 0 0 1 0 0 436
+379 16.312 partition 13.996 0.523 1.74 0.053 draws 52 slip live cursor marks gear visible verts triangles 0.10839 3 0 0 1 0 0 436
+384 17.727 partition 15.291 0.684 1.716 0.036 draws 52 slip live cursor marks gear visible verts triangles 0.11058 5 1 0 1 0 0 872
+depthnoshadowHill 640 matched | local p99 max 28.41 50.268 focus losses 0
+379 16.757 partition 15.933 0.154 0.654 0.017 draws 70 slip live cursor marks gear visible verts triangles 0.10839 3 0 0 1 0 0 380363
+384 50.268 partition 15.759 0.498 33.988 0.023 draws 70 slip live cursor marks gear visible verts triangles 0.11058 5 1 0 1 0 0 380369
+depthnovfxHill 640 matched | local p99 max 29.658 51.707 focus losses 0
+379 17.677 partition 15.348 0.708 1.582 0.038 draws 212 slip live cursor marks gear visible verts triangles 0.10839 3 0 0 1 0 0 3185794
+384 51.707 partition 13.806 0.725 37.136 0.04 draws 106 slip live cursor marks gear visible verts triangles 0.11058 5 1 0 1 0 0 1566123
+depthnohudHill 640 matched | local p99 max 43.408 48.333 focus losses 0
+376 48.333 partition 47.156 0.275 0.877 0.025 draws 61 slip live cursor marks gear visible verts triangles 0.10588 1 0 0 1 0 0 1592469
+379 16.839 partition 16.026 0.173 0.624 0.016 draws 61 slip live cursor marks gear visible verts triangles 0.10839 3 0 0 1 0 0 1592471
+384 43.408 partition 13.574 0.755 29.043 0.037 draws 61 slip live cursor marks gear visible verts triangles 0.11058 5 1 0 1 0 0 1565703
+depthoffsetHill 640 matched | local p99 max 37.519 48.076 focus losses 0
+379 16.882 partition 15.717 0.153 0.922 0.09 draws 198 slip live cursor marks gear visible verts triangles 0.10839 3 0 0 1 0 0 2888922
+384 48.076 partition 15.975 0.442 31.631 0.028 draws 198 slip live cursor marks gear visible verts triangles 0.11058 5 1 0 1 0 0 2888932
+depthsurveycostRidge 7900 matched | local p99 max 46.678 52.933 focus losses 0
+7735 46.678 partition 45.454 0.269 0.913 0.042 draws 99 slip live cursor marks gear visible verts triangles 0.09983 1 0 0 1 20 158701 178955
+7740 52.933 partition 15.547 0.327 37.017 0.041 draws 198 slip live cursor marks gear visible verts triangles 0.10138 4 1 0 1 20 158701 357920
+Visibility changes
+7743,50,False,Verge planting,3864
+7745,214,False,Pine divide,6096
+7751,239,True,Pine divide,5780
+depthblankRidge 7900 matched | local p99 max 18.046 19.176 focus losses 0
+7681 19.176 partition 15.044 0.405 3.649 0.077 draws 0 slip live cursor marks gear visible verts triangles 0.00000 0 0 0 1 0 0 0
+7735 14.424 partition 13.512 0.231 0.663 0.017 draws 48 slip live cursor marks gear visible verts triangles 0.09983 1 0 0 1 0 0 308
+7740 17.399 partition 15.227 0.899 1.23 0.043 draws 96 slip live cursor marks gear visible verts triangles 0.10138 4 1 0 1 0 0 616

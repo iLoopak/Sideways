@@ -2,6 +2,10 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Depth & Motion
+
+Try **Play → Continuous** in Amber river for low sunlight through the forest, then Night rain by the reading hall. A dry slide leaves rolling smoke and tire marks. In rain the wake breaks into two short fans behind the rear wheels. [Matched drives, lighting and frame timings](Evidence/Depth/Report.md).
+
 ## Surface Identity
 
 Take the Runa from the loading yard past the orchard and up to Kiln Road. Look for tire arcs around the drain covers, narrow tar seams in the repairs and limestone dust at the quarry edge. Switch to Night rain in Continuous to see the wheel paths catch the headlights. [Matched drives and measurements](Evidence/Finish/Report.md).

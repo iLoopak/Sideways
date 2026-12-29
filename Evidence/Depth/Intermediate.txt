@@ -1,0 +1,12 @@
+dFastlightPlayerA 640 FPS median p95 p99 max ms | draws peak bytes 179.552 5.129 9.327 10.363 24.954 101.7 224.0 221757967.0
+unfocused 0 collections 4 worst frame 384
+triangles mean 1473049 peak particles 6
+dFastlightPlayerB 640 FPS median p95 p99 max ms | draws peak bytes 187.078 4.877 8.709 10.594 28.338 101.6 222.0 221758351.0
+unfocused 0 collections 4 worst frame 384
+triangles mean 1470529 peak particles 6
+dFastwakeA 640 FPS median p95 p99 max ms | draws peak bytes 185.063 5.118 8.667 10.326 27.188 101.5 224.0 221760159.0
+unfocused 0 collections 4 worst frame 384
+triangles mean 1470529 peak particles 4
+dFastwakeB 640 FPS median p95 p99 max ms | draws peak bytes 184.969 5.044 8.842 10.37 29.679 101.5 223.0 221760335.0
+unfocused 0 collections 4 worst frame 384
+triangles mean 1470529 peak particles 4

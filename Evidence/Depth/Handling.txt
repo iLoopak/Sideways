@@ -1,0 +1,26 @@
+Vela 240
+release    peak  43.13 final    0.00 speed  24.76 m/s recovery 0.744s
+counter    peak  42.45 final   -0.00 speed  24.85 m/s recovery 0.622s
+hand       peak  35.67 final  -35.67 speed  10.39 m/s
+feint      peak  46.41 final  -35.97 speed  10.51 m/s
+brake      peak  43.91 final  -35.63 speed  10.42 m/s
+slalom     peak  52.08 final   -7.84 speed  14.16 m/s
+small      peak   1.39 final   -1.37 speed  25.04 m/s
+half       peak  18.95 final  -16.93 speed  19.36 m/s
+full       peak  45.79 final  -35.91 speed  10.48 m/s
+reverse    peak 180.00 final  170.77 speed   5.47 m/s
+idle       peak   0.00 final    0.00 speed   0.00 m/s
+1800 s simulated, 31.17 km, peak 22.53 m/s, peak slide 60.37 deg, 801.5 s in 15-65 deg band, 490 direction changes
+Vela RS
+release    peak  50.61 final    0.00 speed  26.13 m/s recovery 0.733s
+counter    peak  50.36 final   -0.00 speed  26.19 m/s recovery 0.661s
+hand       peak  51.28 final  -43.40 speed  12.55 m/s
+feint      peak  52.14 final  -43.68 speed  12.99 m/s
+brake      peak  48.64 final  -43.41 speed  12.60 m/s
+slalom     peak  57.42 final  -11.05 speed  16.52 m/s
+small      peak   1.45 final   -1.45 speed  26.31 m/s
+half       peak  21.26 final  -19.79 speed  20.76 m/s
+full       peak  51.12 final  -43.64 speed  12.95 m/s
+reverse    peak 180.00 final  170.77 speed   5.47 m/s
+idle       peak   0.00 final    0.00 speed   0.00 m/s
+1800 s simulated, 34.80 km, peak 24.08 m/s, peak slide 62.01 deg, 852.0 s in 15-65 deg band, 491 direction changes

@@ -1,0 +1,23 @@
+depthWin.log:Build Finished, Result: Success.
+depthMac.log:Build Finished, Result: Success.
+Builds/Windows/Sideways.exe:                     PE32+ executable (GUI) x86-64, for MS Windows
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture x86_64):	Mach-O 64-bit executable x86_64
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture arm64):	Mach-O 64-bit executable arm64
+Builds/Mac/Sideways.app: valid on disk
+Builds/Mac/Sideways.app: satisfies its Designated Requirement
+Identifier=com.svitworks.sideways
+Format=app bundle with Mach-O universal (x86_64 arm64)
+Signature=adhoc
+TeamIdentifier=not set
+Builds/QA/DepthArchive/Sideways.app: valid on disk
+Builds/QA/DepthArchive/Sideways.app: satisfies its Designated Requirement
+Builds/Sideways-Windows-x64.zip verified ZIP, tyre strips, rail embankment, verge field and world assets, route and workshop strings present. QA hook scan clean.
+Builds/Sideways-macOS.zip verified ZIP, tyre strips, rail embankment, verge field and world assets, route and workshop strings present. QA hook scan clean.
+ef8f33c9fcd96455e76de691a3265da8a4461f3a076c8afbd10dd2cdfcfbf86c  Builds/Sideways-Windows-x64.zip
+0838905f85a46cb90d87f84ae11d85645014c27e1b601ef4069353c2f2899238  Builds/Sideways-macOS.zip
+Initialize engine version: 6000.3.29f1 (96d2fe17529c)
+Initializing Metal device caps: Apple M2
+UnloadTime: 10.196458 ms
+Shader warning in 'Svit/Valley': use of potentially uninitialized variable (ValleyAir) at Assets/Surface/Air.hlsl(25) (on d3d11)
+Shader warning in 'Svit/Valley': use of potentially uninitialized variable (ValleyAir) at Assets/Surface/Air.hlsl(25) (on metal)

@@ -89,6 +89,8 @@ public partial class MeshBatch
                 if(racing!=0 && (id==0xffb514 || id==0x04cbb7))id=racing;
                 if(civilian!=0 && (id==0xffb514 || id==0x2257ba))id=civilian;
             }
+            // The authored garden houses use this swatch for recessed glazing.
+            if(!pressed && surface==110 && id==0x24465c)finish=206;
             var col=Ink(id,finish);
             for (int i = 0; i < 3; i++)
             {

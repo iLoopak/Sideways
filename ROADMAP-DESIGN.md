@@ -2,7 +2,7 @@
 **Design pro příští vlny: živé údolí, rozšíření světa a teprve poté závodní kariéra**  
 Návrh, 28. 12. 2026. Podklad: ověřená Wave 13 (`836f0ea`). Hillside Estate je rozpracovaná Wave 14; následující vlny nesmějí záviset na neověřeném výsledku. Následující kapitoly jsou plán, nikoli tvrzení, že už jsou hratelné.
 
-**Stav po Wave 19.** [Hillside Estate](Evidence/Estate/Report.md) a [Living Valley](Evidence/Climate/Report.md) jsou hotové. [Beyond the Valley](Evidence/Ridge/Report.md) přidává dva propojené úseky a tři soutěže. [Two Banks](Evidence/Banks/Report.md) propojuje oba břehy dvěma silničními mosty a přidává dvě tratě. [Seamless Districts](Evidence/Joins/Report.md) sjednocuje přechody mezi lesem, cihlovou čtvrtí, lomem a nábřežím. [Surface Identity](Evidence/Finish/Report.md) odlišuje nový asfalt, záplaty, beton a trávníky podle jejich umístění a opotřebení. Následuje Depth & Motion a poté první kapitola After Hours. Původní zadání zůstávají níže.
+**Stav po Wave 20.** [Hillside Estate](Evidence/Estate/Report.md) a [Living Valley](Evidence/Climate/Report.md) jsou hotové. [Beyond the Valley](Evidence/Ridge/Report.md) přidává dva propojené úseky a tři soutěže. [Two Banks](Evidence/Banks/Report.md) propojuje oba břehy dvěma silničními mosty a přidává dvě tratě. [Seamless Districts](Evidence/Joins/Report.md) sjednocuje přechody mezi lesem, cihlovou čtvrtí, lomem a nábřežím. [Surface Identity](Evidence/Finish/Report.md) odlišuje nový asfalt, záplaty, beton a trávníky podle jejich umístění a opotřebení. [Depth & Motion](Evidence/Depth/Report.md) přidává světlo v korunách a oknech, odlišuje kouř, prach a vodu za koly a připravuje vykreslení stop při spuštění. Následuje první kapitola After Hours. Původní zadání zůstávají níže.
 
 ## O čem to je — SIDEWAYS: After Hours (pracovní název, pokyn majitele 28. 12. 07:47)
 
@@ -162,3 +162,7 @@ Demonstrate the full new-save path from the personal motive in Career to the phy
 - [Summit Duel – pravidla a důkazy](https://github.com/iLoopak/Sideways/blob/main/Evidence/Duel/Report.md): fyzičtí soupeři, podmínky klasifikace, benchmark.
 - [Dílna – odměny a měření](https://github.com/iLoopak/Sideways/blob/main/Evidence/Workshop/Report.md): deset aut, vazby medailí na kosmetiku, omezení výkonu.
 - [Freight Loop](https://github.com/iLoopak/Sideways/blob/main/Evidence/Freight/Report.md): existující spojená trasa, žádný požadavek na druhé město.
+
+## Living Valley Traffic · po Wave 21
+
+Přání majitele z 29. prosince ve 13:21 SEČ. Po první kapitole samostatně ověřit občasný průjezd původního českého regionálního motorového vozu bez log po stávající železnici a plavbu menších lodí po řece. Oba druhy dopravy se mají skutečně pohybovat v přirozených rozestupech, podle možností oběma směry. Prověřit vedení po kolejích, výšku hladiny a průjezdný profil mostů. Zachovat volnou trať bez kolizí a vlivu na bodování. Přidat stopu na hladině a vlastní ruchy. Opakovaně využívat objekty, plynule měnit úroveň detailů a zabránit náhlému objevení před kamerou.
