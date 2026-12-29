@@ -1,0 +1,16 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.29
+240 4816 probes + 162 arc + 8 guard hits OK, 31.54s s5 2041 [454,394,401,398,394] Clean,Clean,Clean,Clean,Clean close 2.85 hit 0.000 gravel 0
+pico 4816 probes + 162 arc + 8 guard hits OK, 31.64s s5 2536 [536,506,480,512,502] Clean,Clean,Clean,Clean,Clean close 3.09 hit 0.000 gravel 0
+regent 4816 probes + 162 arc + 8 guard hits OK, 31.72s s5 1669 [410,369,158,372,360] Clean,Clean,Late recovery,Clean,Clean close 2.84 hit 0.000 gravel 0
+strix 4816 probes + 162 arc + 8 guard hits OK, 30.98s s5 2195 [494,417,439,420,425] Clean,Clean,Clean,Clean,Clean close 2.80 hit 0.000 gravel 0
+RS 4816 probes + 162 arc + 8 guard hits OK, 31.25s s5 2116 [465,404,413,424,410] Clean,Clean,Clean,Clean,Clean close 2.83 hit 0.000 gravel 0
+nami 4816 probes + 162 arc + 8 guard hits OK, 31.28s s5 2544 [563,506,495,489,491] Clean,Clean,Clean,Clean,Clean close 2.83 hit 0.000 gravel 0
+runa 4816 probes + 162 arc + 8 guard hits OK, 31.63s s5 2933 [649,570,543,585,586] Clean,Clean,Clean,Clean,Clean close 2.90 hit 0.000 gravel 0
+flint 4816 probes + 162 arc + 8 guard hits OK, 31.32s s5 2087 [462,400,410,405,410] Clean,Clean,Clean,Clean,Clean close 2.60 hit 0.000 gravel 0
+dvor 4816 probes + 162 arc + 8 guard hits OK, 31.69s s5 2181 [483,428,416,439,415] Clean,Clean,Clean,Clean,Clean close 2.78 hit 0.000 gravel 0
+vesper 4816 probes + 162 arc + 8 guard hits OK, 31.02s s5 2081 [450,413,408,416,394] Clean,Clean,Clean,Clean,Clean close 2.89 hit 0.000 gravel 0

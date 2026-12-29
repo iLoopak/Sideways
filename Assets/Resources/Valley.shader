@@ -70,7 +70,7 @@ half4 frag(V i):SV_Target {
  float2 map=(p+float2(100,70))*float2(5./2048.,5./1536.)+float2(840./2048.,0);
  float aoGround=SAMPLE_TEXTURE2D(_GroundShade,sampler_GroundShade,map).r;
  if(p.x>86 && p.y<55)aoGround=lerp(aoGround,SAMPLE_TEXTURE2D(_QuayShade,sampler_RidgeShade,(p+float2(-80,200))*float2(1./576.,1./256.)).r,smoothstep(86,106,p.x));
- if(p.y>396)aoGround=SAMPLE_TEXTURE2D(_RidgeShade,sampler_RidgeShade,(p+float2(128,-380))*float2(1./256.,1./600.)).r;
+ if(p.y>222)aoGround=lerp(aoGround,SAMPLE_TEXTURE2D(_RidgeShade,sampler_RidgeShade,(p+float2(128,-220))*float2(1./256.,1./768.)).r,smoothstep(222.,234.,p.y));
  float rise=max(0,p.y-244);
  float groundY=max(0,p.y-30)*.105-.056*(rise>24?rise-12:rise*rise/48);
  float elevation=i.w.y-groundY;
@@ -84,7 +84,8 @@ half4 frag(V i):SV_Target {
  // The ridge uses fresh aggregate, sawn stone and turf. Wear follows the
  // physical shoulder meshes, leaving the central road free of broad stains.
  bool quayApron=finishId==18 && p.x>=80 && p.x<112 && p.y<0;
- if((finishId==18&&!quayApron) || finishId==19 || (finishId==20 && (p.y>436 || p.x>=140))){
+ bool ascent=finishId==18 && p.y>385 && p.y<465;
+ if((finishId==18&&!quayApron&&!ascent) || finishId==19 || (finishId==20 && (p.y>436 || p.x>=140))){
    float grain=hash(floor(p*46));
    if(finishId==18){
      base*=.886+.15*grain+.085*grime;
@@ -97,7 +98,13 @@ half4 frag(V i):SV_Target {
    }else{
      float shoulder=max(smoothstep(435,467,p.y),smoothstep(140,167,p.x));
      base*=lerp(.75+.38*grime+.24*grain,.84+.2*noise(.089*p)+.11*grain,shoulder);
-     if(p.x>=140){
+     if(p.y>436 && p.y<479){
+       float grass=noise(p*.28)+.25*noise(p*5.2);
+       half3 verge=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
+       verge*=(.62+.42*grime+.36*hash(floor(p*31)))*(1-.87*aoGround);
+       float reach=p.y+5.*(grass-.65)+3.*sin(p.x*.29);
+       base=lerp(verge,base,smoothstep(443.,469.,reach));
+     }else if(p.x>=140){
        float grass=noise(p*.28)+.25*noise(p*5.2);
        half3 verge=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
        verge*=(.62+.42*grime+.36*hash(floor(p*31)))*(1-.87*aoGround);
@@ -107,6 +114,7 @@ half4 frag(V i):SV_Target {
    }
  }else if(i.col.a<.15){
  half3 fresh=base;
+ if(ascent)base*=half3(.745,.75,.765);
  if(quayApron)base*=half3(.71,.727,.714);
  float a=noise(p*.47),b=noise(p*3.1),c=hash(floor(p*47));
  float aggregate=noise(p*19.7);
@@ -118,10 +126,12 @@ half4 frag(V i):SV_Target {
  float affected=abs(noise(.42*p+.09*b)-.47);
  float road=21*sin((p.y-30)/18);
  float distanceToEdge=p.y>27?abs(p.x-road):abs(p.y+34.5);
- if(finishId==11)distanceToEdge=0;
+ if(finishId==11||ascent)distanceToEdge*=1-smoothstep(220.,239.,p.y);
  float wheel=abs(abs(distanceToEdge-2.45)-.78);
  float fade=smoothstep(.22,.72,wheel);
  if(p.y>27 || p.y<-29){
+   float gateBlend=p.y<0?1.:smoothstep(27.,38.,p.y);
+   half3 forecourt=base;
    base*=.74+.25*fade+.11*b;
    rough=lerp(.49,.84,fade);
    // Match the edge grime to the flared logging turnout. Leave faint paired
@@ -139,6 +149,8 @@ half4 frag(V i):SV_Target {
    base=lerp(base,half3(.26,.205,.135)*(.42+.74*c+.24*aggregate),.68*sand);
    float verge=opening;
    base=lerp(base,half3(.24,.18,.1),verge*.6*smoothstep(4.5,5.45,distanceToEdge+.45*(b-.5)));
+   base=lerp(forecourt,base,gateBlend);
+   rough=lerp(.82,rough,gateBlend);
  } else {
    float apron=step(13,yard.x)*step(yard.x,40)*step(7,yard.y)*step(yard.y,25.8);
    float2 tile=frac((p+float2(.7,.1))/3.35);
@@ -198,8 +210,8 @@ half4 frag(V i):SV_Target {
  float F=.034+.966*pow(1-saturate(dot(view,litView)),5);
  base+=min(.055,D*F*.52)*shadow;
  spec=.034*(1-rough);
- if(quayApron){
-   float t=smoothstep(81.,111.,p.x+2.*(a-.5));
+ if(quayApron||ascent){
+   float t=ascent?smoothstep(426.,463.,p.y+2.*(a-.5)):smoothstep(81.,111.,p.x+2.*(a-.5));
    base=lerp(base,fresh*(.886+.15*hash(floor(p*46))+.085*grime),t);
    spec=lerp(spec,.032,t);
    rough=lerp(rough,.82,t);
@@ -209,6 +221,7 @@ half4 frag(V i):SV_Target {
  base=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
  base*=.62+.42*grime+.36*hash(floor(p*31));
  if(abs(i.col.a-74./255.)<.003){
+   half3 turf=base;
    float wet=i.col.r;
    float incline=1-saturate(n.y);
    float rock=smoothstep(.12,.38,incline+.16*(grime-.5));
@@ -221,7 +234,9 @@ half4 frag(V i):SV_Target {
    base=lerp(base,stone,rock);
    base=lerp(mud,base,saturate(i.col.g*1.4));
    base*=.76+.31*noise(p*.67)+.19*grass;
-   n=normalize(n+float3(grit-.5,0,grime-.5)*.26);
+   float garden=smoothstep(218.,244.,p.y);
+   base=lerp(base,turf,garden);
+   n=normalize(n+float3(grit-.5,0,grime-.5)*.26*(1-garden));
  }
  base*=1-.87*aoGround;
  }else if(i.col.a<.55){

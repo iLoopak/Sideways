@@ -121,4 +121,8 @@ The estate now joins a limestone works and highland pass through two open juncti
 
 The east quay now leads to a market, two working road bridges, a railway viaduct and two south-bank lines. Two Banks and Freight Arches are live Mastery events. [Native drives and measurements](Evidence/Banks/Report.md). Keep the intermittent Wave 16 frame slowdown open for investigation.
 
-Next are Seamless Districts (18), Surface Identity (19), Depth & Motion (20), then the After Hours opening chapter (21).
+### Wave 18 · Seamless Districts
+
+The graded forest drain, orchard halt and garden walls lead into Brick Terrace. The hall approaches blend into planted limestone cuttings. The quays have stepped landings, lit piers and planted rail approaches. [Matched drives and frame traces](Evidence/Joins/Report.md). Keep the ridge render hitch and isolated estate pause open.
+
+Next are Surface Identity (19), Depth & Motion (20), then the After Hours opening chapter (21).

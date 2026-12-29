@@ -1,0 +1,60 @@
+Logs/oldHill1.log:RUN 4908 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+Logs/oldHill1.log:PASS no restart or contact
+Logs/oldHill1.log:PASS return to forest road
+Logs/oldHill5.log:RUN 4908 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+Logs/oldHill5.log:PASS no restart or contact
+Logs/oldHill5.log:PASS return to forest road
+Logs/oldPort1.log:RUN 7314 frames 21945 steps 1328.233m 0.698m nearest 0 impact 0 gravel 0 restarts (-8.09, 0.00, -17.75)
+Logs/oldPort1.log:PASS no restart or contact
+Logs/oldPort1.log:PASS return to forest road
+Logs/oldPort5.log:RUN 7314 frames 21945 steps 1328.233m 0.698m nearest 0 impact 0 gravel 0 restarts (-8.09, 0.00, -17.75)
+Logs/oldPort5.log:PASS no restart or contact
+Logs/oldPort5.log:PASS return to forest road
+Logs/oldRidge1.log:RUN 12723 frames 38172 steps 2308.791m 0.760m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/oldRidge1.log:PASS no restart or contact
+Logs/oldRidge1.log:PASS return to forest road
+Logs/oldRidge5.log:RUN 12723 frames 38172 steps 2308.791m 0.760m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/oldRidge5.log:PASS no restart or contact
+Logs/oldRidge5.log:PASS return to forest road
+Logs/oldPortBack1.log:RUN 7314 frames 21945 steps 1328.163m 0.758m nearest 0 impact 0 gravel 0 restarts (-8.03, 0.00, -17.77)
+Logs/oldPortBack1.log:PASS no restart or contact
+Logs/oldPortBack1.log:PASS return to forest road
+Logs/oldPortBack5.log:RUN 7314 frames 21945 steps 1328.163m 0.758m nearest 0 impact 0 gravel 0 restarts (-8.03, 0.00, -17.77)
+Logs/oldPortBack5.log:PASS no restart or contact
+Logs/oldPortBack5.log:PASS return to forest road
+Logs/oldRidgeBack1.log:RUN 12724 frames 38175 steps 2308.942m 0.546m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/oldRidgeBack1.log:PASS no restart or contact
+Logs/oldRidgeBack1.log:PASS return to forest road
+Logs/oldRidgeBack5.log:RUN 12724 frames 38175 steps 2308.942m 0.546m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/oldRidgeBack5.log:PASS no restart or contact
+Logs/oldRidgeBack5.log:PASS return to forest road
+Logs/newHill1.log:RUN 4908 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+Logs/newHill1.log:PASS no restart or contact
+Logs/newHill1.log:PASS return to forest road
+Logs/newHill5.log:RUN 4908 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+Logs/newHill5.log:PASS no restart or contact
+Logs/newHill5.log:PASS return to forest road
+Logs/newPort1.log:RUN 7314 frames 21945 steps 1328.233m 0.698m nearest 0 impact 0 gravel 0 restarts (-8.09, 0.00, -17.75)
+Logs/newPort1.log:PASS no restart or contact
+Logs/newPort1.log:PASS return to forest road
+Logs/newPort5.log:RUN 7314 frames 21945 steps 1328.233m 0.698m nearest 0 impact 0 gravel 0 restarts (-8.09, 0.00, -17.75)
+Logs/newPort5.log:PASS no restart or contact
+Logs/newPort5.log:PASS return to forest road
+Logs/newRidge1.log:RUN 12723 frames 38172 steps 2308.791m 0.760m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/newRidge1.log:PASS no restart or contact
+Logs/newRidge1.log:PASS return to forest road
+Logs/newRidge5.log:RUN 12723 frames 38172 steps 2308.791m 0.760m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/newRidge5.log:PASS no restart or contact
+Logs/newRidge5.log:PASS return to forest road
+Logs/newPortBack1.log:RUN 7314 frames 21945 steps 1328.163m 0.758m nearest 0 impact 0 gravel 0 restarts (-8.03, 0.00, -17.77)
+Logs/newPortBack1.log:PASS no restart or contact
+Logs/newPortBack1.log:PASS return to forest road
+Logs/newPortBack5.log:RUN 7314 frames 21945 steps 1328.163m 0.758m nearest 0 impact 0 gravel 0 restarts (-8.03, 0.00, -17.77)
+Logs/newPortBack5.log:PASS no restart or contact
+Logs/newPortBack5.log:PASS return to forest road
+Logs/newRidgeBack1.log:RUN 12724 frames 38175 steps 2308.942m 0.546m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/newRidgeBack1.log:PASS no restart or contact
+Logs/newRidgeBack1.log:PASS return to forest road
+Logs/newRidgeBack5.log:RUN 12724 frames 38175 steps 2308.942m 0.546m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/newRidgeBack5.log:PASS no restart or contact
+Logs/newRidgeBack5.log:PASS return to forest road

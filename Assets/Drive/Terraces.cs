@@ -22,12 +22,21 @@ public partial class Valley
         V Ground(int x,int z){
             float loft=SmoothStep(0,1,Max((Abs(x)-64)/65f,(z-436)/64f))*(8+18*PerlinNoise(x*.018f,z*.022f));
             float old=heights[Cell(Clamp(x,-Radius,Radius),Last)]+Max(0,Abs(x)-Radius)*.19f-Height(Last);
-            return P(x,z,Lerp(old,loft-.074f,SmoothStep(0,1,(z-244)/16f)));
+            float h=Lerp(old,loft-.074f,Rise(244,260,z));
+            // The outgoing road bends away from the frozen watershed row.
+            if(z<272){
+                float gap=Abs(x-Estate.Centre(1,z))-6.35f;
+                h=Lerp(h,Lerp(-.33f,-.074f,Rise(244,258,z)),Rise(244,248,z)*(1-Rise(2.4f,7,gap)));
+            }
+            return P(x,z,h);
         }
         surface=60;
         for(int z=244;z<436;z+=2){
-            for(int x=-140;x<140;x+=2)
-                Face(0x929e56,Ground(x,z),Ground(x,z+2),Ground(x+2,z+2),Ground(x+2,z));
+            for(int x=-140;x<140;){
+                int dx=z<260&&x>= -72&&x<72?1:2;
+                Face(0x929e56,Ground(x,z),Ground(x,z+2),Ground(x+dx,z+2),Ground(x+dx,z));
+                x+=dx;
+            }
             if(z%52==50)Bake("Orchard bank",cut);
         }
         surface=255;
@@ -49,8 +58,8 @@ public partial class Valley
                 }
                 Band(-.39f,0,.012f,.012f,0x535553);
                 Band(-.66f,-.54f,.017f,.017f,0xe9dfbd);
-                if(station<244){
-                    Rail(A(0,0),B(0,0));return;
+                if(station<261){
+                    Footway(backward?-1:1,station);return;
                 }
                 bool corner=station>=395 || Abs(station-348)<8;
                 Band(0,.05f,0,.155f,0x978e7c);
@@ -84,7 +93,12 @@ public partial class Valley
         }
         Bake("Hall crescent",cut);
         for(int side=-1;side<=1;side+=2){
-            for(int z=225;z<277;z+=4)Tree(Estate.Edge(side,z,false)+side*R(4,8),z,R(5,9));
+            for(int z=225;z<277;z+=4){
+                float x=Estate.Edge(side,z,false)+side*R(4,8);
+                if(side>0&&z>=257&&z<=265)x+=6;
+                float grade=z>=244?Ground(RoundToInt(x),z).y-Height(z):0;
+                Tree(x,z,R(5,9),grade);
+            }
             for(int j=0;j<7;j++){
                 int z=285+j*16;
                 float edge=side*Estate.Edge(side,z,false);
@@ -144,7 +158,9 @@ public partial class Valley
             if(z%48==45)Bake("Hill orchard",cut);
         }
         Bake("Upper gardens",cut);
+        OrchardGate();
         Highlands();
+        Cuttings();
         Random.state=saved;
     }
     void Garden(float x,float z,int side,bool villa,bool central=false)

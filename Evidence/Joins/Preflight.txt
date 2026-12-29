@@ -1,0 +1,3 @@
+RUN 4908 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+PASS no restart or contact
+FAIL return to forest road page=Drive focus=0

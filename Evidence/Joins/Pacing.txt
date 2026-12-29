@@ -1,0 +1,91 @@
+pacebaseHill1A 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.178 16.898 16.662 17.809 18.534 115.179 125.4 329.0 217491623.0
+unfocused 0 collections 24 over 50 ms 12
+worst 4009 x,z -3.227 275.663 ms 115.179 focus True True GC delta 1 draws 132
+estate 2545 x,z 13.147 288.802 ms 17.912 focus True True GC delta 0 draws 134
+paceplayHill1A 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.238 16.881 16.675 17.764 18.573 115.163 126.7 336.0 222002287.0
+unfocused 0 collections 24 over 50 ms 13
+worst 4009 x,z -3.227 275.663 ms 115.163 focus True True GC delta 1 draws 137 phases 114.407 0.145 0.594 0.018
+estate 2591 x,z 19.849 296.221 ms 17.825 focus True True GC delta 0 draws 142 phases 15.591 0.565 1.635 0.034
+pacebaseHill1B 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.168 16.901 16.692 18.367 20.603 110.629 125.4 326.0 217526079.0
+unfocused 0 collections 24 over 50 ms 13
+worst 4009 x,z -3.227 275.663 ms 110.629 focus True True GC delta 1 draws 132
+estate 2545 x,z 13.147 288.802 ms 20.404 focus True True GC delta 0 draws 268
+paceplayHill1B 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.155 16.905 16.712 18.385 19.684 114.107 126.7 336.0 222028783.0
+unfocused 0 collections 24 over 50 ms 13
+worst 2326 x,z -8.544 249.207 ms 114.107 focus True True GC delta 1 draws 136 phases 113.413 0.124 0.558 0.013
+estate 2564 x,z 15.980 291.809 ms 18.872 focus True True GC delta 0 draws 272 phases 15.701 0.583 2.547 0.042
+pacebaseHill1C 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.226 16.884 16.703 18.431 20.018 113.311 125.4 329.0 217526143.0
+unfocused 0 collections 24 over 50 ms 12
+worst 4009 x,z -3.227 275.663 ms 113.311 focus True True GC delta 1 draws 0
+estate 2557 x,z 14.940 290.698 ms 18.584 focus True True GC delta 0 draws 133
+paceplayHill1C 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.155 16.905 16.692 18.379 19.687 114.799 126.8 336.0 222036911.0
+unfocused 0 collections 24 over 50 ms 13
+worst 2326 x,z -8.544 249.207 ms 114.799 focus True True GC delta 1 draws 136 phases 113.988 0.149 0.647 0.014
+estate 2569 x,z 16.718 292.608 ms 18.67 focus True True GC delta 0 draws 272 phases 15.087 0.482 3.056 0.046
+SUMMARY Hill 1 base 59.178 16.898 16.692 18.367 20.018 113.311 125.4 329.0 217526079.0 absolute worst 115.179
+SUMMARY Hill 1 play 59.155 16.905 16.692 18.379 19.684 114.799 126.7 336.0 222028783.0 absolute worst 115.163
+pacebaseHill5A 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.156 16.905 16.666 17.898 18.575 115.901 126.6 317.0 217507815.0
+unfocused 0 collections 24 over 50 ms 13
+worst 3241 x,z -0.251 409.893 ms 115.901 focus True True GC delta 1 draws 124
+estate 2545 x,z 13.147 288.802 ms 17.819 focus True True GC delta 0 draws 138
+paceplayHill5A 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.108 16.918 16.66 17.955 18.839 115.422 128.1 327.0 222013399.0
+unfocused 0 collections 24 over 50 ms 13
+worst 3041 x,z 24.183 386.387 ms 115.422 focus True True GC delta 1 draws 126 phases 114.763 0.134 0.514 0.011
+estate 2576 x,z 17.738 293.738 ms 18.375 focus True True GC delta 0 draws 141 phases 16.058 0.683 1.601 0.033
+pacebaseHill5B 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.083 16.925 16.691 17.92 19.116 116.177 126.7 318.0 217508543.0
+unfocused 0 collections 24 over 50 ms 13
+worst 3241 x,z -0.251 409.893 ms 116.177 focus True True GC delta 1 draws 124
+estate 2570 x,z 16.864 292.769 ms 19.211 focus True True GC delta 0 draws 135
+paceplayHill5B 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.083 16.925 16.692 17.943 19.018 116.577 128.1 326.0 222061559.0
+unfocused 0 collections 24 over 50 ms 13
+worst 2467 x,z 3.219 275.255 ms 116.577 focus True True GC delta 1 draws 135 phases 115.857 0.119 0.591 0.01
+estate 2578 x,z 18.025 294.064 ms 18.333 focus True True GC delta 0 draws 283 phases 16.001 0.336 1.971 0.026
+pacebaseHill5C 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.107 16.918 16.677 17.871 19.12 115.272 126.7 318.0 217508671.0
+unfocused 0 collections 24 over 50 ms 12
+worst 2467 x,z 3.219 275.255 ms 115.272 focus True True GC delta 1 draws 130
+estate 2567 x,z 16.424 292.288 ms 17.554 focus True True GC delta 0 draws 270
+paceplayHill5C 4907 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.147 16.907 16.679 18.318 20.239 109.765 128.1 328.0 222052999.0
+unfocused 0 collections 24 over 50 ms 13
+worst 3241 x,z -0.251 409.893 ms 109.765 focus True True GC delta 1 draws 129 phases 108.991 0.195 0.568 0.012
+estate 2589 x,z 19.575 295.884 ms 18.316 focus True True GC delta 0 draws 142 phases 15.55 0.747 1.975 0.044
+SUMMARY Hill 5 base 59.107 16.918 16.677 17.898 19.116 115.901 126.7 318.0 217508543.0 absolute worst 116.177
+SUMMARY Hill 5 play 59.108 16.918 16.679 17.955 19.018 115.422 128.1 327.0 222052999.0 absolute worst 116.577
+PASS Hill 4907 matching driving samples except clock
+pacebaseRidge1A 12722 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.972 16.675 16.683 18.419 19.686 53.45 114.8 296.0 217211487.0
+unfocused 0 collections 46 over 50 ms 1
+worst 7740 x,z 71.027 703.816 ms 53.45 focus True True GC delta 0 draws 99
+ridge 7740 x,z 71.027 703.816 ms 53.45 focus True True GC delta 0 draws 99
+paceplayRidge1A 12722 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.981 16.672 16.664 17.865 18.546 48.047 116.2 300.0 221753991.0
+unfocused 0 collections 46 over 50 ms 0
+worst 7740 x,z 71.027 703.816 ms 48.047 focus True True GC delta 0 draws 0 phases 14.316 0.392 33.312 0.027
+ridge 7740 x,z 71.027 703.816 ms 48.047 focus True True GC delta 0 draws 0 phases 14.316 0.392 33.312 0.027
+SUMMARY Ridge 1 base 59.972 16.675 16.683 18.419 19.686 53.45 114.8 296.0 217211487.0 absolute worst 53.45
+SUMMARY Ridge 1 play 59.981 16.672 16.664 17.865 18.546 48.047 116.2 300.0 221753991.0 absolute worst 48.047
+pacebaseRidge5A 12722 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.976 16.673 16.671 17.79 18.386 59.081 116.6 310.0 217256487.0
+unfocused 0 collections 46 over 50 ms 1
+worst 7740 x,z 71.027 703.816 ms 59.081 focus True True GC delta 0 draws 113
+ridge 7740 x,z 71.027 703.816 ms 59.081 focus True True GC delta 0 draws 113
+paceplayRidge5A 12722 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.967 16.676 16.687 18.485 19.727 55.87 118.0 310.0 221801079.0
+unfocused 0 collections 46 over 50 ms 1
+worst 7740 x,z 71.027 703.816 ms 55.87 focus True True GC delta 0 draws 0 phases 12.186 0.779 42.868 0.038
+ridge 7740 x,z 71.027 703.816 ms 55.87 focus True True GC delta 0 draws 0 phases 12.186 0.779 42.868 0.038
+SUMMARY Ridge 5 base 59.976 16.673 16.671 17.79 18.386 59.081 116.6 310.0 217256487.0 absolute worst 59.081
+SUMMARY Ridge 5 play 59.967 16.676 16.687 18.485 19.727 55.87 118.0 310.0 221801079.0 absolute worst 55.87
+PASS Ridge 12722 matching driving samples except clock
+pacebasePort1A 7313 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.974 16.674 16.705 18.379 19.458 30.517 124.3 316.0 217266039.0
+unfocused 0 collections 27 over 50 ms 0
+worst 521 x,z 20.762 -34.560 ms 30.517 focus True True GC delta 0 draws 0
+paceplayPort1A 7313 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.953 16.68 16.67 17.573 18.266 42.028 126.3 326.0 221840783.0
+unfocused 0 collections 27 over 50 ms 0
+worst 513 x,z 19.974 -34.574 ms 42.028 focus True True GC delta 0 draws 0 phases 41.204 0.152 0.654 0.018
+SUMMARY Port 1 base 59.974 16.674 16.705 18.379 19.458 30.517 124.3 316.0 217266039.0 absolute worst 30.517
+SUMMARY Port 1 play 59.953 16.68 16.67 17.573 18.266 42.028 126.3 326.0 221840783.0 absolute worst 42.028
+pacebasePort5A 7313 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.975 16.674 16.687 18.399 19.857 46.703 137.2 364.0 217300580.0
+unfocused 0 collections 27 over 50 ms 0
+worst 46 x,z -9.092 -15.430 ms 46.703 focus True True GC delta 0 draws 122
+paceplayPort5A 7313 FPS mean median p95 p99 worst ms | draw avg peak bytes 59.983 16.672 16.696 18.364 19.692 31.118 139.6 368.0 221755676.0
+unfocused 0 collections 27 over 50 ms 0
+worst 46 x,z -9.092 -15.430 ms 31.118 focus True True GC delta 0 draws 0 phases 29.913 0.235 0.948 0.023
+SUMMARY Port 5 base 59.975 16.674 16.687 18.399 19.857 46.703 137.2 364.0 217300580.0 absolute worst 46.703
+SUMMARY Port 5 play 59.983 16.672 16.696 18.364 19.692 31.118 139.6 368.0 221755676.0 absolute worst 31.118
+PASS Port 7313 matching driving samples except clock

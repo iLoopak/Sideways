@@ -1,0 +1,10 @@
+Hill1 4907 matched drive samples 1636 decoded frames 81.8 seconds 32924964 bytes
+Hill5 4907 matched drive samples 1636 decoded frames 81.8 seconds 32741373 bytes
+Ridge1 12722 matched drive samples 4241 decoded frames 212.05 seconds 45443256 bytes
+Ridge5 12722 matched drive samples 4241 decoded frames 212.05 seconds 44452086 bytes
+Port1 7313 matched drive samples 2438 decoded frames 121.9 seconds 39075596 bytes
+Port5 7313 matched drive samples 2438 decoded frames 121.9 seconds 38182118 bytes
+RidgeBack1 12723 matched drive samples 4241 decoded frames 212.05 seconds 45400640 bytes
+RidgeBack5 12723 matched drive samples 4241 decoded frames 212.05 seconds 44409458 bytes
+PortBack1 7313 matched drive samples 2438 decoded frames 121.9 seconds 39018276 bytes
+PortBack5 7313 matched drive samples 2438 decoded frames 121.9 seconds 38206202 bytes

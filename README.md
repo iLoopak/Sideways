@@ -2,6 +2,10 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Seamless Districts
+
+In **Play → Continuous**, head up the forest road. The tiled shelter marks the approach to Brick Terrace. Follow the stepped stone wall beyond the reading hall to the quarry. For the river walk, leave the works east along the quay and take the teal bridge toward the freight viaduct. [Matched drives, stills and performance](Evidence/Joins/Report.md).
+
 ## Two Banks
 
 In **Free Drive**, leave the loading bay through the middle opening onto the river road. Turn east and follow the water past the old works. Cross the teal Lock Bridge or carry on through the market to the red East Arch. Both roads lead back to the works. **E / D-pad up** opens the local board at the marked starts. Continuous practice bypasses drive-in prompts.
