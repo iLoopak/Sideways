@@ -6,6 +6,7 @@ public partial class Drive
     volatile float chime, timbre, scrape;
     volatile float rpm = 25, tyre, thud, pedal;
     float phase, tone = 25, band, last, low;
+    float axle, diesel, prop, rumble, water;
     int seed = 345, rate;
     void OnAudioFilterRead(float[] samples, int channels)
     {
@@ -27,6 +28,19 @@ public partial class Drive
             if(timbre!=0)engine+=timbre*(Sin(4*a)-.65f*Sin(a))*(.012f+.017f*pedal);
             float s = engine + (last * .22f + noise * .034f) * tyre + (low * 2 + .24f * Sin(a)) * thud;
             s += rainVolume*(noise*.022f+low*.038f+band*.012f);
+            rumble+=(railMix-rumble)*.002f;
+            water+=(waterMix-water)*.002f;
+            if(rumble>.0001f){
+                float shift=(1+.028f*railPitch)/rate;
+                axle=Repeat(axle+shift*.78f,1);
+                diesel=Repeat(diesel+shift*59,1);
+                float joint=Exp(-36*axle)+Exp(-36*Repeat(axle+.31f,1));
+                s+=rumble*(.031f*Sin(2*PI*diesel)+.017f*Sin(6*PI*diesel)+(.029f+.18f*joint)*band+.12f*low);
+            }
+            if(water>.0001f){
+                prop=Repeat(prop+82f/rate,1);
+                s+=water*(.019f*Sin(2*PI*prop)+.078f*low+.021f*band);
+            }
             if (chime > .001f)
             {
                 float life = chime;

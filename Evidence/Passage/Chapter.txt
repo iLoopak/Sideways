@@ -1,0 +1,176 @@
+--- s22StoryA1
+PASS boot 240 stage 1
+PASS slower style beats quicker opponents
+PASS tied net loses on time
+PASS exact tie by grid order
+PASS nine gates rejected
+PASS late time rejected
+PASS only positive finisher beats DNF
+PASS zero style alone cannot win
+PASS actual missed gate DNF rejects high score
+PASS different field rejected
+PASS sequence lock
+PASS old medals cannot advance / fresh has no skirts
+PASS skippable motive
+PASS launch Factory
+PASS classic lighting
+PASS Factory classified
+LINE Factory 240 5 5032 ticks 3402 net 5 sectors failed=False
+PASS duplicate settlement Factory
+SAVE Factory {"introduced":true,"factory":3402,"freight":0,"banks":0,"branch":0,"contact":"","badge":"","invitation":"","car":"","net":0,"ticks":0,"iva":0,"radek":0,"schema":1,"campaign":"after-hours","checkpoint":2}
+PASS actual side skirts and record
+PASS unchanged RS / full run / locked parts
+PASS equip actual side skirts
+--- s22StoryA2
+PASS boot 240 stage 2
+PASS relaunch exact legacy book 43033 chars
+PASS resume skips intro
+PASS no contact yet
+PASS confirm restart
+PASS pause preserves ticket
+PASS abandon to checkpoint unchanged
+PASS quit during private route
+--- s22StoryA3
+PASS boot 240 stage 2
+PASS relaunch exact legacy book 43033 chars
+PASS resume skips intro
+PASS restored factory checkpoint
+PASS launch Radek
+PASS fixed light + isolated Radek
+PASS Radek classified
+LINE Radek 240 12 5334 ticks 1845 net 5 sectors failed=False
+PASS duplicate settlement Radek
+SAVE Radek {"introduced":true,"factory":3402,"freight":1845,"banks":0,"branch":12,"contact":"radek","badge":"","invitation":"","car":"","net":0,"ticks":0,"iva":0,"radek":0,"schema":1,"campaign":"after-hours","checkpoint":3}
+PASS correct contact no aero leak
+PASS all legacy bits including ghost contents and unlocks unchanged
+--- s22StoryA4
+PASS boot 240 stage 3
+PASS relaunch exact legacy book 43033 chars
+PASS resume skips intro
+PASS contact retained
+PASS launch Lost
+PASS fixed light + isolated Lost
+PASS Lost classified
+FIELD Lost YOU 2942 ticks 0 net 10 gates
+FIELD Lost IVA 3603 ticks 653 net 10 gates
+FIELD Lost RADEK 3211 ticks 551 net 10 gates
+PASS duplicate settlement Lost
+SAVE Lost {"introduced":true,"factory":3402,"freight":1845,"banks":0,"branch":12,"contact":"radek","badge":"","invitation":"","car":"","net":0,"ticks":0,"iva":0,"radek":0,"schema":1,"campaign":"after-hours","checkpoint":3}
+PASS first zero loses / no invite
+PASS launch Won
+PASS fixed light + isolated Won
+PASS Won classified
+FIELD Won YOU 3123 ticks 768 net 10 gates
+FIELD Won IVA 3601 ticks 645 net 10 gates
+FIELD Won RADEK 3174 ticks 559 net 10 gates
+PASS duplicate settlement Won
+SAVE Won {"introduced":true,"factory":3402,"freight":1845,"banks":0,"branch":12,"contact":"radek","badge":"first-shift.01","invitation":"private-grid.01","car":"240","net":768,"ticks":3123,"iva":645,"radek":559,"schema":1,"campaign":"after-hours","checkpoint":4}
+PASS first win and pass
+PASS all legacy bits including ghost contents and unlocks unchanged
+--- s22StoryA5
+PASS boot 240 stage 4
+PASS relaunch exact legacy book 43033 chars
+PASS resume skips intro
+PASS invitation recovered
+PASS garage return rematch
+PASS launch Rematch
+PASS fixed light + isolated Rematch
+PASS Rematch classified
+FIELD Rematch YOU 3123 ticks 768 net 10 gates
+FIELD Rematch IVA 3601 ticks 645 net 10 gates
+FIELD Rematch RADEK 3174 ticks 559 net 10 gates
+PASS duplicate settlement Rematch
+SAVE Rematch {"introduced":true,"factory":3402,"freight":1845,"banks":0,"branch":12,"contact":"radek","badge":"first-shift.01","invitation":"private-grid.01","car":"240","net":768,"ticks":3123,"iva":645,"radek":559,"schema":1,"campaign":"after-hours","checkpoint":4}
+PASS same first card / no duplicate
+PASS malformed data restores copy
+PASS unknown schema restores copy
+PASS private replay records and all ghost strings unchanged
+PASS free drive restored
+--- s22StoryB0
+--- s22StoryB1
+PASS boot nami stage 1
+PASS legacy fitment + profile
+PASS slower style beats quicker opponents
+PASS tied net loses on time
+PASS exact tie by grid order
+PASS nine gates rejected
+PASS late time rejected
+PASS only positive finisher beats DNF
+PASS zero style alone cannot win
+PASS actual missed gate DNF rejects high score
+PASS different field rejected
+PASS sequence lock
+PASS old medals cannot advance / fresh has no skirts
+PASS skippable motive
+PASS launch Factory
+PASS classic lighting
+PASS Factory classified
+LINE Factory nami 5 4765 ticks 3070 net 5 sectors failed=False
+PASS duplicate settlement Factory
+SAVE Factory {"introduced":true,"factory":3070,"freight":0,"banks":0,"branch":0,"contact":"","badge":"","invitation":"","car":"","net":0,"ticks":0,"iva":0,"radek":0,"schema":1,"campaign":"after-hours","checkpoint":2}
+PASS actual side skirts and record
+--- s22StoryB3
+PASS boot nami stage 2
+PASS legacy fitment + profile
+PASS relaunch exact legacy book 45526 chars
+PASS resume skips intro
+PASS restored factory checkpoint
+PASS launch Timeout
+PASS fixed light + isolated Timeout
+PASS Timeout classified
+LINE Timeout nami 12 8640 ticks 0 net 0 sectors failed=True
+PASS duplicate settlement Timeout
+SAVE Timeout {"introduced":true,"factory":3070,"freight":0,"banks":0,"branch":0,"contact":"","badge":"","invitation":"","car":"","net":0,"ticks":0,"iva":0,"radek":0,"schema":1,"campaign":"after-hours","checkpoint":2}
+PASS timeout no credit
+PASS launch Iva
+PASS fixed light + isolated Iva
+PASS Iva classified
+LINE Iva nami 17 11531 ticks 2835 net 5 sectors failed=False
+PASS duplicate settlement Iva
+SAVE Iva {"introduced":true,"factory":3070,"freight":0,"banks":2835,"branch":17,"contact":"iva","badge":"","invitation":"","car":"","net":0,"ticks":0,"iva":0,"radek":0,"schema":1,"campaign":"after-hours","checkpoint":3}
+PASS correct contact no aero leak
+PASS all legacy bits including ghost contents and unlocks unchanged
+--- s22StoryB4
+PASS boot nami stage 3
+PASS legacy fitment + profile
+PASS relaunch exact legacy book 45526 chars
+PASS resume skips intro
+PASS contact retained
+PASS launch Won
+PASS fixed light + isolated Won
+PASS Won classified
+FIELD Won YOU 3087 ticks 847 net 10 gates
+FIELD Won IVA 3598 ticks 648 net 10 gates
+FIELD Won RADEK 3217 ticks 557 net 10 gates
+PASS duplicate settlement Won
+SAVE Won {"introduced":true,"factory":3070,"freight":0,"banks":2835,"branch":17,"contact":"iva","badge":"first-shift.01","invitation":"private-grid.01","car":"nami","net":847,"ticks":3087,"iva":648,"radek":557,"schema":1,"campaign":"after-hours","checkpoint":4}
+PASS first win and pass
+PASS all legacy bits including ghost contents and unlocks unchanged
+--- s22StoryB5
+PASS boot nami stage 4
+PASS legacy fitment + profile
+PASS relaunch exact legacy book 45526 chars
+PASS resume skips intro
+PASS invitation recovered
+PASS garage return rematch
+PASS launch Rematch
+PASS fixed light + isolated Rematch
+PASS Rematch classified
+FIELD Rematch YOU 3087 ticks 847 net 10 gates
+FIELD Rematch IVA 3598 ticks 648 net 10 gates
+FIELD Rematch RADEK 3217 ticks 557 net 10 gates
+PASS duplicate settlement Rematch
+SAVE Rematch {"introduced":true,"factory":3070,"freight":0,"banks":2835,"branch":17,"contact":"iva","badge":"first-shift.01","invitation":"private-grid.01","car":"nami","net":847,"ticks":3087,"iva":648,"radek":557,"schema":1,"campaign":"after-hours","checkpoint":4}
+PASS same first card / no duplicate
+PASS launch ReplayDepot
+PASS fixed light + isolated ReplayDepot
+PASS ReplayDepot classified
+LINE ReplayDepot nami 12 5294 ticks 2263 net 5 sectors failed=False
+PASS duplicate settlement ReplayDepot
+SAVE ReplayDepot {"introduced":true,"factory":3070,"freight":2263,"banks":2835,"branch":17,"contact":"iva","badge":"first-shift.01","invitation":"private-grid.01","car":"nami","net":847,"ticks":3087,"iva":648,"radek":557,"schema":1,"campaign":"after-hours","checkpoint":4}
+PASS alternate replay keeps first contact
+PASS malformed data restores copy
+PASS unknown schema restores copy
+PASS private replay records and all ghost strings unchanged
+PASS free drive restored
+PASS all line scores, gate counts, classifications and finish ticks match Wave 21 across both profiles

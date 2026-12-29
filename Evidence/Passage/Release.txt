@@ -1,0 +1,21 @@
+passageWin.log:Build Finished, Result: Success.
+passageMac.log:Build Finished, Result: Success.
+Builds/Windows/Sideways.exe:                     PE32+ executable (GUI) x86-64, for MS Windows
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture x86_64):	Mach-O 64-bit executable x86_64
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture arm64):	Mach-O 64-bit executable arm64
+Builds/Mac/Sideways.app: valid on disk
+Builds/Mac/Sideways.app: satisfies its Designated Requirement
+Identifier=com.svitworks.sideways
+Format=app bundle with Mach-O universal (x86_64 arm64)
+Signature=adhoc
+TeamIdentifier=not set
+Builds/QA/PassageArchive/Sideways.app: valid on disk
+Builds/QA/PassageArchive/Sideways.app: satisfies its Designated Requirement
+Builds/Sideways-Windows-x64.zip verified ZIP, railcar, tug, launch, wake, First Shift, invite and badge, tyre strips, rail embankment, verge field and world assets, route and workshop strings present. QA hook scan clean.
+Builds/Sideways-macOS.zip verified ZIP, railcar, tug, launch, wake, First Shift, invite and badge, tyre strips, rail embankment, verge field and world assets, route and workshop strings present. QA hook scan clean.
+f3ae204933958a7d4b0875694d086f56e95e3cd62c4f163d32ee95753440e886  Builds/Sideways-Windows-x64.zip
+5ffabe35d43e0f24b407e716d7baa52e84315afc18867ec7e394feb1ab18bfe8  Builds/Sideways-macOS.zip
+Initialize engine version: 6000.3.29f1 (96d2fe17529c)
+Initializing Metal device caps: Apple M2
+UnloadTime: 0.704708 ms

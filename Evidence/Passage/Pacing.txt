@@ -1,0 +1,86 @@
+1280 x 800 Metal • equipped Runa • continuous loop • night rain • no pixel reads
+interval   FPS   median   p95   p99   maximum (ms)
+
+passagePreA 6988 samples
+full 59.965 16.674 17.962 19.129 47.944
+warm 59.980 16.675 17.977 19.099 33.559
+viaduct 60.013 16.659 18.579 19.643 21.080
+bow 60.009 16.675 18.298 18.843 19.625
+lock 60.000 16.666 17.539 17.945 19.447
+Mean draws 147.27 focus losses 0 collections 34
+COST runa mean draw 147.2 peak 365 allocated 222008967
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 514 dt 47.94 input 12378.6 pre-input 47.01 camera 0.75 gc +0
+Around 12.2s frame 514 dt 47.94 input 12378.6 pre-input 47.01 camera 0.75 gc +0
+
+passagePostA 6988 samples
+full 59.938 16.702 18.663 20.126 88.735
+warm 59.944 16.705 18.663 20.122 88.735
+viaduct 60.000 16.721 18.945 20.126 21.808
+bow 60.000 16.687 18.630 20.022 21.986
+lock 59.672 16.733 18.704 20.244 88.735
+Mean draws 147.77 focus losses 0 collections 34
+COST runa mean draw 147.8 peak 370 allocated 222360740
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 5396 dt 88.74 input 93756.6 pre-input 14.92 camera 2.27 gc +0
+Around 12.2s frame 519 dt 36.77 input 12443.0 pre-input 35.50 camera 0.98 gc +0
+
+passagePreB 6988 samples
+full 59.974 16.682 17.578 18.504 40.231
+warm 59.985 16.682 17.553 18.367 33.572
+viaduct 59.982 16.709 17.637 18.153 19.161
+bow 59.939 16.666 17.457 18.048 33.572
+lock 60.002 16.680 17.311 17.929 18.167
+Mean draws 147.27 focus losses 0 collections 34
+COST runa mean draw 147.2 peak 364 allocated 222006756
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 507 dt 40.23 input 12203.2 pre-input 39.40 camera 0.64 gc +0
+Around 12.2s frame 507 dt 40.23 input 12203.2 pre-input 39.40 camera 0.64 gc +0
+
+passagePostB 6988 samples
+full 59.991 16.685 18.473 19.680 35.725
+warm 60.000 16.686 18.460 19.666 22.537
+viaduct 60.003 16.669 18.377 19.674 22.039
+bow 59.988 16.669 18.579 19.583 22.077
+lock 59.999 16.690 18.275 19.147 21.046
+Mean draws 147.75 focus losses 0 collections 33
+COST runa mean draw 147.7 peak 370 allocated 222362639
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 509 dt 35.72 input 12258.2 pre-input 34.75 camera 0.79 gc +0
+Around 12.2s frame 509 dt 35.72 input 12258.2 pre-input 34.75 camera 0.79 gc +0
+
+passagePreC 6988 samples
+full 59.841 16.673 17.657 18.627 38.322
+warm 59.841 16.674 17.543 18.309 33.675
+viaduct 59.909 16.696 17.649 18.184 32.945
+bow 59.750 16.678 17.728 19.083 33.419
+lock 59.755 16.638 17.612 18.343 33.270
+Mean draws 147.25 focus losses 0 collections 34
+COST runa mean draw 147.2 peak 364 allocated 222008703
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 508 dt 38.32 input 12248.8 pre-input 37.41 camera 0.72 gc +0
+Around 12.2s frame 508 dt 38.32 input 12248.8 pre-input 37.41 camera 0.72 gc +0
+
+passagePostC 6988 samples
+full 59.944 16.672 17.681 18.461 46.198
+warm 59.963 16.670 17.637 18.303 33.654
+viaduct 59.906 16.657 17.904 18.724 33.150
+bow 59.875 16.671 17.768 18.502 33.654
+lock 59.998 16.667 17.618 18.303 20.115
+Mean draws 147.75 focus losses 0 collections 33
+COST runa mean draw 147.7 peak 370 allocated 222360316
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 507 dt 46.20 input 12231.0 pre-input 45.38 camera 0.65 gc +0
+Around 12.2s frame 507 dt 46.20 input 12231.0 pre-input 45.38 camera 0.65 gc +0
+
+PASS identical non-clock samples in all six runs
+Pre full 59.926 16.676 17.742 18.785 47.944
+Pre warm 59.935 16.676 17.700 18.693 33.675
+Pre viaduct 59.968 16.697 17.905 18.916 32.945
+Pre bow 59.899 16.672 17.838 18.736 33.572
+Pre lock 59.919 16.661 17.506 18.059 33.270
+Post full 59.958 16.681 18.329 19.632 88.735
+Post warm 59.969 16.680 18.299 19.602 88.735
+Post viaduct 59.969 16.676 18.360 19.783 33.150
+Post bow 59.954 16.672 18.367 19.632 33.654
+Post lock 59.889 16.687 18.303 19.401 88.735

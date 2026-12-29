@@ -1,0 +1,103 @@
+s22Rail
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+PASS 30960 samples swept hull x 222.486..530.514 z -54.514..-43.486 separation 6.500 m step 0.02240
+WATCH (359.00, 0.00, -23.16) 2
+MIX True 48000 Stereo
+PASS moving service
+PASS stationary on open road
+9119744 stereo sample frames
+PASS continuous 190 s at 10 Hz coachZ -23.16 [(39.8, '+'), (87.9, '-'), (176.8, '+')]
+PASS continuous 190 s at 10 Hz tugX 364 [(50.1, '-'), (129.9, '+')]
+PASS continuous 190 s at 10 Hz launchX 364 [(11.9, '+'), (104.1, '-'), (183.9, '+')]
+
+s22Bow
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+PASS 30960 samples swept hull x 222.486..530.514 z -54.514..-43.486 separation 6.500 m step 0.02240
+WATCH (536.50, 0.00, -53.00) 1
+MIX True 48000 Stereo
+PASS moving service
+PASS stationary on open road
+4703232 stereo sample frames
+
+s22Port
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+PASS 30960 samples swept hull x 222.486..530.514 z -54.514..-43.486 separation 6.500 m step 0.02240
+WATCH (216.00, 0.00, -53.00) 5
+MIX True 48000 Stereo
+PASS moving service
+PASS stationary on open road
+4703232 stereo sample frames
+
+s22Side
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+PASS 30960 samples swept hull x 222.486..530.514 z -54.514..-43.486 separation 6.500 m step 0.02240
+WATCH (359.00, 0.00, -23.16) 1
+MIX True 48000 Stereo
+PASS moving service
+PASS stationary on open road
+2735104 stereo sample frames
+
+s22Rain
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+PASS 30960 samples swept hull x 222.486..530.514 z -54.514..-43.486 separation 6.500 m step 0.02240
+WATCH (359.00, 0.00, -23.16) 5
+BUDGET 1000 updates 0 managed bytes on main thread
+STOCK Propeller wash 250 vertices 240 triangles
+STOCK Changing ends 120 vertices 60 triangles
+STOCK Propeller wash 250 vertices 240 triangles
+STOCK Teal • launch 2312 vertices 1156 triangles
+STOCK Carmine • rail motor 4624 vertices 2312 triangles
+STOCK Ember • harbour tug 2288 vertices 1144 triangles
+MIX False 48000 Stereo
+PASS suspended schedule
+PASS moving service
+PASS stationary on open road
+
+s22Drive
+PASS requested profile runa
+PASS mouse route
+PASS garage
+PASS keyboard and gamepad garage
+PASS mouse car runa
+PASS applied runa
+PASS confirm car
+PASS launch
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+PASS no event write
+PASS no restart or contact
+PASS return to forest road

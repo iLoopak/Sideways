@@ -42,6 +42,7 @@ public partial class Drive : MonoBehaviour
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = new Color(.79f, .89f, .91f);
         valley = new Valley();
+        passing = new Passage(valley);
         car.spec=Restore(trial.Open(3));
         root=new GameObject(car.spec.name).transform;
         car.assist = PlayerPrefs.GetFloat("assist", .8f);
@@ -147,6 +148,7 @@ public partial class Drive : MonoBehaviour
             }
             Pose(dt);
             RunLight(brake);
+            Passages(dt);
             Fx(dt, hand);
         }
         CourseFrame();

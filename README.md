@@ -2,6 +2,10 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Living Valley Traffic
+
+In **Play → Continuous** or Free Drive, follow the river east from the works. Pass the teal lattice bridge and stop on the road just beyond the stone viaduct to watch the red and cream railcar. The tug and launch turn on the inner sides of the two road bridges. Try the red arch in daylight or the lattice in Night rain. The timetable runs while driving, including at a standstill. Opening the pause menu freezes it. Scored events and Career keep their original conditions. [Native clips and test report](Evidence/Passage/Report.md).
+
 ## After Hours · First Shift
 
 From the title screen press **Right**, then **Enter / A**, or click **Career**. Take Dana's slot and finish Factory Flow with bronze in any available car. The opening event uses classic records, ghosts and the real Workshop skirt reward. Existing medals stay yours. Dana needs to see a new finish.

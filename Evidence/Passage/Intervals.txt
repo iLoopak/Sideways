@@ -1,0 +1,233 @@
+Frame intervals >=32 ms in any capture-free run, plus matched samples.
+
+Frame 507 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 17.099 15.333 0.421 1.247 47.944 0 True
+passagePostA 16.496 14.177 0.440 1.844 36.774 0 True
+passagePreB 40.231 39.401 0.175 0.638 40.231 0 True
+passagePostB 15.743 13.649 0.470 1.590 35.725 0 True
+passagePreC 17.714 14.611 0.551 2.519 38.322 0 True
+passagePostC 46.198 45.376 0.151 0.651 46.198 0 True
+
+Frame 508 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.620 14.989 0.299 1.299 47.944 0 True
+passagePostA 15.739 13.087 0.373 2.238 36.774 0 True
+passagePreB 16.453 15.538 0.160 0.738 40.231 0 True
+passagePostB 17.475 15.333 0.571 1.536 35.725 0 True
+passagePreC 38.322 37.409 0.170 0.724 38.322 0 True
+passagePostC 11.971 10.792 0.210 0.949 46.198 0 True
+
+Frame 509 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.751 15.026 0.308 1.312 47.944 0 True
+passagePostA 17.487 15.309 0.592 1.556 36.774 0 True
+passagePreB 16.735 15.757 0.170 0.791 40.231 0 True
+passagePostB 35.725 34.751 0.164 0.789 35.725 0 True
+passagePreC 18.023 17.213 0.134 0.661 38.322 0 True
+passagePostC 16.311 15.380 0.204 0.710 46.198 0 True
+
+Frame 514 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 47.944 47.013 0.165 0.747 47.944 0 True
+passagePostA 16.917 14.271 0.450 2.158 36.774 0 True
+passagePreB 18.706 15.999 0.491 2.167 40.231 0 True
+passagePostB 16.580 15.559 0.155 0.848 35.725 0 True
+passagePreC 16.847 15.237 0.255 1.311 38.322 0 True
+passagePostC 17.774 15.753 0.351 1.624 46.198 0 True
+
+Frame 519 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.617 15.843 0.151 0.610 47.944 0 True
+passagePostA 36.774 35.502 0.269 0.984 36.774 0 True
+passagePreB 15.288 12.175 0.337 2.718 40.231 0 True
+passagePostB 18.284 15.672 0.441 2.085 35.725 0 True
+passagePreC 16.485 14.575 0.370 1.508 38.322 0 True
+passagePostC 16.793 13.515 0.612 2.618 46.198 0 True
+
+Frame 1488 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.892 15.408 0.295 1.144 18.602 0 True
+passagePostA 17.124 13.252 1.738 2.099 21.126 0 True
+passagePreB 16.530 14.209 0.455 1.828 21.287 0 True
+passagePostB 17.114 15.014 0.449 1.614 18.542 0 True
+passagePreC 32.312 30.329 0.466 1.473 32.312 0 True
+passagePostC 16.850 14.268 0.459 2.076 18.373 0 True
+
+Frame 1813 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.067 13.679 0.605 1.732 18.726 0 True
+passagePostA 16.739 14.810 0.469 1.429 18.584 0 True
+passagePreB 15.938 14.037 0.381 1.473 18.560 0 True
+passagePostB 16.670 14.296 0.513 1.822 18.592 0 True
+passagePreC 33.675 31.638 0.484 1.504 33.675 0 True
+passagePostC 16.100 14.040 0.493 1.534 17.905 0 True
+
+Frame 1893 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.733 13.740 0.468 2.464 19.262 0 True
+passagePostA 14.512 12.220 0.651 1.602 18.959 0 True
+passagePreB 16.654 14.312 0.485 1.807 17.513 0 True
+passagePostB 16.594 12.841 1.297 2.422 20.291 0 True
+passagePreC 16.597 14.555 0.531 1.469 17.537 0 True
+passagePostC 33.468 31.136 0.642 1.639 33.468 0 True
+
+Frame 2032 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 15.619 12.854 0.670 2.053 18.945 0 True
+passagePostA 15.541 12.062 1.511 1.932 21.808 0 True
+passagePreB 16.328 14.512 0.476 1.314 17.742 0 True
+passagePostB 18.184 15.405 1.043 1.698 18.732 0 True
+passagePreC 33.409 31.120 0.578 1.662 33.409 0 True
+passagePostC 16.523 14.433 0.461 1.586 18.159 0 True
+
+Frame 2081 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 17.280 14.148 1.012 2.086 18.029 0 True
+passagePostA 15.455 11.371 0.688 3.358 21.808 0 True
+passagePreB 16.621 14.775 0.440 1.374 17.963 0 True
+passagePostB 16.865 13.986 1.077 1.759 18.306 0 True
+passagePreC 32.945 30.703 0.573 1.622 32.945 0 True
+passagePostC 16.789 14.349 0.579 1.808 18.292 0 True
+
+Frame 2156 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.130 14.804 0.341 0.956 19.406 0 True
+passagePostA 17.148 13.641 0.809 2.423 19.308 0 True
+passagePreB 16.506 14.729 0.391 1.342 18.143 0 True
+passagePostB 17.078 13.422 1.617 2.001 18.163 0 True
+passagePreC 15.690 13.107 0.522 2.005 18.967 0 True
+passagePostC 33.150 30.955 0.534 1.612 33.150 0 True
+
+Frame 2790 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 18.346 13.877 1.937 2.443 20.822 0 True
+passagePostA 16.241 13.334 0.868 2.008 18.733 0 True
+passagePreB 16.778 14.591 0.499 1.644 17.461 0 True
+passagePostB 17.230 14.153 0.817 2.199 18.338 0 True
+passagePreC 33.305 31.127 0.581 1.549 33.305 0 True
+passagePostC 16.636 14.260 0.591 1.740 18.244 0 True
+
+Frame 3033 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.554 13.878 0.621 2.009 18.550 0 True
+passagePostA 15.391 13.309 0.623 1.440 18.619 0 True
+passagePreB 16.933 14.634 0.540 1.718 19.373 0 True
+passagePostB 16.557 14.215 0.704 1.601 22.077 0 True
+passagePreC 33.419 31.078 0.737 1.558 33.419 0 True
+passagePostC 17.153 14.895 0.456 1.754 18.502 0 True
+
+Frame 3183 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 14.992 12.312 0.682 1.962 18.923 0 True
+passagePostA 14.751 12.785 0.593 1.329 19.438 0 True
+passagePreB 17.001 14.665 0.590 1.693 17.540 0 True
+passagePostB 15.657 14.605 0.274 0.756 18.121 0 True
+passagePreC 16.923 14.960 0.676 1.256 18.399 0 True
+passagePostC 32.813 30.548 0.729 1.495 32.813 0 True
+
+Frame 3254 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 15.946 13.341 0.573 1.977 18.572 0 True
+passagePostA 16.400 13.636 0.936 1.785 21.986 0 True
+passagePreB 33.572 31.401 0.663 1.463 33.572 0 True
+passagePostB 16.537 12.635 0.749 3.068 18.606 0 True
+passagePreC 16.430 15.041 0.426 0.933 17.435 0 True
+passagePostC 16.921 14.637 0.599 1.633 17.934 0 True
+
+Frame 3502 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.248 13.245 1.440 1.533 18.726 0 True
+passagePostA 17.413 14.805 1.236 1.327 18.512 0 True
+passagePreB 16.866 14.294 0.987 1.542 19.484 0 True
+passagePostB 16.620 12.636 1.733 2.198 19.542 0 True
+passagePreC 16.347 14.006 1.009 1.298 17.668 0 True
+passagePostC 33.654 30.924 1.124 1.563 33.654 0 True
+
+Frame 3626 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.445 13.304 1.350 1.672 19.546 0 True
+passagePostA 16.624 12.929 1.635 2.015 19.740 0 True
+passagePreB 16.087 14.471 0.703 0.895 18.292 0 True
+passagePostB 18.743 15.212 1.139 2.339 19.091 1 True
+passagePreC 33.305 30.942 0.833 1.482 33.305 0 True
+passagePostC 16.724 13.652 1.082 1.964 20.452 0 True
+
+Frame 3628 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 15.519 12.904 0.950 1.626 19.546 0 True
+passagePostA 17.655 15.428 0.902 1.295 19.740 0 True
+passagePreB 16.069 13.531 0.789 1.730 18.292 0 True
+passagePostB 16.717 14.079 0.979 1.628 19.091 0 True
+passagePreC 32.801 29.540 1.274 1.936 33.305 0 True
+passagePostC 16.703 13.509 1.039 2.129 20.452 0 True
+
+Frame 3790 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 17.201 14.284 0.621 2.254 19.261 0 True
+passagePostA 17.059 12.180 1.807 3.031 21.297 0 True
+passagePreB 15.634 14.043 0.330 1.234 18.048 0 True
+passagePostB 17.190 14.592 0.939 1.625 18.966 0 True
+passagePreC 33.008 30.961 0.565 1.444 33.008 0 True
+passagePostC 16.888 14.115 0.629 2.088 18.572 0 True
+
+Frame 4039 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.413 14.475 0.483 1.417 22.812 0 True
+passagePostA 15.815 13.863 0.513 1.406 19.387 0 True
+passagePreB 15.935 14.295 0.463 1.153 17.679 0 True
+passagePostB 15.927 12.624 1.311 1.959 18.288 0 True
+passagePreC 32.890 30.777 0.627 1.440 32.890 0 True
+passagePostC 16.722 14.671 0.659 1.366 17.851 0 True
+
+Frame 4709 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.146 14.812 0.387 0.928 18.347 0 True
+passagePostA 16.515 14.381 0.669 1.426 19.139 0 True
+passagePreB 16.129 13.949 0.695 1.451 17.603 0 True
+passagePostB 15.773 12.930 0.780 2.027 18.568 0 True
+passagePreC 32.276 29.704 0.757 1.769 32.276 0 True
+passagePostC 16.040 13.308 0.530 2.120 18.452 0 True
+
+Frame 4799 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.346 13.872 0.577 1.846 20.942 0 True
+passagePostA 16.619 13.883 0.779 1.919 18.520 0 True
+passagePreB 16.628 14.001 0.538 2.020 17.894 0 True
+passagePostB 15.518 12.621 0.444 2.410 19.023 0 True
+passagePreC 32.707 30.484 0.592 1.589 33.203 0 True
+passagePostC 15.953 13.883 0.458 1.560 17.981 0 True
+
+Frame 4812 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 19.461 15.404 0.945 3.080 20.942 0 True
+passagePostA 17.587 15.181 1.035 1.333 18.141 0 True
+passagePreB 16.919 14.365 0.707 1.788 17.894 0 True
+passagePostB 16.753 14.563 0.702 1.455 19.023 0 True
+passagePreC 33.203 31.008 0.658 1.493 33.203 0 True
+passagePostC 17.138 15.700 0.459 0.959 17.822 0 True
+
+Frame 4917 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 17.370 15.121 0.484 1.715 17.597 0 True
+passagePostA 16.450 13.729 0.624 2.060 20.304 0 True
+passagePreB 16.247 14.170 0.620 1.418 17.518 0 True
+passagePostB 17.314 13.132 0.706 3.435 20.108 0 True
+passagePreC 33.037 30.828 0.561 1.596 33.037 0 True
+passagePostC 16.465 14.140 0.551 1.725 18.216 0 True
+
+Frame 5022 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 17.063 14.833 0.469 1.714 17.945 0 True
+passagePostA 16.680 13.459 0.896 2.282 19.734 0 True
+passagePreB 16.369 14.231 0.558 1.534 17.989 0 True
+passagePostB 16.084 12.331 1.089 2.620 18.408 0 True
+passagePreC 33.028 30.914 0.617 1.451 33.028 0 True
+passagePostC 16.546 14.414 0.528 1.556 20.115 0 True
+
+Frame 5163 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.183 14.184 0.363 1.588 19.447 0 True
+passagePostA 14.648 11.710 0.973 1.920 19.530 0 True
+passagePreB 16.668 14.626 0.542 1.453 17.579 0 True
+passagePostB 16.726 14.816 0.430 1.447 18.606 0 True
+passagePreC 32.538 30.427 0.561 1.500 32.538 0 True
+passagePostC 17.017 15.288 0.481 1.208 17.922 0 True
+
+Frame 5282 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.665 15.711 0.370 0.571 17.681 0 True
+passagePostA 17.468 14.642 0.992 1.796 18.642 0 True
+passagePreB 16.708 14.412 0.715 1.521 17.748 0 True
+passagePostB 17.147 13.851 1.215 2.037 19.056 0 True
+passagePreC 33.270 30.798 0.739 1.692 33.270 0 True
+passagePostC 17.361 15.042 0.834 1.442 19.028 0 True
+
+Frame 5396 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 16.264 14.220 0.887 1.134 17.645 0 True
+passagePostA 88.735 14.917 71.495 2.270 88.735 0 True
+passagePreB 17.198 14.459 0.863 1.833 17.597 0 True
+passagePostB 16.227 13.488 1.085 1.610 17.977 0 True
+passagePreC 16.125 13.853 1.007 1.244 18.050 0 True
+passagePostC 16.307 14.197 0.702 1.382 17.849 0 True
+
+Frame 6890 | total / pre-input / input to camera begin / camera span / local max ±30 (ms) / collected / focus
+passagePreA 33.559 32.779 0.178 0.585 33.559 0 True
+passagePostA 18.344 15.648 0.364 2.246 19.805 0 True
+passagePreB 16.380 15.013 0.293 1.054 18.240 0 True
+passagePostB 16.017 13.380 0.366 2.226 19.666 0 True
+passagePreC 16.607 15.025 0.275 1.271 17.699 0 True
+passagePostC 16.643 15.726 0.172 0.724 17.170 0 True

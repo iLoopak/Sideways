@@ -1,0 +1,92 @@
+
+public partial class Drive
+{
+    IEnumerator WaterWatch(){
+        Fleetracing=false;
+        float minGap=999,minZ=999,maxZ=-999,minX=999,maxX=-999,maxTravel=0;
+        V prev=Passage.Channel(0,out _,out _);
+        for(int i=0;i<172*180;i++){
+            float t=i/180f;
+            V p=Passage.Channel(t,out V dir,out float speed);
+            V q=Passage.Channel(t+Passage.TugStart-Passage.LaunchStart,out _,out _);
+            minGap=Min(minGap,V.Distance(p,q));
+            maxTravel=Max(maxTravel,V.Distance(prev,p));prev=p;
+            for(int j=0;j<4;j++){
+                V a=p+dir*(j<2?3.1f:-2.6f)+V.Cross(V.up,dir)*(j%2==0?1.31f:-1.31f);
+                minX=Min(a.x,minX);maxX=Max(a.x,maxX);
+                minZ=Min(a.z,minZ);maxZ=Max(a.z,maxZ);
+            }
+            float railZ=Passage.Rail(t,out float velocity,out _);
+            if(railZ+7.03f>44 || railZ-7.03f< -212 || Abs(velocity)>9.41f || Abs(p.y+.68f)>.001f)
+                throw new System.Exception("outside channel or rail");
+        }
+        FleetCheck(minX>220&&maxX<533&&minZ> -55&&maxZ< -43&&minGap>6.3f&&maxTravel<.023f,
+            $"30960 samples swept hull x {minX:F3}..{maxX:F3} z {minZ:F3}..{maxZ:F3} separation {minGap:F3} m step {maxTravel:F5}");
+
+        bool south=File.Exists(Fleetpath+"/south"), bow=File.Exists(Fleetpath+"/bow"), longRun=File.Exists(Fleetpath+"/long");
+        bool roll=File.Exists(Fleetpath+"/roll");
+        bool lockSide=File.Exists(Fleetpath+"/lock");
+        float x=bow?(lockSide?216:536.5f):south?368:359;
+        float z=bow?-53:south?Quays.South(x)+3.25f:Quays.North(x);
+        car.Reset(new V(x,0,z),bow?0:90);
+        snap=true;
+        QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
+        Debug.Log($"WATCH {car.pos} {preset}");
+        var train=GameObject.FindObjectsByType<MeshFilter>(FindObjectsInactive.Include,FindObjectsSortMode.None);
+        Transform Find(string label)=>System.Array.Find(train,f=>f.name.StartsWith(label)).transform;
+        var coach=Find("Carmine •");var tugboat=Find("Ember •");var boat=Find("Teal •");
+        bool profile=File.Exists(Fleetpath+"/budget"), low=File.Exists(Fleetpath+"/inspection");
+        if(profile){
+            V place=new V(364,0,-49);
+            passing.Tick(40,place,out _,out _,out _);
+            passing.Tick(0,place,out _,out _,out _);
+            long start=System.GC.GetAllocatedBytesForCurrentThread();
+            for(int i=0;i<1000;i++)passing.Tick(.001f,place,out _,out _,out _);
+            long bytes=System.GC.GetAllocatedBytesForCurrentThread()-start;
+            Debug.Log($"BUDGET 1000 updates {bytes} managed bytes on main thread");
+            foreach(var mesh in train)if(mesh.name.StartsWith("Carmine •")||mesh.name.StartsWith("Changing ends")||mesh.name.StartsWith("Ember •")||mesh.name.StartsWith("Teal •")||mesh.name=="Propeller wash")
+                Debug.Log($"STOCK {mesh.name} {mesh.sharedMesh.vertexCount} vertices {mesh.sharedMesh.triangles.Length/3} triangles");
+            passing.Tick(137*172-41,place,out _,out _,out _);
+        }
+        bool record=roll&&AudioSettings.speakerMode==AudioSpeakerMode.Stereo;
+        if(record)AudioRenderer.Start();
+        Debug.Log($"MIX {record} {AudioSettings.outputSampleRate} {AudioSettings.speakerMode}");
+        int passes=0,boats=0;
+        using(var audio=new FileStream(Fleetpath+"/mix.pcm",FileMode.Create))
+        using(var rec=new StreamWriter(Fleetpath+"/moving.csv")){
+            rec.WriteLine("frame,coachZ,tugX,tugZ,launchX,launchZ,railMix,waterMix");
+            for(int n=1;n<=(longRun?11400:bow?5880:3420);n++){
+                if(low){
+                    yield return null;
+                    cam.transform.position=n<2475?new V(379,12.9f,-50):new V(348,3.8f,-53);
+                    cam.transform.LookAt(n<2475?new V(364,9.3f,-44):new V(365,1,-48));
+                }
+                yield return Fleetend;
+                if(record){
+                    int count=AudioRenderer.GetSampleCountForCaptureFrame()*2;
+                    using var data=new Unity.Collections.NativeArray<float>(count,Unity.Collections.Allocator.Temp);
+                    AudioRenderer.Render(data);
+                    var pcm=new byte[count*4];
+                    System.Buffer.BlockCopy(data.ToArray(),0,pcm,0,pcm.Length);
+                    audio.Write(pcm,0,pcm.Length);
+                }
+                if(n%6==0)rec.WriteLine($"{n},{coach.position.z:F3},{tugboat.position.x:F3},{tugboat.position.z:F3},{boat.position.x:F3},{boat.position.z:F3},{railMix:F3},{waterMix:F3}");
+                if(n%45==0 && (longRun||bow||n>1260))FleetPhoto("At"+n);
+                if(roll && n%3==0 && (bow?lockSide?n>=4500&&n<5820:n>=2580&&n<4200:n>=1530&&n<3330 || longRun&&(n>=4860&&n<6360||n>=9780&&n<11100))) FleetPhoto($"move{n:D5}",true);
+                if(n%60==0 && waterMix>.2f)boats++;
+                if(n%60==0 && railMix>.34f)passes++;
+                if(n==2250&&!roll){
+                    yield return FleetTap(Key.Escape);
+                    V point=coach.position;
+                    yield return FleetWait(24);
+                    FleetCheck(page==Page.Pause&&coach.position==point,"suspended schedule");
+                    yield return FleetTap(Key.Escape);
+                }
+            }
+        }
+        if(record)AudioRenderer.Stop();
+        FleetCheck(bow?boats>0:passes>0,"moving service");
+        FleetCheck(trial.mode==4&&page==Page.Drive&&V.Distance(car.pos,new V(x,0,z))<.5f,"stationary on open road");
+        Application.Quit();
+    }
+}

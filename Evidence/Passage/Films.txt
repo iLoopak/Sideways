@@ -1,0 +1,9 @@
+Outbound Rail 2085 2562 8.0 seconds 978371 bytes stereo
+Return Rail 5070 5547 8.0 seconds 931263 bytes stereo
+Local Rail 10305 10782 8.0 seconds 976461 bytes stereo
+Turn Bow 2790 4107 22.0 seconds 8847473 bytes stereo
+Tug Port 4530 5787 21.0 seconds 9801981 bytes stereo
+Running Drive 2040 2697 11.0 seconds 11870882 bytes video only
+Crossing Drive 3000 3957 16.0 seconds 16961375 bytes video only
+RailDetail Side 1950 2457 8.5 seconds 1259785 bytes stereo
+Arch Side 2610 3171 9.4 seconds 4219392 bytes stereo
