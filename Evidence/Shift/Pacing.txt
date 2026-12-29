@@ -1,0 +1,22 @@
+shiftPreLoop 3870 samples | FPS, median, p95, p99, max ms, worst sample
+59.975 16.666 17.607 18.204 30.692 465
+Mean draws 455.29 focus losses 0 collections 21
+COST runa mean draw 455.3 peak 946 allocated 226085863
+RUN 3870 frames 11614 steps 838.570m 2.581m nearest 0 impact 0 gravel 0 restarts (165.23, 0.00, -13.88)
+shiftPostLoop 3870 samples | FPS, median, p95, p99, max ms, worst sample
+59.96 16.672 17.648 18.124 43.983 458
+Mean draws 455.29 focus losses 0 collections 21
+COST runa mean draw 455.3 peak 949 allocated 226126343
+RUN 3870 frames 11614 steps 838.570m 2.581m nearest 0 impact 0 gravel 0 restarts (165.23, 0.00, -13.88)
+PASS identical non-clock driving samples
+shiftPreSummit 1316 samples | FPS, median, p95, p99, max ms, worst sample
+59.833 16.712 19.357 21.331 37.592 501
+RACER YOU 17.456s  764 pts 21.45 m 38.39 deg 3 clips 2 links 0 penalties
+RACER IVA 19.317s  673 pts 22.48 m 41.54 deg 2 clips 2 links 0 penalties
+RACER RADEK 16.878s  699 pts 22.26 m 32.40 deg 2 clips 2 links 0 penalties
+shiftPostSummit 1316 samples | FPS, median, p95, p99, max ms, worst sample
+59.814 16.668 18.014 18.968 36.752 1316
+RACER YOU 17.456s  764 pts 21.45 m 38.39 deg 3 clips 2 links 0 penalties
+RACER IVA 19.317s  673 pts 22.48 m 41.54 deg 2 clips 2 links 0 penalties
+RACER RADEK 16.878s  699 pts 22.26 m 32.40 deg 2 clips 2 links 0 penalties
+PASS identical non-clock driving samples

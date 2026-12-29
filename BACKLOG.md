@@ -133,8 +133,30 @@ The valley uses a shared road-edge distance field, wear along wheel paths and re
 
 Depth now follows the crane and the sunlight. Selected windows show recessed lighting, the tire wake responds to slip and rain, and grouped skid strips reuse their meshes. The first draw of the tire effects happens during startup. [Visual comparisons, hitch diagnosis and performance](Evidence/Depth/Report.md).
 
-The next planned work is the After Hours opening chapter (21).
+Track the existing ValleyAir diagnostic on D3D11 and Metal. Revisit it with visible evidence or a proven equivalent fix. Keep the time-dependent startup delay separate from the resolved skid draw spikes.
 
-### Living Valley Traffic · after Wave 21
+**Owner sequence** · 21 First Shift → 22 Living Valley Traffic → 22b Open Roads → 23 Chain Reaction → 24 One Garage.
+
+### Wave 21 · After Hours / First Shift
+
+[Opening chapter and evidence](Evidence/Shift/Report.md). Career uses a fresh classic Factory Flow result, a choice of Radek's Freight Loop or Iva's Two Banks, then the real Club Summit Duel. The first invitation and garage pass are permanent within the local profile. Alternate conditions have no classic record or Workshop writes. Later chapters remain open.
+
+### Wave 22 · Living Valley Traffic
 
 Owner request, 29 December 13:21 CET. Give the existing railway an occasional moving passenger train, an original unbranded Czech regional motor railcar. Add small vessels navigating the actual river with a wake. Let both travel at natural intervals and in both directions where plausible. Verify track alignment, water height, bridge clearances, continuous arrivals and departures without pop-in, original ambient sound, pooling and LOD. Keep roads and scored routes clear, with no collision or scoring effects. Validate both in motion as a separate wave after First Shift.
+
+### Wave 22b · Open Roads — map-first event discovery
+
+Owner correction, 29 December 18:42 CET: the current Choose a Drive screen is an overwhelming flat list of more than twenty entries. Make the connected world and an actual interactive map the primary way to find and enter events, in the spirit of free-roaming open-world games. After Wave 22 and before Chain Reaction (23), implement this focused UX wave without disrupting First Shift. Drive to event locations, see type/locked status/medals and optional route preview on the map, then start with a small contextual interaction. Keep quick launch as a secondary convenience and ordinary garage/settings/training accessible; continue to use existing event IDs, rules, progression and save data. See [Wave 22b design brief](ROADMAP-DESIGN.md#codex-brief-i--open-roads-wave-22b).
+
+Owner correction 19:04 CET: redesign illegible GUI control legends throughout the shell as part of Open Roads; prominent readable action buttons, high-contrast keycap/controller prompts reflecting actual bindings, clear focus and consistent back/retry. Verify small-window and gamepad usability in production, not just the map.
+
+### Wave 23 · CHAIN REACTION
+
+One original closed-course arcade race with two or more physical rivals and two difficulty levels. Drift to charge two tiers. Time a local fictional obstacle or spend the larger charge to open a different line. Give everyone a warning, an escape line, exposure to the same risk and a cooldown. Race position decides the finish. Show real wins, losses, retries, AI decisions and recovery in native play. Isolate civilian traffic, campaign, classic scores, ghosts, Workshop and existing saves.
+
+[Emric source brief](REFERENCE-EMRIC-2026-12-29.md) · Stage local Jolt-inspired prop motion in Unity, with pooled decorative fragments. Build Effekseer-inspired anticipation, impact and aftermath with the Wave 20 pool and original audio first. Only evaluate the official integration for a measured benefit. Use authored corridor states, terrain and material masks where profiling warrants them, and event-specific rival routing on the road graph. Keep the engine, terrain system and car navigation. No automatic installs, paid services or borrowed game assets.
+
+### Wave 24 · One Garage — authored fleet identity
+
+Owner correction, 29 December 18:41 CET: the externally generated Tripo cars do not fit the game's visual style. After Wave 21 First Shift, Wave 22 Living Valley Traffic, Wave 22b Open Roads and Wave 23 Chain Reaction, remodel all five imported cars (Nami S, Runa 16, Flint 8, Dvor 32, Vesper R) into the same original SIDEWAYS art direction as the five authored vehicles. Use the existing authored fleet as the visual benchmark: deliberate silhouettes, coherent edge treatment, sculpted body panels, restrained materials and clear details from the elevated gameplay camera. Actual geometry work, not only new paint or a filter. Preserve their distinct characters, stable IDs, handling, unlocked parts, damage, garage and saves. No new paid generation. See the [Wave 24 design brief](ROADMAP-DESIGN.md#codex-brief-h--one-garage-wave-24).

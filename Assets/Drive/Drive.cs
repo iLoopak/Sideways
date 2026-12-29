@@ -66,7 +66,7 @@ public partial class Drive : MonoBehaviour
             urp.msaaSampleCount = PlayerPrefs.GetInt("eco") == 1 ? 1 : 2;
         }
     }
-    void Restart(int id)
+    void Restart(int id,ShiftRun ticket=default)
     {
         CountRestart();
         if (!trial.Open(id))
@@ -75,7 +75,7 @@ public partial class Drive : MonoBehaviour
             return;
         }
         touched=false;
-        trial.Start(id, car);
+        trial.Start(id, car,true,ticket);
         valley.Access(id);
         SetCourse();
         SetStreet();
@@ -90,7 +90,7 @@ public partial class Drive : MonoBehaviour
         pause = false;
         page=Page.Drive;
         if(id==4&&preset!=0)weatherTicks=0;
-        LightValley(id==4);
+        RunLight();
         AudioListener.pause=false;
     }
     partial void CountRestart();
@@ -146,7 +146,7 @@ public partial class Drive : MonoBehaviour
                 accumulator -= step;
             }
             Pose(dt);
-            LightValley(trial.mode==4,brake);
+            RunLight(brake);
             Fx(dt, hand);
         }
         CourseFrame();

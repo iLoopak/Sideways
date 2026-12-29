@@ -62,7 +62,7 @@ public partial class Drive
             Text(990,230,$"BANK  +{m.splits[n-1]}   /   {m.notes[n-1]}",15,mint);
         }
         RectFill(878,H-94,374,66,dark);
-        Text(893,H-87,$"PB   {m.best?.score??0:N0}     /     {(pad?"RB":"H")}  GHOST {(m.showGhost?"ON":"OFF")}",14,mint);
+        Text(893,H-87,trial.shift.Private?"AFTER HOURS    /    CAREER ONLY":$"PB   {m.best?.score??0:N0}     /     {(pad?"RB":"H")}  GHOST {(m.showGhost?"ON":"OFF")}",14,mint);
         Text(893,H-62,pad?"Y   Retry       B   Hub       Menu   Pause":"R   Retry       F   Hub       Esc   Pause",15,paper);
         // North-up overview. Highlight the current leg, not every route at once.
         RectFill(28,190,157,167,dark);

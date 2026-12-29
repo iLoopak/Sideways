@@ -1,0 +1,10 @@
+MODEL 240 factory 3402 5 summit 768 645 559 win True
+MODEL pico factory 2346 4 summit 792 643 563 win True
+MODEL regent factory 3072 5 summit 734 631 564 win True
+MODEL strix factory 2618 4 summit 790 648 461 win True
+MODEL RS factory 2363 5 summit 785 646 550 win True
+MODEL nami factory 3070 5 summit 847 648 557 win True
+MODEL runa factory 1589 3 summit 718 637 570 win True
+MODEL flint factory 2023 4 summit 738 651 461 win True
+MODEL dvor factory 3156 5 summit 792 645 563 win True
+MODEL vesper factory 2331 5 summit 757 647 554 win True

@@ -8,6 +8,7 @@ public class Trials
     public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic", "Summit Duel", "Freight Loop", "Brick Terrace", "Kiln Road", "Pine Divide", "Ridge Duel", "Two Banks", "Freight Arches" };
     public static string[] tips = { "Circle the yellow post within 13 m", "Link opposite slides near the west posts", "Slide close to walls in the central yard", "Descend to the twin finish posts", "Approach an event or choose a route" };
     public bool fixedPractice;
+    public ShiftRun shift;
     public readonly Duel duel=new();
     public int difficulty;
     public bool duelBest;
@@ -77,13 +78,14 @@ public class Trials
         flash = s;
         notice = 1.35f;
     }
-    public void Start(int id, Motor m, bool warp = true)
+    public void Start(int id, Motor m, bool warp = true,ShiftRun ticket=default)
     {
         if (!Open(id))
         {
             Tell("Earn a bronze to open Summit run");
             return;
         }
+        shift=ticket;
         if(id!=4)openRoad=false;
         active=m.spec;
         mode = id;
@@ -101,7 +103,7 @@ public class Trials
         m.powerLoss=0;
         if(Ridge.Rival(id))
         {
-            duel.Begin(m,difficulty,id==Ridge.Race);
+            duel.Begin(m,shift.Active?0:difficulty,id==Ridge.Race);
             duelBest=false;
             return;
         }
@@ -114,7 +116,7 @@ public class Trials
         }
         if (Ranked)
         {
-            mastery.Begin(id,m);
+            mastery.Begin(id,m,!shift.Private);
             time = mastery.line.limit;
             return;
         }
@@ -166,6 +168,7 @@ public class Trials
             if(duel.Complete)
             {
                 results=true;
+                if(shift.Private)return;
                 string key=Duel.Key(active,duel.level,duel.ridge);
                 if(you.finish>0 && you.Score>0 && (you.Score>PlayerPrefs.GetInt(key) ||
                     you.Score==PlayerPrefs.GetInt(key) && you.finish<PlayerPrefs.GetInt(key+".ticks",int.MaxValue)))
@@ -204,7 +207,7 @@ public class Trials
             if (mastery.finished)
             {
                 results = true;
-                mastery.Save(Medal(score));
+                if(!shift.Private)mastery.Save(Medal(score));
             }
             return;
         }

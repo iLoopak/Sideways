@@ -5,7 +5,7 @@ using V=UnityEngine.Vector3;
 
 public partial class Drive
 {
-    enum Page { Drive, Home, Routes, Grid, Cars, Records, Settings, Guide, Pause, Result, Confirm }
+    enum Page { Drive, Home, Routes, Grid, Cars, Records, Settings, Guide, Pause, Result, Confirm, Opening, Shift }
     Page page,owner,origin;
     int focus,selected,backFocus,pendingAction,recordCar;
     float entered,axisReady;
@@ -57,6 +57,7 @@ public partial class Drive
     void BootBoard()
     {
         trial.difficulty=Clamp(PlayerPrefs.GetInt("svit.duel.level"),0,2);
+        chapter=FirstShift.Load();
         LoadType();
         string key=PlayerPrefs.GetString(LastRoute);
         selected=Max(0,System.Array.FindIndex(entries,e=>e.Key==key && trial.Open(e.id)));
@@ -69,8 +70,10 @@ public partial class Drive
         AudioListener.pause=pause;
         if(liveSky){if(pause)mist.Pause();else mist.Play();}
         targets.Clear();
-        if(next==Page.Home || next==Page.Routes || next==Page.Grid || next==Page.Records)
+        bool story=next==Page.Opening || next==Page.Shift;
+        if(story || next==Page.Home || next==Page.Routes || next==Page.Grid || next==Page.Records)
         {
+            trial.shift=default;
             if(panels!=null){panels.Restore();panels=null;}
             LightValley(false);
             if(raceRoot)raceRoot.gameObject.SetActive(false);
@@ -79,11 +82,16 @@ public partial class Drive
             if(ghost)ghost.gameObject.SetActive(false);
             mist.Clear();
             recordCar=System.Array.IndexOf(Vehicle.All,car.spec);
-            ReadScores(car.spec);
+            if(!story)ReadScores(car.spec);
             Backdrop();
         }
         if(next==Page.Result)
         {
+            if(trial.shift.Active){
+                advanced=chapter.Settle(trial);
+                WorkshopResult();
+                return;
+            }
             WorkshopResult();
             selected=Index(trial.mode);
             ReadScores(car.spec);
@@ -91,7 +99,9 @@ public partial class Drive
     }
     void Backdrop()
     {
-        int id=page==Page.Routes || page==Page.Grid?Choice.id:-1;
+        bool story=page==Page.Shift || page==Page.Opening;
+        int id=story?PreviewRace:page==Page.Routes || page==Page.Grid?Choice.id:-1;
+        if(story)LightValley(true,0,page==Page.Opening?2:new ShiftRun(id).Light);
         V anchor=id switch{
             0=>new V(52,0,3),1=>new V(-49,0,5),2=>new V(12,0,-12),
             3 or 7 or 11=>new V(Valley.Road(123),0,123),
@@ -104,17 +114,17 @@ public partial class Drive
             6 or 10=>new V(24,0,-32),
             9=>new V(43,0,-10),5 or 8=>new V(40,0,2),
             _=>new V(-32,0,-34)};
-        bool title=id<0;
+        bool title=id<0 || story;
         float phase=Sin(Time.unscaledTime*.19f);
         V p=Valley.P(anchor.x,anchor.z,.037f);
-        root.SetPositionAndRotation(p,Quaternion.Euler(-Atan(Valley.Slope(p.z))*Rad2Deg,title?104:115,0));
+        root.SetPositionAndRotation(p,Quaternion.Euler(-Atan(Valley.Slope(p.z))*Rad2Deg,story?118:title?104:115,0));
         shell.localRotation=Quaternion.identity;
         for(int i=0;i<4;i++)wheels[i].localRotation=Quaternion.identity;
         Shader.SetGlobalVector("_Driver",p);
         Shader.SetGlobalVector("_Nose",root.forward);
-        cam.transform.rotation=Quaternion.Euler(title?14+phase*1.6f:39,title?-32+phase*4:12,0);
-        float dist=title?10.4f:22;
-        cam.transform.position=p+V.up*(title?1.04f:-.48f)-cam.transform.right*(title?2.15f:4.7f)-cam.transform.forward*dist;
+        cam.transform.rotation=Quaternion.Euler(story?11+phase*1.25f:title?14+phase*1.6f:39,title?-32+phase*4:12,0);
+        float dist=story?10.3f:title?10.4f:22;
+        cam.transform.position=p+V.up*(story?.76f:title?1.04f:-.48f)-cam.transform.right*(story?2.05f:title?2.15f:4.7f)-cam.transform.forward*dist;
     }
     void Launch(int index,bool remember=true)
     {
@@ -145,6 +155,7 @@ public partial class Drive
     void Cars()
     {
         owner=page;backFocus=focus;
+        if(page==Page.Shift)LightValley(false);
         OpenGarage(0);
         Show(Page.Cars,slot);
     }
@@ -193,7 +204,7 @@ public partial class Drive
         }
         PlayerPrefs.Save();
     }
-    const int HomeAction=-1, RoutesAction=-2, QuitAction=-3;
+    const int HomeAction=-1, RoutesAction=-2, QuitAction=-3, ShiftAction=-4, RestartShift=-5;
     void Request(int action)
     {
         if(action>=0&&!trial.Open(entries[action].id)){trial.Tell("Route locked");return;}
@@ -206,6 +217,8 @@ public partial class Drive
     void Execute(int action)
     {
         if(action==QuitAction){PlayerPrefs.Save();Application.Quit();}
+        else if(action==ShiftAction)Show(Page.Shift);
+        else if(action==RestartShift)StartShift(trial.mode,true);
         else if(action==HomeAction)Show(Page.Home);
         else if(action==RoutesAction){selected=CurrentEntry();Show(Page.Routes,selected);}
         else Launch(action);
@@ -214,6 +227,8 @@ public partial class Drive
     {
         switch(page)
         {
+            case Page.Opening:case Page.Shift:Show(Page.Home,5);break;
+            case Page.Result:if(trial.shift.Active)Show(Page.Shift);else Show(Page.Home);break;
             case Page.Home:Request(QuitAction);break;
             case Page.Cars:if(working)CloseWorkshop();else LeaveCars(false);break;
             case Page.Guide:Show(Page.Settings,4);break;
@@ -239,8 +254,11 @@ public partial class Drive
                 else if(focus==1)Cars();
                 else if(focus==2)Show(Page.Records);
                 else if(focus==3)Settings();
+                else if(focus==5)Show(chapter.introduced?Page.Shift:Page.Opening);
                 else Request(QuitAction);
                 break;
+            case Page.Opening:chapter.Introduce();Show(Page.Shift);break;
+            case Page.Shift:if(focus==ShiftCount-1)Cars();else StartShift(PreviewRace);break;
             case Page.Routes:if(trial.Open(Choice.id))Show(Page.Grid);break;
             case Page.Grid:if(focus==0)Launch(selected);else if(focus==2){if(Choice.id==4)ChangeSky(1);else Level(1);}else Cars();break;
             case Page.Settings:Adjust(1);break;
@@ -250,10 +268,12 @@ public partial class Drive
             case Page.Pause:
                 if(focus==0)Back();
                 else if(focus==3)Settings();
+                else if(trial.shift.Active)Request(focus==1?RestartShift:focus==2?ShiftAction:HomeAction);
                 else Request(focus==1?CurrentEntry():focus==2?RoutesAction:HomeAction);
                 break;
             case Page.Confirm:if(focus==0)Back();else Execute(pendingAction);break;
             case Page.Result:
+                if(trial.shift.Active){ShiftChoice();return;}
                 if(focus==0)Launch(selected);
                 else if(focus==1){int n=NextEntry();if(n>=0){selected=n;Show(Page.Grid);}else Show(Page.Routes,selected);}
                 else if(focus==2)Cars();
@@ -265,13 +285,14 @@ public partial class Drive
     {
         recordCar=(recordCar+dir+Vehicle.All.Length)%Vehicle.All.Length;ReadScores(Vehicle.All[recordCar]);
     }
-    int Count=>page switch{Page.Routes=>entries.Length,Page.Result=>4,Page.Cars=>Vehicle.All.Length,
+    int Count=>page switch{Page.Opening=>1,Page.Home=>6,Page.Shift=>ShiftCount,Page.Routes=>entries.Length,Page.Result=>4,Page.Cars=>Vehicle.All.Length,
         Page.Confirm=>2,Page.Settings=>7,Page.Grid=>Ridge.Rival(Choice.id)||Choice.id==4?3:2,Page.Guide or Page.Records=>1,_=>5};
     void Focus(int n)
     {
         focus=(n+Count)%Count;
         if(page==Page.Routes)selected=focus;
         if(page==Page.Cars)Preview(focus-slot);
+        if(page==Page.Shift)Backdrop();
     }
     void Move(int dir)
     {
@@ -297,7 +318,7 @@ public partial class Drive
         }
         if(page==Page.Drive||page==Page.Result)
         {
-            if(KeyDown(Key.R)||g?.buttonNorth.wasPressedThisFrame==true){Launch(CurrentEntry(),false);return true;}
+            if(KeyDown(Key.R)||g?.buttonNorth.wasPressedThisFrame==true){if(trial.shift.Active)StartShift(trial.mode,true);else Launch(CurrentEntry(),false);return true;}
             if(hub){Request(0);return true;}
         }
         if(page==Page.Drive)
@@ -315,11 +336,11 @@ public partial class Drive
                 trial.Tell(trial.continuous?"Continuous practice":"Drive-in events enabled");
                 PlayerPrefs.SetString(LastRoute,entries[CurrentEntry()].Key);
             }
-            if(KeyDown(Key.H)||g?.rightShoulder.wasPressedThisFrame==true)ToggleGhost();
+            if(!trial.shift.Private && (KeyDown(Key.H)||g?.rightShoulder.wasPressedThisFrame==true))ToggleGhost();
             if(trial.mode==9 && trial.lesson==4 && ok){Launch(Index(5));return true;}
             return false;
         }
-        if(page==Page.Home||page==Page.Grid||page==Page.Routes||page==Page.Records)Backdrop();
+        if(page==Page.Home||page==Page.Grid||page==Page.Routes||page==Page.Records||page==Page.Opening||page==Page.Shift)Backdrop();
         if(page==Page.Cars)Preview(0);
         if(cancel||g?.buttonEast.wasPressedThisFrame==true){Back();return true;}
         if(Pointer(mouse))return true;
@@ -343,6 +364,7 @@ public partial class Drive
         if(page==Page.Cars&&(KeyDown(Key.W)||g?.buttonWest.wasPressedThisFrame==true)){Workshop();return true;}
         if(dy!=0 && page==Page.Cars && !KeyDown(Key.Tab))lineup=!lineup;
         else if(dy!=0)Move(dy);
+        else if(dx!=0 && page==Page.Home)Focus(focus==5?0:5);
         else if(dx!=0 && page==Page.Grid && Ridge.Rival(Choice.id))Level(dx);
         else if(dx!=0 && page==Page.Grid && Choice.id==4)ChangeSky(dx);
         else if(dx!=0 && page==Page.Settings && focus!=4)Adjust(dx);

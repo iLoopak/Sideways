@@ -21,7 +21,7 @@ public partial class Drive
         int id=trial.mode;
         var m=trial.mastery;
         award=null;
-        if(!trial.Ranked||m.failed||!m.finished||m.sector!=m.splits.Length||trial.Medal(m.total)==0)return;
+        if(trial.shift.Private||!trial.Ranked||m.failed||!m.finished||m.sector!=m.splits.Length||trial.Medal(m.total)==0)return;
         if(id==Freight.Id){
             bool fresh=!touched&&PlayerPrefs.GetInt(CleanKey(v))!=1;
             if(fresh){PlayerPrefs.SetInt(CleanKey(v),1);PlayerPrefs.Save();}

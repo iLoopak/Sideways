@@ -123,6 +123,13 @@ public partial class Drive
         Type(52,234,won?winner.name+"   /   WINNER":"NO WINNER",39,mint,530,display);
         Type(54,306,$"{Duel.levels[r.level].ToUpper()}   /   BEST {scores[selected]}"+(trial.duelBest?"   NEW BEST":""),17,amber,518,mono);
         Actions(53,H-313,380,new[]{"RETRY","NEXT ROUTE","GARAGE","MAIN MENU"},54);
+        DuelTable();
+        Type(592,467,"Finish in time. Highest net style wins, then fastest time.",18,paper,637,ui);
+        Type(592,505,$"YOUR RUN    /    {p.clips} CLIPS    {p.links} LINKS    {p.hits} PENALTIES",16,soft,638,mono);
+        Footer("SELECT   CONFIRM       /       RETRY   R OR Y       /       BACK   HOME",false);
+    }
+    void DuelTable(){
+        var r=trial.duel;
         Type(594,133,"FINAL CLASSIFICATION",32,paper,612,display);
         Type(634,194,"DRIVER",16,soft,124,mono);
         Type(763,194,"STYLE",16,soft,86,mono);
@@ -140,8 +147,5 @@ public partial class Drive
             Type(958,y+17,d.Score.ToString(),18,mint,80,mono);
             Type(1035,y+17,d.finish>0?$"{d.finish/180f:F3} s":"DNF "+d.reason,16,d.Done&&d.finish==0?amber:paper,181,mono,TextAnchor.MiddleRight);
         }
-        Type(592,467,"Finish in time. Highest net style wins, then fastest time.",18,paper,637,ui);
-        Type(592,505,$"YOUR RUN    /    {p.clips} CLIPS    {p.links} LINKS    {p.hits} PENALTIES",16,soft,638,mono);
-        Footer("SELECT   CONFIRM       /       RETRY   R OR Y       /       BACK   HOME",false);
     }
 }

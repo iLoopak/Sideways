@@ -1,0 +1,4 @@
+Launch hold 60 ticks
+Club YOU 240 17,994s  619 pts 18,6m slide 37,9deg 2 clips 2 links 0 penalties 10 gates
+Club IVA pico 20,233s  557 pts 15,3m slide 35,2deg 2 clips 2 links 0 penalties 10 gates
+Club RADEK RS 17,639s  557 pts 15,1m slide 27,1deg 2 clips 2 links 0 penalties 10 gates

@@ -129,13 +129,14 @@ public partial class Drive
         Logo(47,y-20,673);
         Rail(52,y+96,634);
         Actions(53,y+151,313,new[]{"PLAY","GARAGE","RECORDS","SETTINGS","QUIT"},58);
+        CareerTile(y+151);
         Plate(855,H-146,376,66,ink);
         Stripe(830,H-146,7,66,red);
         Type(887,H-137,"SELECTED CAR",14,mint,181,mono);
         Type(887,H-117,car.spec.name.ToUpper(),24,paper,210,display);
         Type(1085,H-129,$"{car.spec.mass:0} KG",16,soft,109,mono,TextAnchor.MiddleRight);
         Field(830,H-146,401,66,1);
-        Footer(pad?"D-PAD   MOVE      A   SELECT      B   QUIT":"ARROWS   MOVE      ENTER   SELECT      ESC   QUIT",false);
+        Footer(pad?"RIGHT   CAREER      D-PAD   MOVE      A   SELECT      B   QUIT":"RIGHT   CAREER      ARROWS   MOVE      ENTER   SELECT      ESC   QUIT",false);
     }
     string Unlock(int id)=>id==8?"Earn bronze on all three mastery lines.":"Earn bronze in Orbit, Switchback or Clipping point.";
     string Award(int i)
@@ -252,9 +253,12 @@ public partial class Drive
             Type(x+51,y+3,Vehicle.All[i].name.ToUpper(),21,i==slot?ink:paper,164,display);
             Field(x,y,228,38,i,6);
         }
-        Plate(54,109,217,46,ink);
-        Type(70,119,lineup?"SINGLE VIEW":"FLEET VIEW",18,mint,193,ui);
-        Field(54,109,217,46,0,5);
+        bool showPass=chapter.Won&&!lineup;
+        if(showPass)ShiftPass(52,102);
+        float viewX=showPass?425:54;
+        Plate(viewX,109,217,46,ink);
+        Type(viewX+16,119,lineup?"SINGLE VIEW":"FLEET VIEW",18,mint,193,ui);
+        Field(viewX,109,217,46,0,5);
         if(!locked){
             Plate(299,H-227,230,46,mint);
             Type(315,H-218,pad?"X   WORKSHOP":"W   WORKSHOP",20,ink,210,display);
@@ -330,6 +334,7 @@ public partial class Drive
     }
     void Results()
     {
+        if(trial.shift.Active){ShiftResult();return;}
         Header("FINISH    /    "+car.spec.name.ToUpper());
         int id=trial.mode;var m=trial.mastery;var road=trial.street;
         if(Ridge.Rival(id)){DuelResult();return;}
@@ -373,7 +378,7 @@ public partial class Drive
     {
         targets.Clear();
         float age=Time.unscaledTime-entered;
-        if(page==Page.Home||page==Page.Routes||page==Page.Grid){
+        if(page==Page.Home||page==Page.Routes||page==Page.Grid||page==Page.Shift||page==Page.Opening){
             RectFill(-2000,0,2000,H,ink);
             Image(shade,0,0,page==Page.Home?988:1160,H,new Color(.018f,.045f,.055f,.97f));
         }
@@ -381,6 +386,7 @@ public partial class Drive
         if(page!=Page.Home)RectFill(-2000,0,5300,87,dark);
         switch(page){
             case Page.Home:HomeBoard();break;
+            case Page.Shift:case Page.Opening:ShiftBoard();break;
             case Page.Routes:case Page.Grid:Routes();break;
             case Page.Cars:CarBoard();break;
             case Page.Settings:case Page.Guide:Options();break;
@@ -389,7 +395,7 @@ public partial class Drive
             case Page.Pause:
                 Header("PIT LANE   /   "+Trials.titles[trial.mode].ToUpper());
                 Type(51,121,"PAUSED",83,paper,610,display);
-                Actions(53,275,394,new[]{"RESUME","RESTART","ROUTE BOARD","SETTINGS","MAIN MENU"});
+                Actions(53,275,394,new[]{"RESUME","RESTART",trial.shift.Active?"FIRST SHIFT":"ROUTE BOARD","SETTINGS","MAIN MENU"});
                 Footer(pad?"A   SELECT":"ENTER   SELECT");break;
             case Page.Confirm:
                 Header("CONFIRM");

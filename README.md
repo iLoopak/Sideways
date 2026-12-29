@@ -2,6 +2,14 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## After Hours · First Shift
+
+From the title screen press **Right**, then **Enter / A**, or click **Career**. Take Dana's slot and finish Factory Flow with bronze in any available car. The opening event uses classic records, ghosts and the real Workshop skirt reward. Existing medals stay yours. Dana needs to see a new finish.
+
+Choose **Radek** for Freight Loop after rain or **Iva** for Two Banks at sunset. Bronze on either earns a place on the Club grid. At blue hour, clear all ten Summit gates in 30 seconds and within seven seconds of the first finisher. Highest positive net style wins among finishers. Time breaks ties. The two alternate lines and this Duel leave classic standings, ghosts and unlocks alone.
+
+Use **R / Y** to retry, pause to return to the checkpoint, or **F / B** for Free Drive. Career remembers your first contact and first victory even if you switch cars or take another line later. The First Shift pass appears in the garage after a win. [Native playthrough and tests](Evidence/Shift/Report.md).
+
 ## Depth & Motion
 
 Try **Play → Continuous** in Amber river for low sunlight through the forest, then Night rain by the reading hall. A dry slide leaves rolling smoke and tire marks. In rain the wake breaks into two short fans behind the rear wheels. [Matched drives, lighting and frame timings](Evidence/Depth/Report.md).

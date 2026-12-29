@@ -1,0 +1,2 @@
+Chapter.mp4 2115 decoded frames at 20 fps 105.75 seconds 40237868 bytes
+Finale.mp4 650 decoded frames at 20 fps 32.5 seconds 17227803 bytes

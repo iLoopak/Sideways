@@ -1,0 +1,324 @@
+public partial class Drive {
+    bool FlagShift(string flag)=>File.Exists(Racepath+"/"+flag);
+    bool padShift,zero,park;
+    MillPilot mill;
+    Coach siding;
+    QuayCoach bridges;
+    int driven=-1;
+    void ShiftControls(ref float turn,ref float gas,ref float brake,ref bool hand){
+        if(!trial.shift.Active || park)return;
+        if(trial.mode!=driven){
+            driven=trial.mode;
+            mill=new MillPilot();mill.Start(5);
+            siding=new Coach(false);bridges=new QuayCoach(Quays.Loop);
+        }
+        if(driven==5)mill.Input(car,1f/60,out turn,out gas,out brake,out hand);
+        else if(driven==12)siding.Input(car,out turn,out gas,out brake,out hand);
+        else if(driven==17)bridges.Input(car,out turn,out gas,out brake,out hand);
+        else if(trial.duel.ticks>=0){
+            if(Racemovie && trial.duel.ticks<60)return;
+            var c=trial.duel.Pilot(trial.duel.You,2);
+            turn=c.turn;gas=c.gas;brake=c.brake;hand=c.hand;
+            if(zero){
+                float z=car.pos.z,slope=1.166667f*Cos((z-30)/18);
+                float look=Clamp(car.speed*.61f,4.4f,9)/Sqrt(1+slope*slope);
+                float heading=Atan2(Duel.Line(z-look)-car.pos.x,-look);
+                turn=Clamp(DeltaAngle(car.heading*Rad2Deg,heading*Rad2Deg)/27-.27f*car.yaw,-1,1);
+                float target=15.8f-Abs(Duel.Line(z))*.144f;
+                gas=Clamp01((target-car.speed)*.72f);brake=Clamp01((car.speed-target-.5f)*.38f);hand=false;
+            }
+        }
+    }
+    IEnumerator KeyShift(Key k=Key.Enter){
+        if(!padShift)return RaceTap(k);
+        return RaceTap(Key.None,k switch{Key.DownArrow=>B.DpadDown,Key.UpArrow=>B.DpadUp,Key.RightArrow=>B.DpadRight,
+            Key.LeftArrow=>B.DpadLeft,Key.Escape=>B.Start,Key.R=>B.North,Key.W=>B.West,Key.F=>B.East,_=>B.South});
+    }
+    string Book(){
+        var b=new System.Text.StringBuilder();
+        void Add(string key){
+            b.Append(key).Append('=').Append(PlayerPrefs.HasKey(key)).Append('|').Append(PlayerPrefs.GetInt(key,-123)).
+                Append('|').Append(PlayerPrefs.GetString(key,"?")).AppendLine();
+        }
+        foreach(string key in new[]{"svit.lines.clear","svit.summit",Atmosphere.Key,Atmosphere.GuideKey,LastRoute,"svit.ghost","svit.duel.level",CarKey})Add(key);
+        foreach(var v in Vehicle.All){
+            foreach(var e in entries){
+                int id=e.id;
+                if(id<5)Add(v.legacy?"best"+id:$"svit.event.{v.id}.{id}");
+                else if(Ridge.Rival(id))for(int i=0;i<3;i++){string key=Duel.Key(v,i,id==Ridge.Race);Add(key);Add(key+".ticks");}
+                else if(id==10)Add(trial.street.Key(v));
+                else if(id!=9)Add(Mastery.Key(id,v));
+            }
+            Add(CleanKey(v));for(int j=0;j<6;j++)Add(BuildKey(v,j));
+        }
+        return b.ToString();
+    }
+    void EdgeCases(){
+        var d=new Duel();
+        void Grid(){
+            d.Begin(new Motor(),0);
+            foreach(var x in d.grid){x.gate=10;x.bank=120;x.finish=3000+x.id;}
+        }
+        Grid();var p=d.You;p.finish=3100;p.bank=121;
+        RaceCheck(FirstShift.Victory(d),"slower style beats quicker opponents");
+        p.bank=120;RaceCheck(!FirstShift.Victory(d),"tied net loses on time");
+        p.finish=3001;RaceCheck(FirstShift.Victory(d),"exact tie by grid order");
+        p.gate=9;RaceCheck(!FirstShift.Victory(d),"nine gates rejected");
+        p.gate=10;p.finish=d.deadline+1;RaceCheck(!FirstShift.Victory(d),"late time rejected");
+        Grid();foreach(var x in d.grid)if(x.id!=0){x.finish=0;x.reason="Time";x.bank=990;}
+        RaceCheck(FirstShift.Victory(d),"only positive finisher beats DNF");
+        d.You.bank=0;RaceCheck(!FirstShift.Victory(d),"zero style alone cannot win");
+        Grid();p=d.You;p.m.pos=new V(90,0,180.95f);p.lastZ=181.2f;p.gate=p.finish=0;p.bank=900;p.Judge(590,0);
+        RaceCheck(p.reason=="Missed 1"&&!FirstShift.Victory(d),"actual missed gate DNF rejects high score");
+        Grid();d.level=1;RaceCheck(!FirstShift.Victory(d),"different field rejected");
+        var stranger=new FirstShift();
+        RaceCheck(!stranger.Available(12)&&!stranger.Available(11),"sequence lock");
+    }
+    IEnumerator RunToResult(string label,int id,bool success=true){
+        RaceCheck(page==Page.Drive&&trial.mode==id&&trial.shift.route==id&&valley.traffic==null,"launch "+label);
+        if(id!=5)RaceCheck(trial.shift.Private&&liveSky&&sky.hour==Atmosphere.Sample(new ShiftRun(id).Light,0).hour&&
+            (id==11?trial.duel.level==0:trial.mastery.best==null && (!ghost||!ghost.gameObject.activeSelf)),"fixed light + isolated "+label);
+        else RaceCheck(!liveSky,"classic lighting");
+        int n=0;
+        while(page==Page.Drive&&n++<7000){
+            yield return Raceend;
+            if(n==45||n==382||n==836||n==1530||n==2380)RacePhoto(label+n);
+        }
+        RaceCheck(page==Page.Result&&FirstShift.Qualified(trial)==success,label+" classified");
+        if(id==11)foreach(var x in trial.duel.grid)Debug.Log($"FIELD {label} {x.name} {x.finish} ticks {x.Score} net {x.gate} gates {x.reason}");
+        else Debug.Log($"LINE {label} {car.spec.id} {id} {trial.mastery.ticks} ticks {trial.score} net {trial.mastery.sector} sectors failed={trial.mastery.failed}");
+        yield return RaceShot(label);
+        if(Racemovie){Debug.Log("FILM "+label+" "+Raceserial);yield return RaceWait(71);}
+        string data=PlayerPrefs.GetString(FirstShift.Key);
+        RaceCheck(!chapter.Settle(trial)&&data==PlayerPrefs.GetString(FirstShift.Key),"duplicate settlement "+label);
+        Debug.Log("SAVE "+label+" "+data);
+    }
+    // Small native solver fixture. Try a range of legal steering and throttle
+    // positions at the long mill corner. Do not edit the car or the judge.
+    void AccessCheck(){
+        foreach(var v in Vehicle.All){
+            foreach(int route in new[]{5,12,17}){
+                valley.Access(route);
+                bool clear=false;
+                int attempts=0;
+                foreach(float lockAt in new[]{1f,.76f,.92f,.85f,.97f,.81f,.72f,.68f,.64f,.60f,.89f,.94f}){
+                    foreach(float pedal in new[]{1f,.76f,.9f,.83f,.7f,.65f,.58f}){
+                        var t=new Trials();var m=new Motor{spec=v};var pilot=new MillPilot{yardTurn=lockAt,yardPower=pedal};
+                        var rail=new Coach(false);var quay=new QuayCoach(17);
+                        pilot.Start(5);attempts++;
+                        // Run Mastery directly in memory. Do not call Save.
+                        var line=t.mastery;line.Begin(route,m,false);
+                        float peak=0;
+                        while(!line.finished){
+                            float turn,gas,stop;bool hand;
+                            if(route==5)pilot.Input(m,1f/60,out turn,out gas,out stop,out hand);
+                            else if(route==12)rail.Input(m,out turn,out gas,out stop,out hand);
+                            else quay.Input(m,out turn,out gas,out stop,out hand);
+                            for(int j=0;j<3&&!line.finished;j++){
+                                float hit=m.Step(1f/180,turn,gas,stop,hand,valley);
+                                peak=Max(peak,hit);line.Step(m,hand,hit);
+                            }
+                        }
+                        clear=!line.failed&&line.sector==5&&line.total>=t.Goal(route,0);
+                        if(attempts==1||clear)Debug.Log($"ACCESS {v.id} {route} attempt {attempts} mill steer {lockAt} power {pedal} ticks {line.ticks} peak {peak:F3} score {line.total} sectors {line.sector} qualified {clear}");
+                        if(route!=5||clear)break;
+                    }
+                    if(route!=5||clear)break;
+                }
+            }
+            valley.Access(11);
+            var d=new Duel();d.Begin(new Motor{spec=v},0);
+            Duel.Input cmd=default;
+            while(!d.Complete){
+                if(d.ticks>=0&&d.ticks%3==0)cmd=d.Pilot(d.You,2);
+                d.Step(valley,cmd);
+            }
+            Debug.Log($"ACCESS {v.id} 11 ticks {d.You.finish} net {d.You.Score} Iva {d.grid[1].Score} Radek {d.grid[2].Score} qualified {FirstShift.Victory(d)}");
+        }
+    }
+    // The short Runa can rotate too early for the generic driver's Boiler
+    // entry. Follow the actual next segment after banking the Loading hook.
+    void RunaCheck(){
+        valley.Access(5);
+        var t=new Trials();
+        foreach(float pace in new[]{8f,9f,7f,10f,11f,12f})
+        foreach(float lookAhead in new[]{5f,6f,4f,7f,3.5f,8f}){
+            var m=new Motor{spec=Vehicle.Runa};
+            var pilot=new MillPilot();pilot.Start(5);
+            var judge=t.mastery;judge.Begin(5,m,false);
+            var path=judge.line.points;
+            float peak=0;
+            while(!judge.finished){
+                float turn,gas,stop;bool hand;
+                if(judge.sector<3)pilot.Input(m,1f/60,out turn,out gas,out stop,out hand);
+                else{
+                    int i=judge.node;
+                    V aim=path[i];
+                    while(i<path.Count-1 && V.Distance(m.pos,aim)<lookAhead)i++;
+                    V offset=path[i]-m.pos;
+                    float error=DeltaAngle(m.heading*Rad2Deg,Atan2(offset.x,offset.z)*Rad2Deg);
+                    turn=Clamp(error/29-.28f*m.yaw,-1,1);
+                    float speed=Abs(error)>48?5.8f:pace;
+                    gas=Clamp01((speed-m.speed)*.72f);
+                    stop=Clamp01((m.speed-speed-.44f)*.38f);hand=false;
+                }
+                for(int j=0;j<3&&!judge.finished;j++){
+                    float hit=m.Step(1f/180,turn,gas,stop,hand,valley);
+                    peak=Max(peak,hit);judge.Step(m,hand,hit);
+                }
+            }
+            bool pass=!judge.failed&&judge.sector==5&&judge.total>=t.Goal(5,0);
+            Debug.Log($"RUNA 5 pace {pace} look {lookAhead} ticks {judge.ticks} peak {peak:F3} score {judge.total} sectors {judge.sector} node {judge.node} qualified {pass}");
+            if(pass)return;
+        }
+    }
+    IEnumerator ChapterTest(){
+        System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+        QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
+        if(FlagShift("shortcar")){yield return RaceWait(20);RunaCheck();Application.Quit();yield break;}
+        if(FlagShift("access")){yield return RaceWait(20);AccessCheck();Application.Quit();yield break;}
+        padShift=FlagShift("pad");
+        bool old=FlagShift("old");
+        yield return RaceShot("Title");
+        var spec=old?Vehicle.Nami:Vehicle.Standard;
+        string folder=Racepath.Substring(0,Racepath.Length-1);
+        string snapshot=folder+".book";
+        if(Racemovie){
+            RaceCheck(!chapter.introduced && !Own(spec,1,1),"stock film");
+            yield return KeyShift(Key.RightArrow);yield return RaceWait(36);yield return KeyShift();
+            yield return RaceShot("Opening");yield return RaceWait(164);yield return KeyShift();
+            yield return RaceShot("Grid");yield return RaceWait(43);yield return KeyShift();
+            yield return RunToResult("Factory",5);
+            RaceCheck(Own(spec,1,1) && LoadBuild(spec)[1]==0,"stock Factory finish");
+            string classic=Book();
+            yield return KeyShift();yield return RaceShot("Branch");yield return RaceWait(76);
+            yield return KeyShift();yield return RunToResult("Radek",12);
+            yield return KeyShift();yield return RaceShot("Club");yield return RaceWait(102);
+            yield return KeyShift();yield return RunToResult("Won",11);
+            var field=trial.duel;
+            RaceCheck(chapter.Won&&field.You.finish>field.grid[2].finish&&field.You.finish<field.grid[1].finish,"real second by time wins on style");
+            yield return KeyShift();yield return RaceShot("Invitation");yield return RaceWait(90);
+            yield return KeyShift(Key.UpArrow);yield return KeyShift();
+            yield return RaceShot("Garage");yield return RaceWait(80);
+            RaceCheck(classic==Book(),"stock chapter records protected");
+            Racemovie=false;Application.Quit();yield break;
+        }
+        if(FlagShift("seed")){
+            SeedWorkshop();PlayerPrefs.SetInt("svit.duel.level",2);PlayerPrefs.SetInt("svit.sky.1",5);
+            PlayerPrefs.SetString(CarKey,"nami");PlayerPrefs.SetInt("best1",345);PlayerPrefs.SetInt("svit.lines.clear",7);
+            PlayerPrefs.SetInt(Duel.Key(Vehicle.Nami,0),980);
+            PlayerPrefs.SetString(LastRoute,"route.12");PlayerPrefs.Save();
+            Application.Quit();yield break;
+        }
+        RaceCheck(car.spec==spec,"boot "+spec.id+" stage "+chapter.Stage);
+        if(old)RaceCheck(LoadBuild(spec)[1]==1 && trial.difficulty==2 && preset==5 && trial.Open(3)&&trial.Open(8)&&Choice.id==12,"legacy fitment + profile");
+        if(FlagShift("visit")){
+            yield return KeyShift(Key.RightArrow);yield return KeyShift();
+            yield return RaceShot("Return");
+            RaceCheck(chapter.Won&&page==Page.Shift,"return to first invitation");
+            string data=PlayerPrefs.GetString(FirstShift.Key);
+            yield return KeyShift(Key.UpArrow);yield return KeyShift();
+            yield return RaceShot("Badge");
+            yield return KeyShift(Key.LeftArrow);yield return KeyShift();
+            RaceCheck(car.spec!=spec&&page==Page.Shift&&chapter.car==spec.id,"garage selection keeps winning model");
+            yield return KeyShift(Key.DownArrow);yield return KeyShift();
+            yield return RunToResult("Different",11);
+            RaceCheck(data==PlayerPrefs.GetString(FirstShift.Key)&&!advanced,"new score cannot replace invitation");
+            yield return KeyShift(Key.F);
+            yield return KeyShift(Key.Escape);yield return KeyShift(Key.UpArrow);yield return KeyShift();
+            RaceCheck(page==Page.Home,"home from free drive");
+            yield return KeyShift(Key.DownArrow);yield return KeyShift();
+            yield return RaceShot("HomeGarage");
+            RaceCheck(page==Page.Cars&&chapter.Won,"garage pass outside campaign");
+            Application.Quit();yield break;
+        }
+        if(FlagShift("factory")){
+            EdgeCases();
+            RaceCheck(chapter.Stage==1&&!chapter.introduced&&Own(spec,1,1)==old,"old medals cannot advance / fresh has no skirts");
+            if(old)yield return RaceClick(505,H*.21f+193);
+            else {yield return KeyShift(Key.RightArrow);yield return KeyShift();}
+            RaceCheck(page==Page.Opening,"skippable motive");
+            yield return RaceShot("Opening");yield return KeyShift();
+            yield return RaceShot("Grid");yield return KeyShift();
+            yield return RunToResult("Factory",5);
+            RaceCheck(chapter.Stage==2&&Own(spec,1,1)&&Mastery.Read(5,spec).score>=trial.score,"actual side skirts and record");
+            if(!old){
+                RaceCheck(!trial.Open(3)&&!trial.Open(8)&&!Own(spec,0,1)&&!Own(spec,5,2),"unchanged RS / full run / locked parts");
+                yield return KeyShift(Key.DownArrow);yield return KeyShift(Key.DownArrow);yield return KeyShift();
+                yield return KeyShift(Key.W);yield return KeyShift(Key.DownArrow);yield return KeyShift();
+                RaceCheck(working&&LoadBuild(spec)[1]==1,"equip actual side skirts");
+                yield return RaceShot("Skirts");yield return KeyShift(Key.Escape);yield return KeyShift();
+            }
+            File.WriteAllText(snapshot,Book());Application.Quit();yield break;
+        }
+        string before=Book(),prior=PlayerPrefs.GetString(FirstShift.Key);
+        RaceCheck(before==File.ReadAllText(snapshot)&&LoadBuild(spec)[1]==1,"relaunch exact legacy book "+before.Length+" chars");
+        yield return KeyShift(Key.RightArrow);yield return KeyShift();
+        RaceCheck(page==Page.Shift,"resume skips intro");
+        if(FlagShift("abort")){
+            RaceCheck(chapter.Stage==2,"no contact yet");
+            yield return KeyShift();yield return RaceWait(88);
+            yield return KeyShift(Key.Escape);yield return KeyShift(Key.DownArrow);yield return KeyShift();
+            RaceCheck(page==Page.Confirm,"confirm restart");yield return KeyShift(Key.DownArrow);yield return KeyShift();
+            RaceCheck(page==Page.Drive&&trial.shift.route==12&&trial.mastery.total==0,"pause preserves ticket");
+            yield return KeyShift(Key.Escape);yield return KeyShift(Key.DownArrow);yield return KeyShift(Key.DownArrow);
+            yield return KeyShift();yield return KeyShift(Key.DownArrow);yield return KeyShift();
+            RaceCheck(page==Page.Shift&&chapter.Stage==2&&before==Book()&&prior==PlayerPrefs.GetString(FirstShift.Key),"abandon to checkpoint unchanged");
+            yield return KeyShift();yield return RaceWait(90);
+            RaceCheck(page==Page.Drive&&before==Book(),"quit during private route");Application.Quit();yield break;
+        }
+        if(FlagShift("branch")){
+            RaceCheck(chapter.Stage==2&&chapter.branch==0,"restored factory checkpoint");
+            yield return RaceShot("Branch");
+            if(old){
+                park=true;yield return KeyShift();
+                yield return RunToResult("Timeout",12,false);
+                RaceCheck(chapter.Stage==2 && prior==PlayerPrefs.GetString(FirstShift.Key)&&before==Book(),"timeout no credit");
+                park=false;yield return KeyShift(Key.DownArrow);yield return KeyShift();
+                yield return KeyShift(Key.DownArrow);yield return RaceShot("River");
+            }
+            yield return KeyShift();
+            yield return RunToResult(old?"Iva":"Radek",old?17:12);
+            RaceCheck(chapter.Stage==3&&chapter.branch==(old?17:12)&&Own(spec,0,1)==old,"correct contact no aero leak");
+        }else if(FlagShift("duel")){
+            RaceCheck(chapter.Stage==3&&chapter.branch==(old?17:12),"contact retained");
+            yield return RaceShot("Club");
+            if(!old&&!Racemovie){
+                zero=true;yield return KeyShift();
+                yield return RunToResult("Lost",11,false);
+                var r=trial.duel;
+                RaceCheck(r.You.finish>0&&r.You.finish<r.grid[1].finish&&r.You.finish<r.grid[2].finish&&r.You.Score==0&&before==Book()&&prior==PlayerPrefs.GetString(FirstShift.Key),"first zero loses / no invite");
+                zero=false;
+            }
+            yield return KeyShift();yield return RunToResult("Won",11);
+            RaceCheck(chapter.Won&&chapter.car==spec.id&&chapter.net==trial.duel.You.Score&&advanced,"first win and pass");
+            yield return KeyShift();yield return RaceShot("Invitation");
+            yield return KeyShift(Key.UpArrow);yield return KeyShift();yield return RaceShot("Pass");
+        }else{
+            RaceCheck(chapter.Stage==4&&chapter.Won&&chapter.branch==(old?17:12),"invitation recovered");
+            yield return RaceShot("Restored");
+            yield return KeyShift(Key.UpArrow);yield return KeyShift();yield return RaceShot("Garage");
+            yield return KeyShift();yield return KeyShift(Key.DownArrow);
+            RaceCheck(page==Page.Shift&&focus==0&&before==Book(),"garage return rematch");
+            yield return KeyShift();yield return RunToResult("Rematch",11);
+            RaceCheck(prior==PlayerPrefs.GetString(FirstShift.Key)&&!advanced,"same first card / no duplicate");
+            if(old){
+                yield return KeyShift();yield return KeyShift(Key.DownArrow);yield return KeyShift(Key.DownArrow);yield return KeyShift();
+                yield return RunToResult("ReplayDepot",12);
+                RaceCheck(chapter.branch==17&&chapter.freight>0&&chapter.contact=="iva"&&!advanced&&chapter.Won,"alternate replay keeps first contact");
+            }
+            var restored=PlayerPrefs.GetString(FirstShift.Key);
+            PlayerPrefs.SetString(FirstShift.Key,"{");
+            RaceCheck(FirstShift.Load().Won,"malformed data restores copy");
+            PlayerPrefs.SetString(FirstShift.Key,restored.Replace("\"schema\":1","\"schema\":9"));
+            RaceCheck(FirstShift.Load().Won,"unknown schema restores copy");
+            PlayerPrefs.SetString(FirstShift.Key,restored);
+            RaceCheck(before==Book(),"private replay records and all ghost strings unchanged");
+            yield return KeyShift(Key.F);
+            RaceCheck(page==Page.Drive&&trial.mode==4&&!trial.shift.Active&&preset==(old?5:0),"free drive restored");
+            yield return RaceShot("Free");Application.Quit();yield break;
+        }
+        RaceCheck(before==Book(),"all legacy bits including ghost contents and unlocks unchanged");
+        Application.Quit();
+    }
+}

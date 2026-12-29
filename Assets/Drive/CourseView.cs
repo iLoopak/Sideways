@@ -9,7 +9,7 @@ public partial class Drive
     void SetCourse()
     {
         if(ghost)ghost.gameObject.SetActive(false);
-        if(!trial.Ranked)return;
+        if(!trial.Ranked || trial.shift.Private)return;
         if(!ghost)
         {
             var batch=Model(car.spec,true);
@@ -19,7 +19,7 @@ public partial class Drive
     }
     void CourseFrame()
     {
-        if(!trial.Ranked)return;
+        if(!trial.Ranked || trial.shift.Private)return;
         Mastery run=trial.mastery;
         V[] poses=run.best?.poses;
         float phase=run.ticks/12f;

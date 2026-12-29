@@ -58,10 +58,14 @@ public partial class Drive
         preset=(preset+step+n)%n;
         if(preset!=0)weatherTicks=0;
         PlayerPrefs.SetInt(Atmosphere.Key,preset);PlayerPrefs.Save();
-        if(page==Page.Drive || page==Page.Settings&&origin==Page.Pause)LightValley(trial.mode==4);
+        if(page==Page.Drive || page==Page.Settings&&origin==Page.Pause)RunLight();
     }
-    void LightValley(bool free,float brake=0){
-        bool active=free&&preset!=1;
+    void RunLight(float brake=0){
+        LightValley(trial.mode==4 || trial.shift.Private,brake,trial.shift.Private?trial.shift.Light:preset);
+    }
+    void LightValley(bool free,float brake=0,int lighting=-1){
+        if(lighting<0)lighting=preset;
+        bool active=free&&lighting!=1;
         if(!active&&!liveSky)return;
         liveSky=active;
         var sun=RenderSettings.sun;
@@ -73,7 +77,7 @@ public partial class Drive
             drops.enabled=false;rainVolume=0;sky=default;
             return;
         }
-        sky=Atmosphere.Sample(preset,skyTicks);
+        sky=Atmosphere.Sample(lighting,skyTicks);
         float azimuth=(sky.hour-14)*15;
         float elevation=Max(9,43*Cos((sky.hour-12.5f)*PI/12));
         sun.transform.rotation=Quaternion.Euler(elevation,-51+azimuth,0);

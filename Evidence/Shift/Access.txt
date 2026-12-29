@@ -1,0 +1,46 @@
+ACCESS 240 5 attempt 1 mill steer 1 power 1 ticks 5032 peak 0.000 score 3402 sectors 5 qualified True
+ACCESS 240 12 attempt 1 mill steer 1 power 1 ticks 5334 peak 0.000 score 1845 sectors 5 qualified True
+ACCESS 240 17 attempt 1 mill steer 1 power 1 ticks 11608 peak 0.000 score 2357 sectors 5 qualified True
+ACCESS 240 11 ticks 3123 net 768 Iva 645 Radek 559 qualified True
+ACCESS pico 5 attempt 1 mill steer 1 power 1 ticks 9720 peak 0.000 score 2346 sectors 4 qualified False
+ACCESS pico 5 attempt 8 mill steer 0.76 power 1 ticks 4826 peak 0.000 score 2976 sectors 5 qualified True
+ACCESS pico 12 attempt 1 mill steer 1 power 1 ticks 5357 peak 0.000 score 2283 sectors 5 qualified True
+ACCESS pico 17 attempt 1 mill steer 1 power 1 ticks 11626 peak 0.000 score 2856 sectors 5 qualified True
+ACCESS pico 11 ticks 3144 net 792 Iva 643 Radek 563 qualified True
+ACCESS regent 5 attempt 1 mill steer 1 power 1 ticks 4949 peak 0.000 score 3072 sectors 5 qualified True
+ACCESS regent 12 attempt 1 mill steer 1 power 1 ticks 5357 peak 0.000 score 1078 sectors 5 qualified True
+ACCESS regent 17 attempt 1 mill steer 1 power 1 ticks 11638 peak 0.000 score 2157 sectors 5 qualified True
+ACCESS regent 11 ticks 3145 net 734 Iva 631 Radek 564 qualified True
+ACCESS strix 5 attempt 1 mill steer 1 power 1 ticks 9720 peak 3.926 score 2618 sectors 4 qualified False
+ACCESS strix 5 attempt 2 mill steer 1 power 0.76 ticks 4767 peak 0.000 score 3347 sectors 5 qualified True
+ACCESS strix 12 attempt 1 mill steer 1 power 1 ticks 5244 peak 0.000 score 1972 sectors 5 qualified True
+ACCESS strix 17 attempt 1 mill steer 1 power 1 ticks 11473 peak 0.000 score 2424 sectors 5 qualified True
+ACCESS strix 11 ticks 3068 net 790 Iva 648 Radek 461 qualified True
+ACCESS RS 5 attempt 1 mill steer 1 power 1 ticks 5749 peak 5.525 score 2363 sectors 5 qualified True
+ACCESS RS 12 attempt 1 mill steer 1 power 1 ticks 5287 peak 0.000 score 1876 sectors 5 qualified True
+ACCESS RS 17 attempt 1 mill steer 1 power 1 ticks 11545 peak 0.000 score 2353 sectors 5 qualified True
+ACCESS RS 11 ticks 3085 net 785 Iva 646 Radek 550 qualified True
+ACCESS nami 5 attempt 1 mill steer 1 power 1 ticks 4765 peak 0.000 score 3070 sectors 5 qualified True
+ACCESS nami 12 attempt 1 mill steer 1 power 1 ticks 5294 peak 0.000 score 2263 sectors 5 qualified True
+ACCESS nami 17 attempt 1 mill steer 1 power 1 ticks 11531 peak 0.000 score 2835 sectors 5 qualified True
+ACCESS nami 11 ticks 3087 net 847 Iva 648 Radek 557 qualified True
+ACCESS runa 5 attempt 1 mill steer 1 power 1 ticks 9720 peak 0.000 score 1589 sectors 3 qualified False
+ACCESS runa 12 attempt 1 mill steer 1 power 1 ticks 5353 peak 0.000 score 2645 sectors 5 qualified True
+ACCESS runa 17 attempt 1 mill steer 1 power 1 ticks 11614 peak 0.000 score 3168 sectors 5 qualified True
+ACCESS runa 11 ticks 3140 net 718 Iva 637 Radek 570 qualified True
+ACCESS flint 5 attempt 1 mill steer 1 power 1 ticks 9720 peak 5.193 score 2023 sectors 4 qualified False
+ACCESS flint 5 attempt 2 mill steer 1 power 0.76 ticks 5690 peak 5.193 score 2759 sectors 5 qualified True
+ACCESS flint 12 attempt 1 mill steer 1 power 1 ticks 5292 peak 0.000 score 1857 sectors 5 qualified True
+ACCESS flint 17 attempt 1 mill steer 1 power 1 ticks 11567 peak 0.000 score 2405 sectors 5 qualified True
+ACCESS flint 11 ticks 3093 net 738 Iva 651 Radek 461 qualified True
+ACCESS dvor 5 attempt 1 mill steer 1 power 1 ticks 4849 peak 0.000 score 3156 sectors 5 qualified True
+ACCESS dvor 12 attempt 1 mill steer 1 power 1 ticks 5354 peak 0.000 score 1955 sectors 5 qualified True
+ACCESS dvor 17 attempt 1 mill steer 1 power 1 ticks 11629 peak 0.000 score 2490 sectors 5 qualified True
+ACCESS dvor 11 ticks 3140 net 792 Iva 645 Radek 563 qualified True
+ACCESS vesper 5 attempt 1 mill steer 1 power 1 ticks 4906 peak 5.974 score 2331 sectors 5 qualified True
+ACCESS vesper 12 attempt 1 mill steer 1 power 1 ticks 5251 peak 0.000 score 1882 sectors 5 qualified True
+ACCESS vesper 17 attempt 1 mill steer 1 power 1 ticks 11474 peak 0.000 score 2365 sectors 5 qualified True
+ACCESS vesper 11 ticks 3060 net 757 Iva 647 Radek 554 qualified True
+RUNA 5 pace 8 look 5 ticks 9720 peak 0.000 score 1589 sectors 3 node 25 qualified False
+RUNA 5 pace 8 look 6 ticks 9720 peak 0.000 score 1589 sectors 3 node 24 qualified False
+RUNA 5 pace 8 look 4 ticks 7273 peak 0.000 score 1598 sectors 5 node 32 qualified True

@@ -44,11 +44,12 @@ public sealed class Mastery
         return null;
     }
     static V Pose(Motor m) => new(m.pos.x,m.heading,m.pos.z);
-    public void Begin(int id, Motor m)
+    public void Begin(int id, Motor m,bool classic=true)
     {
         line=new Lines(id);
-        key=Key(id,m.spec);
-        best=Read(id,m.spec);
+        key=classic?Key(id,m.spec):null;
+        best=null;
+        if(classic)best=Read(id,m.spec);
         node=1;
         sector=ticks=total=links=pending=0;
         failed=finished=newBest=false;
@@ -70,7 +71,7 @@ public sealed class Mastery
     }
     public void Save(int medal)
     {
-        if(!finished || failed || sector!=splits.Length || total<=0) return;
+        if(key==null || !finished || failed || sector!=splits.Length || total<=0) return;
         if(medal>0 && line.id<8)
             PlayerPrefs.SetInt("svit.lines.clear",PlayerPrefs.GetInt("svit.lines.clear",0)|(1<<(line.id-5)));
         if(total>(best?.score??0))
