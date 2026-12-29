@@ -36,7 +36,8 @@ public partial class Valley
 
     void FinishGround()
     {
-        var tex = new Texture2D(Width, Depth, TextureFormat.R8, false, true);
+        RoadSurface();
+        var tex = new Texture2D(Width, Depth, TextureFormat.R8, false, true){wrapMode=TextureWrapMode.Clamp};
         tex.SetPixelData(contact, 0);
         tex.Apply(false, true);
         Shader.SetGlobalTexture("_GroundShade", tex);

@@ -1,0 +1,13 @@
+8-bit luma, 192 x 128 px (bridge 192 x 64), upper-left origin. SD of 32 px block means / RMS within 4 px blocks
+Factory Close0 225 554
+surfBase 2.445 3.654
+surface 1.348 1.893
+Estate Close2 225 554
+surfBase 3.969 4.273
+surface 2.485 1.91
+Quarry Close3 225 554
+surfBase 0.785 2.16
+surface 1.059 2.146
+Bridge Close5 810 200
+surfBase 0.763 2.784
+surface 1.713 2.59

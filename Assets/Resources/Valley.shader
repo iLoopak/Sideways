@@ -52,6 +52,7 @@ float noise(float2 p){
  float2 f=frac(p); f=f*f*(3-2*f);float2 i=floor(p);
  return lerp(lerp(hash(i),hash(i+float2(1,0)),f.x),lerp(hash(i+float2(0,1)),hash(i+1),f.x),f.y);
 }
+#include "../Surface/Finish.hlsl"
 half4 frag(V i):SV_Target {
  bool leaf=abs(i.col.a-195./255.)<.003;
  half4 spray=SAMPLE_TEXTURE2D(_Sprig,sampler_Sprig,i.uv);
@@ -68,9 +69,22 @@ half4 frag(V i):SV_Target {
  float rough=.82;
  float3 litView=normalize(view+sun.direction);
  float2 map=(p+float2(100,70))*float2(5./2048.,5./1536.)+float2(840./2048.,0);
- float aoGround=SAMPLE_TEXTURE2D(_GroundShade,sampler_GroundShade,map).r;
- if(p.x>86 && p.y<55)aoGround=lerp(aoGround,SAMPLE_TEXTURE2D(_QuayShade,sampler_RidgeShade,(p+float2(-80,200))*float2(1./576.,1./256.)).r,smoothstep(86,106,p.x));
- if(p.y>222)aoGround=lerp(aoGround,SAMPLE_TEXTURE2D(_RidgeShade,sampler_RidgeShade,(p+float2(128,-220))*float2(1./256.,1./768.)).r,smoothstep(222.,234.,p.y));
+ // Clamp the three contact sheets and fade their last two metres. The
+ // factory overlaps the orchard at z=222..234 and the quay at x=86..106.
+ float border=min(min(p.x+268.,141.6-p.x),min(p.y+70.,237.2-p.y));
+ float aoGround=SAMPLE_TEXTURE2D(_GroundShade,sampler_GroundShade,map).r*saturate(border*.5);
+ if(p.x>86 && p.y<56){
+   float2 uv=(p+float2(-80,200))*float2(1./576.,1./256.);
+   float pad=min(656.-p.x,min(p.y+200.,56.-p.y));
+   float ao=SAMPLE_TEXTURE2D(_QuayShade,sampler_RidgeShade,uv).r*saturate(pad*.5);
+   aoGround=lerp(aoGround,ao,smoothstep(86,106,p.x));
+ }
+ if(p.y>222){
+   float2 uv=(p+float2(128,-220))*float2(1./256.,1./768.);
+   float pad=min(128.-abs(p.x),988.-p.y);
+   float ao=SAMPLE_TEXTURE2D(_RidgeShade,sampler_RidgeShade,uv).r*saturate(pad*.5);
+   aoGround=lerp(aoGround,ao,smoothstep(222.,234.,p.y));
+ }
  float rise=max(0,p.y-244);
  float groundY=max(0,p.y-30)*.105-.056*(rise>24?rise-12:rise*rise/48);
  float elevation=i.w.y-groundY;
@@ -81,83 +95,41 @@ half4 frag(V i):SV_Target {
  bool damaged=finishId>=234 && finishId<=239;
  if(damaged)finishId-=24;
  half3 sheen=0;
- // The ridge uses fresh aggregate, sawn stone and turf. Wear follows the
- // physical shoulder meshes, leaving the central road free of broad stains.
- bool quayApron=finishId==18 && p.x>=80 && p.x<112 && p.y<0;
- bool ascent=finishId==18 && p.y>385 && p.y<465;
- if((finishId==18&&!quayApron&&!ascent) || finishId==19 || (finishId==20 && (p.y>436 || p.x>=140))){
-   float grain=hash(floor(p*46));
-   if(finishId==18){
-     base*=.886+.15*grain+.085*grime;
-     float seam=abs(frac((p.x+.13*p.y)*.19)-.5);
-     base*=1-.045*smoothstep(.494,.5,seam);
-     spec=.032;
-   }else if(finishId==19){
-     base*=.95+.07*grain+.035*noise(float2(p.y*.35,i.w.y*2));
-     spec=.012;
-   }else{
-     float shoulder=max(smoothstep(435,467,p.y),smoothstep(140,167,p.x));
-     base*=lerp(.75+.38*grime+.24*grain,.84+.2*noise(.089*p)+.11*grain,shoulder);
-     if(p.y>436 && p.y<479){
-       float grass=noise(p*.28)+.25*noise(p*5.2);
-       half3 verge=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
-       verge*=(.62+.42*grime+.36*hash(floor(p*31)))*(1-.87*aoGround);
-       float reach=p.y+5.*(grass-.65)+3.*sin(p.x*.29);
-       base=lerp(verge,base,smoothstep(443.,469.,reach));
-     }else if(p.x>=140){
-       float grass=noise(p*.28)+.25*noise(p*5.2);
-       half3 verge=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
-       verge*=(.62+.42*grime+.36*hash(floor(p*31)))*(1-.87*aoGround);
-       base=lerp(verge,base,smoothstep(140.,183.,p.x+5.*(grass-.6)));
-       base*=lerp(1.,.87+.22*noise(p*.27)+.05*grain,shoulder);
-     }
+ float pixel=max(.0001,max(length(ddx(i.w)),length(ddy(i.w))));
+ float roadTrack=0,repair=0;
+ float2 wallUV=float2(abs(n.z)>abs(n.x)?p.x:p.y,i.w.y);
+ if(finishId==19){
+   float2 plane=abs(n.y)>.72?p:wallUV;
+   float chip=filteredChip(plane,pixel);
+   float q=joint(plane/float2(2.4,1.2),.004,pixel*.7);
+   float fleck=noise(plane*4.38);
+   base*=1.+.113*chip+.055*(fleck-.5)-.178*q;
+   if(p.x< -46 && p.y>450 && n.y<.85){
+     // Thin bedding changes on exposed quarry faces follow the rock dip.
+     float stratum=i.w.y-.047*p.y+.032*p.x+.046*fleck;
+     float bedding=abs(frac(stratum*1.7)-.5);
+     base*=.98+.06*hash(float2(floor(stratum*1.7),19))-.15*(1.-smoothstep(.014,.092,bedding));
    }
+   spec=.009;
+ }else if(finishId==20 || (i.col.a>=.15 && i.col.a<.35)){
+   base=meadow(p,n,finishId,i.col.rgb,i.col.rg,vergeDistance(p),filteredChip(p,pixel),aoGround);
  }else if(i.col.a<.15){
- half3 fresh=base;
- if(ascent)base*=half3(.745,.75,.765);
- if(quayApron)base*=half3(.71,.727,.714);
- float a=noise(p*.47),b=noise(p*3.1),c=hash(floor(p*47));
- float aggregate=noise(p*19.7);
- float dry=noise(p*.118+float2(11.9,7.3));
- float repair=smoothstep(.57,.61,noise(p*float2(.092,.27)+.058*b));
- base*=.54+.34*a+.23*b+.35*c+.17*aggregate;
- base*=lerp(half3(.81,.85,.9),half3(1.11,1.05,.95),dry)*(1-.105*repair);
- float2 yard=abs(p);
- float affected=abs(noise(.42*p+.09*b)-.47);
- float road=21*sin((p.y-30)/18);
- float distanceToEdge=p.y>27?abs(p.x-road):abs(p.y+34.5);
- if(finishId==11||ascent)distanceToEdge*=1-smoothstep(220.,239.,p.y);
- float wheel=abs(abs(distanceToEdge-2.45)-.78);
- float fade=smoothstep(.22,.72,wheel);
- if(p.y>27 || p.y<-29){
-   float gateBlend=p.y<0?1.:smoothstep(27.,38.,p.y);
-   half3 forecourt=base;
-   base*=.74+.25*fade+.11*b;
-   rough=lerp(.49,.84,fade);
-   // Match the edge grime to the flared logging turnout. Leave faint paired
-   // arcs on the old loading pad where trucks swing back downhill.
+   float chip=filteredChip(p,pixel);
+   float a=noise(p*.47),b=noise(p*3.1);
+   float2 yard=abs(p);
+   float gap=vergeDistance(p);
+   bitumen(p,finishId,pixel,chip,grime,gap,base,rough,n,roadTrack,repair);
    if(p.y>148 && p.y<193){
-     float widening=11*smoothstep(0.,1.,min((p.y-148)/20.,(193-p.y)/18.));
-     distanceToEdge=max(road-p.x,p.x-road-widening);
      float radius=length((p-float2(24.8,170.1))*float2(1.,.96));
      float tread=abs(abs(radius-7.15+.18*a)-.79);
      base*=1-.24*(1-smoothstep(.04,.5,tread))*smoothstep(.17,.61,b)*smoothstep(165.,170.,p.y);
    }
-   float margin=smoothstep(3.55,5.56,distanceToEdge+.4*(a+b-1));
-   float opening=p.y>27 || p.y< -34?1:smoothstep(5.5,7,min(abs(p.x),abs(abs(p.x)-57.)));
-   float sand=opening*smoothstep(.38,.84,margin*.7+.4*aggregate+.15*b);
-   base=lerp(base,half3(.26,.205,.135)*(.42+.74*c+.24*aggregate),.68*sand);
-   float verge=opening;
-   base=lerp(base,half3(.24,.18,.1),verge*.6*smoothstep(4.5,5.45,distanceToEdge+.45*(b-.5)));
-   base=lerp(forecourt,base,gateBlend);
-   rough=lerp(.82,rough,gateBlend);
- } else {
+   if(p.y<=27 && p.y>=-29 && p.x<81){
    float apron=step(13,yard.x)*step(yard.x,40)*step(7,yard.y)*step(yard.y,25.8);
-   float2 tile=frac((p+float2(.7,.1))/3.35);
-   float seam=min(min(tile.x,tile.y),min(1-tile.x,1-tile.y));
-   float3 slab=half3(.28,.256,.213)*(.57+.17*a+.16*b+.24*c+.16*hash(floor((p+.7)/3.35)));
-   slab*=.8+.28*noise(p*.87);
-   base=lerp(base,slab*(.64+.36*smoothstep(.0,.018,seam)),apron);
+   float2 slabUV=(p+float2(.7,.1))/3.35;
+   float seam=joint(slabUV,.004,pixel/3.35);
+   half3 slab=half3(.246,.228,.201)*(1.+.099*chip+.077*(hash(floor(slabUV))-.5));
+   base=lerp(base,slab*(1.-.41*seam),apron);
    float sweep=1;
    if(p.x< -214){
      float r=length(p-float2(-215,-2));
@@ -182,13 +154,12 @@ half4 frag(V i):SV_Target {
    float apronEdge=abs(yard.x-13);
    base*=1-.25*(1-smoothstep(.08,.58,apronEdge))*smoothstep(6.7,7.3,yard.y)*step(yard.y,21.2);
  }
- // Aggregate, repaired tar and the darker polished wheel tracks have
- // different micro-normal distributions under the same low sun.
- rough=clamp(rough-.15*repair-.095*b,.36,.91);
- n=normalize(n+float3(aggregate-.5,0,grime-.5)*.24);
- base*=.97+.1*grime;
- base*=1-.23*smoothstep(.72,.74,noise(p*.175+.04*b));
- base*=1-.36*(1-smoothstep(.002,.021,abs(b*.12+noise(p*.71)-.48)))*step(.66,a);
+ // Freight loading pads use cast slabs with expansion gaps.
+ if(p.x< -81 && finishId==10 && i.col.r>i.col.b*1.17){
+   float2 slabUV=(p+1.5)/3.;
+   base=i.col.rgb*(1.+.087*chip+.065*(hash(floor(slabUV))-.5)-.34*joint(slabUV,.005,pixel/3.));
+   rough=.86;roadTrack=0;
+ }
  // Pair of worn tyre paths through the river entrance and west chicane.
  if(p.x>47 && p.y< -23){
    float radius=length(p-float2(48.5,-25.1));
@@ -210,39 +181,14 @@ half4 frag(V i):SV_Target {
  float F=.034+.966*pow(1-saturate(dot(view,litView)),5);
  base+=min(.055,D*F*.52)*shadow;
  spec=.034*(1-rough);
- if(quayApron||ascent){
-   float t=ascent?smoothstep(426.,463.,p.y+2.*(a-.5)):smoothstep(81.,111.,p.x+2.*(a-.5));
-   base=lerp(base,fresh*(.886+.15*hash(floor(p*46))+.085*grime),t);
-   spec=lerp(spec,.032,t);
-   rough=lerp(rough,.82,t);
- }
- }else if(i.col.a<.35){
- float grass=noise(p*.28)+.25*noise(p*5.2);
- base=lerp(half3(.068,.135,.033),half3(.39,.335,.075),smoothstep(.13,1.15,grass));
- base*=.62+.42*grime+.36*hash(floor(p*31));
- if(abs(i.col.a-74./255.)<.003){
-   half3 turf=base;
-   float wet=i.col.r;
-   float incline=1-saturate(n.y);
-   float rock=smoothstep(.12,.38,incline+.16*(grime-.5));
-   float grit=hash(floor(p*41));
-   float verdure=smoothstep(.23,.72,grass+.11*grime-.28*wet);
-   half3 sod=lerp(half3(.105,.142,.043),half3(.39,.32,.081),verdure);
-   half3 mud=half3(.163,.107,.061)*(.57+.55*grime+.32*grit);
-   half3 stone=half3(.32,.276,.235)*(.44+.43*grit+.29*noise(p*2.7));
-   base=lerp(sod*(.51+.58*grime+.34*grit),mud,saturate(.89*wet+.29*(1-verdure)));
-   base=lerp(base,stone,rock);
-   base=lerp(mud,base,saturate(i.col.g*1.4));
-   base*=.76+.31*noise(p*.67)+.19*grass;
-   float garden=smoothstep(218.,244.,p.y);
-   base=lerp(base,turf,garden);
-   n=normalize(n+float3(grit-.5,0,grime-.5)*.26*(1-garden));
- }
- base*=1-.87*aoGround;
  }else if(i.col.a<.55){
- float2 uv=float2((p.x+p.y)*2.8,i.w.y*6.8);uv.x+=floor(uv.y)*.5;
- base*=.78+.34*hash(floor(uv))+.26*step(.91,max(frac(uv.x),frac(uv.y)));
- base*=.84+.16*noise(uv*.12)+.19*noise(float2(uv.x*.57,uv.y*.025));
+   float chip=filteredChip(wallUV,pixel);
+   if(abs(n.y)<.45 && base.r>base.g*1.42 && base.g>base.b*1.17)
+      base=clayBond(base,wallUV,pixel,chip);
+   else if(n.y>.9 && elevation>3.){
+     float2 sheetUV=p/float2(1.02,4.2);
+     base*=1.+.067*chip-.16*joint(sheetUV,.009,pixel*.67);
+   }else base*=1.+chip*.05;
  }else if(i.col.a<.75){
  float riverTime=_Weather.w>.5?_RainClock:_Time.y;
  float edge=abs(p.y+49.);
@@ -366,12 +312,19 @@ half4 frag(V i):SV_Target {
    base*=.43+.4*enamel;
  }
  else if(_Fade>0) {
- float finish=noise(float2(p.x+p.y,i.w.y)*float2(3.2,.31));
- base*=.78+.19*grime+.24*finish;
- if(elevation<.05 && base.r>base.b*.9){
-   base*=.62+.4*grime;
-   clip(.88-hash(floor(p*37))*noise(p*4));
- }
+   // Enamel, limewash and trim. No stochastic holes in paint.
+   float2 plane=abs(n.y)>.7?p:wallUV;
+   float chip=filteredChip(plane,pixel);
+   base*=1.+.044*chip;
+   if(n.y>.95 && elevation>.055 && elevation<.25 && base.r>.36 && base.b>.15){
+     float2 slab=p/float2(1.27,1.27);
+     base*=1.-.105*joint(slab,.006,pixel*.79)+.035*(hash(floor(slab))-.5);
+   }
+   if(elevation<.065 && abs(n.y)>.72){
+     float enamel=step(.51,base.r);
+     base*=1.-.055*(1.-enamel)+.044*chip;
+     spec=.012+.027*enamel;
+   }
  }
  // Painted-metal transfer, exposed primer and dark compression folds.
  if(damaged && i.panel.w>.5){
@@ -422,9 +375,10 @@ half4 frag(V i):SV_Target {
        col+=dark*lamp*half3(.22,.122,.043)*(.74+.32*grime);
      }
      if(wet>.01){
-       float pool=smoothstep(.32,.68,noise(p*.41)+.22*grime);
+       float pool=saturate(.22+.36*roadTrack+.17*repair+
+                         .43*smoothstep(.57,.84,noise(p*.25)+.12*grime));
        float glint=smoothstep(.61,.99,noise(p*float2(1.4,6.1)+.09*grime));
-       col*=1-wet*(.25+.29*pool);
+       col*=1-wet*(.28+.26*pool);
        col+=wet*(.13+.48*pool+.35*glint)*(_Horizon.rgb*.31+half3(.023,.04,.062));
        col+=wet*pool*beam*half3(.14,.12,.08)*(.55+grime);
      }

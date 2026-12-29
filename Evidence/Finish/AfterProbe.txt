@@ -1,0 +1,18 @@
+COST runa mean draw 116.2 peak 300 allocated 221736903
+surfNewProbeA FPS median p95 p99 max ms [59.915, 16.659, 18.151, 19.026, 95.886] unfocused 0
+local 7620 7860 [59.035, 16.657, 17.933, 18.718, 55.427] worst frame 7740 71.027 703.816 GC 0 draws 99 phases 15.486 0.404 39.481 0.055
+frame 7740 55.427 ms
+also >=40 ms 521 19.132 50.593 42.92 GC 0 phases 42.198 0.132 0.578 0.013
+also >=40 ms 7735 71.142 704.854 41.629 GC 0 phases 40.391 0.277 0.938 0.023
+also >=40 ms 11043 -10.368 208.657 95.886 GC 0 phases 15.125 78.405 2.286 0.069
+COST runa mean draw 116.2 peak 301 allocated 221751455
+surfNewProbeB FPS median p95 p99 max ms [59.96, 16.683, 18.389, 19.619, 53.951] unfocused 0
+local 7620 7860 [59.013, 16.699, 18.516, 21.295, 53.951] worst frame 7740 71.027 703.816 GC 0 draws 99 phases 15.697 0.417 37.82 0.018
+frame 7740 53.951 ms
+also >=40 ms 7735 71.142 704.854 44.492 GC 0 phases 43.438 0.215 0.818 0.022
+COST runa mean draw 116.2 peak 300 allocated 221731631
+surfNewProbeC FPS median p95 p99 max ms [59.967, 16.656, 17.952, 18.678, 55.41] unfocused 0
+local 7620 7860 [59.023, 16.729, 17.797, 18.254, 55.41] worst frame 7740 71.027 703.816 GC 0 draws 99 phases 15.189 0.411 39.786 0.023
+frame 7740 55.41 ms
+also >=40 ms 521 19.132 50.593 45.356 GC 0 phases 44.583 0.145 0.611 0.016
+also >=40 ms 7735 71.142 704.854 44.744 GC 0 phases 43.403 0.253 1.063 0.025

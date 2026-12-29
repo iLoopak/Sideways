@@ -1,0 +1,90 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.28
+Weighbridge 3.682m
+side -1 nominal 3.682–26.000 m min radius 16.37 m
+side 1 nominal 8.800–15.200 m min radius 12.21 m
+240 5484 centre probes both headings incl ±10°, min gap 0.699, 360 barrier contacts OK
+240 4 212.07s 2309.72m gap 0.614 at -52.3/608.1 hit 0.00 gravel 0 s0 0 OK
+240 -4 212.08s 2309.86m gap 0.403 at -51.5/634.8 hit 0.00 gravel 0 s0 0 OK
+240 14 50.52s 602.07m gap 0.475 at -52.5/607.1 hit 0.00 gravel 0 s5 2742 OK
+240 15 38.03s 490.83m gap 1.857 at 33.2/644.5 hit 0.00 gravel 0 s5 2831 OK
+240 level0 YOU 39.83s 1192pt 44.4m 0hits  IVA 45.96s 940pt 34.6m 1hits  RADEK 41.08s 822pt 34.6m 0hits
+240 level1 YOU 40.15s 1169pt 43.0m 0hits  IVA 43.77s 1074pt 43.8m 1hits  RADEK 38.66s 1177pt 48.1m 0hits
+240 level2 YOU 40.07s 1192pt 44.3m 0hits  IVA 41.38s 1199pt 51.3m 1hits  RADEK 37.06s 1536pt 61.8m 0hits
+pico 5484 centre probes both headings incl ±10°, min gap 0.841, 360 barrier contacts OK
+pico 4 212.17s 2307.47m gap 0.771 at -52.3/608.0 hit 0.00 gravel 0 s0 0 OK
+pico -4 212.18s 2307.70m gap 0.568 at -51.6/634.4 hit 0.00 gravel 0 s0 0 OK
+pico 14 50.74s 601.74m gap 0.659 at -52.4/607.9 hit 0.00 gravel 0 s5 3297 OK
+pico 15 38.25s 489.95m gap 2.279 at 33.2/644.9 hit 0.00 gravel 0 s5 3198 OK
+pico level0 YOU 40.48s 1231pt 51.5m 0hits  IVA 45.91s 932pt 34.2m 1hits  RADEK 41.12s 727pt 29.0m 0hits
+pico level1 YOU 40.75s 1144pt 49.1m 1hits  IVA 43.80s 1082pt 44.0m 1hits  RADEK 38.73s 1293pt 49.5m 0hits
+pico level2 YOU 41.04s 1198pt 50.0m 0hits  IVA 41.54s 1111pt 43.4m 1hits  RADEK 37.06s 1541pt 62.2m 0hits
+regent 5484 centre probes both headings incl ±10°, min gap 0.636, 360 barrier contacts OK
+regent 4 212.55s 2309.56m gap 0.601 at -52.3/608.4 hit 0.00 gravel 0 s0 0 OK
+regent -4 212.57s 2309.70m gap 0.386 at -51.5/634.5 hit 0.00 gravel 0 s0 0 OK
+regent 14 50.72s 601.58m gap 0.464 at -52.5/607.4 hit 0.00 gravel 0 s5 2535 OK
+regent 15 38.11s 489.67m gap 2.047 at 33.4/644.5 hit 0.00 gravel 0 s5 2540 OK
+regent level0 YOU 39.86s 1106pt 42.2m 1hits  IVA 45.88s 921pt 32.9m 1hits  RADEK 41.05s 903pt 34.2m 0hits
+regent level1 YOU 40.32s 1052pt 37.7m 1hits  IVA 43.64s 1091pt 43.9m 1hits  RADEK 38.84s 1218pt 50.3m 0hits
+regent level2 YOU 40.18s 1147pt 41.3m 0hits  IVA 41.78s 936pt 45.6m 1hits  RADEK 37.04s 1532pt 61.6m 0hits
+strix 5484 centre probes both headings incl ±10°, min gap 0.617, 360 barrier contacts OK
+strix 4 210.70s 2309.85m gap 0.542 at -52.3/608.2 hit 0.00 gravel 0 s0 0 OK
+strix -4 210.70s 2309.95m gap 0.341 at -51.5/634.7 hit 0.00 gravel 0 s0 0 OK
+strix 14 49.79s 601.91m gap 0.409 at -52.5/607.2 hit 0.00 gravel 0 s5 2840 OK
+strix 15 37.31s 490.52m gap 2.161 at 33.5/644.6 hit 0.00 gravel 0 s5 3049 OK
+strix level0 YOU 39.18s 1235pt 48.6m 1hits  IVA 45.80s 940pt 34.6m 1hits  RADEK 40.44s 913pt 34.4m 0hits
+strix level1 YOU 39.11s 1215pt 47.7m 1hits  IVA 43.70s 1104pt 45.6m 1hits  RADEK 38.51s 1184pt 50.2m 1hits
+strix level2 YOU 39.13s 1284pt 47.2m 1hits  IVA 41.62s 1205pt 52.2m 1hits  RADEK 37.20s 1372pt 61.0m 1hits
+RS 5484 centre probes both headings incl ±10°, min gap 0.699, 360 barrier contacts OK
+RS 4 211.33s 2309.90m gap 0.605 at -52.3/608.2 hit 0.00 gravel 0 s0 0 OK
+RS -4 211.37s 2310.11m gap 0.396 at -51.5/634.8 hit 0.00 gravel 0 s0 0 OK
+RS 14 50.16s 602.50m gap 0.464 at -52.5/607.1 hit 0.00 gravel 0 s5 2775 OK
+RS 15 37.74s 491.89m gap 1.779 at 33.2/644.4 hit 0.00 gravel 0 s5 2944 OK
+RS level0 YOU 39.57s 1250pt 47.8m 0hits  IVA 45.79s 935pt 34.0m 1hits  RADEK 41.03s 804pt 33.6m 0hits
+RS level1 YOU 39.40s 1228pt 46.6m 0hits  IVA 43.70s 1101pt 45.1m 1hits  RADEK 38.55s 1144pt 48.3m 1hits
+RS level2 YOU 39.81s 1236pt 46.6m 0hits  IVA 41.70s 1203pt 52.2m 1hits  RADEK 36.97s 1518pt 61.0m 0hits
+nami 5484 centre probes both headings incl ±10°, min gap 0.653, 360 barrier contacts OK
+nami 4 211.43s 2309.45m gap 0.617 at -52.4/606.9 hit 0.00 gravel 0 s0 0 OK
+nami -4 211.45s 2309.66m gap 0.401 at -51.5/634.7 hit 0.00 gravel 0 s0 0 OK
+nami 14 50.16s 601.88m gap 0.487 at -52.5/607.2 hit 0.00 gravel 0 s5 3241 OK
+nami 15 37.66s 490.03m gap 2.212 at 33.0/645.2 hit 0.00 gravel 0 s5 3358 OK
+nami level0 YOU 39.54s 1312pt 53.6m 0hits  IVA 45.81s 937pt 34.2m 1hits  RADEK 41.10s 784pt 32.4m 0hits
+nami level1 YOU 40.73s 1295pt 53.8m 0hits  IVA 43.78s 1073pt 43.1m 1hits  RADEK 38.77s 1224pt 50.8m 0hits
+nami level2 YOU 39.85s 1319pt 53.9m 0hits  IVA 41.78s 1116pt 52.2m 1hits  RADEK 37.01s 1531pt 61.7m 0hits
+runa 5484 centre probes both headings incl ±10°, min gap 0.814, 360 barrier contacts OK
+runa 4 212.12s 2308.77m gap 0.759 at -52.3/606.9 hit 0.00 gravel 0 s0 0 OK
+runa -4 212.13s 2308.90m gap 0.545 at -51.5/635.0 hit 0.00 gravel 0 s0 0 OK
+runa 14 50.69s 600.97m gap 0.647 at -52.4/608.0 hit 0.00 gravel 0 s5 3526 OK
+runa 15 38.10s 488.14m gap 2.393 at 32.9/645.5 hit 0.00 gravel 0 s5 3357 OK
+runa level0 YOU 42.25s 1043pt 47.4m 0hits  IVA 45.84s 919pt 32.6m 1hits  RADEK 40.52s 913pt 29.5m 0hits
+runa level1 YOU 42.22s 1011pt 45.0m 0hits  IVA 44.04s 999pt 43.9m 1hits  RADEK 38.70s 1267pt 48.2m 0hits
+runa level2 YOU 40.57s 1100pt 44.3m 1hits  IVA 40.51s 1158pt 47.1m 1hits  RADEK 37.05s 1535pt 61.8m 0hits
+flint 5484 centre probes both headings incl ±10°, min gap 0.611, 360 barrier contacts OK
+flint 4 211.70s 2314.20m gap 0.498 at -52.4/607.3 hit 0.00 gravel 0 s0 0 OK
+flint -4 211.70s 2314.23m gap 0.257 at -51.4/634.7 hit 0.00 gravel 0 s0 0 OK
+flint 14 50.22s 603.41m gap 0.337 at -52.6/607.3 hit 0.00 gravel 0 s5 2715 OK
+flint 15 37.81s 493.20m gap 1.674 at 32.5/645.1 hit 0.00 gravel 0 s5 2977 OK
+flint level0 YOU 39.69s 1336pt 52.4m 0hits  IVA 45.89s 941pt 34.7m 1hits  RADEK 41.26s 897pt 33.6m 0hits
+flint level1 YOU 39.42s 1314pt 51.0m 0hits  IVA 43.64s 1104pt 45.1m 1hits  RADEK 38.54s 1147pt 48.5m 1hits
+flint level2 YOU 39.84s 1217pt 46.4m 1hits  IVA 41.72s 1203pt 52.2m 1hits  RADEK 36.97s 1524pt 61.4m 0hits
+dvor 5484 centre probes both headings incl ±10°, min gap 0.663, 360 barrier contacts OK
+dvor 4 212.53s 2311.66m gap 0.610 at -52.3/608.2 hit 0.00 gravel 0 s0 0 OK
+dvor -4 212.55s 2311.92m gap 0.374 at -51.5/634.7 hit 0.00 gravel 0 s0 0 OK
+dvor 14 50.68s 601.97m gap 0.466 at -52.5/607.3 hit 0.00 gravel 0 s5 2895 OK
+dvor 15 38.09s 490.00m gap 2.105 at 32.9/645.2 hit 0.00 gravel 0 s5 2979 OK
+dvor level0 YOU 40.01s 1255pt 48.4m 0hits  IVA 45.87s 928pt 33.5m 1hits  RADEK 41.30s 812pt 34.1m 0hits
+dvor level1 YOU 40.37s 1137pt 43.5m 1hits  IVA 43.67s 1094pt 44.1m 1hits  RADEK 38.88s 1225pt 50.6m 0hits
+dvor level2 YOU 40.19s 1258pt 48.4m 0hits  IVA 41.83s 1262pt 55.7m 1hits  RADEK 37.04s 1534pt 61.7m 0hits
+vesper 5484 centre probes both headings incl ±10°, min gap 0.600, 360 barrier contacts OK
+vesper 4 210.63s 2307.22m gap 0.573 at -52.3/608.3 hit 0.00 gravel 0 s0 0 OK
+vesper -4 210.67s 2307.51m gap 0.385 at -51.6/633.7 hit 0.00 gravel 0 s0 0 OK
+vesper 14 49.84s 601.26m gap 0.447 at -52.4/608.3 hit 0.00 gravel 0 s5 2756 OK
+vesper 15 37.33s 489.33m gap 2.252 at 33.7/644.6 hit 0.00 gravel 0 s5 2990 OK
+vesper level0 YOU 39.24s 1216pt 46.5m 0hits  IVA 45.73s 963pt 34.0m 0hits  RADEK 40.82s 776pt 32.0m 0hits
+vesper level1 YOU 39.32s 1168pt 46.0m 1hits  IVA 43.80s 1160pt 47.9m 0hits  RADEK 38.56s 1198pt 49.4m 0hits
+vesper level2 YOU 39.44s 1068pt 40.3m 1hits  IVA 41.66s 1209pt 52.6m 1hits  RADEK 37.32s 1403pt 61.0m 1hits
+PASS 140 distinct keys, timeouts and skipped starts rejected for all profiles

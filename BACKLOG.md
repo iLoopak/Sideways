@@ -125,4 +125,8 @@ The east quay now leads to a market, two working road bridges, a railway viaduct
 
 The graded forest drain, orchard halt and garden walls lead into Brick Terrace. The hall approaches blend into planted limestone cuttings. The quays have stepped landings, lit piers and planted rail approaches. [Matched drives and frame traces](Evidence/Joins/Report.md). Keep the ridge render hitch and isolated estate pause open.
 
-Next are Surface Identity (19), Depth & Motion (20), then the After Hours opening chapter (21).
+### Wave 19 · Surface Identity
+
+The valley uses a shared road-edge distance field, wear along wheel paths and repairs, filtered aggregate, fitted grass and masonry finishes. The contact masks retain drainage and fade at their outer edges. [Native comparisons and hitch investigation](Evidence/Finish/Report.md).
+
+Next are Depth & Motion (20) and the After Hours opening chapter (21).

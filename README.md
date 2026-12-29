@@ -2,6 +2,10 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Surface Identity
+
+Take the Runa from the loading yard past the orchard and up to Kiln Road. Look for tire arcs around the drain covers, narrow tar seams in the repairs and limestone dust at the quarry edge. Switch to Night rain in Continuous to see the wheel paths catch the headlights. [Matched drives and measurements](Evidence/Finish/Report.md).
+
 ## Seamless Districts
 
 In **Play → Continuous**, head up the forest road. The tiled shelter marks the approach to Brick Terrace. Follow the stepped stone wall beyond the reading hall to the quarry. For the river walk, leave the works east along the quay and take the teal bridge toward the freight viaduct. [Matched drives, stills and performance](Evidence/Joins/Report.md).

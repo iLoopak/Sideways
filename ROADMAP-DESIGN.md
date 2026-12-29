@@ -2,7 +2,7 @@
 **Design pro příští vlny: živé údolí, rozšíření světa a teprve poté závodní kariéra**  
 Návrh, 28. 12. 2026. Podklad: ověřená Wave 13 (`836f0ea`). Hillside Estate je rozpracovaná Wave 14; následující vlny nesmějí záviset na neověřeném výsledku. Následující kapitoly jsou plán, nikoli tvrzení, že už jsou hratelné.
 
-**Stav po Wave 18.** [Hillside Estate](Evidence/Estate/Report.md) a [Living Valley](Evidence/Climate/Report.md) jsou hotové. [Beyond the Valley](Evidence/Ridge/Report.md) přidává dva propojené úseky a tři soutěže. [Two Banks](Evidence/Banks/Report.md) propojuje oba břehy dvěma silničními mosty a přidává dvě tratě. [Seamless Districts](Evidence/Joins/Report.md) sjednocuje přechody mezi lesem, cihlovou čtvrtí, lomem a nábřežím. Následují Surface Identity, Depth & Motion a poté první kapitola After Hours. Původní zadání zůstávají níže.
+**Stav po Wave 19.** [Hillside Estate](Evidence/Estate/Report.md) a [Living Valley](Evidence/Climate/Report.md) jsou hotové. [Beyond the Valley](Evidence/Ridge/Report.md) přidává dva propojené úseky a tři soutěže. [Two Banks](Evidence/Banks/Report.md) propojuje oba břehy dvěma silničními mosty a přidává dvě tratě. [Seamless Districts](Evidence/Joins/Report.md) sjednocuje přechody mezi lesem, cihlovou čtvrtí, lomem a nábřežím. [Surface Identity](Evidence/Finish/Report.md) odlišuje nový asfalt, záplaty, beton a trávníky podle jejich umístění a opotřebení. Následuje Depth & Motion a poté první kapitola After Hours. Původní zadání zůstávají níže.
 
 ## O čem to je — SIDEWAYS: After Hours (pracovní název, pokyn majitele 28. 12. 07:47)
 

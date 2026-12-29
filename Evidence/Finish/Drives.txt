@@ -1,0 +1,32 @@
+Logs/surfaceHill1.log:RUN 4908 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+Logs/surfaceHill1.log:PASS no event write
+Logs/surfaceHill1.log:PASS no restart or contact
+Logs/surfaceHill1.log:PASS return to forest road
+Logs/surfaceHill5.log:RUN 4908 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+Logs/surfaceHill5.log:PASS no event write
+Logs/surfaceHill5.log:PASS no restart or contact
+Logs/surfaceHill5.log:PASS return to forest road
+Logs/surfaceRidge1.log:RUN 12723 frames 38172 steps 2308.791m 0.760m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/surfaceRidge1.log:PASS no event write
+Logs/surfaceRidge1.log:PASS no restart or contact
+Logs/surfaceRidge1.log:PASS return to forest road
+Logs/surfaceRidge5.log:RUN 12723 frames 38172 steps 2308.791m 0.760m nearest 0 impact 0 gravel 0 restarts (-9.22, 0.00, -15.04)
+Logs/surfaceRidge5.log:PASS no event write
+Logs/surfaceRidge5.log:PASS no restart or contact
+Logs/surfaceRidge5.log:PASS return to forest road
+Logs/surfacePortBack1.log:RUN 7314 frames 21945 steps 1328.163m 0.758m nearest 0 impact 0 gravel 0 restarts (-8.03, 0.00, -17.77)
+Logs/surfacePortBack1.log:PASS no event write
+Logs/surfacePortBack1.log:PASS no restart or contact
+Logs/surfacePortBack1.log:PASS return to forest road
+Logs/surfacePortBack5.log:RUN 7314 frames 21945 steps 1328.163m 0.758m nearest 0 impact 0 gravel 0 restarts (-8.03, 0.00, -17.77)
+Logs/surfacePortBack5.log:PASS no event write
+Logs/surfacePortBack5.log:PASS no restart or contact
+Logs/surfacePortBack5.log:PASS return to forest road
+Logs/mistOld.log:RUN 4908 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+Logs/mistOld.log:PASS no event write
+Logs/mistOld.log:PASS no restart or contact
+Logs/mistOld.log:PASS return to forest road
+Logs/mistNew.log:RUN 4908 frames 14727 steps 826.979m 1.555m nearest 0 impact 0 gravel 0 restarts (13.97, 0.00, 155.97)
+Logs/mistNew.log:PASS no event write
+Logs/mistNew.log:PASS no restart or contact
+Logs/mistNew.log:PASS return to forest road

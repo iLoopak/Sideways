@@ -1,0 +1,4 @@
+PASS clamp settings, contact limits and 44 m atlas overlap
+Hill 4907 min margin to edge in metres, road and contact 26.098 2.077
+Ridge 12722 min margin to edge in metres, road and contact 26.004 2.006
+PortBack 7313 min margin to edge in metres, road and contact 34.932 6.159

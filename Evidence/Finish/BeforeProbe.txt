@@ -1,0 +1,16 @@
+COST runa mean draw 116.2 peak 300 allocated 221756927
+surfBaseProbeA FPS median p95 p99 max ms [59.967, 16.679, 18.215, 19.067, 50.773] unfocused 0
+local 7620 7860 [59.003, 16.704, 18.33, 20.261, 50.773] worst frame 7740 71.027 703.816 GC 0 draws 0 phases 14.083 0.59 36.067 0.032
+frame 7740 50.773 ms
+also >=40 ms 541 20.275 53.571 41.496 GC 0 phases 40.488 0.177 0.805 0.026
+also >=40 ms 7735 71.142 704.854 48.199 GC 0 phases 46.942 0.294 0.941 0.023
+COST runa mean draw 116.2 peak 300 allocated 221787415
+surfBaseProbeB FPS median p95 p99 max ms [59.967, 16.688, 18.233, 19.115, 56.231] unfocused 0
+local 7620 7860 [59.04, 16.706, 18.249, 18.878, 56.231] worst frame 7740 71.027 703.816 GC 0 draws 198 phases 15.949 0.578 39.667 0.037
+frame 7740 56.231 ms
+also >=40 ms 7735 71.142 704.854 45.988 GC 0 phases 44.951 0.182 0.832 0.023
+COST runa mean draw 116.2 peak 301 allocated 221771951
+surfBaseProbeC FPS median p95 p99 max ms [59.962, 16.677, 17.849, 18.492, 54.682] unfocused 0
+local 7620 7860 [58.769, 16.72, 17.973, 25.235, 54.682] worst frame 7740 71.027 703.816 GC 0 draws 99 phases 15.193 0.469 38.982 0.038
+frame 7740 54.682 ms
+also >=40 ms 7735 71.142 704.854 44.785 GC 0 phases 43.449 0.269 1.038 0.029

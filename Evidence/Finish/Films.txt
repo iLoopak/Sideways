@@ -1,0 +1,8 @@
+Knockout 1 4907 matching driving samples on all four passes
+Knockout 5 4907 matching driving samples on all four passes
+Hill1 4907 matched drive samples 1636 decoded frames 81.8 seconds 31920200 bytes
+Hill5 4907 matched drive samples 1636 decoded frames 81.8 seconds 31706249 bytes
+Ridge1 12722 matched drive samples 4241 decoded frames 212.05 seconds 43318484 bytes
+Ridge5 12722 matched drive samples 4241 decoded frames 212.05 seconds 42582521 bytes
+PortBack1 7313 matched drive samples 2438 decoded frames 121.9 seconds 37947182 bytes
+PortBack5 7313 matched drive samples 2438 decoded frames 121.9 seconds 37380502 bytes

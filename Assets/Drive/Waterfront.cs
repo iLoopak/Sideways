@@ -214,7 +214,9 @@ public partial class Valley
             Shade(x,z,w,10,3.8f,.59f);
             surface=19;
             Box(basalt,At(0,0,-.17f),w+.18f,.76f,10.26f);
+            surface=tone==0xc59273||tone==0xe2c891? (byte)19 : (byte)110;
             Box(tone,At(0,0,.57f),w,h,10);
+            surface=19;
             Box(lime,At(0,0,h+.5f),w+.56f,.3f,10.47f);
             for(int side=-1;side<=1;side+=2){
                 V a=At(-w*.5f-.44f,side*5.45f,h+.81f),b=At(-w*.5f-.44f,0,h+3.16f);
