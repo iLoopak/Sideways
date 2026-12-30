@@ -90,6 +90,7 @@ public sealed class Duel
     readonly int[] clear=new int[9];
     public Driver You=>grid[0];
     public bool Complete=>You.Done && grid[1].Done && grid[2].Done;
+    public static V PlayerGrid(bool high)=>high?new V(Ridge.X(1,Ridge.Grid),0,Ridge.Grid):new V(Line(194),0,194);
     public void Begin(Motor player,int difficulty,bool high=false)
     {
         ridge=high;ticks=-3*Hz;deadline=Cap;level=Clamp(difficulty,0,2);
@@ -100,8 +101,8 @@ public sealed class Duel
             d.offset=d.id==0?0:d.id==1?-3.42f:3.42f;
             if(ridge){
                 d.high=true;d.low=d.lastZ=d.checkpoint=Ridge.Grid;
-                d.m.Reset(new V(Ridge.X(1,Ridge.Grid)+d.offset,0,Ridge.Grid),180+Atan(Ridge.Gradient(Ridge.Grid))*Rad2Deg);
-            }else d.m.Reset(new V(Line(194)+d.offset,0,194),180+Atan(1.166667f*Cos(164f/18))*Rad2Deg);
+                d.m.Reset(PlayerGrid(true)+V.right*d.offset,180+Atan(Ridge.Gradient(Ridge.Grid))*Rad2Deg);
+            }else d.m.Reset(PlayerGrid(false)+V.right*d.offset,180+Atan(1.166667f*Cos(164f/18))*Rad2Deg);
         }
     }
     public static bool Ahead(Driver a,Driver b)

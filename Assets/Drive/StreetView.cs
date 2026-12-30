@@ -90,10 +90,11 @@ public partial class Drive
     void StreetHud()
     {
         var r=trial.street;var d=r.damage;var h=d.last;
-        RectFill(28,92,246,86,dark);
-        Text(43,101,r.challenge?$"{r.gate+1:00}   {RoadTraffic.labels[r.gate].ToUpper()}   {Max(0,car.pos.x-RoadTraffic.gates[r.gate]):0} m":"OPEN ROAD",16,mint);
+        float sy=r.challenge?92:258;
+        RectFill(28,sy,246,86,dark);
+        Text(43,sy+9,r.challenge?$"{r.gate+1:00}   {RoadTraffic.labels[r.gate].ToUpper()}   {Max(0,car.pos.x-RoadTraffic.gates[r.gate]):0} m":"OPEN ROAD",16,mint);
         bool missed=r.challenge && car.pos.x<RoadTraffic.gates[r.gate]-1.5f;
-        Text(43,133,missed?"RETURN TO MARK   →":r.challenge?"←   WEST QUAY":"Traffic + damage",17,missed?amber:paper);
+        Text(43,sy+41,missed?"RETURN TO MARK   →":r.challenge?"←   WEST QUAY":"Traffic + damage",17,missed?amber:paper);
         if(r.challenge){
             RectFill(978,26,274,115,dark);
             Text(996,36,$"{r.left:F1} s     /     {r.gate} OF 6",15,mint);
@@ -125,8 +126,7 @@ public partial class Drive
         RectFill(28,H-89,232,61,dark);
         Text(43,H-79,$"{car.speed*3.6f:000} KM/H    {100*(1-d.loss):0}% PWR",17,paper);
         Text(43,H-54,$"Contact  {d.count}    /    −{d.cost} pts",14,d.count>0?amber:mint);
-        RectFill(863,H-89,389,61,dark);
-        Text(880,H-79,(r.stuck>2?"STUCK?   ":"")+(pad?"Y":"R")+"   Repair & restart",16,r.stuck>2?amber:mint);
-        Text(880,H-54,r.challenge?(pad?"B    Return to hub":"F    Return to hub"):(pad?"X    Disable traffic":"T    Disable traffic"),14,paper);
+        if(r.challenge)EventBar();
+        else KeyButton(28,190,246,Binding(Act.Retry),"Repair + reset",32);
     }
 }

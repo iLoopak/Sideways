@@ -1,0 +1,94 @@
+1280 x 800 Metal • equipped Runa • night rain • no pixel reads
+interval   FPS   median   p95   p99   maximum (ms)
+
+atlasPre 6988 samples
+full 59.979 16.699 18.386 19.606 37.164
+warm 59.990 16.700 18.418 19.680 24.680
+viaduct 59.987 16.719 18.408 19.856 22.019
+bow 60.001 16.720 18.356 19.684 21.693
+lock 59.990 16.684 18.519 19.813 22.366
+GfxDevice: creating device client; kGfxThreadingModeThreaded
+Mean draws 147.77 focus losses 0 collections 34
+COST runa mean draw 147.8 peak 370 allocated 222360980
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 512 dt 37.16 input 12385.3 pre-input 36.36 camera 0.60 gc +0
+Around 12.2s frame 512 dt 37.16 input 12385.3 pre-input 36.36 camera 0.60 gc +0
+
+atlasControl 6988 samples
+full 59.987 16.668 17.857 18.372 28.867
+warm 59.996 16.668 17.855 18.371 22.033
+viaduct 60.000 16.673 17.891 18.242 18.945
+bow 60.003 16.670 17.975 18.702 22.033
+lock 59.997 16.674 17.800 18.283 18.603
+GfxDevice: creating device client; kGfxThreadingModeThreaded
+Mean draws 147.77 focus losses 0 collections 34
+COST runa mean draw 147.8 peak 370 allocated 222327767
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 518 dt 28.87 input 12272.3 pre-input 28.20 camera 0.54 gc +0
+Around 12.2s frame 518 dt 28.87 input 12272.3 pre-input 28.20 camera 0.54 gc +0
+
+atlasPost 6988 samples
+full 59.992 16.665 17.768 18.305 39.290
+warm 60.001 16.665 17.746 18.290 20.611
+viaduct 60.000 16.693 17.754 18.079 19.034
+bow 59.996 16.670 17.528 18.041 19.033
+lock 60.001 16.653 17.536 18.042 18.970
+GfxDevice: creating device client; kGfxThreadingModeThreaded
+Mean draws 152.56 focus losses 0 collections 28
+COST runa mean draw 152.5 peak 380 allocated 222231743
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 501 dt 39.29 input 12028.3 pre-input 38.32 camera 0.74 gc +0
+Around 12.2s frame 501 dt 39.29 input 12028.3 pre-input 38.32 camera 0.74 gc +0
+
+atlasPin 6988 samples
+full 59.979 16.691 18.123 18.898 32.231
+warm 59.991 16.690 18.128 18.898 21.314
+viaduct 60.002 16.767 18.361 18.986 20.859
+bow 59.968 16.716 18.326 19.428 21.183
+lock 60.000 16.671 17.886 18.267 19.976
+GfxDevice: creating device client; kGfxThreadingModeThreaded
+Mean draws 187.17 focus losses 0 collections 24
+COST runa mean draw 187.1 peak 452 allocated 222800764
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+Peak frame 455 dt 32.23 input 12054.8 pre-input 31.27 camera 0.85 gc +0
+Around 12.2s frame 455 dt 32.23 input 12054.8 pre-input 31.27 camera 0.85 gc +0
+
+PASS identical non-clock samples in all four runs
+1280 x 800 • Vela stationary at hub • 150 frames warm per view, then 900 intervals
+atlasMeter
+map 59.931 16.673 18.023 18.509 40.222 draws 226.7 focus losses 0 collections 10 main thread bytes/interval unavailable over 25ms 1
+overview 23.856 42.051 83.857 85.000 93.607 draws 281.7 focus losses 0 collections 11 main thread bytes/interval unavailable over 25ms 521
+navigator 60.010 16.678 17.949 18.407 19.671 draws 145.8 focus losses 0 collections 4 main thread bytes/interval unavailable over 25ms 0
+drive 60.001 16.646 17.984 18.611 19.294 draws 114.9 focus losses 0 collections 4 main thread bytes/interval unavailable over 25ms 0
+atlasCheck
+map 59.963 16.714 18.113 19.335 27.005 draws 226.7 focus losses 0 collections 10 main thread bytes/interval unavailable over 25ms 1
+overview 50.874 16.771 48.773 79.025 84.780 draws 281.7 focus losses 0 collections 11 main thread bytes/interval unavailable over 25ms 70
+navigator 60.012 16.713 18.643 20.895 22.780 draws 145.8 focus losses 0 collections 4 main thread bytes/interval unavailable over 25ms 0
+drive 60.000 16.698 18.011 18.768 19.666 draws 114.9 focus losses 0 collections 3 main thread bytes/interval unavailable over 25ms 0
+atlasSwitch
+Mono used range 12713984 13668352 bytes, median delta excluding collection intervals 8192.0
+map 28.512 33.254 74.755 77.947 87.046 draws 227.0 focus losses 0 collections 10 main thread bytes/interval unavailable over 25ms 601
+Mono used range 12660736 13565952 bytes, median delta excluding collection intervals 12288.0
+overview 59.877 16.674 17.987 18.582 38.856 draws 282.0 focus losses 0 collections 12 main thread bytes/interval unavailable over 25ms 1
+Mono used range 12877824 13672448 bytes, median delta excluding collection intervals 4096.0
+navigator 59.996 16.627 18.286 18.798 19.135 draws 145.8 focus losses 0 collections 4 main thread bytes/interval unavailable over 25ms 0
+Mono used range 13103104 13869056 bytes, median delta excluding collection intervals 0
+drive 59.998 16.658 17.973 18.424 19.043 draws 114.9 focus losses 0 collections 3 main thread bytes/interval unavailable over 25ms 0
+atlasActive
+Mono used range 12648448 13553664 bytes, median delta excluding collection intervals 8192.0
+map 59.936 16.706 17.748 18.432 34.896 draws 226.7 focus losses 0 collections 10 main thread bytes/interval unavailable over 25ms 1
+Mono used range 12738560 14282752 bytes, median delta excluding collection intervals 8192
+overview 59.998 16.681 17.850 18.538 29.188 draws 281.7 focus losses 0 collections 11 main thread bytes/interval unavailable over 25ms 1
+Mono used range 12922880 13746176 bytes, median delta excluding collection intervals 4096.0
+navigator 60.012 16.662 17.804 18.402 21.331 draws 145.8 focus losses 0 collections 4 main thread bytes/interval unavailable over 25ms 0
+Mono used range 13148160 13856768 bytes, median delta excluding collection intervals 0.0
+drive 60.001 16.645 17.720 18.327 20.168 draws 114.9 focus losses 0 collections 4 main thread bytes/interval unavailable over 25ms 0
+atlasActiveReverse
+Mono used range 12713984 13914112 bytes, median delta excluding collection intervals 8192.0
+map 59.971 16.682 18.062 18.774 26.144 draws 226.7 focus losses 0 collections 10 main thread bytes/interval unavailable over 25ms 1
+Mono used range 12947456 13856768 bytes, median delta excluding collection intervals 12288.0
+overview 59.932 16.679 18.057 18.686 31.938 draws 282.0 focus losses 0 collections 12 main thread bytes/interval unavailable over 25ms 1
+Mono used range 12910592 13668352 bytes, median delta excluding collection intervals 4096.0
+navigator 60.000 16.702 18.311 19.186 19.850 draws 145.8 focus losses 0 collections 4 main thread bytes/interval unavailable over 25ms 0
+Mono used range 13103104 13807616 bytes, median delta excluding collection intervals 0.0
+drive 59.994 16.678 17.973 18.326 19.036 draws 114.9 focus losses 0 collections 4 main thread bytes/interval unavailable over 25ms 0

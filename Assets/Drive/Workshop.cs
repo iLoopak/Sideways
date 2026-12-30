@@ -130,7 +130,7 @@ public partial class Drive
         Type(53,110,Subject.name.ToUpper(),43,paper,620,display);
         Type(55,176,Subject.textured?"AI-GENERATED BASE   /   TRIPO H2.5":"WORKS SERIES    /    COSMETIC ONLY",16,mint,620,mono);
         Plate(55,H-151,306,47,ink);
-        Type(71,H-140,pad?"Y    CHANGE VIEW":"V    CHANGE VIEW",17,mint,288,mono);
+        Type(71,H-140,"Change view",20,mint,288,ui);
         Field(55,H-151,306,47,0,11);
         float y=H*.5f-246;
         RectFill(756,y,474,486,dark);
@@ -143,17 +143,17 @@ public partial class Drive
             Type(794,sy+2,i==categories.Length?"RESTORE STOCK":categories[i].ToUpper(),19,on?ink:paper,318,display);
             if(i<categories.Length){
                 string code=on?"< "+(variant+1)+"/"+choices[i].Length+" >":fitted[i]>0?"FITTED":access[i]?"OWNED":"LOCKED";
-                Type(1083,sy+5,code,14,on?ink:access[i]?mint:soft,96,mono,TextAnchor.MiddleRight);
+                Type(1083,sy+3,code,18,on?ink:access[i]?mint:soft,96,mono,TextAnchor.MiddleRight);
             }
             Field(778,sy,421,34,i,9);
         }
         RectFill(781,y+313,414,1,line);
         Type(782,y+322,name,27,paper,325,display);
-        Type(1083,y+331,state,14,owned?mint:amber,111,mono,TextAnchor.MiddleRight);
-        Type(782,y+368,goal,16,owned?paper:amber,429,ui);
+        Type(1083,y+326,state,18,owned?mint:amber,111,mono,TextAnchor.MiddleRight);
+        Type(782,y+366,goal,18,owned?paper:amber,429,ui);
         Plate(782,y+410,410,50,owned?red:line);
         Type(799,y+419,reset?"CONFIRM RESET":active?"FITTED":owned?"EQUIP":"PREVIEW ONLY",22,owned?ink:paper,375,display);
         Field(782,y+410,410,50,0,10);
-        Footer(pad?"UP / DOWN   PART    LEFT / RIGHT   DESIGN    A   FIT":"UP / DOWN   PART    LEFT / RIGHT   DESIGN    ENTER   FIT");
+        Footer();
     }
 }

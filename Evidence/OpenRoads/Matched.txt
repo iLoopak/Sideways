@@ -1,0 +1,15 @@
+finishLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  59.9 fps  16.68 mean  16.67 median  17.55 p95  17.92 p99  38.80 max ms
+orbit  59.8 fps  16.71 mean  16.66 median  17.48 p95  17.63 p99  38.35 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.47 p95  17.71 p99  19.43 max ms
+peak particles 253 gravel frames 0
+s22VerifyLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  59.9 fps  16.68 mean  16.67 median  17.75 p95  18.58 p99  42.19 max ms
+orbit  59.9 fps  16.70 mean  16.67 median  17.68 p95  18.22 p99  29.70 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.39 p95  18.55 p99  20.26 max ms
+peak particles 178 gravel frames 0
+s22bVerifyLegacy 5401 samples 32 shots 1 links 690.7142 points
+all  59.9 fps  16.68 mean  16.67 median  17.51 p95  17.70 p99  64.14 max ms
+orbit  60.0 fps  16.67 mean  16.67 median  17.40 p95  17.58 p99  18.88 max ms
+pass  60.0 fps  16.67 mean  16.67 median  17.52 p95  17.72 p99  19.33 max ms
+peak particles 178 gravel frames 0

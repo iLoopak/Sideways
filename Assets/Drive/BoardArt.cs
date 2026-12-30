@@ -21,12 +21,14 @@ public partial class Drive
         for(int x=0;x<64;x++)for(int y=0;y<64;y++)cut.SetPixel(x,y,new Color(1,1,1,x<=y?1:0));
         cut.Apply();
     }
+    readonly GUIContent measureLabel=new();
     void Type(float x,float y,string text,int size,Color color,float width,Font font,TextAnchor anchor=TextAnchor.MiddleLeft)
     {
         label.font=font;label.fontSize=size;label.fontStyle=FontStyle.Normal;
         label.alignment=anchor;label.normal.textColor=color;
         float h=size*1.35f;
-        float natural=label.CalcSize(new GUIContent(text)).x;
+        measureLabel.text=text;
+        float natural=label.CalcSize(measureLabel).x;
         if(natural>width)label.fontSize=Max(11,FloorToInt(size*width/natural));
         GUI.Label(new Rect(x,y,width,h),text,label);
     }
@@ -59,13 +61,13 @@ public partial class Drive
         Vector2 p=PointerPosition(mouse);
         bool click=mouse.leftButton.wasPressedThisFrame;
         float scroll=mouse.scroll.ReadValue().y;
-        if(Abs(scroll)>.1f){pad=false;Move(scroll>0?-1:1);return true;}
+        if(page!=Page.Map&&Abs(scroll)>.1f){pad=false;Move(scroll>0?-1:1);return true;}
         if(!click&&mouse.delta.ReadValue().sqrMagnitude<.25f)return false;
         for(int i=targets.Count-1;i>=0;i--)
         {
             var t=targets[i];if(!t.bounds.Contains(p))continue;
             pad=false;
-            if(t.op==0||t.op==2||t.op==3)Focus(t.value);
+            if((t.op==0||t.op==2||t.op==3)&&focus!=t.value)Focus(t.value);
             if(!click)return false;
             switch(t.op)
             {
@@ -81,6 +83,35 @@ public partial class Drive
                 case 9:SelectPart(t.value,t.value==category?variant+(p.x<1145?-1:1):1);break;
                 case 10:ApplyPart();break;
                 case 11:CycleView();break;
+                case 20:marker=t.value;break;
+                case 21:Filter(t.value);break;
+                case 22:SetDestination();break;
+                case 23:OpenGrid(true);break;
+                case 24:case 25:ChangeScale(t.op==24?1.45f:1/1.45f,chartBox.center);break;
+                case 26:Filter((filter+1)%(chapter.Won?6:7));break;
+                case 27:Recenter();break;
+                case 28:CareerFromMap();break;
+                case 29:ChangeScale(0,default);break;
+                case 30:OpenMap();break;
+                case 31:AtStart();break;
+                case 32:ChooseRetry();break;
+                case 33:Request(FreeAction);break;
+                case 34:Show(Page.Pause);break;
+                case 35:Focus(focus==5?0:5);break;
+                case 36:Show(Page.Routes,selected);break;
+                case 37:if(Choice.id==4)ChangeSky(1);else Level(1);break;
+                case 38:editPad=!editPad;break;
+                case 39:Flip(t.value);break;
+                case 40:case 41:Focus(t.value);editPad=t.op==41;EditControl();break;
+                case 42:Launch(Index(5));break;
+                case 43:SaveStop();ReturnToRoad(trial.openRoad?0:2);break;
+                case 44:ChangeSky(1);break;
+                case 45:ToggleGhost();break;
+                case 46:TogglePractice();break;
+                case 47:Browse(1);break;
+                case 48:
+                    center=t.value==1?new Vector2(0,673):t.value==2?new Vector2(0,321):new Vector2(124,-45);
+                    atlasZoom=t.value==3?.94f:1.13f;ClampMap();break;
             }
             return true;
         }
@@ -113,32 +144,27 @@ public partial class Drive
         Type(922,39,"SVIT WORKS     /     CZ",16,mint,306,mono,TextAnchor.MiddleRight);
         RectFill(51,86,1177,1,line);
     }
-    void Footer(string text,bool back=true)
-    {
-        RectFill(-2000,H-59,5300,60,ink);
-        if(back){
-            Type(51,H-43,pad?"B   BACK":"<   BACK",18,paper,180,ui);
-            Field(26,H-59,186,59,0,1);
-        }
-        Type(back?229:51,H-42,text,16,soft,back?997:1177,mono,TextAnchor.MiddleRight);
-    }
     void HomeBoard()
     {
         float y=H*.21f;
         Type(55,y-65,"SVIT WORKS    /    CZECH REPUBLIC",17,mint,580,mono);
         Logo(47,y-20,673);
         Rail(52,y+96,634);
-        Actions(53,y+151,313,new[]{"PLAY","GARAGE","RECORDS","SETTINGS","QUIT"},58);
+        Actions(53,y+151,313,new[]{roam>=0?"CONTINUE":"FREE DRIVE","GARAGE","RECORDS","SETTINGS","QUIT"},58);
         CareerTile(y+151);
+        Plate(398,y+278,271,60,focus==6?paper:ink);
+        RectFill(391,y+278,5,60,focus==6?red:mint);
+        Type(416,y+287,"QUICK PLAY",29,focus==6?ink:paper,202,display);
+        Field(390,y+278,278,60,6);
         Plate(855,H-146,376,66,ink);
         Stripe(830,H-146,7,66,red);
         Type(887,H-137,"SELECTED CAR",14,mint,181,mono);
         Type(887,H-117,car.spec.name.ToUpper(),24,paper,210,display);
         Type(1085,H-129,$"{car.spec.mass:0} KG",16,soft,109,mono,TextAnchor.MiddleRight);
         Field(830,H-146,401,66,1);
-        Footer(pad?"RIGHT   CAREER      D-PAD   MOVE      A   SELECT      B   QUIT":"RIGHT   CAREER      ARROWS   MOVE      ENTER   SELECT      ESC   QUIT",false);
+        Footer();
     }
-    string Unlock(int id)=>id==8?"Earn bronze on all three mastery lines.":"Earn bronze in Orbit, Switchback or Clipping point.";
+    string Unlock(int id)=>id==8?"Bronze in Factory Flow, Riverside Rhythm and Forest Descent.":"Earn bronze in Orbit, Switchback or Clipping point.";
     string Award(int i)
     {
         int id=entries[i].id;
@@ -159,10 +185,7 @@ public partial class Drive
         RectFill(1005,109,223,187,dark);
         for(int i=1;i<route.points.Count;i++){
             Vector2 a=At(route.points[i-1]),v=At(route.points[i])-a;
-            var old=GUI.matrix;
-            GUIUtility.RotateAroundPivot(Atan2(v.y,v.x)*Rad2Deg,a);
-            RectFill(a.x,a.y-1.6f,v.magnitude+1,3.2f,mint);
-            GUI.matrix=old;
+            Stroke(a,a+v,3.2f,mint);
         }
         foreach(int i in route.exits){
             var q=At(route.points[i]);RectFill(q.x-3,q.y-3,6,6,amber);
@@ -172,27 +195,27 @@ public partial class Drive
     }
     void Routes()
     {
-        Header(page==Page.Grid?"02   /   STARTING GRID":"01   /   CHOOSE A DRIVE");
+        Header(page==Page.Grid?"STARTING GRID":"QUICK PLAY    /    "+(focus+1).ToString("00")+" OF "+entries.Length);
         if(page==Page.Routes)
         {
-            float step=(H-190)/entries.Length;
-            for(int i=0;i<entries.Length;i++)
-            {
+            int first=focus/6*6;
+            float step=(H-234)/6;
+            Type(52,106,"SELECT AN EVENT",32,paper,470,display);
+            for(int i=first;i<Min(entries.Length,first+6);i++){
                 var e=entries[i];
-                float y=106+step*i;bool on=i==focus;
-                bool locked=!trial.Open(e.id);
-                if(on){Plate(51,y,469,step-2,paper);Stripe(519,y,6,step-2,red);}
-                else RectFill(51,y+step-1,454,1,line);
-                string tab=e.id==4?"FREE":e.id==9?"LEARN":Ridge.Rival(e.id)?"RACE":e.id==10?"ROAD":e.id<4?"EVENT":"LINE";
-                Type(65,y+(step-22)/2,tab,14,on?ink:mint,62,mono);
-                Type(143,y+(step-32)/2,e.Name.ToUpper(),22,on?ink:locked?soft:paper,288,display);
-                Type(431,y+(step-20)/2,locked?"LOCK":e.id==4||Ridge.Rival(e.id)||e.id>=Freight.Id?"":e.id==10?"0":(e.id<4?e.id+1:e.id).ToString(),14,on?ink:locked?amber:soft,55,mono,TextAnchor.MiddleRight);
-                Field(51,y,466,step,i);
+                float y=156+(i-first)*step;bool on=i==focus,openRow=trial.Open(e.id);
+                Plate(51,y,479,step-5,on?paper:ink);
+                if(on)Stripe(528,y,6,step-5,red);
+                string tab=e.id==4?"PRACTICE":types[Kind(e.id)].ToUpper();
+                Type(66,y+4,tab,17,on?ink:mint,263,ui);
+                Type(66,y+25,e.Name.ToUpper(),26,on?ink:paper,386,display);
+                Type(383,y+6,openRow?(i+1).ToString("00"):"Locked",18,on?ink:openRow?soft:amber,111,ui,TextAnchor.MiddleRight);
+                Field(51,y,470,step-4,i);
             }
         }
         else
         {
-            Type(52,127,"ON THE GRID",67,paper,510,display);
+            Type(52,127,gridOverlay&&!gridFromMap?"AT THE START":"ON THE GRID",67,paper,510,display);
             Rail(53,232,398);
             Type(53,262,"CAR",16,mint,80,mono);
             Type(52,284,car.spec.name.ToUpper(),42,paper,480,display);
@@ -219,7 +242,7 @@ public partial class Drive
         Type(785,top+170,id==9||id==4&&(preset!=0||selected!=0)?"UNRANKED":"BEST  "+pb,16,soft,230,mono);
         Type(997,top+170,Award(selected),17,amber,199,mono,TextAnchor.MiddleRight);
         if(page==Page.Routes && open)Field(580,top,648,220,0,7);
-        Footer(page==Page.Grid&&id==4?"LEFT / RIGHT   SKY      SELECT   CONFIRM":page==Page.Grid&&Ridge.Rival(id)?"LEFT / RIGHT   FIELD      SELECT   CONFIRM":page==Page.Grid?(pad?"A   CONFIRM":"ENTER   CONFIRM"):(pad?"D-PAD   BROWSE     A   CONTINUE":"UP / DOWN   BROWSE     ENTER   CONTINUE"));
+        Footer();
     }
     void CarBoard()
     {
@@ -261,14 +284,14 @@ public partial class Drive
         Field(viewX,109,217,46,0,5);
         if(!locked){
             Plate(299,H-227,230,46,mint);
-            Type(315,H-218,pad?"X   WORKSHOP":"W   WORKSHOP",20,ink,210,display);
+            Type(315,H-218,"WORKSHOP",20,ink,210,display);
             Field(299,H-227,230,46,0,8);
             Plate(51,H-227,228,46,red);
             Type(70,H-223,"SELECT CAR   >",25,ink,185,display);
             Field(51,H-227,228,46,0,7);
         }
-        else Type(51,H-207,Unlock(3),19,amber,700,ui);
-        Footer(pad?"LEFT / RIGHT   CAR     UP   VIEW     A   SELECT":"LEFT / RIGHT   CAR     UP   VIEW     ENTER   SELECT");
+        else {RectFill(51,H-224,632,46,ink);Type(65,H-217,Unlock(3),20,amber,603,ui);}
+        Footer();
     }
     void Records()
     {
@@ -295,26 +318,16 @@ public partial class Drive
             for(int j=0;j<3;j++)Type(x[3+j],top+(step-23)/2,id==10||Ridge.Rival(id)?"—":trial.Goal(id,j).ToString("N0"),16,soft,140,mono);
         }
         Type(54,H-94,Vehicle.All[recordCar].legacy?"Vela tunes share original event bests. Mastery and traffic scores are per car.":"Fixed skies, continuous and traffic practice are unranked.",16,soft,1140,ui);
-        Footer("LEFT / RIGHT    CHANGE CAR");
+        Footer();
     }
     void Options()
     {
         Header("SETTINGS    /    "+(page==Page.Guide?"CONTROLS":"DRIVER OPTIONS"));
-        if(page==Page.Guide)
-        {
-            string[,] keys={
-                {"CONTROL","KEYBOARD","GAMEPAD"},{"Steer","A / D   or   Left / Right","Left stick"},{"Throttle / Brake + reverse","W / S   or   Up / Down","RT / LT"},{"Handbrake","Space","A"},{"Repair + retry","R","Y"},{"Return to hub","F","B"},{"Pause","Esc","Menu"},{"Personal ghost","H","RB"},{"Continuous practice","G   in Free Drive","LB   in Free Drive"},{"Traffic + damage","T   in Free Drive","X   in Free Drive"},{"Direct start","1–4 events   5–8 mastery   9 school   0 traffic","Choose Play on the title screen"}};
-            for(int i=0;i<keys.GetLength(0);i++){
-                float top=115+i*(H-210)/11;
-                RectFill(51,top+34,1176,1,line);
-                for(int j=0;j<3;j++)Type(j==0?56:j==1?390:862,top,keys[i,j],19,i==0?mint:paper,j==1?455:326,i==0?mono:ui);
-            }
-            Footer("ENTER / A    RETURN");return;
-        }
+        if(page==Page.Guide){BindingBoard();return;}
         Type(53,114,"SETTINGS",66,paper,700,display);
         string[] names={"Steering assist","Audio volume","Graphics","Personal ghost","Controls","Valley sky","Practice coach"};
         string[] values={car.assist.ToString("P0"),volume.ToString("P0"),PlayerPrefs.GetInt("eco")==1?"ECO":"HIGH",trial.mastery.showGhost?"ON":"OFF","VIEW",Atmosphere.Names[preset].ToUpper(),coaching?"ON":"OFF"};
-        string[] notes={"Adds countersteer to help catch a slide.","Changes all driving and contact sounds.","Eco reduces render resolution and anti-aliasing.","Show your best compatible drive on mastery lines.","Keyboard and gamepad bindings.","Free drive only. Fixed skies are unranked.","Slip target for free practice and school."};
+        string[] notes={"Adds countersteer to help catch a slide.","Changes all driving and contact sounds.","Eco reduces render resolution and anti-aliasing.","Show your best compatible drive on mastery lines.","View and change driving controls.","Free drive only. Fixed skies are unranked.","Slip target for free practice and school."};
         for(int i=0;i<7;i++){
             float y=209+i*59;bool on=i==focus;
             Plate(51,y,695,54,on?paper:ink);
@@ -325,12 +338,13 @@ public partial class Drive
             if(i!=4){Field(414,y,151,55,i,2);Field(565,y,176,55,i,3);}
         }
         Type(805,252,"DRIVER NOTES",19,mint,382,mono);
-        Type(805,299,notes[focus],18,paper,413,ui);
+        Paragraph(805,296,410,notes[focus],paper);
         Type(805,398,"FREE DRIVE",19,amber,382,mono);
-        Type(805,438,"Play  /  Traffic practice enables moving cars",18,paper,420,ui);
-        Type(805,469,"and damage. T or X switches at the hub.",18,paper,423,ui);
-        Type(805,516,"C or D-pad right cycles free-drive skies.",18,paper,423,ui);
-        Footer("UP / DOWN   SELECT     LEFT / RIGHT   ADJUST");
+        Type(805,434,"Traffic adds moving cars and damage.",19,paper,420,ui);
+        Type(805,469,Binding(Act.Traffic)+"   Switch traffic on or off",19,paper,423,ui);
+        Type(805,506,Binding(Act.Sky)+"   Change the sky",19,paper,423,ui);
+        Type(805,543,Binding(Act.Map)+"   Open the map",19,paper,423,ui);
+        Footer();
     }
     void Results()
     {
@@ -345,7 +359,7 @@ public partial class Drive
         Type(55,335,$"BEST   {scores[selected]:N0}     /     "+(trial.Ranked&&m.newBest?"NEW BEST":$"{(trial.Ranked?m.links:trial.links)} LINKS"),17,soft,552,mono);
         if(award!=null)
             Type(55,369,award,16,mint,535,mono);
-        Actions(53,H-313,380,new[]{"RETRY",NextEntry()>=0?"NEXT ROUTE":"ROUTE BOARD","GARAGE","MAIN MENU"},54);
+        Actions(53,H-313,380,new[]{"RETRY",NextEntry()>=0?"NEXT ROUTE":"ROUTE BOARD","GARAGE","FREE DRIVE"},54);
         if(trial.Ranked)
         {
             Type(635,123,$"SECTORS     /     {m.elapsed:0.00} S",18,mint,570,mono);
@@ -372,17 +386,18 @@ public partial class Drive
             }
             if(id==10)Type(675,511,$"{road.ticks/180f:F2} S    /    {road.gate} OF 6 MARKS",18,amber,531,mono);
         }
-        Footer(pad?"A   SELECT     Y   RETRY     B   HUB":"ENTER   SELECT     R   RETRY     F   HUB     ESC   HOME",false);
+        Footer();
     }
     void DrawBoard()
     {
         targets.Clear();
+        if(page==Page.Map){MapBoard();return;}
         float age=Time.unscaledTime-entered;
         if(page==Page.Home||page==Page.Routes||page==Page.Grid||page==Page.Shift||page==Page.Opening){
             RectFill(-2000,0,2000,H,ink);
             Image(shade,0,0,page==Page.Home?988:1160,H,new Color(.018f,.045f,.055f,.97f));
         }
-        else if(page!=Page.Cars)RectFill(-2000,0,5300,H,new Color(.016f,.04f,.061f,page==Page.Pause?.74f:.93f));
+        else if(page!=Page.Cars)RectFill(-2000,0,5300,H,new Color(.016f,.04f,.061f,page==Page.Pause?.88f:.96f));
         if(page!=Page.Home)RectFill(-2000,0,5300,87,dark);
         switch(page){
             case Page.Home:HomeBoard();break;
@@ -395,14 +410,15 @@ public partial class Drive
             case Page.Pause:
                 Header("PIT LANE   /   "+Trials.titles[trial.mode].ToUpper());
                 Type(51,121,"PAUSED",83,paper,610,display);
-                Actions(53,275,394,new[]{"RESUME","RESTART",trial.shift.Active?"FIRST SHIFT":"ROUTE BOARD","SETTINGS","MAIN MENU"});
-                Footer(pad?"A   SELECT":"ENTER   SELECT");break;
+                Actions(53,256,426,trial.mode==4?new[]{"RESUME","RESTART","WORLD MAP","SETTINGS","MAIN MENU","QUICK PLAY"}:
+                    new[]{"RESUME","RESTART",trial.shift.Active?"FIRST SHIFT":"FREE DRIVE","SETTINGS","MAIN MENU"});
+                Footer();break;
             case Page.Confirm:
                 Header("CONFIRM");
                 Type(52,163,pendingAction==QuitAction?"QUIT SIDEWAYS?":"LEAVE THIS RUN?",65,paper,1052,display);
                 Type(55,264,pendingAction==QuitAction?"Records and settings are saved.":"This attempt will end without a finish. Your previous records will stay.",21,soft,949,ui);
                 Actions(53,362,406,new[]{"CANCEL",pendingAction==QuitAction?"QUIT":"LEAVE RUN"});
-                Footer(pad?"A   CONFIRM":"ENTER   CONFIRM");break;
+                Footer();break;
         }
         if(age<.19f)RectFill(-2000,0,5300,H,new Color(.03f,.06f,.084f,.67f*(1-SmoothStep(0,1,age/.19f))));
     }

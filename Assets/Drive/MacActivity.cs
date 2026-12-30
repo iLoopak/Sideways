@@ -3,7 +3,7 @@ using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
-// Request precise timers during focused interactive driving only. Allow system idle sleep.
+// Driving and the interactive map need responsive input. Allow system idle sleep.
 public partial class Drive
 {
     const string ObjC = "/usr/lib/libobjc.A.dylib";
@@ -17,14 +17,15 @@ public partial class Drive
     IntPtr processInfo, activity;
     void LateUpdate()
     {
-        if (!Application.isFocused || pause || trial.results)
+        // The map freezes the simulation but still handles pan, zoom and selection.
+        if (!Application.isFocused || (pause && page != Page.Map) || trial.results)
         {
             ReleaseActivity();
             return;
         }
         if (activity != IntPtr.Zero) return;
         processInfo = Send(objc_getClass("NSProcessInfo"), sel_registerName("processInfo"));
-        var reason = StringFromUtf8(objc_getClass("NSString"), sel_registerName("stringWithUTF8String:"), "Interactive driving");
+        var reason = StringFromUtf8(objc_getClass("NSString"), sel_registerName("stringWithUTF8String:"), "Driving and map navigation");
         activity = Begin(processInfo, sel_registerName("beginActivityWithOptions:reason:"), InteractiveAllowIdleSleep, reason);
         Send(activity, sel_registerName("retain"));
     }

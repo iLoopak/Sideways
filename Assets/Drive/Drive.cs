@@ -54,6 +54,7 @@ public partial class Drive : MonoBehaviour
         trial.mastery.showGhost = PlayerPrefs.GetInt("svit.ghost",1) != 0;
         Restart(4);
         BootBoard();
+        InitRoads();
         StartCoroutine(PrimeTyres());
         TestStart();
     }
@@ -102,21 +103,22 @@ public partial class Drive : MonoBehaviour
     {
         var k = Keyboard.current;
         var g = Gamepad.current;
+        if(hintKeyboard!=k||keyboardLayout!=k?.keyboardLayout)RefreshKeyText(k);
         bool Held(Key key) => k != null && k[key].isPressed;
         int Axis(Key a, Key b) => (Held(a) || Held(b)) ? 1 : 0;
         if (k != null && k.anyKey.wasPressedThisFrame)
             pad = false;
-        if (g != null && (g.wasUpdatedThisFrame && (g.buttonWest.wasPressedThisFrame || g.dpad.IsPressed() || g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.rightShoulder.wasPressedThisFrame || g.buttonNorth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
+        if (g != null && (g.wasUpdatedThisFrame && (g.selectButton.wasPressedThisFrame || g.leftStickButton.wasPressedThisFrame || g.rightStickButton.wasPressedThisFrame || g.leftTrigger.isPressed || g.buttonWest.wasPressedThisFrame || g.dpad.IsPressed() || g.leftStick.ReadValue().magnitude > .12f || g.rightTrigger.isPressed || g.rightShoulder.wasPressedThisFrame || g.buttonNorth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.leftShoulder.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.buttonSouth.wasPressedThisFrame)))
             pad = true;
         if(Navigate(k,g,Mouse.current))return;
         if(!trial.results)
         {
-            float turn = Axis(Key.D, Key.RightArrow) - Axis(Key.A, Key.LeftArrow);
+            float turn = Axis(driveKeys[(int)Act.Right], Key.RightArrow) - Axis(driveKeys[(int)Act.Left], Key.LeftArrow);
             if (turn == 0 && g != null)
                 turn = g.leftStick.x.ReadValue();
-            float gas = Max(Axis(Key.W, Key.UpArrow), g?.rightTrigger.ReadValue() ?? 0);
-            float brake = Max(Axis(Key.S, Key.DownArrow), g?.leftTrigger.ReadValue() ?? 0);
-            bool hand = Held(Key.Space) || g?.buttonSouth.isPressed == true;
+            float gas = Max(Axis(driveKeys[(int)Act.Gas], Key.UpArrow), g?.rightTrigger.ReadValue() ?? 0);
+            float brake = Max(Axis(driveKeys[(int)Act.Brake], Key.DownArrow), g?.leftTrigger.ReadValue() ?? 0);
+            bool hand = Held(driveKeys[(int)Act.Slide]) || g?[controls[(int)Act.Slide]].isPressed == true;
             float dt = Min(.0667f, Time.deltaTime);
             Replay(ref turn, ref gas, ref brake, ref hand, ref dt);
             accumulator += dt;
@@ -149,6 +151,7 @@ public partial class Drive : MonoBehaviour
             Pose(dt);
             RunLight(brake);
             Passages(dt);
+            near=Nearby();
             Fx(dt, hand);
         }
         CourseFrame();

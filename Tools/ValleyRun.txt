@@ -80,7 +80,6 @@ public partial class Drive
                 Body();
             }
         }
-        trial.armed = false;
         if (!film)
             trial.time = 400;
         gas = 1;

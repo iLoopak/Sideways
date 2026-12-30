@@ -1,0 +1,6 @@
+1920 1080 Secondary • primary • confirm cap
+#1c2e35 #fffaeb 13.49 to 1   #a2ffea #000d16 16.86 to 1   #354f5a #5cffd1 6.90 to 1
+1280 800 Secondary • primary • confirm cap
+#1c2e35 #fffaeb 13.49 to 1   #a2ffea #000d16 16.86 to 1   #354f5a #5cffd1 6.90 to 1
+960 600 Secondary • primary • confirm cap
+#1c2e35 #fffaeb 13.49 to 1   #a2ffea #000d16 16.86 to 1   #354f5a #5cffd1 6.90 to 1

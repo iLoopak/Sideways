@@ -99,7 +99,7 @@ public partial class Drive
             Type(53,382,"I'm racing to find out who. Then I hand him over to the police.",21,paper,596,ui);
             Message(54,443,"DANA","One slot left at the mill. Want it?");
             Actions(53,H-164,420,new[]{"TAKE THE SLOT"});
-            Footer(pad?"A   SKIP TO GRID":"ENTER   SKIP TO GRID");
+            Footer();
             return;
         }
         int stage=chapter.Stage,id=PreviewRace;
@@ -135,7 +135,7 @@ public partial class Drive
         Type(940,top+48,duel?"CLUB  /  WIN ON STYLE":$"BRONZE   {trial.Goal(id,0):N0}",18,amber,260,mono,TextAnchor.MiddleRight);
         Type(661,top+91,duel?"Positive style required. Highest net wins. Time breaks ties.":entry.brief,18,paper,546,ui);
         Type(661,top+118,car.spec.name.ToUpper()+(id==FirstShift.Factory?"   /   CLASSIC":"   /   CAREER ONLY"),15,soft,545,mono);
-        Footer(pad?"D-PAD   CHOOSE      A   CONFIRM":"ARROWS   CHOOSE      ENTER   CONFIRM");
+        Footer();
     }
     string Verdict(){
         var r=trial.duel;var p=r.You;var first=r.At(1);var second=r.At(2);
@@ -180,6 +180,6 @@ public partial class Drive
         string next=chapter.Won?"INVITATION":chapter.Stage==2?"CONTACTS":chapter.Stage==3?"CLUB GRID":"FIRST SHIFT";
         string again=duel?"REMATCH":"RETRY";
         Actions(53,H-307,421,new[]{ok?next:again,ok?again:next,"GARAGE","MAIN MENU"},53);
-        Footer(pad?"A   SELECT      Y   RETRY      B   HUB":"ENTER   SELECT      R   RETRY      F   HUB      ESC   CAREER",false);
+        Footer();
     }
 }

@@ -2,9 +2,22 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Open Roads
+
+Choose **Free Drive** on the title screen. Press **M / View** or click **World map**. The white nose on red is your car, north is up, and the short leaders connect each label to its actual grid. The letters identify Mastery, Timed, Rivals, School and the traffic trial (X). A cross marks a lock. Select a marker to see the requirement, your best for the selected car, and the course where applicable.
+
+- Click a marker or use arrows / D-pad to browse. **F / X** changes filters. The Career filter points to your current objective. **V / right stick click** opens its separate briefing. Normal pins start classic events.
+- Drag, use WASD or move the left stick to pan. Zoom with the wheel, minus and plus or the shoulder buttons. **C / left stick click** centers on the car. **O / View** fits the valley.
+- **Enter / A** sets or clears a pin. Follow the dotted street guide in the inset map. The distance is straight-line distance. Brake within eight metres, press **E / D-pad up** and confirm **Start**. Where several events share a start, pin the one you want first. Passing through leaves the drive running.
+- **Q / Y** from the map opens the selected grid directly. For the full quick list, use **Q / X** from home or choose **Quick play** in Free Drive pause. The grid still lets you change car before starting.
+
+Return from an event with **F / B**. An active scored run asks before leaving. The game restores your last Free Drive position, heading and sky in the current session, with the car at rest. Traffic practice restarts with a clear space around you. The title's **Continue** resumes this stop. A fresh launch starts at the works.
+
+[Native screens, driving test and performance](Evidence/OpenRoads/Report.md)
+
 ## Living Valley Traffic
 
-In **Play → Continuous** or Free Drive, follow the river east from the works. Pass the teal lattice bridge and stop on the road just beyond the stone viaduct to watch the red and cream railcar. The tug and launch turn on the inner sides of the two road bridges. Try the red arch in daylight or the lattice in Night rain. The timetable runs while driving, including at a standstill. Opening the pause menu freezes it. Scored events and Career keep their original conditions. [Native clips and test report](Evidence/Passage/Report.md).
+In **Quick play → Continuous** or Free Drive, follow the river east from the works. Pass the teal lattice bridge and stop on the road just beyond the stone viaduct to watch the red and cream railcar. The tug and launch turn on the inner sides of the two road bridges. Try the red arch in daylight or the lattice in Night rain. The timetable runs while driving, including at a standstill. Opening the pause menu freezes it. Scored events and Career keep their original conditions. [Native clips and test report](Evidence/Passage/Report.md).
 
 ## After Hours · First Shift
 
@@ -16,7 +29,7 @@ Use **R / Y** to retry, pause to return to the checkpoint, or **F / B** for Free
 
 ## Depth & Motion
 
-Try **Play → Continuous** in Amber river for low sunlight through the forest, then Night rain by the reading hall. A dry slide leaves rolling smoke and tire marks. In rain the wake breaks into two short fans behind the rear wheels. [Matched drives, lighting and frame timings](Evidence/Depth/Report.md).
+Try **Quick play → Continuous** in Amber river for low sunlight through the forest, then Night rain by the reading hall. A dry slide leaves rolling smoke and tire marks. In rain the wake breaks into two short fans behind the rear wheels. [Matched drives, lighting and frame timings](Evidence/Depth/Report.md).
 
 ## Surface Identity
 
@@ -24,13 +37,13 @@ Take the Runa from the loading yard past the orchard and up to Kiln Road. Look f
 
 ## Seamless Districts
 
-In **Play → Continuous**, head up the forest road. The tiled shelter marks the approach to Brick Terrace. Follow the stepped stone wall beyond the reading hall to the quarry. For the river walk, leave the works east along the quay and take the teal bridge toward the freight viaduct. [Matched drives, stills and performance](Evidence/Joins/Report.md).
+In **Quick play → Continuous**, head up the forest road. The tiled shelter marks the approach to Brick Terrace. Follow the stepped stone wall beyond the reading hall to the quarry. For the river walk, leave the works east along the quay and take the teal bridge toward the freight viaduct. [Matched drives, stills and performance](Evidence/Joins/Report.md).
 
 ## Two Banks
 
-In **Free Drive**, leave the loading bay through the middle opening onto the river road. Turn east and follow the water past the old works. Cross the teal Lock Bridge or carry on through the market to the red East Arch. Both roads lead back to the works. **E / D-pad up** opens the local board at the marked starts. Continuous practice bypasses drive-in prompts.
+In **Free Drive**, leave the loading bay through the middle opening onto the river road. Turn east and follow the water past the old works. Cross the teal Lock Bridge or carry on through the market to the red East Arch. Both roads lead back to the works. Stop and press **E / D-pad up** to open the grid at the marked starts. Continuous practice bypasses drive-in prompts.
 
-| Play menu | Line | Time limit |
+| Quick play | Line | Time limit |
 |---|---|---|
 | Two Banks | Sweep through the market, cross East Arch and take the river fork back to Lock Bridge. | 106 s |
 | Freight Arches | Cross Lock Bridge first. Take the outer warehouse fork, straighten for the 3.9 m railway passage and finish beyond East Arch. | 78 s |
@@ -39,7 +52,7 @@ Both dry Mastery events have five ordered sectors, per-car ghosts and bronze, si
 
 ## Beyond the Valley
 
-Choose **Play → Continuous** for an uninterrupted loop of about 2.31 km from the loading bay. Climb through the forest into the estate. At the reading hall the orange double bars lead to the quarry and the blue sign with three bars leads to the highland road. Both branches meet again at the radio mast. In regular Free Drive, **E / D-pad up** opens the local board near the lower west terrace start or the ridge grid. All three events are also available directly under Play.
+Choose **Quick play → Continuous** for an uninterrupted loop of about 2.31 km from the loading bay. Climb through the forest into the estate. At the reading hall the orange double bars lead to the quarry and the blue sign with three bars leads to the highland road. Both branches meet again at the radio mast. In regular Free Drive, Stop and press **E / D-pad up** to open the grid near the lower west terrace start or the ridge grid. All three events are also available under Quick play.
 
 | Event | Driving notes | Result |
 |---|---|---|
@@ -51,13 +64,13 @@ Choose **Play → Continuous** for an uninterrupted loop of about 2.31 km from t
 
 ## Living Valley
 
-Choose **Play → Free Drive**. On the start screen use Left / Right to choose a sky, or cycle it while driving with **C / D-pad right**. Living valley starts at 16:00 and runs a full day in 24 driving minutes. Pause, menus and events suspend the clock. Return with **F / B** to pick up the same light and weather. Settings remembers the selected sky across launches. A new session starts a fresh clock.
+Choose **Free Drive**. In Quick play use Left / Right on a free grid to choose a sky, or cycle it while driving with **C / D-pad right**. Living valley starts at 16:00 and runs a full day in 24 driving minutes. Pause, menus and events suspend the clock. Return with **F / B** to pick up the same light and weather. Settings remembers the selected sky across launches. A new session starts a fresh clock.
 
 For repeatable practice, lock Dry day, Amber river, After rain, Blue summit, Night rain or Morning mist. Fixed skies and continuous practice are unranked. Rain changes the view and sound only. Events always use dry daylight. **Settings → Practice coach** enables a slip target in free practice and Drift School. It starts off. [Native comparisons and benchmarks](Evidence/Climate/Report.md)
 
 ## Hillside Estate
 
-Choose **Play → Brick Terrace** for the five-sector mastery line, or choose **Continuous** and head uphill past the old forest gate. Follow the house sign. The right branch climbs past the gardens to the reading hall, then returns down the west terrace. Both directions are open in free drive. No civilian traffic enters the residential loop.
+Choose **Quick play → Brick Terrace** for the five-sector mastery line, or choose **Continuous** and head uphill past the old forest gate. Follow the house sign. The right branch climbs past the gardens to the reading hall, then returns down the west terrace. Both directions are open in free drive. No civilian traffic enters the residential loop.
 
 Bronze requires 700 points, silver 1,500 and gold 2,300. Finish all five sectors within 52 seconds. Brick Terrace saves its own per-car sector scores and ghost under route 13. [Native drive](Evidence/Estate/brickOut.mp4) · [Scored run](Evidence/Estate/brickFilm.mp4) · [Verification](Evidence/Estate/Report.md)
 
@@ -81,13 +94,13 @@ Bronze requires 700 points, silver 1,500 and gold 2,300. Finish all five sectors
 
 ## Title and route board
 
-Choose **Play** to browse the valley. Choose a drive and press **Start**, or select **Change Car** on the grid first. The route board remembers the last started choice. The three free modes offer drive-in events, uninterrupted practice, or civilian traffic with damage. School, four events, four mastery routes, Summit Duel and the seeded Riverside trial share the same board.
+**Free Drive** starts in the valley. **Quick play** remembers the last started choice and pages through six choices at a time with PgUp / PgDn or LB / RB. Alongside the three practice options you can reach Drift School, four timed events, ten Mastery lines, two Duels and Riverside Traffic.
 
 Use the mouse, arrow keys and Enter, or the D-pad and A. Esc or B backs out of menus. The keyboard number row starts routes directly from the title, results or road. From a scored run, confirm before changing route or leaving. **R / Y** is the immediate intentional retry. Click the pause mark in the upper left or press **Esc / Menu** to pause. Records lets you compare each vehicle without changing the car in use. Settings includes the driving controls.
 
 ## Summit Duel
 
-Choose **Play → Summit Duel**. On the grid, use left/right or the Field row for Club, Sport or Pro. Select any available car. The amber Pico belongs to Iva and the purple Vela RS to Radek. Each competitor drives the existing downhill pass with the same motor and scoring rules.
+Choose **Quick play → Summit Duel**. On the grid, use left/right or the Field row for Club, Sport or Pro. Select any available car. The amber Pico belongs to Iva and the purple Vela RS to Radek. Each competitor drives the existing downhill pass with the same motor and scoring rules.
 
 Pass all ten checkpoints in order, nose first. Finish by 30 seconds and within seven seconds of the first finisher. Seven seconds without half a metre of new downhill progress ends a run. The highest positive net style among finishers wins. Ties go to the earlier finish and then the original grid order. The live order reflects style. Q means qualified.
 
@@ -97,9 +110,9 @@ Carry a 10–56° slide above 18 km/h along the road. Only new downhill metres c
 
 ## Riverside Traffic
 
-Press **0** or select **Play → Riverside Traffic → Start**. Head west from the east quay and cross all six marks within 31 seconds. Stay right as the first oncoming car goes by. Wait for a gap, pass left and return right with room to spare. Controlled slides on fresh ground earn style. Finish to save a separate local traffic best for your car.
+Press **0** or select **Quick play → Riverside Traffic → Start**. Head west from the east quay and cross all six marks within 31 seconds. Stay right as the first oncoming car goes by. Wait for a gap, pass left and return right with room to spare. Controlled slides on fresh ground earn style. Finish to save a separate local traffic best for your car.
 
-In free drive, **T / X (west face button)** starts or ends traffic practice at the hub. It includes the river and forest loops, with drive-in challenges suspended. Entering any ordinary event, mastery route or school clears traffic and damage. **R / Y** repairs and restarts the current drive, including a fresh traffic seed state. **F / B** returns from the trial to free drive.
+In free drive, **T / X (west face button)** starts or ends traffic practice in place. It includes the river and forest loops. Stop at a start and confirm to leave practice. Entering any ordinary event, mastery route or school clears traffic and damage. **R / Y** repairs and restarts the current drive, including a fresh traffic seed state. **F / B** returns from the trial to free drive.
 
 A scrape costs a few points. A hard hit can crumple the car and cut power. Check the lower left for the remaining percentage. Damage stays with this attempt. If boxed in, use repair and restart. Garage changes also start a fresh run.
 
@@ -125,15 +138,22 @@ Take the red Vela 240 out of the loading bay. Accelerate for about a second and 
 |---|---|---|
 | Drive, brake and steer | WASD or arrows | RT, LT and left stick |
 | Handbrake | Space | South / A |
+| World map | M | View |
+| Enter while stopped | E | D-pad up |
+| Change sky | C | D-pad right |
+| Traffic practice | T | West / X |
+| Personal ghost | H | Right shoulder / RB |
 | Toggle continuous practice in free drive | G | Left shoulder / LB |
 | Retry | R | North / Y |
 | Return to practice | F | East / B |
-| Routes, car and settings | Esc | Menu / Start |
+| Pause | Esc | Menu / Start |
 | Adjust and confirm | Arrows and Enter | D-pad and A |
+
+These are the defaults. In **Settings → Controls**, select an action and a keyboard or controller column. Confirm, then press a letter, Space or one of the listed controller buttons. Existing assignments swap. Escape or Menu cancels listening. Steering axes, triggers, fallback arrow keys and menu shortcuts stay fixed. Restore defaults resets both columns.
 
 For uninterrupted practice press G or LB. Drive-in starts are suspended and the practice panel tracks time, distance and transitions. Follow the river west, then climb past the transformer yard and rock cutting. Sweep wide into the timber landing to turn downhill in a single slide. Toggle again to restore drive-in starts.
 
-Follow the nearby event name, bearing and distance on the HUD to within 3.7 m, choose Route Board from pause or use the number row during driving. The first bronze in events 1–3 opens Summit Run and the Vela RS tune. The RS uses the same chassis with more engine torque and looser rear grip.
+Stop at a start, choose World map from pause or use the number row during driving. The first bronze in events 1–3 opens Summit Run and the Vela RS tune. The RS uses the same chassis with more engine torque and looser rear grip.
 
 | Key | Line | Bronze | Silver | Gold |
 |---|---|---:|---:|---:|
@@ -146,7 +166,7 @@ Slides pay after a short sustained entry. Speed, angle, proximity and transition
 
 ## The perfect line
 
-Press **9** for optional Drift School. Initiate a slide, hold it, countersteer until the car settles, then link opposite slides. Enter or A starts Factory Flow once you finish. F or B returns to free drive. On a controller, choose Play, then Drift school and Start with the D-pad and A.
+Press **9** for optional Drift School. Initiate a slide, hold it, countersteer until the car settles, then link opposite slides. Enter or A starts Factory Flow once you finish. F or B returns to free drive. On a controller, choose Quick play, then Drift school and Start with the D-pad and A.
 
 | Key | Mastery route | Bronze | Silver | Gold |
 |---|---|---:|---:|---:|
@@ -161,7 +181,7 @@ Watch the HUD for clip side and distance. The amber square on the route map move
 
 ## Development
 
-The five immutable definitions live in `Assets/Drive/Vehicle.cs`. Front and rear distances set the effective axle leverage and static weight bias. Inertia is yaw inertia per unit mass. Tyre coefficients use acceleration units. Wheel sites, tyre size, contact discs, force, ratio spacing, brakes, rack, suspension and sound all use the same definition. The Vela keeps the original visual axle offset and torque response. Stable IDs are persisted independently of garage order.
+The ten immutable definitions live in `Assets/Drive/Vehicle.cs`. Front and rear distances set the effective axle leverage and static weight bias. Inertia is yaw inertia per unit mass. Tyre coefficients use acceleration units. Wheel sites, tyre size, contact discs, force, ratio spacing, brakes, rack, suspension and sound all use the same definition. The Vela keeps the original visual axle offset and torque response. Stable IDs are persisted independently of garage order.
 
 Run Blender from the repository root with `-b --factory-startup --python-exit-code 1 -P Tools/Icons/models.py` to regenerate all five bodies and wheel sets. See [Wave 9 export and photo instructions](Tools/Icons/README.md). See [Wave 6 checks](Tools/Fleet/README.md) for native validation.
 

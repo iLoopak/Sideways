@@ -13,18 +13,18 @@ public partial class Drive
     {
         int n=trial.lesson;
         string tip=n switch{
-            0=>pad?"RT + steer, tap A above 20 km/h":"Accelerate and turn, tap Space above 20 km/h",
+            0=>Binding(Act.Gas)+" + steer, tap "+Binding(Act.Slide)+" above 20 km/h",
             1=>"Hold 16–58° for 0.7 s with short throttle inputs",
             2=>"Steer against the slide, settle below 7° at speed",
             3=>"Switch to the opposite slide within 1.6 s",
-            _=>pad?"A   Start Factory Flow":"Enter   Start Factory Flow"
+            _=>"Ready for Factory Flow"
         };
         RectFill(392,26,496,80,dark);
         Center(32,$"DRIFT SCHOOL     {Min(4,n+1)} / 4     {tasks[n]}",17,mint);
-        Center(60,tip,16,paper);
+        Center(60,tip,19,paper);
         for(int i=0;i<4;i++) RectFill(392+i*125,103,121,3,i<n?mint:i==n?amber:Color.gray);
-        RectFill(936,H-79,316,51,dark);
-        Text(949,H-71,$"{Abs(car.angle):0}°   /   "+(pad?"Y  Retry     B  Skip":"R  Retry     F  Skip"),17,paper);
+        EventBar();
+        if(n==4)KeyButton(292,H-74,318,pad?"A":"Enter","Start Factory Flow",42,true);
     }
     void Timing()
     {
@@ -61,9 +61,11 @@ public partial class Drive
             RectFill(975,224,277,36,dark);
             Text(990,230,$"BANK  +{m.splits[n-1]}   /   {m.notes[n-1]}",15,mint);
         }
-        RectFill(878,H-94,374,66,dark);
-        Text(893,H-87,trial.shift.Private?"AFTER HOURS    /    CAREER ONLY":$"PB   {m.best?.score??0:N0}     /     {(pad?"RB":"H")}  GHOST {(m.showGhost?"ON":"OFF")}",14,mint);
-        Text(893,H-62,pad?"Y   Retry       B   Hub       Menu   Pause":"R   Retry       F   Hub       Esc   Pause",15,paper);
+        EventBar();
+        if(trial.shift.Private){
+            RectFill(286,H-74,345,46,dark);
+            Type(307,H-64,"After Hours   /   Career only",19,mint,317,ui);
+        }else KeyButton(284,H-74,378,Binding(Act.Ghost),$"Ghost {(m.showGhost?"on":"off")}    /   PB  {m.best?.score??0:N0}",45);
         // North-up overview. Highlight the current leg, not every route at once.
         RectFill(28,190,157,167,dark);
         float extent=Quays.Event(path.id)?.346f:path.id==14?.29f:path.id==15?.39f:path.id==Estate.Id?.73f:path.id==Freight.Id?.8f:path.id==6? .92f:path.id==5?1.18f:path.id==8?.66f:.86f;
@@ -71,10 +73,7 @@ public partial class Drive
         for(int i=1;i<path.points.Count;i++)
         {
             var a=Map(path.points[i-1]);var d=Map(path.points[i])-a;
-            var old=GUI.matrix;
-            GUIUtility.RotateAroundPivot(Atan2(d.y,d.x)*Rad2Deg,a);
-            RectFill(a.x,a.y-1.3f,d.magnitude+1,2.6f,i<m.node?mint:i<=path.exits[n]?amber:Color.gray);
-            GUI.matrix=old;
+            Stroke(a,a+d,2.6f,i<m.node?mint:i<=path.exits[n]?amber:Color.gray);
         }
         var target=Map(path.points[before?path.clips[n]:path.exits[n]]);
         RectFill(target.x-4,target.y-4,8,8,amber);

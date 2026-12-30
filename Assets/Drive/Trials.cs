@@ -17,7 +17,7 @@ public class Trials
     public int mode = 4;
     public float score, time, chain, grace, valid, penalty, orbit;
     public int links;
-    public bool results, armed;
+    public bool results;
     public bool continuous;
     public readonly Mastery mastery = new();
     public bool Ranked => mode >= 5 && mode <= 8 || mode==Freight.Id || mode==Estate.Id || mode==Ridge.Works || mode==Ridge.Pass || Quays.Event(mode);
@@ -78,6 +78,8 @@ public class Trials
         flash = s;
         notice = 1.35f;
     }
+    public static V StartPoint(int id)=>id switch{
+        4=>new V(-10,0,-17),9=>new V(42,0,-12),10=>new V(65,0,-32.1f),_=>gates[id]};
     public void Start(int id, Motor m, bool warp = true,ShiftRun ticket=default)
     {
         if (!Open(id))
@@ -93,7 +95,7 @@ public class Trials
         time = id == 3 ? 42 : 30;
         links = 0;
         score = chain = valid = grace = penalty = orbit = lastSign = run = driftTime = lastTurn = notice = 0;
-        results = armed = false;
+        results = false;
         System.Array.Clear(visited, 0, visited.Length);
         System.Array.Clear(lastPass, 0, lastPass.Length);
         movingTime = 0;
@@ -109,7 +111,7 @@ public class Trials
         }
         if(id==10)
         {
-            m.Reset(new V(65,0,-32.1f),-90);
+            m.Reset(StartPoint(id),-90);
             street.Begin(m,true);
             time=RoadTraffic.Limit;
             return;
@@ -124,11 +126,11 @@ public class Trials
         {
             lesson = 0;
             lessonTime = lessonSign = switchTime = 0;
-            m.Reset(new V(42,0,-12),32);
+            m.Reset(StartPoint(id),32);
             return;
         }
         if (warp)
-            m.Reset(id == 4 ? new V(-10, 0, -17) : gates[id], id switch
+            m.Reset(StartPoint(id), id switch
             {
                 0 => 33,
                 1 => -17,
@@ -219,24 +221,7 @@ public class Trials
             practiceSeconds += dt;
             practiceMetres += m.speed * dt;
         }
-        if (mode == 4 && !continuous && !openRoad)
-        {
-            bool outside = true;
-            for (int i = 0; i < 4; i++)
-                if ((p - gates[i]).sqrMagnitude < 13.7f)
-                {
-                    outside = false;
-                    if (armed)
-                    {
-                        armed = false;
-                        Start(i, m, i == 3);
-                        return;
-                    }
-                }
-            if (outside)
-                armed = true;
-        }
-        else if (mode != 4 && (time -= dt) <= 0)
+        if (mode != 4 && (time -= dt) <= 0)
         {
             End(mode != 3);
             return;

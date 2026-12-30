@@ -153,6 +153,8 @@ Owner correction, 29 December 18:42 CET: the current Choose a Drive screen is an
 
 Owner correction 19:04 CET: redesign illegible GUI control legends throughout the shell as part of Open Roads; prominent readable action buttons, high-contrast keycap/controller prompts reflecting actual bindings, clear focus and consistent back/retry. Verify small-window and gamepad usability in production, not just the map.
 
+[Open Roads implementation and checks](Evidence/OpenRoads/Report.md). Free Drive leads from the title into the connected valley. The road survey locates the 18 existing events, with a separate link to the current career briefing. Players can pin a start, stop and confirm, or use Quick play. The controls editor and shared action prompts cover keyboard and gamepad. Keep later events on the same entry registry.
+
 ### Wave 23 · CHAIN REACTION
 
 One original closed-course arcade race with two or more physical rivals and two difficulty levels. Drift to charge two tiers. Time a local fictional obstacle or spend the larger charge to open a different line. Give everyone a warning, an escape line, exposure to the same risk and a cooldown. Race position decides the finish. Show real wins, losses, retries, AI decisions and recovery in native play. Isolate civilian traffic, campaign, classic scores, ghosts, Workshop and existing saves.

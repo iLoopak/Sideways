@@ -18,7 +18,8 @@ public partial class Drive
         label.fontStyle=FontStyle.Normal;
         label.alignment = anchor;
         label.normal.textColor = c;
-        if(label.font==mono && label.CalcSize(new GUIContent(s)).x>width)label.font=ui;
+        measureLabel.text=s;
+        if(label.font==mono && label.CalcSize(measureLabel).x>width)label.font=ui;
         GUI.Label(new Rect(x, y, width, size * 1.52f), s, label);
     }
     void Center(float y, string s, int n, Color c) => Text(0, y, s, n, c, 1280, TextAnchor.MiddleCenter);
@@ -31,6 +32,7 @@ public partial class Drive
         H = Screen.height / scale;
         GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - 1280 * scale) / 2, 0), Quaternion.identity, Vector3.one * scale);
         if(page!=Page.Drive){DrawBoard();return;}
+        targets.Clear();
         int id=trial.mode;
         RectFill(28,27,246,61,dark);
         Stripe(28,27,5,39,red);
@@ -46,7 +48,7 @@ public partial class Drive
             RectFill(43+216*Clamp01(Abs(car.angle)/90)-2,171,4,12,amber);
         }
         if(Ridge.Rival(id))DuelHud();
-        if(trial.street.active){StreetHud();return;}
+        if(trial.street.active){StreetHud();if(id==4)RoadHud();return;}
         if (trial.Ranked && !trial.results) Timing();
         else if (id == 9) School();
         else if (!trial.Ranked && !Ridge.Rival(id)) LegacyScore(id);
@@ -56,62 +58,49 @@ public partial class Drive
         Text(181, H - 93, Vector3.Dot(car.forward, car.vel) < -.2f ? "R" : (gear + 1).ToString(), 23, amber);
         for (int i = 0; i < 19; i++)
             RectFill(43 + i * 8.6f, H - 48, 6.6f, 6, i > rpm / 10 ? Color.gray : i > 14 ? amber : mint);
-        if ((trial.Ranked || id == 9 || Ridge.Rival(id)) && !pause) return;
-        bool compact = id==4 && !pause && car.speed>5 && trial.FreeTime>8;
-        if(!compact)
-        {
-        RectFill(716, H - 68, 536, 40, dark);
-        Text(731, H - 59, pad ? "RT / LT   Drive     A   Slide     Y   Retry     B   Hub     Menu   Pause" : "WASD   Drive     SPACE   Slide     R   Retry     F   Hub     ESC   Pause", 14, paper, 512);
+        if(id==4)RoadHud();
+        else if(id<4)EventBar();
+    }
+    void EventBar(){
+        KeyButton(687,H-74,166,Binding(Act.Retry),"Retry",32);
+        KeyButton(861,H-74,199,Binding(Act.Return),"Free drive",33);
+        KeyButton(1068,H-74,184,pad?"Menu":"Esc","Pause",34);
+    }
+    void RoadHud(){
+        KeyButton(28,96,246,Binding(Act.Map),"World map",30,true);
+        if(near>=0){
+            bool stopped=car.speed<=.6f;
+            if(stopped&&!coaching&&!trial.openRoad)KeyButton(28,147,246,pad?"Menu":"Esc","Pause",34);
+            RectFill(318,H-115,646,88,ink);
+            RectFill(318,H-115,5,88,amber);
+            Type(341,H-108,entries[near].Name.ToUpper(),30,paper,368,display);
+            bool shared=localCount>1&&waypoint!=near;
+            Type(341,H-66,shared?"Multiple starts   /   Select on map":!accessible[near]?"Locked   /   Check requirement":waypoint==near?"Waypoint reached":"Event start   /   Dry day",18,mint,360,ui);
+            KeyButton(707,H-94,239,Binding(Act.Enter),!stopped?"Stop to enter":shared?"Choose start":accessible[near]?"View grid":"View lock",31,stopped,stopped);
+        }else if(car.speed<5){
+            if(waypoint<0&&car.speed<.6f&&trial.FreeTime<16){
+                string keys=Binding(Act.Gas)+" / "+Binding(Act.Brake);
+                RectFill(286,H-131,436,47,ink);
+                Type(301,H-121,keys+"   Drive & brake      "+Binding(Act.Slide)+"   Handbrake",19,paper,413,ui);
+            }
+            KeyButton(275,H-74,207,Binding(Act.Traffic),trial.openRoad?"Traffic off":"Traffic on",43);
+            if(!trial.openRoad)KeyButton(495,H-74,242,Binding(Act.Practice),trial.continuous?"Find events":"Continuous",46);
+            KeyButton(750,H-74,192,pad?"Menu":"Esc","Pause",34);
         }
-        if (id == 4 && !pause)
-        {
-            if(car.pos.x < -38 && car.pos.x > -97 && Abs(car.pos.z)<26){
-                RectFill(28,94,246,29,dark);
-                Type(42,98,car.pos.x > -81?"WEST   /   FREIGHT LOOP":car.pos.z>0?"01   /   NORTH SIDING":"02   /   SOUTH SIDING",15,amber,226,mono);
-            }
-            if(!compact || trial.continuous)
-            {
-            RectFill(236, H - 77, 302, 49, dark);
-            if (trial.continuous)
-            {
-                int t = (int)trial.practiceSeconds;
-                Text(250, H - 71, $"{t / 60:00}:{t % 60:00}     /     {trial.practiceMetres / 1000:0.00} KM", 15, paper);
-                Text(250, H - 52, $"{trial.links}   TRANSITIONS", 13, mint);
-            }
-            else
-            {
-                Text(250, H - 71, pad ? "Menu   Pause" : "1–4   Events      5–8   Mastery", 14, paper);
-                Text(250, H - 52, pad ? "Pause to change route" : "9   Drift school     H   Ghost", 13, mint);
-            }
-            RectFill(236, H - 102, 302, 24, dark);
-            Text(250, H - 100, (pad ? "LB" : "G") + (trial.continuous ? "   Enable drive-in events" : "   Continuous practice"), 13, paper);
-            }
-            if(!compact){
-                RectFill(236,H-129,346,26,dark);
-                Text(250,H-127,pad?"X   Traffic practice     Menu   Pause":"T   Traffic practice     0   Riverside Traffic",13,mint);
-            }
+        if(trial.continuous){
+            int t=(int)trial.practiceSeconds;
+            RectFill(28,208,246,65,dark);
+            Type(43,213,$"{t/60:00}:{t%60:00}   {trial.practiceMetres/1000:0.00} km",18,paper,219,mono);
+            Type(43,239,$"{trial.links} transitions",18,mint,219,ui);
         }
+        Navigator();
     }
     void SkyPanel(){
         var s=Atmosphere.Sample(preset,skyTicks);
         int minutes=(int)(s.hour*60);
-        RectFill(419,27,442,61,dark);
-        Type(435,34,$"{minutes/60:00}:{minutes%60:00}   {s.Weather}    /    "+Atmosphere.Names[preset].ToUpper(),15,paper,410,mono);
-        string hint=(pad?"D-PAD RIGHT":"C")+"   SKY    /    "+(preset==0?"LIVE":"FIXED");
-        if(!trial.continuous&&!trial.openRoad){
-            float nearest=30;
-            for(int i=0;i<Trials.gates.Length;i++){
-                var d=Trials.gates[i]-car.pos;
-                if(d.magnitude>=nearest)continue;
-                nearest=d.magnitude;
-                float a=DeltaAngle(car.heading*Rad2Deg,Atan2(d.x,d.z)*Rad2Deg);
-                string cue=Abs(a)>128?"BEHIND":Abs(a)<24?"AHEAD":a>0?"RIGHT":"LEFT";
-                hint=$"{Trials.titles[i].ToUpper()}   {cue} {nearest:0} M   /   "+(trial.Open(i)?"DRY DAY":"LOCKED");
-            }
-        }
-        int entry=RidgeEntry();
-        if(entry>=0)hint=(pad?"D-PAD UP":"E")+(Quays.Event(entry)?"   "+Trials.titles[entry].ToUpper():entry==Ridge.Works?"   KILN ROAD":"   PINE DIVIDE / RIDGE DUEL")+"   •   DRY DAY";
-        Type(435,60,hint,14,mint,411,mono);
+        RectFill(388,27,504,61,dark);
+        Type(402,43,$"{minutes/60:00}:{minutes%60:00}   {s.Weather}    /    "+Atmosphere.Names[preset],19,paper,302,ui);
+        KeyButton(712,34,170,Binding(Act.Sky),"Sky",44);
     }
     void LegacyScore(int id)
     {
@@ -122,7 +111,7 @@ public partial class Drive
         {
             RectFill(402, 27, 476, 77, dark);
             Type(402,30,trial.time.ToString("0.0")+" s",23,trial.time<6?amber:paper,476,mono,TextAnchor.MiddleCenter);
-            Center(68, Trials.tips[id], 15, mint);
+            Center(66, Trials.tips[id], 18, mint);
             RectFill(402, 101, 476 * Clamp01(trial.score / trial.Goal(2)), 3, amber);
             for (int i = 0; i < 3; i++)
                 RectFill(401 + 475f * trial.Goal(i) / trial.Goal(2), 97, 3, 7, paper);

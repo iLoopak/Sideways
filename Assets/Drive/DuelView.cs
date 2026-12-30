@@ -109,10 +109,11 @@ public partial class Drive
         }
         else
         {
-            RectFill(923,H-102,329,72,dark);
-            Type(940,H-93,$"{Abs(car.angle):0}°   /   {p.clips} CLIPS   {p.links} LINKS",16,soft,300,mono);
-            Type(940,H-62,p.stale>360?$"STALLED   {7-p.stale/180} S":r.ticks<110?"GO":p.flash>r.ticks?p.note:$"STYLE    {p.Score}",18,amber,295,mono);
+            RectFill(923,188,329,72,dark);
+            Type(940,197,$"{Abs(car.angle):0}°   /   {p.clips} CLIPS   {p.links} LINKS",16,soft,300,mono);
+            Type(940,228,p.stale>360?$"STALLED   {7-p.stale/180} S":r.ticks<110?"GO":p.flash>r.ticks?p.note:$"STYLE    {p.Score}",18,amber,295,mono);
         }
+        EventBar();
     }
     void DuelResult()
     {
@@ -122,11 +123,11 @@ public partial class Drive
         Rail(52,207,396);
         Type(52,234,won?winner.name+"   /   WINNER":"NO WINNER",39,mint,530,display);
         Type(54,306,$"{Duel.levels[r.level].ToUpper()}   /   BEST {scores[selected]}"+(trial.duelBest?"   NEW BEST":""),17,amber,518,mono);
-        Actions(53,H-313,380,new[]{"RETRY","NEXT ROUTE","GARAGE","MAIN MENU"},54);
+        Actions(53,H-313,380,new[]{"RETRY","NEXT ROUTE","GARAGE","FREE DRIVE"},54);
         DuelTable();
         Type(592,467,"Finish in time. Highest net style wins, then fastest time.",18,paper,637,ui);
         Type(592,505,$"YOUR RUN    /    {p.clips} CLIPS    {p.links} LINKS    {p.hits} PENALTIES",16,soft,638,mono);
-        Footer("SELECT   CONFIRM       /       RETRY   R OR Y       /       BACK   HOME",false);
+        Footer();
     }
     void DuelTable(){
         var r=trial.duel;

@@ -1,0 +1,237 @@
+
+public partial class Drive
+{
+    MillPilot demo;
+    IEnumerator TourStop(){
+        aimGate=true;
+        for(int i=0;i<580&&(near!=Index(2)||car.speed>.6f);i++){
+            if(i==140)FleetPhoto("Approach");
+            yield return Fleetend;
+        }
+        aimGate=false;
+        FleetCheck(near==Index(2)&&trial.mode==4&&car.speed<=.6f,"brake at Clipping point without auto-launch "+car.pos);
+    }
+    IEnumerator AtlasTour(){
+        bool timings=File.Exists(Fleetpath+"/timings"),night=File.Exists(Fleetpath+"/night");
+        bool small=Screen.width<1000,widescreen=Screen.width>1600;
+        yield return FleetWait(25);
+        if(File.Exists(Fleetpath+"/relaunch")){
+            FleetCheck(driveKeys[0]==Key.P&&controls[0]==B.West&&controls[(int)Act.Traffic]==B.Select,"persistent keyboard + controller swap");
+            yield return FleetTap(Key.Enter);yield return FleetTap(Key.P);
+            FleetCheck(page==Page.Map,"P reopens map");
+            yield return FleetTap(Key.Escape);yield return FleetTap(Key.None,B.West);
+            FleetCheck(page==Page.Map&&pad,"X reopens map");
+            yield return FleetShot("Restored");
+            Application.Quit();yield break;
+        }
+        if(!timings){QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;}
+        yield return FleetShot("Home");
+        if(small)yield return FleetClick(173,H*.21f+175);
+        else if(widescreen)yield return FleetTap(Key.None,B.South);
+        else yield return FleetTap(Key.Enter);
+        FleetCheck(page==Page.Drive&&trial.mode==4,"direct play "+Screen.width+" x "+Screen.height);
+        if(night)for(int i=0;i<5;i++)yield return FleetTap(Key.C);
+        yield return FleetShot("Drive");
+        if(small)yield return FleetClick(122,118);
+        else if(widescreen)yield return FleetTap(Key.None,B.Select);
+        else yield return FleetTap(Key.M);
+        FleetCheck(page==Page.Map&&entries[marker].id==2,"nearest start");
+        if(timings){
+            if(File.Exists(Fleetpath+"/reverse")){
+                yield return FleetTap(Key.O);yield return AtlasMeter("overview");
+                yield return FleetTap(Key.C);yield return AtlasMeter("map");
+            }else{
+                yield return AtlasMeter("map");
+                yield return FleetTap(Key.O);yield return AtlasMeter("overview");
+            }
+            yield return FleetTap(Key.C);yield return FleetTap(Key.Enter);
+            yield return AtlasMeter("navigator");
+            yield return FleetTap(Key.M);yield return FleetTap(Key.Enter);
+            yield return AtlasMeter("drive");
+            Application.Quit();yield break;
+        }
+        var hold=car.pos;long tick=weatherTicks;
+        yield return FleetShot("Map");
+        if(Fleetmovie){
+            yield return FleetTap(Key.Enter);
+            yield return TourStop();
+            yield return FleetShot("Proximity");
+            yield return FleetTap(Key.E);yield return FleetShot("Grid");
+            demo=new MillPilot{index=132};
+            yield return FleetTap(Key.Enter);
+            for(int i=0;i<1860&&page==Page.Drive;i++)yield return Fleetend;
+            FleetCheck(page==Page.Result&&trial.mode==2,"timed finish "+trial.score);
+            yield return FleetShot("Results");yield return FleetTap(Key.Escape);
+            yield return FleetShot("Return");
+            Application.Quit();yield break;
+        }
+        yield return FleetTap(Key.O);
+        yield return FleetShot("Overview");
+        float wide=atlasZoom;
+        yield return FleetTap(Key.None,B.RightShoulder);
+        FleetCheck(atlasZoom>wide&&pad,"controller zoom");
+        yield return FleetTap(Key.None,B.LeftStick);
+        Vector2 prior=center;
+        Fleetkey=Key.D;yield return FleetWait(14);Fleetkey=Key.None;
+        FleetCheck(center.x>prior.x,"pan");
+        for(int i=0;i<9;i++)yield return FleetTap(Key.Minus);
+        FleetCheck(atlasZoom>.3f&&atlasZoom<.5f,"minimum zoom");
+        for(int i=0;i<12;i++)yield return FleetTap(Key.Equals);
+        FleetCheck(atlasZoom==9,"maximum zoom");
+        Fleetkey=Key.S;yield return FleetWait(200);Fleetkey=Key.None;
+        FleetCheck(center.y>=-156,"south pan boundary");
+        yield return FleetTap(Key.C);
+        FleetCheck((center-prior).sqrMagnitude<.01f,"recenter");
+        yield return FleetClick(320,121);
+        yield return FleetTap(Key.None,B.DpadRight);
+        FleetCheck(entries[marker].id==3&&!accessible[marker],"locked summit");
+        yield return FleetTap(Key.Enter);yield return FleetTap(Key.Q);
+        FleetCheck(page==Page.Map&&waypoint<0,"lock blocks quick start and pin");
+        yield return FleetShot("Locked");
+        yield return FleetTap(Key.None,B.West);
+        FleetCheck(filter==3&&Ridge.Rival(entries[marker].id),"rival filter");
+        yield return FleetShot("Duel");
+        yield return FleetTap(Key.None,B.North);
+        FleetCheck(page==Page.Grid&&Ridge.Rival(Choice.id),"controller grid");
+        yield return FleetTap(Key.None,B.East);
+        yield return FleetClick(190,123);
+        FleetCheck(filter==1&&Kind(entries[marker].id)==1,"pointer mastery");
+        yield return FleetShot("Line");
+        yield return FleetTap(Key.O);
+        yield return FleetShot("LinesOverview");
+        yield return FleetTap(Key.C);
+        yield return FleetClick(108,124);
+        yield return FleetTap(Key.C);
+        yield return FleetWait(2);
+        var pin=symbols[Index(2)];
+        yield return FleetClick(pin.x,pin.y);
+        FleetCheck(marker==Index(2)&&car.pos==hold&&tick==weatherTicks,"pointer pin and clock held");
+        if(small)yield return FleetClick(1011,H-106);
+        else if(widescreen)yield return FleetTap(Key.None,B.South);
+        else yield return FleetTap(Key.Enter);
+        FleetCheck(page==Page.Drive&&waypoint==Index(2),"waypoint");
+        yield return TourStop();
+        yield return FleetShot("Proximity");
+        var stop=car.pos;long t=weatherTicks;
+        if(small)yield return FleetClick(790,H-69);
+        else if(widescreen)yield return FleetTap(Key.None,B.DpadUp);
+        else yield return FleetTap(Key.E);
+        FleetCheck(page==Page.Grid&&Choice.id==2&&gridOverlay,"stopped entry");
+        yield return FleetShot("Grid");
+        demo=new MillPilot{index=132};
+        yield return FleetTap(Key.Enter);
+        for(int i=0;i<1860&&page==Page.Drive;i++)yield return Fleetend;
+        demo=null;
+        FleetCheck(page==Page.Result&&trial.mode==2&&weatherTicks==t,"timed finish held sky "+trial.score);
+        yield return FleetShot("Results");
+        yield return FleetTap(Key.None,B.North);
+        FleetCheck(page==Page.Drive&&trial.mode==2&&trial.time>29,"gamepad retry");
+        yield return FleetTap(Key.F);
+        FleetCheck(page==Page.Confirm,"confirm abandon");
+        yield return FleetShot("Confirm");
+        yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);
+        FleetCheck(page==Page.Drive&&trial.mode==4&&(car.pos-stop).magnitude<.2f&&weatherTicks-t<35&&preset==(night?5:0),"back to actual stop "+car.pos);
+        yield return FleetShot("Return");
+        yield return FleetTap(Key.T);
+        FleetCheck(trial.openRoad&&(car.pos-stop).magnitude<.2f,"traffic toggle in place");
+        yield return FleetShot("Traffic");
+        yield return FleetTap(Key.E);yield return FleetTap(Key.Enter);yield return FleetTap(Key.F);
+        yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);
+        FleetCheck(trial.openRoad&&trial.street.active&&trial.street.damage.count==0&&(car.pos-stop).magnitude<.2f,"traffic restored");
+        yield return FleetTap(Key.Escape);
+        int frozen=trial.street.ticks;
+        yield return FleetTap(Key.UpArrow);yield return FleetTap(Key.Enter);
+        FleetCheck(page==Page.Routes,"pause quick play");
+        yield return FleetTap(Key.PageDown);yield return FleetTap(Key.Escape);
+        FleetCheck(page==Page.Pause&&trial.openRoad&&trial.street.ticks==frozen,"cancel quick play preserves exact traffic tick");
+        yield return FleetTap(Key.Escape);yield return FleetTap(Key.T);
+        yield return FleetTap(Key.None,B.Start);yield return FleetShot("Pause");
+        yield return FleetTap(Key.None,B.Select);
+        FleetCheck(page==Page.Map,"pause map");yield return FleetTap(Key.None,B.East);
+        FleetCheck(page==Page.Pause,"pause preserved");
+        yield return FleetTap(Key.Escape);
+        yield return FleetTap(Key.M);yield return FleetClick(542,120);yield return FleetTap(Key.Q);yield return FleetTap(Key.Enter);
+        FleetCheck(trial.mode==9,"school shortcut");
+        yield return FleetShot("School");
+        yield return FleetTap(Key.F);yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);
+        yield return FleetTap(Key.M);yield return FleetClick(780,121);yield return FleetShot("Objective");
+        yield return FleetTap(Key.V);yield return FleetShot("Career");
+        FleetCheck(page==Page.Opening,"career checkpoint from map");
+        yield return FleetTap(Key.Escape);
+        yield return FleetTap(Key.Q);yield return FleetShot("Quick");
+        yield return FleetTap(Key.Escape);
+        yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);
+        yield return FleetShot("Garage");
+        yield return FleetTap(Key.W);yield return FleetShot("Workshop");
+        yield return FleetTap(Key.Escape);yield return FleetTap(Key.Escape);
+        yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);yield return FleetShot("Records");
+        yield return FleetTap(Key.Escape);yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);
+        FleetCheck(page==Page.Settings,"settings");
+        yield return FleetShot("Settings");
+        yield return FleetClick(200,460);yield return FleetShot("Bindings");
+        yield return FleetTap(Key.Enter);yield return FleetShot("Listening");yield return FleetTap(Key.Escape);
+        FleetCheck(!editing&&driveKeys[0]==Key.M,"cancel rebinding");
+        yield return FleetTap(Key.Enter);yield return FleetTap(Key.P);
+        yield return FleetTap(Key.None,B.DpadRight);yield return FleetTap(Key.None,B.South);yield return FleetTap(Key.None,B.West);
+        FleetCheck(driveKeys[0]==Key.P&&controls[0]==B.West&&!editing,"bindings swapped");
+        yield return FleetShot("Bound");
+        yield return FleetTap(Key.Escape);yield return FleetTap(Key.Escape);yield return FleetClick(176,H*.21f+167);
+        yield return FleetTap(Key.P);
+        FleetCheck(page==Page.Map,"rebound keyboard to map");
+        yield return FleetTap(Key.Escape);
+        yield return FleetTap(Key.None,B.West);
+        FleetCheck(page==Page.Map,"rebound controller to map");
+        yield return FleetTap(Key.Escape);
+        yield return AtlasSurvey();
+        Application.Quit();
+    }
+    IEnumerator AtlasSurvey(){
+        var spawn=Trials.StartPoint(4);
+        for(int i=0;i<entries.Length;i++){
+            int id=entries[i].id;
+            if(id==4)continue;
+            guide.Pin(locations[i]);
+            FleetCheck(Valley.Paved(locations[i])&&guide.Closest(spawn)>=0,"road connection "+id+" "+locations[i]);
+            car.Reset(locations[i],0);snap=true;
+            yield return FleetWait(3);
+            waypoint=i;
+            yield return FleetWait(2);
+            yield return FleetTap(Key.E);
+            if(!accessible[i]){
+                FleetCheck(page==Page.Map&&marker==i,"locked at location "+id);
+                yield return FleetTap(Key.Escape);
+            }else{
+                FleetCheck(page==Page.Grid&&Choice.id==id,"at grid "+id);
+                yield return FleetTap(Key.Enter);
+                FleetCheck(page==Page.Drive&&trial.mode==id&&(car.pos-locations[i]).magnitude<.3f,"actual grid match "+id+" delta "+(car.pos-locations[i]).magnitude);
+                yield return FleetTap(Key.F);
+                if(page==Page.Confirm){yield return FleetTap(Key.DownArrow);yield return FleetTap(Key.Enter);}
+                FleetCheck(trial.mode==4,"return "+id);
+            }
+            waypoint=-1;
+        }
+    }
+    IEnumerator AtlasMeter(string name){
+        yield return FleetWait(150);
+        const int n=901;
+        double[] stamps=new double[n];
+        long[] used=new long[n],allocated=new long[n],bytes=new long[n],draw=new long[n];
+        int[] gc=new int[n];
+        bool[] focused=new bool[n];
+        using var alloc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
+        using var calls=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render,"Draw Calls Count");
+        for(int j=0;j<n;j++){
+            yield return Fleetend;
+            stamps[j]=stageTimer.Elapsed.TotalMilliseconds;
+            bytes[j]=System.GC.GetAllocatedBytesForCurrentThread();
+            draw[j]=calls.LastValue;
+            allocated[j]=alloc.Valid?alloc.LastValue:-1;
+            used[j]=UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();
+            gc[j]=System.GC.CollectionCount(0);focused[j]=Application.isFocused;
+        }
+        using var file=new StreamWriter(Fleetpath+"/"+name+".csv");
+        file.WriteLine("ms,bytes,draws,gc,focus,alloc,used");
+        for(int j=0;j<n;j++)file.WriteLine($"{stamps[j]:F4},{bytes[j]},{draw[j]},{gc[j]},{focused[j]},{allocated[j]},{used[j]}");
+        Debug.Log("PASS pacing "+name);
+    }
+}

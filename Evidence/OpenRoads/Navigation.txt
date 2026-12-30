@@ -1,0 +1,318 @@
+--- mapHub
+PASS direct play 1280 x 800
+PASS nearest start
+PASS controller zoom
+PASS pan
+PASS minimum zoom
+PASS maximum zoom
+PASS south pan boundary
+PASS recenter
+PASS locked summit
+PASS lock blocks quick start and pin
+PASS rival filter
+PASS controller grid
+PASS pointer mastery
+PASS pointer pin and clock held
+PASS waypoint
+PASS brake at Clipping point without auto-launch (-0.73, 0.00, 15.33)
+PASS stopped entry
+PASS timed finish held sky 4.134647
+PASS gamepad retry
+PASS confirm abandon
+PASS back to actual stop (-0.72, 0.00, 15.35)
+PASS traffic toggle in place
+PASS traffic restored
+PASS pause quick play
+PASS cancel quick play preserves exact traffic tick
+PASS pause map
+PASS pause preserved
+PASS school shortcut
+PASS career checkpoint from map
+PASS settings
+PASS cancel rebinding
+PASS bindings swapped
+PASS rebound keyboard to map
+PASS rebound controller to map
+PASS road connection 9 (42.00, 0.00, -12.00)
+PASS at grid 9
+PASS actual grid match 9 delta 0
+PASS return 9
+PASS road connection 0 (39.00, 0.00, 0.00)
+PASS at grid 0
+PASS actual grid match 0 delta 0
+PASS return 0
+PASS road connection 1 (-48.00, 0.00, -18.00)
+PASS at grid 1
+PASS actual grid match 1 delta 0
+PASS return 1
+PASS road connection 2 (0.00, 0.00, 18.00)
+PASS at grid 2
+PASS actual grid match 2 delta 0
+PASS return 2
+PASS road connection 3 (6.48, 0.00, 194.00)
+PASS locked at location 3
+PASS road connection 12 (-71.00, 0.00, 10.00)
+PASS at grid 12
+PASS actual grid match 12 delta 0
+PASS return 12
+PASS road connection 11 (6.48, 0.00, 194.00)
+PASS at grid 11
+PASS actual grid match 11 delta 0
+PASS return 11
+PASS road connection 5 (5.25, 0.00, 82.00)
+PASS at grid 5
+PASS actual grid match 5 delta 0.0001605922
+PASS return 5
+PASS road connection 6 (54.00, 0.00, 10.00)
+PASS at grid 6
+PASS actual grid match 6 delta 0
+PASS return 6
+PASS road connection 7 (-8.00, 0.00, 20.00)
+PASS at grid 7
+PASS actual grid match 7 delta 0
+PASS return 7
+PASS road connection 8 (5.25, 0.00, 82.00)
+PASS locked at location 8
+PASS road connection 10 (65.00, 0.00, -32.10)
+PASS at grid 10
+PASS actual grid match 10 delta 0
+PASS return 10
+PASS road connection 13 (-9.58, 0.00, 248.00)
+PASS at grid 13
+PASS actual grid match 13 delta 0.0001222527
+PASS return 13
+PASS road connection 14 (-33.47, 0.00, 332.00)
+PASS at grid 14
+PASS actual grid match 14 delta 0
+PASS return 14
+PASS road connection 15 (65.09, 0.00, 843.00)
+PASS at grid 15
+PASS actual grid match 15 delta 0
+PASS return 15
+PASS road connection 16 (65.09, 0.00, 843.00)
+PASS at grid 16
+PASS actual grid match 16 delta 0
+PASS return 16
+PASS road connection 17 (227.00, 0.00, -19.00)
+PASS at grid 17
+PASS actual grid match 17 delta 0
+PASS return 17
+PASS road connection 18 (141.00, 0.00, -10.81)
+PASS at grid 18
+PASS actual grid match 18 delta 0
+PASS return 18
+--- mapSmall
+PASS direct play 960 x 600
+PASS nearest start
+PASS controller zoom
+PASS pan
+PASS minimum zoom
+PASS maximum zoom
+PASS south pan boundary
+PASS recenter
+PASS locked summit
+PASS lock blocks quick start and pin
+PASS rival filter
+PASS controller grid
+PASS pointer mastery
+PASS pointer pin and clock held
+PASS waypoint
+PASS brake at Clipping point without auto-launch (-0.73, 0.00, 15.33)
+PASS stopped entry
+PASS timed finish held sky 4.134647
+PASS gamepad retry
+PASS confirm abandon
+PASS back to actual stop (-0.72, 0.00, 15.35)
+PASS traffic toggle in place
+PASS traffic restored
+PASS pause quick play
+PASS cancel quick play preserves exact traffic tick
+PASS pause map
+PASS pause preserved
+PASS school shortcut
+PASS career checkpoint from map
+PASS settings
+PASS cancel rebinding
+PASS bindings swapped
+PASS rebound keyboard to map
+PASS rebound controller to map
+PASS road connection 9 (42.00, 0.00, -12.00)
+PASS at grid 9
+PASS actual grid match 9 delta 0
+PASS return 9
+PASS road connection 0 (39.00, 0.00, 0.00)
+PASS at grid 0
+PASS actual grid match 0 delta 0
+PASS return 0
+PASS road connection 1 (-48.00, 0.00, -18.00)
+PASS at grid 1
+PASS actual grid match 1 delta 0
+PASS return 1
+PASS road connection 2 (0.00, 0.00, 18.00)
+PASS at grid 2
+PASS actual grid match 2 delta 0
+PASS return 2
+PASS road connection 3 (6.48, 0.00, 194.00)
+PASS locked at location 3
+PASS road connection 12 (-71.00, 0.00, 10.00)
+PASS at grid 12
+PASS actual grid match 12 delta 0
+PASS return 12
+PASS road connection 11 (6.48, 0.00, 194.00)
+PASS at grid 11
+PASS actual grid match 11 delta 0
+PASS return 11
+PASS road connection 5 (5.25, 0.00, 82.00)
+PASS at grid 5
+PASS actual grid match 5 delta 0.0001605922
+PASS return 5
+PASS road connection 6 (54.00, 0.00, 10.00)
+PASS at grid 6
+PASS actual grid match 6 delta 0
+PASS return 6
+PASS road connection 7 (-8.00, 0.00, 20.00)
+PASS at grid 7
+PASS actual grid match 7 delta 0
+PASS return 7
+PASS road connection 8 (5.25, 0.00, 82.00)
+PASS locked at location 8
+PASS road connection 10 (65.00, 0.00, -32.10)
+PASS at grid 10
+PASS actual grid match 10 delta 0
+PASS return 10
+PASS road connection 13 (-9.58, 0.00, 248.00)
+PASS at grid 13
+PASS actual grid match 13 delta 0.0001222527
+PASS return 13
+PASS road connection 14 (-33.47, 0.00, 332.00)
+PASS at grid 14
+PASS actual grid match 14 delta 0
+PASS return 14
+PASS road connection 15 (65.09, 0.00, 843.00)
+PASS at grid 15
+PASS actual grid match 15 delta 0
+PASS return 15
+PASS road connection 16 (65.09, 0.00, 843.00)
+PASS at grid 16
+PASS actual grid match 16 delta 0
+PASS return 16
+PASS road connection 17 (227.00, 0.00, -19.00)
+PASS at grid 17
+PASS actual grid match 17 delta 0
+PASS return 17
+PASS road connection 18 (141.00, 0.00, -10.81)
+PASS at grid 18
+PASS actual grid match 18 delta 0
+PASS return 18
+--- mapWide
+PASS direct play 1920 x 1080
+PASS nearest start
+PASS controller zoom
+PASS pan
+PASS minimum zoom
+PASS maximum zoom
+PASS south pan boundary
+PASS recenter
+PASS locked summit
+PASS lock blocks quick start and pin
+PASS rival filter
+PASS controller grid
+PASS pointer mastery
+PASS pointer pin and clock held
+PASS waypoint
+PASS brake at Clipping point without auto-launch (-0.73, 0.00, 15.33)
+PASS stopped entry
+PASS timed finish held sky 4.134647
+PASS gamepad retry
+PASS confirm abandon
+PASS back to actual stop (-0.72, 0.00, 15.35)
+PASS traffic toggle in place
+PASS traffic restored
+PASS pause quick play
+PASS cancel quick play preserves exact traffic tick
+PASS pause map
+PASS pause preserved
+PASS school shortcut
+PASS career checkpoint from map
+PASS settings
+PASS cancel rebinding
+PASS bindings swapped
+PASS rebound keyboard to map
+PASS rebound controller to map
+PASS road connection 9 (42.00, 0.00, -12.00)
+PASS at grid 9
+PASS actual grid match 9 delta 0
+PASS return 9
+PASS road connection 0 (39.00, 0.00, 0.00)
+PASS at grid 0
+PASS actual grid match 0 delta 0
+PASS return 0
+PASS road connection 1 (-48.00, 0.00, -18.00)
+PASS at grid 1
+PASS actual grid match 1 delta 0
+PASS return 1
+PASS road connection 2 (0.00, 0.00, 18.00)
+PASS at grid 2
+PASS actual grid match 2 delta 0
+PASS return 2
+PASS road connection 3 (6.48, 0.00, 194.00)
+PASS locked at location 3
+PASS road connection 12 (-71.00, 0.00, 10.00)
+PASS at grid 12
+PASS actual grid match 12 delta 0
+PASS return 12
+PASS road connection 11 (6.48, 0.00, 194.00)
+PASS at grid 11
+PASS actual grid match 11 delta 0
+PASS return 11
+PASS road connection 5 (5.25, 0.00, 82.00)
+PASS at grid 5
+PASS actual grid match 5 delta 0.0001605922
+PASS return 5
+PASS road connection 6 (54.00, 0.00, 10.00)
+PASS at grid 6
+PASS actual grid match 6 delta 0
+PASS return 6
+PASS road connection 7 (-8.00, 0.00, 20.00)
+PASS at grid 7
+PASS actual grid match 7 delta 0
+PASS return 7
+PASS road connection 8 (5.25, 0.00, 82.00)
+PASS locked at location 8
+PASS road connection 10 (65.00, 0.00, -32.10)
+PASS at grid 10
+PASS actual grid match 10 delta 0
+PASS return 10
+PASS road connection 13 (-9.58, 0.00, 248.00)
+PASS at grid 13
+PASS actual grid match 13 delta 0.0001222527
+PASS return 13
+PASS road connection 14 (-33.47, 0.00, 332.00)
+PASS at grid 14
+PASS actual grid match 14 delta 0
+PASS return 14
+PASS road connection 15 (65.09, 0.00, 843.00)
+PASS at grid 15
+PASS actual grid match 15 delta 0
+PASS return 15
+PASS road connection 16 (65.09, 0.00, 843.00)
+PASS at grid 16
+PASS actual grid match 16 delta 0
+PASS return 16
+PASS road connection 17 (227.00, 0.00, -19.00)
+PASS at grid 17
+PASS actual grid match 17 delta 0
+PASS return 17
+PASS road connection 18 (141.00, 0.00, -10.81)
+PASS at grid 18
+PASS actual grid match 18 delta 0
+PASS return 18
+--- mapReturn
+PASS persistent keyboard + controller swap
+PASS P reopens map
+PASS X reopens map
+--- openFilm
+PASS direct play 1280 x 800
+PASS nearest start
+PASS brake at Clipping point without auto-launch (-0.73, 0.00, 15.33)
+PASS timed finish 4.134647
