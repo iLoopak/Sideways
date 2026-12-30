@@ -49,7 +49,7 @@ public partial class Valley
                 Face(0xffffff,Land(x,z),Land(x,z+4),Land(x+4,z+4),Land(x+4,z));
                 TintLast(GroundTint(x,z),GroundTint(x,z+4),GroundTint(x+4,z+4),GroundTint(x+4,z));
             }
-            if(z%48==24)Bake("High meadow",cut,false);
+            if(z%48==24)RidgeBatch("High meadow",cut,true);
         }
         Bake("Divide",cut,false);
         for(int s=-1;s<=1;s+=2){
@@ -68,12 +68,15 @@ public partial class Valley
             for(int z=426;z<882;z++){
                 V a=Ridge.Edge(s,z,-1),b=Ridge.Edge(s,z+1,-1),c=Ridge.Edge(s,z+1,1),d=Ridge.Edge(s,z,1);
                 Paving(a,b,c,d);
-                Shoulder(a,b,-1,z);Shoulder(d,c,1,z);
+                int begin=Cursor;
+                Shoulder(a,b,-1,z);
+                if(s==1&&(z>=Spur.End&&z<Spur.Tail||z>=Spur.Nose&&z<Spur.Start))ClassicOnly(begin);
+                Shoulder(d,c,1,z);
                 if(z%7<3&&Ridge.Half(s,z)>3.9f)Segment(chalk,Lift((a+d)/2,.022f),Lift((b+c)/2,.022f),.11f);
                 if(z%34==0)Beacon(Lift(s>0?c:b)+V.right*s*.88f,s);
-                if(z%45==0)Bake(s>0?"Pine divide":"Kiln road",cut);
+                if(z%45==0)RidgeBatch(s>0?"Pine divide":"Kiln road",cut);
             }
-            Bake("Summit approach",cut);
+            RidgeBatch("Summit approach",cut);
         }
         for(int i=0;i<160;i++){
             V a=Ridge.Crest(i,-1),b=Ridge.Crest(i+1,-1),c=Ridge.Crest(i+1,1),d=Ridge.Crest(i,1);
@@ -99,13 +102,15 @@ public partial class Valley
             int k=Clamp(z+RoundToInt(R(-2,2)),440,880);
             for(int j=-1;j<=1;j+=2){
                 float x=Ridge.Edge(1,k,j).x+j*R(8,15);
+                int first=Cursor;
                 if(x>16&&x<89)Tree(x,k,R(4,11),Land(RoundToInt(x),k).y-Height(k));
+                if(j<0&&k>557&&k<647)ClassicOnly(first);
                 if(k>710){
                     x=Ridge.Edge(-1,k,j).x+j*R(9,15);
                     if(x< -16&&x> -89)Tree(x,k,R(4,10));
                 }
             }
-            if(z%40==37)Bake("Highland firs",cut);
+            if(z%40==37)RidgeBatch("Highland firs",cut);
         }
         for(int i=0;i<=160;i+=3){
             var v=Ridge.Crest(i,i%2==0?2.54f:-2.42f);
@@ -246,6 +251,7 @@ public partial class Valley
         for(int z=436;z<874;z+=2){
             bool pit=z>463&&z<708;
             foreach(int s in new[]{-1,1})for(int t=-1;t<=1;t+=2){
+                int first=Cursor;
                 V a=Ridge.Edge(s,z,t),b=Ridge.Edge(s,z+2,t);
                 V u=V.right*t;
                 surface=19;
@@ -275,8 +281,9 @@ public partial class Valley
                     float x=a.x+t*R(3.8f,6.8f);
                     if(Abs(x)>17&&Abs(x)<89)Tree(x,z,R(1,3.2f));
                 }
+                if(s==1&&t<0&&z>=564&&z<=640)ClassicOnly(first);
             }
-            if(z%48==0)Bake("Verge planting",cut);
+            if(z%48==0)RidgeBatch("Verge planting",cut);
         }
         Bake("Scale approaches",cut);
         for(int z=534;z<=554;z+=4){

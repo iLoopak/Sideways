@@ -13,6 +13,7 @@ public partial class Drive
 
     void SetDuel()
     {
+        CloseStage();
         if(raceRoot)raceRoot.gameObject.SetActive(Ridge.Rival(trial.mode));
         if(!Ridge.Rival(trial.mode))return;
         if(!raceRoot)
@@ -47,11 +48,13 @@ public partial class Drive
             }
             paint.Bake("Timing stripes",valley.solid,false).SetParent(raceRoot,false);
         }
+        if(trial.mode==Chain.Id)OpenStage();
         rotation[1]=rotation[2]=0;
         DuelFrame();
     }
     void DuelFrame()
     {
+        if(trial.mode==Chain.Id)StageFrame();
         for(int i=1;i<3;i++)
         {
             var d=trial.duel.grid[i];Motor m=d.m;
@@ -59,7 +62,7 @@ public partial class Drive
             t.gameObject.SetActive(d.reason=="");
             t.SetPositionAndRotation(Valley.P(m.pos.x,m.pos.z,.037f),
                 Quaternion.Euler(-Atan(Valley.Slope(m.pos.z))*Rad2Deg,0,0)*Quaternion.Euler(0,m.heading*Rad2Deg,0));
-            rotation[i]+=Time.deltaTime*V.Dot(m.forward,m.vel)*Rad2Deg/m.spec.radius;
+            rotation[i]+=Time.deltaTime*(trial.mode==Chain.Id?trial.arcade.Rate:1)*V.Dot(m.forward,m.vel)*Rad2Deg/m.spec.radius;
             for(int j=0;j<4;j++)shoes[i,j].localRotation=Quaternion.Euler(0,j<2?m.lockAngle*Rad2Deg:0,0)*Quaternion.Euler(rotation[i],0,0);
             if(!d.Done && Abs(m.angle)>14 && m.speed>6 && Time.frameCount%2==0)
             {

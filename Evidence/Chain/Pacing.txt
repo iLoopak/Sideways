@@ -1,0 +1,172 @@
+1280 × 800 • Metal • wall-clock intervals • no readback
+Range            n      FPS   median      p95      p99      max (ms)
+Vela 240 Club • ABBA • 600 moving frames discarded for warm figures
+
+stageClock
+whole           2935   59.966   16.718   19.774   21.226   38.909
+Peak frame 585 dt 38.91 input 12037.6 pre-input 37.26 camera 1.24 gc +0
+warm            2159   59.989   16.710   19.688   21.015   24.539
+Mean draws 159.04 focus losses 0 collections 23
+Mono used range 14589952 17940480 bytes, median delta excluding collection intervals 4096.0
+Startup probe frame 585 dt 38.91 input 12037.6 pre-input 37.26 camera 1.24 gc +0
+ridge            483   60.008   16.797   20.413   21.103   21.786
+TOTAL shots=0 hits=0 self=0 route=2 misses=0 result=1
+
+stageLoaded
+whole           2944   59.951   16.736   20.064   21.802   33.016
+Peak frame 581 dt 33.02 input 11996.7 pre-input 32.13 camera 0.64 gc +0
+warm            2168   59.994   16.737   20.100   21.813   24.037
+Mean draws 164.07 focus losses 0 collections 24
+Mono used range 14651392 16826368 bytes, median delta excluding collection intervals 8192.0
+Startup probe frame 581 dt 33.02 input 11996.7 pre-input 32.13 camera 0.64 gc +0
+ridge            483   59.995   16.757   20.349   22.126   24.037
+breach            91   60.096   16.738   19.387   21.887   21.887
+breach frame 1493 dt 21.89 input 27198.2 pre-input 18.69 camera 2.49 gc +0
+rockfall          91   59.955   16.693   21.539   22.277   22.277
+rockfall frame 2325 dt 22.28 input 41065.6 pre-input 19.38 camera 2.05 gc +0
+TOTAL shots=2 hits=0 self=0 route=1 misses=1 result=1
+
+stageRepeat
+PASS repeated field telemetry matches
+whole           2944   59.948   16.695   17.964   19.298   34.728
+Peak frame 585 dt 34.73 input 12032.0 pre-input 33.35 camera 1.01 gc +0
+warm            2168   59.987   16.692   17.899   19.293   23.927
+Mean draws 164.07 focus losses 0 collections 24
+Mono used range 14598144 17989632 bytes, median delta excluding collection intervals 8192.0
+Startup probe frame 585 dt 34.73 input 12032.0 pre-input 33.35 camera 1.01 gc +0
+ridge            483   59.995   16.703   18.139   19.507   20.981
+breach            91   60.010   16.669   18.193   18.823   18.823
+breach frame 1443 dt 18.82 input 26330.0 pre-input 15.67 camera 2.55 gc +0
+rockfall          91   59.988   16.632   17.590   19.581   19.581
+rockfall frame 2343 dt 19.58 input 41331.0 pre-input 16.27 camera 2.92 gc +1
+TOTAL shots=2 hits=0 self=0 route=1 misses=1 result=1
+
+stagePlain
+PASS repeated field telemetry matches
+whole           2935   59.949   16.693   18.762   20.472   34.554
+Peak frame 583 dt 34.55 input 12053.1 pre-input 33.31 camera 0.94 gc +0
+warm            2159   59.974   16.693   18.328   20.144   24.247
+Mean draws 158.99 focus losses 0 collections 22
+Mono used range 15396864 17465344 bytes, median delta excluding collection intervals 4096
+Startup probe frame 583 dt 34.55 input 12053.1 pre-input 33.31 camera 0.94 gc +0
+ridge            483   60.007   16.782   19.242   20.631   21.170
+TOTAL shots=0 hits=0 self=0 route=2 misses=0 result=1
+PASS first 1406 samples before first trigger identical across ABBA
+
+Wave 22b control vs candidate • fitted Runa, night rain, pinned Two Banks
+atlasPin
+whole           6987   59.979   16.691   18.123   18.898   32.231
+Peak frame 455 dt 32.23 input 12054.8 pre-input 31.27 camera 0.85 gc +0
+warm            6388   59.991   16.690   18.128   18.898   21.314
+Mean draws 187.17 focus losses 0 collections 24
+Startup probe frame 455 dt 32.23 input 12054.8 pre-input 31.27 camera 0.85 gc +0
+COST runa mean draw 187.1 peak 452 allocated 222800764
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+s23Pin
+whole           6987   59.990   16.686   19.348   20.724   33.465
+Peak frame 453 dt 33.46 input 12052.7 pre-input 32.63 camera 0.66 gc +0
+warm            6388   59.999   16.681   19.325   20.724   23.677
+Mean draws 187.20 focus losses 0 collections 25
+Startup probe frame 453 dt 33.46 input 12052.7 pre-input 32.63 camera 0.66 gc +0
+COST runa mean draw 187.1 peak 452 allocated 222803604
+RUN 6989 frames 20970 steps 1286.799m 1.441m nearest 0 impact 0 gravel 0 restarts (-8.01, 0.00, -17.79)
+PASS identical non-clock values in all 6988 samples
+
+Map probe • Wave 22b vs candidate • 150 warm then 900 intervals per view
+atlasActive
+map              900   59.936   16.706   17.748   18.432   34.896
+Over 25 ms 1 peak interval 447 gc +0
+Mean draws 227.00 focus losses 0 collections 10
+Mono used range 12648448 13553664 bytes, median delta excluding collection intervals 8192.0
+Allocation counter max -1 thread bytes delta 0
+overview         900   59.998   16.681   17.850   18.538   29.188
+Over 25 ms 1 peak interval 265 gc +0
+Mean draws 281.69 focus losses 0 collections 11
+Mono used range 12738560 14282752 bytes, median delta excluding collection intervals 8192
+Allocation counter max -1 thread bytes delta 0
+navigator        900   60.012   16.662   17.804   18.402   21.331
+Over 25 ms 0 peak interval 519 gc +1
+Mean draws 146.00 focus losses 0 collections 4
+Mono used range 12922880 13746176 bytes, median delta excluding collection intervals 4096.0
+Allocation counter max -1 thread bytes delta 0
+drive            900   60.001   16.645   17.720   18.327   20.168
+Over 25 ms 0 peak interval 61 gc +0
+Mean draws 115.00 focus losses 0 collections 4
+Mono used range 13148160 13856768 bytes, median delta excluding collection intervals 0.0
+Allocation counter max -1 thread bytes delta 0
+atlasActiveReverse
+map              900   59.971   16.682   18.062   18.774   26.144
+Over 25 ms 1 peak interval 261 gc +0
+Mean draws 227.00 focus losses 0 collections 10
+Mono used range 12713984 13914112 bytes, median delta excluding collection intervals 8192.0
+Allocation counter max -1 thread bytes delta 0
+overview         900   59.932   16.679   18.057   18.686   31.938
+Over 25 ms 1 peak interval 437 gc +0
+Mean draws 282.31 focus losses 0 collections 12
+Mono used range 12947456 13856768 bytes, median delta excluding collection intervals 12288.0
+Allocation counter max -1 thread bytes delta 0
+navigator        900   60.000   16.702   18.311   19.186   19.850
+Over 25 ms 0 peak interval 628 gc +0
+Mean draws 146.00 focus losses 0 collections 4
+Mono used range 12910592 13668352 bytes, median delta excluding collection intervals 4096.0
+Allocation counter max -1 thread bytes delta 0
+drive            900   59.994   16.678   17.973   18.326   19.036
+Over 25 ms 0 peak interval 251 gc +0
+Mean draws 115.00 focus losses 0 collections 4
+Mono used range 13103104 13807616 bytes, median delta excluding collection intervals 0.0
+Allocation counter max -1 thread bytes delta 0
+s23Map
+map              900   59.934   16.688   17.853   18.454   36.620
+Over 25 ms 1 peak interval 435 gc +0
+Mean draws 226.75 focus losses 0 collections 10
+Mono used range 12623872 13537280 bytes, median delta excluding collection intervals 8192.0
+Allocation counter max -1 thread bytes delta 0
+overview         900   59.678   16.673   18.003   19.320   76.681
+Over 25 ms 2 peak interval 281 gc +0
+Mean draws 288.68 focus losses 0 collections 11
+Mono used range 12730368 14295040 bytes, median delta excluding collection intervals 12288
+Allocation counter max -1 thread bytes delta 0
+navigator not recorded
+drive not recorded
+s23MapReverse
+map              900   59.903   16.676   19.157   20.921   25.833
+Over 25 ms 1 peak interval 252 gc +0
+Mean draws 227.00 focus losses 0 collections 8
+Mono used range 12713984 18821120 bytes, median delta excluding collection intervals 8192.0
+Allocation counter max -1 thread bytes delta 0
+overview         900   59.929   16.625   19.072   19.621   35.460
+Over 25 ms 1 peak interval 437 gc +0
+Mean draws 289.32 focus losses 0 collections 9
+Mono used range 17575936 18698240 bytes, median delta excluding collection intervals 12288
+Allocation counter max -1 thread bytes delta 0
+navigator        900   60.001   16.746   20.188   21.090   21.882
+Over 25 ms 0 peak interval 80 gc +0
+Mean draws 146.00 focus losses 0 collections 4
+Mono used range 12836864 13733888 bytes, median delta excluding collection intervals 4096.0
+Allocation counter max -1 thread bytes delta 0
+drive            900   59.998   16.704   20.689   21.778   22.688
+Over 25 ms 0 peak interval 210 gc +0
+Mean draws 115.13 focus losses 0 collections 4
+Mono used range 13049856 13770752 bytes, median delta excluding collection intervals 0.0
+Allocation counter max -1 thread bytes delta 0
+s23MapRepeat
+map              900   59.932   16.675   17.734   18.259   45.544
+Over 25 ms 1 peak interval 433 gc +0
+Mean draws 227.00 focus losses 0 collections 11
+Mono used range 12627968 13475840 bytes, median delta excluding collection intervals 8192
+Allocation counter max -1 thread bytes delta 0
+overview         900   59.999   16.707   17.764   18.279   23.669
+Over 25 ms 0 peak interval 257 gc +0
+Mean draws 289.32 focus losses 0 collections 11
+Mono used range 12742656 14274560 bytes, median delta excluding collection intervals 12288
+Allocation counter max -1 thread bytes delta 0
+navigator        900   60.000   16.689   17.857   18.466   20.838
+Over 25 ms 0 peak interval 785 gc +0
+Mean draws 146.00 focus losses 0 collections 4
+Mono used range 12939264 13754368 bytes, median delta excluding collection intervals 4096.0
+Allocation counter max -1 thread bytes delta 0
+drive            900   60.000   16.686   17.678   18.303   20.872
+Over 25 ms 0 peak interval 469 gc +0
+Mean draws 114.87 focus losses 0 collections 3
+Mono used range 13148160 13844480 bytes, median delta excluding collection intervals 0
+Allocation counter max -1 thread bytes delta 0

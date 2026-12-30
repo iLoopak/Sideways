@@ -23,7 +23,7 @@ public sealed class Duel
         public readonly int id;
         public readonly string name;
         public Driver(int index,Motor motor,string label){id=index;m=motor;name=label;}
-        public bool high;
+        public bool high,cut;
         public int gate,finish,cost,clips,links,hits,stale,drifting,cleanUntil,flash;
         public string reason="",note="";
         public float bank,peak,low=194,lastZ=194,slide,offset;
@@ -51,10 +51,11 @@ public sealed class Duel
             if(low<=checkpoint-.5f){checkpoint=low;stale=0;}else stale++;
             if(stale>Hz*7){reason="Stalled";return;}
             float a=Abs(m.angle);
-            float slope=high?Ridge.Gradient(z):1.166667f*Cos((z-30)/18);
+            float slope=cut&&z>Spur.End&&z<Spur.Start?(Spur.Centre(z+1)-Spur.Centre(z-1))*.5f:high?Ridge.Gradient(z):1.166667f*Cos((z-30)/18);
             float speed=-(m.vel.z+slope*m.vel.x)/Sqrt(1+slope*slope);
+            bool inGallery=cut && Spur.Open && Spur.Alternate(m.pos);
             bool drift=fresh>0 && ticks>cleanUntil && a>=10 && a<=56 && m.speed>5 &&
-                speed>m.speed*.63f && Abs(m.yaw)<2.7f && !m.gravel && (high?Abs(x-Ridge.X(1,z))<Ridge.Half(1,z)*Sqrt(1+slope*slope):Abs(x-Line(z))<5.4f);
+                speed>m.speed*.63f && Abs(m.yaw)<2.7f && !m.gravel && (inGallery || (high?Abs(x-Ridge.X(1,z))<Ridge.Half(1,z)*Sqrt(1+slope*slope):Abs(x-Line(z))<5.4f));
             int sign=m.angle>0?1:-1;
             if(!drift || sign!=direction)hold=0;
             direction=sign;
@@ -75,7 +76,8 @@ public sealed class Duel
             int mark=(high?Ridge.marks:marks)[gate];
             if(lastZ>mark && z<=mark)
             {
-                if(lastZ-z>.5f || (high?Abs(x-Ridge.X(1,mark))>Ridge.Half(1,mark)*Sqrt(1+slope*slope):Abs(x-Line(mark))>5.4f) || speed<=0 || V.Dot(m.vel,m.forward)<=0)
+                bool throughCut=high&&mark==602&&cut&&Spur.Open&&Spur.OnLine(m.pos);
+                if(lastZ-z>.5f || !throughCut && (high?Abs(x-Ridge.X(1,mark))>Ridge.Half(1,mark)*Sqrt(1+slope*slope):Abs(x-Line(mark))>5.4f) || speed<=0 || V.Dot(m.vel,m.forward)<=0)
                 {reason="Missed "+(gate+1);return;}
                 if(controlled && Apex(gate) && Abs(x-(high?Ridge.X(1,mark)-Sign(Ridge.Wave(mark))*1.6f:Target(gate)))<3.2f)
                 {bank+=90;clips++;Note(ticks,"APEX  +90");}
@@ -84,6 +86,15 @@ public sealed class Duel
             lastZ=z;
         }
     }
+    // A closed course can offer different lines and timed props. With no
+    // course attached, both classic Duels use their original pilot and judge.
+    public interface ICourse {
+        bool Route(Driver d,ref float target,ref float pace);
+        Input Runout(Driver d);
+        void BeforeJudge(Duel race);
+        void AfterJudge(Duel race);
+    }
+    public ICourse course;
     public Driver[] grid;
     public int ticks,deadline,level;
     readonly bool[] touching=new bool[9];
@@ -93,7 +104,7 @@ public sealed class Duel
     public static V PlayerGrid(bool high)=>high?new V(Ridge.X(1,Ridge.Grid),0,Ridge.Grid):new V(Line(194),0,194);
     public void Begin(Motor player,int difficulty,bool high=false)
     {
-        ridge=high;ticks=-3*Hz;deadline=Cap;level=Clamp(difficulty,0,2);
+        course=null;ridge=high;ticks=-3*Hz;deadline=Cap;level=Clamp(difficulty,0,2);
         System.Array.Clear(touching,0,9);System.Array.Clear(clear,0,9);
         grid=new[]{new Driver(0,player,"YOU"),new Driver(1,new Motor{spec=Vehicle.Pico},"IVA"),new Driver(2,new Motor{spec=Vehicle.RS},"RADEK")};
         foreach(var d in grid)
@@ -124,7 +135,7 @@ public sealed class Duel
     {
         Motor m=d.m;
         if(d.id==1 && ticks<78)return default;
-        float Road(float k)=>ridge?Ridge.X(1,k):Line(k);
+        float Road(float k)=>d.cut?Spur.Centre(k):ridge?Ridge.X(1,k):Line(k);
         float z=m.pos.z,side=m.pos.x-Road(z);
         float curve=ridge?Ridge.Wave(z):Line(z),slope=ridge?Ridge.Gradient(z):1.166667f*Cos((z-30)/18);
         float pace=10.1f+skill*.83f+(d.id==2?1.1f:0)+2.5f*(1-Abs(curve)/21);
@@ -135,6 +146,7 @@ public sealed class Duel
         {
             if(o==d||o.Done)continue;
             float gap=z-o.m.pos.z;
+            if(d.cut!=o.cut&&z<Spur.Nose&&z>Spur.Tail)continue;
             float lane=o.m.pos.x-Road(o.m.pos.z);
             if(gap< -5.7f || gap>12)continue;
             if(Abs(gap)<7 && o.m.speed<10.7f && Abs(lane-side)<3.9f)boxed=true;
@@ -153,13 +165,14 @@ public sealed class Duel
             float room=Min(Ridge.Half(1,z),Ridge.Half(1,z-12))-1.55f;
             target=Clamp(target,-room,room);
         }
+        bool guided=course!=null && course.Route(d,ref target,ref pace);
         d.offset=MoveTowards(d.offset,target,.024f);
         float look=Clamp(m.speed*.61f,4.4f,9)/Sqrt(1+slope*slope);
         float aim=Atan2(Road(z-look)+d.offset-m.pos.x,-look)*Rad2Deg;
         float error=DeltaAngle(m.heading*Rad2Deg,aim);
         if(Abs(error)>51)pace=Min(6,pace);
         Input cmd=new(){turn=Clamp(error/27-.27f*m.yaw,-1,1),gas=Clamp01((pace-m.speed)*.72f),brake=Clamp01((m.speed-pace-.5f)*.38f)};
-        if(!boxed && curve*slope<0 && Abs(curve)>18.2f && Abs(curve)<20.94f && m.speed>8 && pace>=9 && Abs(side)<4.4f)
+        if(!guided && !boxed && curve*slope<0 && Abs(curve)>18.2f && Abs(curve)<20.94f && m.speed>8 && pace>=9 && Abs(side)<4.4f)
         {
             cmd.turn=Sign(curve)*(.72f+skill*.09f);
             cmd.hand=Abs(curve)>20.42f-skill*.26f;
@@ -182,7 +195,7 @@ public sealed class Duel
         clear[k]=0;if(gap>=0)return;
         V n=min<1e-8f?V.right:axis.normalized;
         float speed=Max(0,V.Dot(v.vel-u.vel,n));
-        if(!touching[k] && speed>.55f){
+        if(!a.Done && !b.Done && !touching[k] && speed>.55f){
             touching[k]=true;
             float blame=V.Dot(-n,u.vel)-V.Dot(n,v.vel);
             if(blame>=-.45f)a.Penalty(ticks,speed,"CONTACT");
@@ -198,8 +211,13 @@ public sealed class Duel
     {
         if(++ticks<=0)return 0;
         // Past the timing line, brake into the run-off outside competition.
-        foreach(var d in grid)if(d.finish>0 && d.m.vel.sqrMagnitude>.16f)
-            d.m.Step(1f/Hz,0,0,.84f,false,valley);
+        foreach(var d in grid)if(d.finish>0 && d.m.vel.sqrMagnitude>.16f){
+            if(course==null)d.m.Step(1f/Hz,0,0,.84f,false,valley);
+            else{
+                var rolling=course.Runout(d);
+                d.m.Step(1f/Hz,rolling.turn,rolling.gas,rolling.brake,false,valley);
+            }
+        }
         controls[0]=input;
         for(int i=1;i<3;i++)if(!grid[i].Done)controls[i]=Pilot(grid[i],level);
         foreach(var d in grid)if(!d.Done)
@@ -208,13 +226,16 @@ public sealed class Duel
             impact[d.id]=d.m.Step(1f/Hz,c.turn,c.gas,c.brake,c.hand,valley);
         }
         for(int i=0;i<2;i++)for(int j=i+1;j<3;j++)
-            if(!grid[i].Done&&!grid[j].Done)Contact(grid[i],grid[j]);
+            if(!grid[i].Done&&!grid[j].Done || course!=null&&grid[i].finish>0&&grid[j].finish>0)
+                Contact(grid[i],grid[j]);
+        course?.BeforeJudge(this);
         foreach(var d in grid)if(!d.Done)
         {
             d.Judge(ticks,impact[d.id]);
             if(d.finish!=0)deadline=Min(deadline,ticks+Window);
             else if(ticks>=deadline && !d.Done)d.reason="Time";
         }
+        course?.AfterJudge(this);
         return You.Done?0:impact[0];
     }
 }

@@ -1,0 +1,41 @@
+PASS closed gate, missed gate, break tick, open gate, gallery charge, backtrack, cooldown, wrong way, self-hit once, reset, stationary DNF
+240/0/1/0 #2 42.3s 33.6m b2 r0 46.0s 33.0m b2 r0 40.7s 33.7m b2 r0 hit0 self0 miss0
+240/0/1/26 #2 41.2s 28.2m b1 r1 44.6s 27.0m b1 r1 40.3s 24.3m b1 r3 hit0 self0 miss1 629@26 483@26
+240/0/1/19 #2 41.5s 23.0m b1 r3 44.6s 27.0m b1 r1 39.6s 28.6m b1 r1 hit0 self0 miss1 629@19 483@19
+240/0/1/14 #2 43.1s 23.6m b1 r3 44.6s 27.0m b1 r1 40.3s 31.9m b1 r1 hit0 self1 miss0 629@14 483@14
+240/0/1/7 #2 41.4s 28.6m b1 r1 44.6s 27.0m b1 r1 40.6s 33.5m b2 r0 hit0 self0 miss1 629@7 483@7
+240/0/2/0 #1 39.8s 44.4m b2 r0 46.0s 34.6m b2 r0 41.1s 34.6m b2 r0 hit0 self0 miss0
+240/0/2/26 #1 38.6s 36.4m b1 r3 44.4s 28.0m b1 r1 39.9s 31.1m b1 r1 hit0 self0 miss1 629@26 483@26
+240/0/2/19 #1 38.9s 29.6m b1 r3 44.4s 28.0m b1 r1 40.0s 30.8m b1 r1 hit0 self0 miss1 629@19 483@19
+240/0/2/14 #1 39.2s 29.6m b1 r3 44.4s 28.0m b1 r1 40.0s 27.7m b1 r3 hit0 self0 miss1 629@14 483@14
+240/0/2/7 #1 39.2s 36.9m b1 r1 44.4s 28.0m b1 r1 41.8s 31.7m b1 r3 hit0 self0 miss1 629@7 483@7
+240/1/1/0 #3 42.2s 26.1m b2 r0 41.6s 33.2m b2 r0 37.3s 62.1m b2 r0 hit0 self0 miss0
+240/1/1/26 #2 40.9s 26.6m b1 r1 41.5s 31.1m b2 r0 37.3s 62.0m b2 r0 hit0 self0 miss1 629@26 483@26
+240/1/1/19 #2 41.3s 21.3m b1 r3 42.0s 37.7m b2 r0 37.3s 62.0m b2 r0 hit0 self0 miss1 629@19 483@19
+240/1/1/14 #2 41.4s 21.3m b1 r3 42.5s 37.7m b2 r2 37.3s 62.0m b2 r0 hit0 self0 miss1 629@14 483@14
+240/1/1/7 #2 41.1s 26.5m b1 r1 43.7s 29.4m b2 r2 37.3s 62.1m b2 r0 hit1 self0 miss0 629@7 483@7
+240/1/2/0 #2 40.1s 44.3m b2 r0 41.4s 51.3m b2 r0 37.1s 61.8m b2 r0 hit0 self0 miss0
+240/1/2/26 #2 38.9s 36.6m b1 r3 40.2s 42.7m b1 r1 36.1s 53.9m b1 r1 hit0 self0 miss1 629@26 483@26
+240/1/2/19 #2 39.0s 29.7m b1 r3 40.2s 42.2m b1 r1 37.1s 61.8m b2 r0 hit0 self0 miss1 629@19 483@19
+240/1/2/14 #2 39.2s 29.6m b1 r3 40.3s 38.9m b1 r3 37.1s 61.8m b2 r0 hit0 self0 miss1 629@14 483@14
+240/1/2/7 #2 39.7s 39.0m b1 r1 41.8s 46.1m b1 r3 37.1s 61.8m b2 r0 hit0 self0 miss1 629@7 483@7
+240/0/2/0 #1 39.8s 44.4m b2 r0 46.0s 34.6m b2 r0 41.1s 34.6m b2 r0 hit0 self0 miss0
+240/0/2/20 #1 38.8s 29.6m b1 r3 44.4s 28.0m b1 r1 40.0s 30.8m b1 r1 hit0 self0 miss1 629@20 483@20
+pico/0/2/0 #1 40.5s 51.5m b2 r0 45.9s 34.2m b2 r0 41.1s 29.0m b2 r0 hit0 self0 miss0
+pico/0/2/20 #1 39.3s 34.8m b1 r3 44.5s 28.1m b1 r1 40.1s 25.6m b1 r1 hit0 self0 miss1 629@20 483@20
+regent/0/2/0 #1 39.9s 42.2m b2 r0 45.9s 32.9m b2 r0 41.0s 34.2m b2 r0 hit0 self0 miss0
+regent/0/2/20 #1 39.0s 28.3m b1 r3 44.4s 26.9m b1 r1 40.0s 28.7m b1 r1 hit0 self0 miss1 629@20 483@20
+strix/0/2/0 #1 39.2s 48.6m b2 r0 45.8s 34.6m b2 r0 40.4s 34.4m b2 r0 hit0 self0 miss0
+strix/0/2/20 #1 38.3s 33.2m b1 r3 44.3s 28.0m b1 r1 39.5s 29.9m b1 r1 hit0 self0 miss1 629@20 483@20
+RS/0/2/0 #1 39.6s 47.8m b2 r0 45.8s 34.0m b2 r0 41.0s 33.6m b2 r0 hit0 self0 miss0
+RS/0/2/20 #1 38.7s 32.8m b1 r3 44.3s 27.9m b1 r1 39.9s 30.3m b1 r1 hit0 self0 miss1 629@20 483@20
+nami/0/2/0 #1 39.5s 53.6m b2 r0 45.8s 34.2m b2 r0 41.1s 32.4m b2 r0 hit0 self0 miss0
+nami/0/2/20 #1 38.6s 36.1m b1 r3 44.4s 28.1m b1 r1 39.8s 29.3m b1 r1 hit0 self0 miss1 629@20 483@20
+runa/0/2/0 #2 42.2s 47.4m b2 r0 45.8s 32.6m b2 r0 40.5s 29.5m b2 r0 hit0 self0 miss0
+runa/0/2/20 #1 40.4s 29.8m b1 r3 44.4s 26.6m b1 r1 41.1s 32.5m b2 r0 hit0 self0 miss1 629@20 483@20
+flint/0/2/0 #1 39.7s 52.4m b2 r0 45.9s 34.7m b2 r0 41.3s 33.6m b2 r0 hit0 self0 miss0
+flint/0/2/20 #1 38.8s 35.6m b1 r3 44.4s 28.1m b1 r1 40.1s 28.8m b1 r1 hit0 self0 miss1 629@20 483@20
+dvor/0/2/0 #1 40.0s 48.4m b2 r0 45.9s 33.5m b2 r0 41.3s 34.1m b2 r0 hit0 self0 miss0
+dvor/0/2/20 #1 39.0s 32.5m b1 r3 44.4s 27.4m b1 r1 40.1s 30.1m b1 r1 hit0 self0 miss1 629@20 483@20
+vesper/0/2/0 #1 39.2s 46.5m b2 r0 45.7s 34.0m b2 r0 40.8s 32.0m b2 r0 hit0 self0 miss0
+vesper/0/2/20 #1 38.4s 32.4m b1 r3 44.3s 28.1m b1 r1 39.5s 28.2m b1 r1 hit0 self0 miss1 629@20 483@20

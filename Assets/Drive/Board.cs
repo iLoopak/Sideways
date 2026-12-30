@@ -41,7 +41,8 @@ public partial class Drive
         new(Ridge.Pass,"Radio ridge","Hard","Descend the east side. Brake before the rock cut."),
         new(Ridge.Race,"Radio ridge","Rivals","Clear 10 gates in 60 s and within 7 s of first. Style wins."),
         new(Quays.Loop,"Market quay","Medium","Cross East Arch. Stay by the river. Return over Lock Bridge."),
-        new(Quays.Arcade,"South warehouses","Hard","Take Lock Bridge and the outer fork. Straighten under rail.")
+        new(Quays.Arcade,"South warehouses","Hard","Take Lock Bridge and the outer fork. Straighten under rail."),
+        new(Chain.Id,"Radio ridge","Arcade","Drift to charge. Open the gallery or call a rockfall. Finish first.")
     };
     static int Index(int id)=>System.Array.FindIndex(entries,e=>e.id==id);
     Entry Choice=>entries[selected];
@@ -51,7 +52,7 @@ public partial class Drive
         for(int i=0;i<entries.Length;i++)
         {
             int id=entries[i].id;
-            scores[i]=Ridge.Rival(id)?PlayerPrefs.GetInt(Duel.Key(v,trial.difficulty,id==Ridge.Race)):id==10?PlayerPrefs.GetInt(trial.street.Key(v)):
+            scores[i]=id==Chain.Id?0:Ridge.Rival(id)?PlayerPrefs.GetInt(Duel.Key(v,trial.difficulty,id==Ridge.Race)):id==10?PlayerPrefs.GetInt(trial.street.Key(v)):
                 id==9 || i==2?0:id>=5?Mastery.Read(id,v)?.score??0:Trials.Best(id,v);
         }
     }
@@ -80,6 +81,7 @@ public partial class Drive
             if(panels!=null){panels.Restore();panels=null;}
             LightValley(false);
             if(raceRoot)raceRoot.gameObject.SetActive(false);
+            if(trial.mode==Chain.Id)CloseStage();
             if(trafficRoot)trafficRoot.gameObject.SetActive(false);
 
             if(ghost)ghost.gameObject.SetActive(false);
@@ -111,7 +113,7 @@ public partial class Drive
             Quays.Loop=>new V(285,0,Quays.North(285)),
             Quays.Arcade=>new V(351,0,Quays.Lane(351)),
             Ridge.Works=>new V(-52,0,616),
-            Ridge.Pass or Ridge.Race=>new V(Ridge.X(1,829),0,829),
+            Ridge.Pass or Ridge.Race or Chain.Id=>new V(Ridge.X(1,829),0,829),
             Estate.Id=>new V(14,0,348),
             Freight.Id=>new V(-206,0,-17.3f),
             6 or 10=>new V(24,0,-32),
@@ -136,7 +138,7 @@ public partial class Drive
         if(quickPause){SaveStop();quickPause=false;}
         if(e.id!=4 && trial.mode==4 && (gridOverlay||page==Page.Drive||page==Page.Pause))SaveStop();
         if(e.id==4&&roam>=0&&page==Page.Grid){
-            if(remember){PlayerPrefs.SetString(LastRoute,e.Key);PlayerPrefs.Save();}
+            if(remember&&e.id!=Chain.Id){PlayerPrefs.SetString(LastRoute,e.Key);PlayerPrefs.Save();}
             ReturnToRoad(index);
             return;
         }
@@ -146,7 +148,7 @@ public partial class Drive
         selected=index;
         trial.continuous=index==1;
         trial.openRoad=index==2;
-        if(remember){PlayerPrefs.SetString(LastRoute,e.Key);PlayerPrefs.Save();}
+        if(remember&&e.id!=Chain.Id){PlayerPrefs.SetString(LastRoute,e.Key);PlayerPrefs.Save();}
         cam.transform.rotation=Quaternion.Euler(53,-22,0);
         Restart(e.id);
         if(e.id==4)RefreshLocks();
@@ -197,6 +199,7 @@ public partial class Drive
     }
     void Level(int delta)
     {
+        if(Choice.id==Chain.Id){trial.arcade.field=1-trial.arcade.field;return;}
         trial.difficulty=(trial.difficulty+delta+3)%3;
         PlayerPrefs.SetInt("svit.duel.level",trial.difficulty);
         PlayerPrefs.Save();
@@ -383,7 +386,8 @@ public partial class Drive
                 if(!trial.openRoad&&Press(Act.Practice,k,g))TogglePractice();
             }
             if(trial.mode==9&&trial.lesson==4&&ok){Launch(Index(5));return true;}
-            if(!trial.shift.Private&&Press(Act.Ghost,k,g))ToggleGhost();
+            if(trial.mode==Chain.Id){if(Press(Act.Traffic,k,g))trial.arcade.Fire();}
+            else if(!trial.shift.Private&&Press(Act.Ghost,k,g))ToggleGhost();
 
             return false;
         }

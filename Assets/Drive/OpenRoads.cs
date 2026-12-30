@@ -22,7 +22,7 @@ public partial class Drive
     long savedClock;
     int savedSky,roam=-1;
     const int FreeAction=-6;
-    static int Kind(int id)=>id switch{9=>4,10=>5,11 or Ridge.Race=>3,<4=>2,_=>1};
+    static int Kind(int id)=>id switch{9=>4,10=>5,11 or Ridge.Race or Chain.Id=>3,<4=>2,_=>1};
     readonly string[] badges=new string[entries.Length];
     readonly string[] lockedBadges=new string[entries.Length];
     static readonly string[] prefix={"","M","T","R","S","X"};
@@ -43,7 +43,7 @@ public partial class Drive
             if(kind==1){
                 var path=diagrams[Lines.Slot(id)]??=new Lines(id);
                 locations[i]=path.points[0];
-            }else if(Ridge.Rival(id))locations[i]=Duel.PlayerGrid(id==Ridge.Race);
+            }else if(Ridge.Rival(id))locations[i]=Duel.PlayerGrid(id!=11);
             else locations[i]=Trials.StartPoint(id);
         }
         RefreshLocks();

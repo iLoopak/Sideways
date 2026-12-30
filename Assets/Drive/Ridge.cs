@@ -6,7 +6,8 @@ public static class Ridge
 {
     public const int Works=14,Pass=15,Race=16,Base=426,Top=882,Radius=50;
     public const int Grid=843,Finish=461;
-    public static bool Rival(int id)=>id==11||id==Race;
+    public const int Arcade=19;
+    public static bool Rival(int id)=>id==11||id==Race||id==Arcade;
     public static readonly int[] marks={835,829,790,746,706,681,632,602,528,Finish};
     public static readonly int[] west={490,553,691,759,821},east={829,763,706,602,481};
     public static readonly string[] pit={"Clay bank","Crusher","Hopper","Spur","Stone gate"};
@@ -87,6 +88,63 @@ public static class Ridge
         if(p.z>Top-10){
             int a=(int)(Atan2(Max(0,p.z-Top),p.x)*160/PI);
             for(int n=0;n<2;n++)for(int i=Max(0,a-6);i<Min(160,a+7);i++)Test(ring[n][i],ring[n][i+1]);
+        }
+        return best;
+    }
+}
+
+// Festival spur. Both sets of rails and the road triangles use these exact
+// samples. The original ridge remains intact outside the closed course.
+public static class Spur
+{
+    public const int Start=638, Nose=620, Tail=584, End=566;
+    public const float Width=9.4f;
+    public static bool Active {get;private set;}
+    public static bool Open {get;private set;}
+    public static void Set(bool running,bool clear=false){Active=running;Open=running&&clear;}
+    public static V Lip(int z)=>Ridge.Edge(1,z,-1);
+    public static V Outer(int z){
+        float t=Sin(PI*Clamp01((z-End)/(float)(Start-End)));
+        return Lip(z)-V.right*(Width*2*t*t);
+    }
+    public static V Inner(int z)=>Outer(z)+V.right*Width;
+    public static float Centre(float z){
+        if(z<=End-6||z>=Start+6)return Ridge.X(1,z);
+        int k=FloorToInt(z);
+        float lane=Lerp(Outer(k).x,Outer(k+1).x,z-k)+Width*.5f;
+        return Lerp(Ridge.X(1,z),lane,SmoothStep(0,1,Min(InverseLerp(Start+6,Start-6,z),InverseLerp(End-6,End+6,z))));
+    }
+    public static bool OnLine(V p)=>p.z>=Tail&&p.z<=Nose&&Abs(p.x-Centre(p.z))<=Width*.5f;
+    public static bool Alternate(V p){
+        if(p.z<End||p.z>Start)return false;
+        int k=FloorToInt(p.z);
+        float x=Lerp(Outer(k).x,Outer(k+1).x,p.z-k);
+        return p.x>=x && p.x<=x+Width;
+    }
+    // Nearest segment of the union. Retain the main road wall between
+    // splitter noses. Before the break, the painted timber flats close entry.
+    static readonly V[] left=new V[Start-End+17],right=new V[Start-End+17],spur=new V[Start-End+17];
+    static Spur(){
+        for(int i=0;i<left.Length;i++){
+            int z=i+End-8;
+            left[i]=Lip(z);right[i]=Ridge.Edge(1,z,1);spur[i]=Outer(z);
+        }
+    }
+    public static V Gap(V p){
+        p.y=0;V best=V.right*50;
+        void Test(V a,V b){
+            V d=b-a,m=p-a-d*Clamp01(V.Dot(p-a,d)/d.sqrMagnitude);
+            if(m.sqrMagnitude<best.sqrMagnitude)best=m;
+        }
+        int index=FloorToInt(p.z)-End+8;
+        for(int i=Max(0,index-7);i<=Min(left.Length-2,index+7);i++){
+            int z=i+End-8;
+            Test(right[i],right[i+1]);
+            Test(spur[i],spur[i+1]);
+            if(z>=Tail && z<Nose){
+                Test(left[i],left[i+1]);
+                Test(spur[i]+V.right*Width,spur[i+1]+V.right*Width);
+            }else if(!Open&&z>=Nose&&z<Start)Test(left[i],left[i+1]);
         }
         return best;
     }

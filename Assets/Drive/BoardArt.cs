@@ -92,6 +92,7 @@ public partial class Drive
                 case 27:Recenter();break;
                 case 28:CareerFromMap();break;
                 case 29:ChangeScale(0,default);break;
+                case 49:trial.arcade.Fire();break;
                 case 30:OpenMap();break;
                 case 31:AtStart();break;
                 case 32:ChooseRetry();break;
@@ -169,6 +170,7 @@ public partial class Drive
     {
         int id=entries[i].id;
         if(!trial.Open(id))return "LOCKED";
+        if(id==Chain.Id)return Chain.Fields[trial.arcade.field].ToUpper();
         if(Ridge.Rival(id))return Duel.levels[trial.difficulty].ToUpper();
         if(scores[i]<=0 || id>=9 && id<Freight.Id)return "—";
         int level=trial.Medal(id,scores[i]);
@@ -206,7 +208,7 @@ public partial class Drive
                 float y=156+(i-first)*step;bool on=i==focus,openRow=trial.Open(e.id);
                 Plate(51,y,479,step-5,on?paper:ink);
                 if(on)Stripe(528,y,6,step-5,red);
-                string tab=e.id==4?"PRACTICE":types[Kind(e.id)].ToUpper();
+                string tab=e.id==4?"PRACTICE":e.id==Chain.Id?"ARCADE RACE":types[Kind(e.id)].ToUpper();
                 Type(66,y+4,tab,17,on?ink:mint,263,ui);
                 Type(66,y+25,e.Name.ToUpper(),26,on?ink:paper,386,display);
                 Type(383,y+6,openRow?(i+1).ToString("00"):"Locked",18,on?ink:openRow?soft:amber,111,ui,TextAnchor.MiddleRight);
@@ -221,12 +223,13 @@ public partial class Drive
             Type(52,284,car.spec.name.ToUpper(),42,paper,480,display);
             Type(53,355,car.spec.style,19,soft,435,ui);
             if(Choice.id==4)Actions(53,H-289,430,new[]{"START","CHANGE CAR","SKY   /   "+Atmosphere.Names[preset].ToUpper()});
-            else if(Ridge.Rival(Choice.id))Actions(53,H-289,430,new[]{"START","CHANGE CAR","FIELD   /   "+Duel.levels[trial.difficulty].ToUpper()});
+            else if(Ridge.Rival(Choice.id))Actions(53,H-289,430,new[]{"START","CHANGE CAR","FIELD   /   "+Award(selected)});
             else Actions(53,H-242,374,new[]{"START","CHANGE CAR"});
         }
         int id=Choice.id;
         bool open=trial.Open(id);
-        if(Ridge.Rival(id))DuelCard();
+        if(id==Chain.Id)ChainCard();
+        else if(Ridge.Rival(id))DuelCard();
         else if(id>=5 && id<=8 || id>=Freight.Id)Diagram(id);
         float top=H-306;
         RectFill(580,top-34,648,32,ink);
@@ -239,7 +242,7 @@ public partial class Drive
         RectFill(610,top+149,587,1,line);
         Type(610,top+168,car.spec.name.ToUpper(),20,paper,178,display);
         string pb=scores[selected]>0?scores[selected].ToString("N0"):"—";
-        Type(785,top+170,id==9||id==4&&(preset!=0||selected!=0)?"UNRANKED":"BEST  "+pb,16,soft,230,mono);
+        Type(785,top+170,id==Chain.Id||id==9||id==4&&(preset!=0||selected!=0)?"UNRANKED":"BEST  "+pb,16,soft,230,mono);
         Type(997,top+170,Award(selected),17,amber,199,mono,TextAnchor.MiddleRight);
         if(page==Page.Routes && open)Field(580,top,648,220,0,7);
         Footer();
@@ -308,9 +311,9 @@ public partial class Drive
         int n=0;
         for(int i=0;i<entries.Length;i++)
         {
-            if(i==1||i==2||i==3)continue;
+            if(i==1||i==2||i==3||entries[i].id==Chain.Id)continue;
             int id=entries[i].id;
-            float step=(H-333)/(entries.Length-3),top=231+step*n++;
+            float step=(H-333)/(entries.Length-4),top=231+step*n++;
             if(n%2==1)RectFill(51,top,1176,step,new Color(1,1,1,.065f));
             Type(67,top+(step-26)/2,entries[i].Name,19,paper,345,ui);
             Type(430,top+(step-23)/2,scores[i]>0?scores[i].ToString("N0"):"—",17,paper,173,mono);
@@ -351,6 +354,7 @@ public partial class Drive
         if(trial.shift.Active){ShiftResult();return;}
         Header("FINISH    /    "+car.spec.name.ToUpper());
         int id=trial.mode;var m=trial.mastery;var road=trial.street;
+        if(id==Chain.Id){ChainResult();return;}
         if(Ridge.Rival(id)){DuelResult();return;}
         bool failed=id==10?!road.finished:trial.Ranked?m.failed:id==3&&trial.time<=0;
         Type(51,111,Trials.titles[id].ToUpper(),51,paper,580,display);

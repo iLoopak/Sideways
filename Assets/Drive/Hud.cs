@@ -47,7 +47,8 @@ public partial class Drive
             RectFill(81,175,101,4,mint);
             RectFill(43+216*Clamp01(Abs(car.angle)/90)-2,171,4,12,amber);
         }
-        if(Ridge.Rival(id))DuelHud();
+        if(id==Chain.Id)ChainHud();
+        else if(Ridge.Rival(id))DuelHud();
         if(trial.street.active){StreetHud();if(id==4)RoadHud();return;}
         if (trial.Ranked && !trial.results) Timing();
         else if (id == 9) School();

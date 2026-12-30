@@ -1,0 +1,27 @@
+finishStreet 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.6 fps, 16.77 mean, 17.48 p95, 18.05 p99, 40.89 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.9 fps, 16.68 mean, 17.89 p95, 18.68 p99, 24.06 max ms
+Contact frame 294, 24.06 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+60.0 fps, 16.67 mean, 17.83 p95, 18.30 p99, 24.68 max ms
+Contact frame 224, 16.50 ms
+s22VerifyStreet 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+59.9 fps, 16.70 mean, 18.17 p95, 19.02 p99, 41.12 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+59.8 fps, 16.71 mean, 18.44 p95, 19.12 p99, 30.66 max ms
+Contact frame 294, 30.66 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+60.0 fps, 16.67 mean, 18.30 p95, 18.78 p99, 19.88 max ms
+Contact frame 224, 17.29 ms
+s23VerifyStreet 3093 frames
+Clean 740 frames, contacts 0 loss 0 cost 0
+60.0 fps, 16.68 mean, 19.39 p95, 20.41 p99, 29.48 max ms
+Glance 739 frames, contacts 1 loss 0 cost 29
+60.0 fps, 16.68 mean, 18.96 p95, 20.22 p99, 20.90 max ms
+Contact frame 294, 15.38 ms
+Impact 1614 frames, contacts 1 loss 0.26 cost 337
+60.0 fps, 16.67 mean, 18.49 p95, 19.51 p99, 20.39 max ms
+Contact frame 224, 15.86 ms

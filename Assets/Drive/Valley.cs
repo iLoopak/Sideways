@@ -16,7 +16,7 @@ public partial class Valley : MeshBatch
     public static float Height(float z) => Max(0, z - 30) * .105f - .056f*(z>268?z-256:Max(0,z-244)*Max(0,z-244)/48);
     public static float Slope(float z) => z< -39.5f?Quays.Pitch(z):z>244?.105f-.056f*Clamp01((z-244)/24):z > 30 ? .105f : 0;
     public static V P(float x, float z, float y = 0) => new(x, Height(z) + y, z);
-    public static bool Paved(V p) => p.x>=81&&p.z<26?Quays.Paved(p):p.x>=80&&p.z< -29.5f&&p.z> -39.5f?true:p.z>=220?Estate.Paved(p)||p.z>=398&&Ridge.Paved(p):p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
+    public static bool Paved(V p) => p.x>=81&&p.z<26?Quays.Paved(p):p.x>=80&&p.z< -29.5f&&p.z> -39.5f?true:p.z>=220?Estate.Paved(p)||p.z>=398&&(Ridge.Paved(p)||Spur.Active&&Spur.Alternate(p)):p.x<= -81 ? Freight.Paved(p) : p.z > 27 ? RoadDistance(p.x, p.z) < 5.4f :
      (Abs(p.x) < 81 && Abs(p.z) < 26) || (Abs(p.x) < 80 && p.z >= -39 && (p.z < -29 || Abs(p.x) < 6 || Abs(Abs(p.x) - 57) < 6)) || Abs(p.x) < 6;
     public Material solid, cut;
     readonly List<Bounds> walls = new();
@@ -69,7 +69,7 @@ public partial class Valley : MeshBatch
             else Push(V.right, 80 + p.x-extraWidth,11);
             }
             if(estateOpen && p.z>=220){
-                V edge=p.z>431?Ridge.Gap(p):Estate.Gap(p,!estateRace);
+                V edge=Spur.Active&&p.z>=Spur.End-2&&p.z<=Spur.Start+2&&p.x>0?Spur.Gap(p):p.z>431?Ridge.Gap(p):Estate.Gap(p,!estateRace);
                 if(!estateRace&&p.z>=394&&p.z<=431){
                     V other=Ridge.Gap(p);
                     if(other.sqrMagnitude<edge.sqrMagnitude)edge=other;

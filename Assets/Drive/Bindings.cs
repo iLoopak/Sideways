@@ -8,7 +8,7 @@ using B=UnityEngine.InputSystem.LowLevel.GamepadButton;
 public partial class Drive
 {
     enum Act { Map, Enter, Retry, Return, Slide, Sky, Traffic, Practice, Ghost, Left, Right, Gas, Brake }
-    static readonly string[] actions={"World map","Enter event","Retry / repair","Free drive","Handbrake","Change sky","Traffic practice","Continuous","Personal ghost","Steer left","Steer right","Accelerate","Brake / reverse"};
+    static readonly string[] actions={"World map","Enter event","Retry / repair","Free drive","Handbrake","Change sky","Traffic / Chain trigger","Continuous","Personal ghost","Steer left","Steer right","Accelerate","Brake / reverse"};
     static readonly Key[] defaults={Key.M,Key.E,Key.R,Key.F,Key.Space,Key.C,Key.T,Key.G,Key.H,Key.A,Key.D,Key.W,Key.S};
     static readonly B[] buttons={B.Select,B.DpadUp,B.North,B.East,B.South,B.DpadRight,B.West,B.LeftShoulder,B.RightShoulder};
     static readonly string[] caps={"View","D-up","Y","B","A","D-right","X","LB","RB","Left stick","Left stick","RT","LT"};

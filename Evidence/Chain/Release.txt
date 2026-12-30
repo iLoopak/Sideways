@@ -1,0 +1,23 @@
+chainWin.log:Build Finished, Result: Success.
+chainMac.log:Build Finished, Result: Success.
+Builds/Windows/Sideways.exe:                     PE32+ executable (GUI) x86-64, for MS Windows
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture x86_64):	Mach-O 64-bit executable x86_64
+Builds/Mac/Sideways.app/Contents/MacOS/Sideways (for architecture arm64):	Mach-O 64-bit executable arm64
+Builds/Mac/Sideways.app: valid on disk
+Builds/Mac/Sideways.app: satisfies its Designated Requirement
+Identifier=com.svitworks.sideways
+Format=app bundle with Mach-O universal (x86_64 arm64)
+Signature=adhoc
+TeamIdentifier=not set
+Builds/QA/checkChain.S2FfJN/Sideways.app: valid on disk
+Builds/QA/checkChain.S2FfJN/Sideways.app: satisfies its Designated Requirement
+Sideways-Windows-x64.zip verified ZIP, Chain Reaction, map, controls, waypoint, Quick play, ambient services, career, workshop and route strings present. QA hook scan clean.
+Sideways-macOS.zip verified ZIP, Chain Reaction, map, controls, waypoint, Quick play, ambient services, career, workshop and route strings present. QA hook scan clean.
+24ee0ee3179926d628f85878a6d046140cf2d8615ff0eeacad7c5ebb5e8b5af6  Builds/Sideways-Windows-x64.zip
+9e30b0c4c2479b8c4ad213fb2193f907d093e92a9e855cb31c931c0e73fe66a9  Builds/Sideways-macOS.zip
+Initialize engine version: 6000.3.29f1 (96d2fe17529c)
+Initializing Metal device caps: Apple M2
+UnloadTime: 0.764958 ms
+Input System module state changed to: ShutdownInProgress.
+Input System module state changed to: Shutdown.

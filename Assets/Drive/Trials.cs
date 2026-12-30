@@ -5,11 +5,12 @@ using V = UnityEngine.Vector3;
 public class Trials
 {
     public static readonly V[] gates = { new(39, 0, 0), new(-48, 0, -18), new(0, 0, 18), new(Valley.Road(194), 0, 194) };
-    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic", "Summit Duel", "Freight Loop", "Brick Terrace", "Kiln Road", "Pine Divide", "Ridge Duel", "Two Banks", "Freight Arches" };
+    public static string[] titles = { "Orbit", "Switchback", "Clipping point", "Summit run", "Free drive", "Factory Flow", "Riverside Rhythm", "Forest Descent", "Svit Works Full Run", "Drift school", "Riverside Traffic", "Summit Duel", "Freight Loop", "Brick Terrace", "Kiln Road", "Pine Divide", "Ridge Duel", "Two Banks", "Freight Arches", "Chain Reaction" };
     public static string[] tips = { "Circle the yellow post within 13 m", "Link opposite slides near the west posts", "Slide close to walls in the central yard", "Descend to the twin finish posts", "Approach an event or choose a route" };
     public bool fixedPractice;
     public ShiftRun shift;
     public readonly Duel duel=new();
+    public readonly Chain arcade=new();
     public int difficulty;
     public bool duelBest;
     public readonly RoadTraffic street=new();
@@ -87,6 +88,7 @@ public class Trials
             Tell("Earn a bronze to open Summit run");
             return;
         }
+        if(mode==Chain.Id)arcade.Reset();
         shift=ticket;
         if(id!=4)openRoad=false;
         active=m.spec;
@@ -105,7 +107,8 @@ public class Trials
         m.powerLoss=0;
         if(Ridge.Rival(id))
         {
-            duel.Begin(m,shift.Active?0:difficulty,id==Ridge.Race);
+            if(id==Chain.Id)arcade.Begin(duel,m);
+            else duel.Begin(m,shift.Active?0:difficulty,id==Ridge.Race);
             duelBest=false;
             return;
         }
@@ -164,6 +167,11 @@ public class Trials
         run += dt;
         if(Ridge.Rival(mode))
         {
+            if(mode==Chain.Id){
+                time=(duel.deadline-Max(0,duel.ticks))/180f;
+                results=duel.Complete;
+                return;
+            }
             var you=duel.You;
             score=you.Score;links=you.links;
             time=(duel.deadline-Max(0,duel.ticks))/180f;

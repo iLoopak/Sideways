@@ -121,6 +121,12 @@ public partial class Drive : MonoBehaviour
             bool hand = Held(driveKeys[(int)Act.Slide]) || g?[controls[(int)Act.Slide]].isPressed == true;
             float dt = Min(.0667f, Time.deltaTime);
             Replay(ref turn, ref gas, ref brake, ref hand, ref dt);
+            if(trial.mode==Chain.Id){
+                // Local bullet time. The same accumulator feeds the entire field.
+                float rate=trial.arcade.Rate;
+                dt*=rate;
+                var vapor=mist.main;vapor.simulationSpeed=rate;
+            }
             accumulator += dt;
             const float step = 1f / 180;
             while (accumulator >= step && !trial.results)

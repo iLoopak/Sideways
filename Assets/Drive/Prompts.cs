@@ -42,7 +42,7 @@ public partial class Drive
             Page.Opening=>"Take slot",Page.Records=>"Next car",Page.Settings=>focus==4?"Controls":"Change",
             Page.Guide=>focus==actions.Length?"Defaults":"Rebind",
             Page.Result=>focus==2?"Garage":focus==3?(trial.shift.Active?"Main menu":"Free drive"):
-                trial.shift.Active?((focus==0)==FirstShift.Qualified(trial)?"Career":"Retry"):focus==0?"Retry":"Next route",
+                trial.shift.Active?((focus==0)==FirstShift.Qualified(trial)?"Career":"Retry"):focus==0?"Retry":NextEntry()<0?"Quick play":"Next route",
             Page.Shift=>focus==ShiftCount-1?"Garage":"Start",
             Page.Routes=>"View grid",_=>"Select"};
         if(page==Page.Guide&&editing){

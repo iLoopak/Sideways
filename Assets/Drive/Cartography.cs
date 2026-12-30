@@ -58,6 +58,7 @@ public partial class Drive
     void PreviewLine(Rect box){
         int id=entries[marker].id;
         Vector2 last=Plot(Point(locations[marker]),center,atlasZoom,box);
+        Color pathColor=red;
         void Draw(V v){
             var next=Plot(Point(v),center,atlasZoom,box);
             if((next-last).sqrMagnitude<14)return;
@@ -65,14 +66,21 @@ public partial class Drive
             float lo=0,hi=1;
             if(ClipAxis(last.x,d.x,box.x,box.xMax,ref lo,ref hi)&&
                ClipAxis(last.y,d.y,box.y,box.yMax,ref lo,ref hi))
-                Stroke(last+lo*d,last+hi*d,3.8f,red);
+                Stroke(last+lo*d,last+hi*d,3.8f,pathColor);
             last=next;
         }
         if(Kind(id)==1)foreach(var p in diagrams[Lines.Slot(id)].points)Draw(p);
         else if(id==10)Draw(new V(RoadTraffic.gates[5],0,-32.1f));
         else if(id==3||id==11)for(int z=194;z>=30;z-=2)Draw(new V(Valley.Road(z),0,z));
-        else if(id==Ridge.Race)for(int z=Ridge.Grid;z>=Ridge.Finish;z-=2)Draw(new V(Ridge.X(1,z),0,z));
+        else if(id==Ridge.Race||id==Chain.Id)for(int z=Ridge.Grid;z>=Ridge.Finish;z-=2)Draw(new V(Ridge.X(1,z),0,z));
         else return;
+        if(id==Chain.Id){
+            var finish=last;
+            pathColor=mint;
+            last=Plot(Point(new V(Ridge.X(1,Spur.Start+6),0,Spur.Start+6)),center,atlasZoom,box);
+            for(int z=Spur.Start+6;z>=Spur.End-6;z-=2)Draw(new V(Spur.Centre(z),0,z));
+            last=finish;
+        }
         if(!box.Contains(last))return;
         RectFill(last.x-6,last.y-6,12,12,ink);RectFill(last.x-4,last.y-4,8,8,red);
     }
@@ -155,7 +163,7 @@ public partial class Drive
         var item=entries[marker];
         bool open=accessible[marker];
         float x0=878;
-        Type(x0,118,badges[marker]+"   /   "+types[Kind(id)].ToUpper(),18,Tint(marker),343,mono);
+        Type(x0,118,badges[marker]+"   /   "+(id==Chain.Id?"ARCADE RACE":types[Kind(id)].ToUpper()),18,Tint(marker),343,mono);
         Type(x0-2,151,item.Name.ToUpper(),42,paper,342,display);
         Type(x0,211,item.place+"   /   "+item.difficulty,19,soft,340,ui);
         RectFill(x0,253,334,1,line);
@@ -163,7 +171,7 @@ public partial class Drive
         Type(x0,265,metres+" m away    /    "+(waypoint==marker?"Pinned":"Dry day"),19,paper,342,ui);
         string best=scores[marker]>0?"Best   "+scores[marker].ToString("N0"):"No best yet";
         string rank=Award(marker);
-        Type(x0,301,open?(id==9?"Practice   /   Unranked":best+(rank=="—"?"":"    /    "+rank)):"LOCKED",20,open?mint:amber,339,ui);
+        Type(x0,301,open?(id==Chain.Id?"First across   /   Unranked":id==9?"Practice   /   Unranked":best+(rank=="—"?"":"    /    "+rank)):"LOCKED",20,open?mint:amber,339,ui);
         Paragraph(x0,343,333,open?item.brief:Unlock(id),open?paper:amber);
         if(!Contact(id)&&open&&id!=9&&!Ridge.Rival(id)&&id!=10)
             Type(x0,423,"Bronze    "+trial.Goal(id,0).ToString("N0")+" pts",19,amber,330,ui);

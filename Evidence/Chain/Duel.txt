@@ -1,0 +1,56 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.47
+Club YOU 240 17.350s  768 pts 21.6m slide 36.8deg 3 clips 2 links 0 penalties 10 gates
+Club IVA pico 20.006s  645 pts 15.1m slide 35.5deg 3 clips 2 links 0 penalties 10 gates
+Club RADEK RS 17.633s  559 pts 15.2m slide 27.5deg 2 clips 2 links 0 penalties 10 gates
+PASS both rivals qualified for every fleet and skill combination
+Field 0 finishes 60/60, penalties 1, clips 119, links 94, mean slide 13.53 m
+Sport YOU 240 17.456s  764 pts 21.5m slide 38.4deg 3 clips 2 links 0 penalties 10 gates
+Sport IVA pico 19.317s  673 pts 22.5m slide 41.5deg 2 clips 2 links 0 penalties 10 gates
+Sport RADEK RS 16.878s  699 pts 22.3m slide 32.4deg 2 clips 2 links 0 penalties 10 gates
+PASS both rivals qualified for every fleet and skill combination
+Field 1 finishes 60/60, penalties 6, clips 104, links 83, mean slide 17.79 m
+Pro YOU 240 17.789s  667 pts 20.9m slide 35.7deg 2 clips 2 links 0 penalties 10 gates
+Pro IVA pico 18.661s  728 pts 26.3m slide 47.2deg 2 clips 2 links 0 penalties 10 gates
+Pro RADEK RS 16.567s  834 pts 29.5m slide 36.9deg 2 clips 2 links 0 penalties 10 gates
+PASS both rivals qualified for every fleet and skill combination
+Field 2 finishes 60/60, penalties 10, clips 99, links 91, mean slide 22.72 m
+PASS slower qualifying style beats speed, high-style DNF excluded
+PASS clock breaks equal style
+PASS exact tie resolved by grid order
+PASS skipped gates
+PASS stationary drift
+PASS reverse and repeat crossings cannot earn style or gates
+PASS one impulse penalty per sustained contact, struck car protected
+PASS rearmed after separation
+PASS fresh grid
+Pro YOU 240 0.000s Time 761 pts 21.1m slide 36.4deg 3 clips 2 links 0 penalties 9 gates
+Pro IVA pico 18.322s  717 pts 25.7m slide 47.2deg 2 clips 2 links 0 penalties 10 gates
+Pro RADEK RS 16.556s  813 pts 28.2m slide 38.9deg 2 clips 2 links 0 penalties 10 gates
+PASS late style DNF on real clock
+PASS reverse across timing beam
+PASS same Pico profile and input produce same acceleration and steering
+Club YOU 240 16.283s  0 pts 0.0m slide 0.0deg 0 clips 0 links 0 penalties 10 gates
+Club IVA pico 20.033s  648 pts 15.4m slide 35.3deg 3 clips 2 links 0 penalties 10 gates
+Club RADEK RS 17.783s  555 pts 15.0m slide 27.4deg 2 clips 2 links 0 penalties 10 gates
+PASS first across the stripe loses on style
+PASS seeded finish 0
+PASS seeded finish 1
+PASS seeded finish 2
+Lift at 3.5s to 8 m/s, lead 7.81 m along Z, player 25.04 vs Radek 18.71 s, penalties 0/0, clean pass True
+Lift at 3.5s to 9 m/s, lead 7.81 m along Z, player 22.78 vs Radek 18.48 s, penalties 0/0, clean pass True
+Lift at 3.5s to 10 m/s, lead 7.81 m along Z, player 20.51 vs Radek 18.43 s, penalties 1/0, clean pass False
+Lift at 4.5s to 8 m/s, lead 8.08 m along Z, player 24.79 vs Radek 19.02 s, penalties 1/0, clean pass False
+Lift at 4.5s to 9 m/s, lead 8.08 m along Z, player 22.32 vs Radek 18.79 s, penalties 0/0, clean pass True
+Lift at 4.5s to 10 m/s, lead 8.08 m along Z, player 20.29 vs Radek 19.08 s, penalties 1/0, clean pass False
+Lift at 5.5s to 8 m/s, lead 8.52 m along Z, player 23.84 vs Radek 18.72 s, penalties 0/0, clean pass True
+Lift at 5.5s to 9 m/s, lead 8.52 m along Z, player 21.44 vs Radek 19.06 s, penalties 1/0, clean pass False
+Lift at 5.5s to 10 m/s, lead 8.52 m along Z, player 19.91 vs Radek 18.77 s, penalties 1/0, clean pass False
+Lift at 6.5s to 8 m/s, lead 8.81 m along Z, player 23.11 vs Radek 18.52 s, penalties 0/0, clean pass True
+Lift at 6.5s to 9 m/s, lead 8.81 m along Z, player 20.90 vs Radek 18.71 s, penalties 1/0, clean pass False
+Lift at 6.5s to 10 m/s, lead 8.81 m along Z, player 19.61 vs Radek 19.01 s, penalties 0/1, clean pass False
+PASS clean on-road overtakes 5/12

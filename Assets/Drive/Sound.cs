@@ -6,7 +6,7 @@ public partial class Drive
     volatile float chime, timbre, scrape;
     volatile float rpm = 25, tyre, thud, pedal;
     float phase, tone = 25, band, last, low;
-    float axle, diesel, prop, rumble, water;
+    float axle, diesel, prop, rumble, water, gravelTone, grit, lowStone;
     int seed = 345, rate;
     void OnAudioFilterRead(float[] samples, int channels)
     {
@@ -49,8 +49,28 @@ public partial class Drive
             }
             if(scrape>.001f){s+=scrape*(band*.083f+noise*.047f);scrape*=.9992f;}
             thud *= .9994f;
+            float cue=0;
+            if(bell>.001f){
+                float t=1-bell;
+                cue=bell*.084f*(Sin(t*2*PI*215)+.42f*Sin(t*2*PI*322));
+                bell=Max(0,bell-2.1f/rate);
+            }
+            if(rumbleFx>0||settleFx>.001f){
+                gravelTone=Repeat(gravelTone+(49+rumbleFx*81)/rate,1);
+                lowStone+=(noise-lowStone)*.022f;
+                grit+=(lowStone-grit)*.14f;
+                float rattle=.44f+.56f*Abs(Sin(67*settleFx)*Cos(181*settleFx));
+                cue+=rumbleFx*(grit*.44f+.046f*Sin(PI*2*gravelTone));
+                cue+=settleFx*rattle*(.28f*low+.3f*grit+.038f*noise);
+                settleFx=Max(0,settleFx-.58f/rate);
+                s*=1-.31f*Max(rumbleFx,settleFx);
+            }
+            if(clack>.001f){
+                cue+=clack*(low*.46f+band*.21f+.16f*Sin(2*PI*(1-clack)*(18+7*clack)));
+                clack=Max(0,clack-4.1f/rate);
+            }
             for (int j = 0; j < channels; j++)
-                samples[i + j] = s;
+                samples[i + j] = cue==0?s:s+cue*(1+(j==0?-panFx:panFx));
         }
     }
 }

@@ -13,7 +13,7 @@ public partial class Valley
         banksOpen=id==4||Quays.Event(id);
         if(quayFence)quayFence.SetActive(!banksOpen);
         estateRace=id==Estate.Id;
-        estateOpen=id==4||id>=Estate.Id&&id<=Ridge.Race;
+        estateOpen=id==4||id==Chain.Id||id>=Estate.Id&&id<=Ridge.Race;
         hillGate.SetActive(!estateOpen);
         if(estateFences)estateFences.SetActive(id==Estate.Id);
         freightOpen=id==4 || id==Freight.Id;

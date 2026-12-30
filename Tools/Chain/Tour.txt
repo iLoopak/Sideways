@@ -1,0 +1,110 @@
+
+public partial class Drive {
+    int paceSkill;
+    bool stay;
+    float testTurn;
+    // Film only. Run the exact synth at the simulation capture cadence
+    // instead of letting real-time audio run ahead during JPEG readback.
+    IEnumerator StageAudio(){
+        GetComponent<AudioSource>().Stop();
+        float[] mix=new float[AudioSettings.outputSampleRate/60*2];
+        byte[] bytes=new byte[mix.Length*4];
+        Debug.Log($"AUDIO synchronous stereo game synth hz={AudioSettings.outputSampleRate}");
+        using var audio=new BinaryWriter(File.Create(Racepath+"/sound.f32"));
+        while(Racemovie){
+            yield return Raceend;
+            if(AudioListener.pause)System.Array.Clear(mix,0,mix.Length);
+            else OnAudioFilterRead(mix,2);
+            System.Buffer.BlockCopy(mix,0,bytes,0,bytes.Length);
+            audio.Write(bytes);
+        }
+    }
+    void StagePilot(ref float turn,ref float gas,ref float brake,ref bool hand){
+        inputMs=stageTimer.Elapsed.TotalMilliseconds;
+        if(trial.mode!=Chain.Id||trial.duel.ticks<0||trial.duel.You.Done)return;
+        var cmd=trial.duel.Pilot(trial.duel.You,paceSkill);
+        turn=cmd.turn;gas=cmd.gas;brake=cmd.brake;hand=cmd.hand;
+        if(stay&&car.pos.z<648&&car.pos.z>615){
+            float aim=Atan2(Ridge.X(1,car.pos.z-6)+1-car.pos.x,-6)*Rad2Deg;
+            turn=Clamp(DeltaAngle(car.heading*Rad2Deg,aim)/26-.27f*car.yaw,-1,1);
+            hand=false;gas=Clamp01(12-car.speed);brake=Clamp01((car.speed-13)*.4f);
+        }
+        testTurn=turn;
+    }
+    IEnumerator StageTour(){
+        System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+        stay=FlagShift("stay");
+        if(Racemovie)StartCoroutine(StageAudio());
+        stageTimer.Start();
+        UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering+=BeginView;
+        UnityEngine.Rendering.RenderPipelineManager.endCameraRendering+=EndView;
+        bool timed=FlagShift("timed"),expert=FlagShift("expert"),idle=FlagShift("idle");
+        if(!timed){QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;}
+        IEnumerator Photo(string s){yield return RaceWait(Racemovie?45:14);if(!timed)RacePhoto(s);}
+        var r=trial.duel;var a=trial.arcade;
+        yield return Photo("Title");
+        yield return RaceTap(Key.Enter);yield return RaceTap(Key.M);
+        for(int i=0;i<3;i++)yield return RaceTap(Key.None,B.West);
+        for(int i=0;i<4&&entries[marker].id!=Chain.Id;i++)yield return RaceTap(Key.RightArrow);
+        RaceCheck(page==Page.Map&&entries[marker].id==Chain.Id&&trial.Open(Chain.Id),"rivals filter and event marker");
+        yield return Photo("Map");
+        var before=Book()+PlayerPrefs.GetString("svit.afterhours.first.1");
+        var hold=car.pos;
+        yield return RaceTap(Key.Q);
+        if(expert)yield return RaceTap(Key.None,B.DpadRight);
+        RaceCheck(page==Page.Grid&&a.field==(expert?1:0),"field "+a.field);
+        yield return Photo("Grid");
+        int distance=File.Exists(Racepath+"/threshold")?int.Parse(File.ReadAllText(Racepath+"/threshold")):20;
+        paceSkill=FlagShift("slow")?1:2;
+        yield return RaceTap(Key.None,B.South);
+        RaceCheck(trial.mode==Chain.Id&&valley.traffic==null&&stageRoot.gameObject.activeInHierarchy&&!trial.Ranked,"grid, closed course, no civilian traffic");
+        bool late=FlagShift("late"),mouse=FlagShift("mouse");
+        int count=0;int bill=0,raised=0,burst=0,used=0;
+        var csv=new System.Text.StringBuilder(900000);
+        csv.AppendLine("frame,ms,input,begin,end,tick,x,z,slip,speed,charge,shots,rate,burst,draws,gc,used,focus,iva,radek,turn,steer,ivaX,radekX,ivaSpeed,radekSpeed,gate,gravel");
+        using var calls=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render,"Draw Calls Count");
+        while(page==Page.Drive&&count<4200){
+            if(!timed){
+                if(Abs(a.gallery.Age(r.ticks)-158)<1)RacePhoto("Break");
+                if(count==42)RacePhoto("Countdown");
+                if(count==420)RacePhoto("Bend");
+                if(count==713)RacePhoto("Drift");
+                if(a.CanFire&&bill!=a.shots+1){bill=a.shots+1;RacePhoto("Ready"+a.Next.z);}
+                if(a.last!=null&&a.Age>=a.last.impact-24&&used!=a.shots){used=a.shots;RacePhoto("Warn"+a.last.z);}
+                if(a.last!=null&&a.Age>=a.last.impact+29&&raised!=a.shots){raised=a.shots;RacePhoto("Live"+a.last.z);}
+                if(a.burstAt!=burst&&r.ticks>a.burstAt+39){burst=a.burstAt;RacePhoto("Impact"+burst);}
+                if(r.You.gate==9&&car.pos.z<470&&car.pos.z>469.6f)RacePhoto("Finish");
+                foreach(int z in new[]{648,642,638,635,632,628,625,619,610,602,590,584,575,565,497,492,488,483,478})
+                    if(car.pos.z<z && car.pos.z>z-.46f)RacePhoto("View"+z);
+            }
+            if(!idle&&a.CanFire&&a.Distance<(a.Next==a.scree&&late?7:distance)){
+                if(mouse){RaceqaMouse=new Vector2(1100,Screen.height-266);Raceclick=true;}
+                else if(a.shots==0)Racekey=Key.T;
+                else if(a.shots==1)Racebutton=B.West;
+                else {RaceqaMouse=new Vector2(665,151);Raceclick=true;}
+            }
+            yield return Raceend;
+            Racekey=Key.None;Racebutton=null;Raceclick=false;
+            double ms=stageTimer.Elapsed.TotalMilliseconds;
+            csv.AppendLine($"{count++},{ms:F4},{inputMs:F4},{renderMs:F4},{submittedMs:F4},{r.ticks},{car.pos.x:F3},{car.pos.z:F3},{car.angle:F3},{car.speed:F3},{a.charge:F4},{a.shots},{a.Rate:F3},{a.burstAt},{calls.LastValue},{System.GC.CollectionCount(0)},{UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong()},{Application.isFocused},{r.grid[1].m.pos.z:F3},{r.grid[2].m.pos.z:F3},{testTurn:F3},{car.steer:F3},{r.grid[1].m.pos.x:F3},{r.grid[2].m.pos.x:F3},{r.grid[1].m.speed:F3},{r.grid[2].m.speed:F3},{r.You.gate},{car.gravel}");
+        }
+        File.WriteAllText(Racepath+"/stage.csv",csv.ToString());
+        RaceCheck(page==Page.Result&&r.Complete,"complete timed field");
+        foreach(var d in r.grid)Debug.Log($"FIELD {d.name} rank={a.Place(d)} finish={d.finish} gates={d.gate} slipMetres={d.slide:F2} reacted={a.reactions[d.id]} branch={a.branches[d.id]} reason={d.reason}");
+        Debug.Log($"TRIGGER timber={a.gallery.fire} stone={a.scree.fire} hits={a.scree.hit}");
+        Debug.Log($"TOTAL shots={a.shots} hits={a.hits} self={a.self} route={a.branches[0]} misses={a.Misses} result={a.Place(r.You)}");
+        RaceCheck(idle?a.shots==0:a.shots>0,"activation count");
+        RaceCheck(r.You.finish>0&&r.You.gate==10,"actual ordered player finish");
+        if(stay||idle)RaceCheck(a.branches[0]==2,"took original road");
+        yield return Photo("Result");if(Racemovie)yield return RaceWait(90);Racemovie=false;
+        yield return RaceTap(Key.None,B.North);
+        RaceCheck(trial.mode==Chain.Id&&a.shots==0&&a.charge==0&&a.last==null&&r.ticks<0,"retry empties rack and charge");
+        RaceCheck(!Spur.Open && System.Array.TrueForAll(chips,t=>!t.gameObject.activeInHierarchy),"fragment and gallery reset");
+        yield return RaceTap(Key.T);RaceCheck(a.shots==0,"cannot fire before start");
+        yield return RaceTap(Key.F);yield return RaceTap(Key.DownArrow);yield return RaceTap(Key.Enter);
+        RaceCheck(page==Page.Drive&&trial.mode==4&&!stageRoot.gameObject.activeInHierarchy&&r.course==null&&!Spur.Active&&Vector3.Distance(hold,car.pos)<.5f,"abandon restores road and detaches course");
+        RaceCheck(before==Book()+PlayerPrefs.GetString("svit.afterhours.first.1"),"records, workshop, route, career, difficulty and loadout unchanged");
+        yield return Photo("Return");
+        Application.Quit();
+    }
+}

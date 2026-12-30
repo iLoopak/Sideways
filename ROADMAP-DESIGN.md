@@ -185,6 +185,12 @@ Test actual production Mac player: navigate from launch into Free Drive, select 
 
 ## CHAIN REACTION · Wave 23
 
+**Delivered · Radio ridge R3** · [Native race, before/after, route and timing evidence](Evidence/Chain/Report.md). Two bars open the gallery road at the eighth gate. One bar drops stage rock at Bell Bend. Both scenes use a shared steerable slow clock, original sound and a real escape line. First across wins in this unranked field. Wave 24 remains separate.
+
+**Owner correction after the native pilot · 08:08–08:10** · “chtěl jsem fakt jako změnu trasy, chápu že je to asi náročné, ale nemusí jich tam být moc”, “stačí fakt pár pěknch proražení, rozbití mostu, pád sutě nebo něco”, “včetně 'bullet time slow downu', zvuky atp”.
+
+Replace the disc pilot and large lower prompt. Acceptance requires one or two authored cinematic transformations. Open a physically separate driveable route that diverges and rejoins, with visible terrain, real boundaries, ordered gates on both branches, responsive AI choices and a fair finish. A second, smaller reaction earns its place only if it changes a real decision. Use original fictional scenery with convincing scale, shadows, layered breakaway motion and settling dust. Pair a brief steerable bullet-time beat on a real trigger with shared simulation timing, restrained camera motion, directional anticipation, impact and aftermath sound. Keep the road visible and show the safe branch. Verify both routes in the actual player, compare the pilot camera, include footage, win and loss, charge timing, reset, isolation and matched pacing.
+
 Sequence agreed on 29 December · 21 First Shift → 22 Living Valley Traffic → 22b Open Roads → 23 Chain Reaction → 24 One Garage.
 
 Build one original fictional closed-course arcade event accessible through Open Roads. Two or more physical AI racers compete on two difficulty profiles. Earn two levels of charge with real controlled drifting. Let the player choose when to trigger a short obstacle or commit the larger charge to change the available race line. Make either side vulnerable. Telegraph the affected lane and time to impact. Provide an escape line and cooldown. A miss costs the charge. Judge ordered course completion and finish position. Support loss, win, retry and exit. Keep all props and race state local to this event. Exclude civilians and leave career, classic scoring, Workshop, existing records, ghosts and saves untouched.

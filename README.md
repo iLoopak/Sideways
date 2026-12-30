@@ -2,6 +2,19 @@
 
 A single-player, offline driving slice for Unity 6000.3.29f1, URP 17.3 and the Unity Input System. Launch `Builds/Mac/Sideways.app` or `Builds/Windows/Sideways.exe` with its adjacent files. In the Editor, open `Assets/Valley.unity` and press Play. The scene is built at runtime from the authored layout and Blender meshes.
 
+## Chain Reaction
+
+In Free Drive, open **M → Rivals → R3** at Radio ridge. Pin the start and drive there, or press **Q** on its marker for the grid. Pick **Club** or **Expert** with left/right. The first car across ten ordered gates wins. Finish inside 60 seconds and within seven seconds of the leader.
+
+Slide under control on fresh road to fill two bars. When the prompt lights up, press **T / gamepad X** or click the action. The button follows the Traffic / Chain trigger binding. Keep steering as time slows for the entire field.
+
+- **Gallery · two bars** opens the shorter road on the driver's right. The original bend stays open. Iva and Radek can take either line. Both count at the eighth gate.
+- **Bell Bend · one bar** sends stone across the right lane. Leave room on your left. You can get caught in it too.
+
+Each scene fires once. A miss still spends the charge and starts a 3.4-second cooldown. **R / Y** resets the course. **F / B** returns to Free Drive. This arcade event is unranked and awards no career progress or workshop parts.
+
+[Native race and test report](Evidence/Chain/Report.md)
+
 ## Open Roads
 
 Choose **Free Drive** on the title screen. Press **M / View** or click **World map**. The white nose on red is your car, north is up, and the short leaders connect each label to its actual grid. The letters identify Mastery, Timed, Rivals, School and the traffic trial (X). A cross marks a lock. Select a marker to see the requirement, your best for the selected car, and the course where applicable.
