@@ -8,7 +8,7 @@ public partial class Drive
         Stripe(580,112,7,48,amber);
         Type(607,124,"FIRST TO FINISH    /    10 GATES    /    60 S",23,mint,590,mono);
         Type(609,169,"Slide to charge. Press "+Binding(Act.Traffic)+" when lit. Misses cost charge.",20,paper,595,ui);
-        Type(608,212,"Gallery   /   2 bars     Break through on the right for the shortcut.",19,mint,593,ui);
+        Type(608,212,"Gallery   /   2 bars     Lower the bridge. Take the short road right.",19,mint,593,ui);
         Type(608,247,"Bell Bend   /   1 bar     Rocks fall on the right. Keep left.",19,amber,598,ui);
         Type(608,290,"Finish within 7 s of first. Style only fills your meter.",19,paper,587,ui);
     }
@@ -48,18 +48,18 @@ public partial class Drive
         if(scene==null)return;
         bool cut=scene==a.gallery;
         bool waiting=!active&&a.Distance>scene.early;
-        string text=cut?"GALLERY   /   2":"BELL BEND   /   1";
+        string text=cut?"LIFT BRIDGE   /   2":"BELL BEND   /   1";
         if(active){
             float remaining=(scene.impact-a.Age)/180f;
-            text=remaining>0?(cut?"BREACH":"ROCKFALL")+$"   {remaining:0.00} s":
-                cut?"GALLERY OPEN":a.self>0?"IMPACT":a.hits>0?"RIVAL HIT":"ROCKFALL";
+            text=remaining>0?(cut?"LOWERING":"ROCKFALL")+$"   {remaining:0.00} s":
+                cut?"BRIDGE DOWN":a.self>0?"IMPACT":a.hits>0?"RIVAL HIT":"ROCKFALL";
         }
         RectFill(992,167,260,active||waiting?84:132,ink);
         Type(1007,175,text,22,cut?mint:amber,233,display);
-        string sub=active?(cut?"Short road · right":"Clear lane · left"):
-            waiting?$"{a.Distance:0} m   /   "+(a.charge>=scene.cost?"Charged":"Drift to fill"):a.CanFire?(cut?"Short road · right":"Drop on right"):"Not enough charge";
+        string sub=active?(cut?"Right at the fork":"Clear lane · left"):
+            waiting?$"{a.Distance:0} m   /   "+(a.charge>=scene.cost?"Charged":"Drift to fill"):a.CanFire?(cut?"Right at the fork":"Drop on right"):"Not enough charge";
         Type(1007,209,sub,19,paper,230,ui);
-        if(!active&&!waiting)KeyButton(1005,244,233,Binding(Act.Traffic),cut?"Break through":"Rockfall",49,true,a.CanFire);
+        if(!active&&!waiting)KeyButton(1005,244,233,Binding(Act.Traffic),cut?"Drop bridge":"Rockfall",49,true,a.CanFire);
         if(active&&a.Age<scene.impact)
             RectFill(992,246,260*a.Age/(float)scene.impact,5,amber);
     }

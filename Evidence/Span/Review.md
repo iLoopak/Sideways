@@ -1,0 +1,7 @@
+# Art review before revision · 3dac99b
+
+I watched the race from the driver's elevated view and sampled the approach, split and contact with sound. The high-contrast controls in [BeforeAfter](../Chain/BeforeAfter.jpg) and the clean main bend are worth keeping. At 27–30 seconds of [the Club run](../Chain/ChainReaction.mp4) the rail is almost edge-on. A line of matching red panels jumps sideways. Their motion reads as repeated decoration. I cannot tell what will become drivable until I see the roof between two strips of asphalt. By then the turn is due. The second row of [Fork](../Chain/Fork.jpg) explains it better than the approach does.
+
+[Split](../Chain/Split.mp4) already has a good race decision. The purple car takes the long line and emerges alongside the exit. The early framing crops the cause of the choice. The old 30% plateau gives about three quarters of a second to look, but little is happening in the centre of the frame. [Bell Bend](../Chain/BellBend.mp4) gives the trailing compact a real setback. The dust competes with tyre smoke and the rocks read as part of the bluff. Both effects sound like the same little ping, rising noise and short pop.
+
+Keep Bell Bend as a tactical hazard. Give the gallery a single recognisable mechanical silhouette with a missing road surface, mass in motion, a readable landing and a continuous drivable deck. Show both possible exits while the driver can still choose. Make the two sounds distinguishable with eyes closed. Keep forward control and one field clock.

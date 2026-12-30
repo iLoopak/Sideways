@@ -11,6 +11,9 @@ class Bench {
         c.Begin(r,m);
         var lip=Spur.Lip(629);
         Require(Spur.Gap(lip).magnitude<.001f&&!c.Fire(),"closed gate");
+        Vector3 Centre(int z)=>new Vector3(Spur.Centre(z),0,z);
+        Require(!Valley.Paved(Centre(Spur.Joint)),"raised leaves must expose a gap");
+        Require(Spur.Gap(Centre(Spur.Nose)).magnitude<.001f&&Spur.Gap(Centre(Spur.Foot)).magnitude<.001f,"both approaches blocked");
         var d=r.You;
         d.gate=7;
         d.low=d.lastZ=d.checkpoint=602.1f;
@@ -19,7 +22,8 @@ class Bench {
         d.Judge(1,0);
         Require(d.finish==0&&d.reason.StartsWith("Missed"),"unauthorized crossing");
         c.Begin(r,m);
-        m.pos=new Vector3(Ridge.X(1,650),0,650);
+        int station=c.gallery.z+c.gallery.early;
+        m.pos=new Vector3(Ridge.X(1,station),0,station);
         m.vel=-Vector3.forward*14;m.speed=14;
         r.ticks=120;
         Require(!c.Fire(),"empty");
@@ -29,6 +33,9 @@ class Bench {
         c.BeforeJudge(r);Require(!Spur.Open,"opened early");
         r.ticks++;c.BeforeJudge(r);
         Require(Spur.Open&&Spur.Gap(lip).magnitude>1.5f,"opening");
+        for(int z=Spur.Foot;z<=Spur.Nose;z++)
+            Require(Valley.Paved(Centre(z))&&Spur.Gap(Centre(z)).magnitude>3,"continuous deck "+z);
+        Console.WriteLine("PASS unpaved channel, sealed approaches, continuous open deck");
         d=r.You;
         d.cut=true;d.gate=7;d.low=d.lastZ=d.checkpoint=606;
         m.angle=26;

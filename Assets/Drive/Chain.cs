@@ -19,8 +19,8 @@ public sealed class Chain : Duel.ICourse
         public int Age(int now)=>fire==0?-10000:now-fire;
         public void Clear(){fire=hit=0;}
     }
-    // A timber flat at the old gallery, then a short fall of stage stone.
-    public readonly Scene gallery=new(629,2,Break,27,6), scree=new(483,1,Fall,38,5);
+    // A folding crossing at the gallery, then a short fall of stage stone.
+    public readonly Scene gallery=new(629,2,Break,16,6), scree=new(483,1,Fall,38,5);
     public readonly int[] reactions=new int[3],branches=new int[3];
     public int field,shots,hits,self,ready,burstAt;
     public float charge;

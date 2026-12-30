@@ -1,0 +1,10 @@
+# Wave 23b · gallery review
+
+Use the [Chain test prerequisites](../Chain/README.md) with one Mac player at a time. This suite reuses the established keyboard, pointer, gamepad and race fixtures. Keep separate preferences by using fresh run names for new captures. Saved native QA frames are local and ignored. Neither the gallery nor the films are generated from the source code alone.
+
+- Run `bash Tools/Chain/run.sh` for closed end stops, the unpaved channel, the seated deck and ten-profile driving. Capture the lines beginning at the first PASS.
+- Run `python3 Tools/Span/qa.py` from a tree without injected test hooks. Use `Measure.Pacing` with the OSXUniversal editor target to build Builds/SpanQA/Session.app. The launcher edits only this QA bundle's test identifier. Production keeps its own preferences.
+- Use `bash Tools/Span/heat.sh` with `pilot NAME` for a visual iteration, `film` for the decision, late shot and self-hit suite, `checks` for interruption checks, and `final` for the three definitive uncut captures. The interruption case drives up twice, pauses while moving, resumes, retries during impact and abandons mid-lowering. Its extra pause and result assertions are private fixtures.
+- Run `bash Tools/Span/heat.sh time` with no recording or other heavy workload. Use `python3 Tools/Span/timing.py` to compare against the original stage recordings. Run `bash Tools/Span/regress.sh` for the legacy, vehicle, weather, Workshop and story checks against the saved controls.
+- Run `python3 Tools/Span/field.py` to audit decisions. Run `bash Tools/Span/films.sh` for each of `full`, `idle`, `late`, `compare` in order, and `python3 Tools/Span/gallery.py` to export the native frames. The comparison uses the original committed film and new synchronized game audio. Full and cut clips preserve the game's rate changes.
+- Remove temporary hooks with `python3 Tools/Span/qa.py clean`. Use Ship.Windows, then Ship.Mac with spanWin.log and spanMac.log. Run `bash Tools/Span/release.sh` before verifying the new app through Launch Services.

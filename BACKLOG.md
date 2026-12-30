@@ -157,6 +157,8 @@ Owner correction 19:04 CET: redesign illegible GUI control legends throughout th
 
 ### Wave 23 · CHAIN REACTION
 
+**Wave 23b · Gallery crossing · delivered** · [Native comparison and results](Evidence/Span/Report.md) · [Review of the original film](Evidence/Span/Review.md). Replace the repeated red panels with a visible road transformation at the fork. Show the choice before steering commitment, distinct anticipation, impact and settling, and a controllable shared slow beat. Verify the same approach fired and unfired, late decisions, reset in motion, native sound, frame pacing and release. Keep Bell Bend tactical and One Garage separate.
+
 **Delivered · Radio ridge R3** · [Native race, before/after, route and timing evidence](Evidence/Chain/Report.md). Two bars open the gallery road at the eighth gate. One bar drops stage rock at Bell Bend. Both scenes use a shared steerable slow clock, original sound and a real escape line. First across wins in this unranked field. Wave 24 remains separate.
 
 **Owner correction after the native pilot · 08:08–08:10** · “chtěl jsem fakt jako změnu trasy, chápu že je to asi náročné, ale nemusí jich tam být moc”, “stačí fakt pár pěknch proražení, rozbití mostu, pád sutě nebo něco”, “včetně 'bullet time slow downu', zvuky atp”.

@@ -7,6 +7,29 @@ public partial class Drive
     volatile float rpm = 25, tyre, thud, pedal;
     float phase, tone = 25, band, last, low;
     float axle, diesel, prop, rumble, water, gravelTone, grit, lowStone;
+    volatile float hoist,ringOut;
+    float ratchet,spinTone;
+    // The hoist follows the leaves, the resonant tails decay in listener time.
+    // Two strokes of the latch and a quieter trailing rattle at the far shoe.
+    float CrossingSound(float noise,float band,float low){
+        float v=hoist;
+        if(v>0){
+            ratchet=Repeat(ratchet+(8+v*15)/rate,1);
+            spinTone=Repeat(spinTone+(178-v*105)/rate,1);
+            float tooth=Max(0,1-ratchet*6);
+            return (.036f+.047f*v)*(Sin(2*PI*spinTone)+.42f*Sin(6*PI*spinTone))
+                +tooth*(.19f*band+.045f*noise)+.31f*v*low;
+        }
+        float t=(1-ringOut)*1.65f;
+        ringOut=Max(0,ringOut-1/(1.65f*rate));
+        float bass=.30f*Exp(-5.1f*t)*Sin(2*PI*(51*t+.67f*(1-Exp(-42*t))));
+        float steel=Exp(-2.6f*t)*(.094f*Sin(2*PI*197*t)+.072f*Sin(2*PI*433*t)+.033f*Sin(2*PI*927*t));
+        float kick=Exp(-19*t)+.73f*Exp(-27*Abs(t-.114f))+.38f*Exp(-21*Abs(t-.39f));
+        float chain=Max(0,Sin(95*t-30*t*t))*.15f*Exp(-2.8f*t);
+        float echo=Max(0,t-.192f);
+        float latch=Exp(-9.4f*echo)*(.123f*Sin(2*PI*123*echo)+.05f*Sin(2*PI*657*echo));
+        return bass+steel+latch+kick*(.57f*low+.24f*band+.065f*noise)+chain*(noise+low);
+    }
     int seed = 345, rate;
     void OnAudioFilterRead(float[] samples, int channels)
     {
@@ -68,6 +91,12 @@ public partial class Drive
             if(clack>.001f){
                 cue+=clack*(low*.46f+band*.21f+.16f*Sin(2*PI*(1-clack)*(18+7*clack)));
                 clack=Max(0,clack-4.1f/rate);
+            }
+            if(hoist>0||ringOut>0){
+                float amount=Max(hoist,ringOut);
+                s*=1-.61f*amount;
+                cue+=CrossingSound(noise,band,low);
+                cue=cue/(1+1.14f*Abs(cue));
             }
             for (int j = 0; j < channels; j++)
                 samples[i + j] = cue==0?s:s+cue*(1+(j==0?-panFx:panFx));

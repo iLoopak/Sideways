@@ -7,9 +7,7 @@ public partial class Drive
     // Ridge festival scenery. All moving parts are built once and animation
     // is a pure function of the same course tick as the contact shapes.
     Transform stageRoot,signal;
-    readonly Transform[] shutters=new Transform[18],stone=new Transform[Chain.Stones],chips=new Transform[38];
-    readonly V[] hinges=new V[18];
-    readonly float[] bearings=new float[18];
+    readonly Transform[] stone=new Transform[Chain.Stones],chips=new Transform[38];
     int lastBurst,soundState,oldBars;
     volatile float bell,clack,panFx,rumbleFx,settleFx;
     static V Ground(V p,float y=0)=>Valley.P(p.x,p.z,y);
@@ -42,9 +40,10 @@ public partial class Drive
             bool island=z>=Spur.Tail&&z<Spur.Nose;
             V d=Ground(island?Spur.Inner(z):Spur.Lip(z),.006f);
             V e=Ground(island?Spur.Inner(z+1):Spur.Lip(z+1),.006f);
-            b.surface=18;b.Face(0x817d73,a,c,e,d);
+            bool deck=z>=Spur.Foot&&z<Spur.Nose;
+            b.surface=18;if(!deck)b.Face(0x817d73,a,c,e,d);
             b.surface=255;
-            for(int edge=0;edge<(island?2:1);edge++){
+            for(int edge=0;!deck&&edge<(island?2:1);edge++){
                 int s=edge==0?1:-1;V l=edge==0?a:d,r=edge==0?c:e;
                 b.Segment(0xb9ac91,l,r,.38f,.17f);
                 b.Segment(cream,l+V.right*(s*.52f),r+V.right*(s*.52f),.105f,.026f);
@@ -79,8 +78,10 @@ public partial class Drive
             }
             b.Segment(0xd0bea1,Bank(z,.78f,y),Bank(z+1,.78f,ny),.49f,.13f);
             Skin(0xa99877,.8f,-.03f,1,1.3f,0,1);
-            Skin(0x84934a,1.3f,0,1,3.8f,.41f,1);
-            Skin(0x899850,3.8f,.41f,1,8.2f,-.29f,0);
+            b.surface=20;
+            Skin(0x929e56,1.3f,0,1,3.8f,.41f,1);
+            Skin(0x929e56,3.8f,.41f,1,8.2f,-.29f,0);
+            b.surface=255;
             if(z>572&&z<624&&z%5==1){
                 V root=Bank(z,2.7f,y+.08f);
                 for(int j=0;j<7;j++){
@@ -97,7 +98,7 @@ public partial class Drive
         Bake("Stonecut link • grouted shoulders",true);
         // Pump gallery on the actual island. Brick piers, louvres and a folded zinc roof.
         for(int z=593;z<=611;z+=3){
-            V foot=Valley.P(57.7f,z);
+            V foot=Valley.P(58.25f,z);
             b.Box(0x83533a,foot,4.14f,3.17f,3.08f);
             b.Box(0xb9a588,foot,4.55f,.52f,3.1f);
             foreach(int s in new[]{-1,1}){
@@ -117,10 +118,10 @@ public partial class Drive
             b.Box(steel,foot+V.up*4.06f,.32f,.17f,3.1f);
         }
         foreach(int z in new[]{591,613}){
-            b.Box(cream,Valley.P(57.7f,z,3.1f),4.09f,.48f,.19f);
-            b.Box(steel,Valley.P(57.7f,z,3.57f),2.52f,.31f,.2f);
+            b.Box(cream,Valley.P(58.25f,z,3.1f),4.09f,.48f,.19f);
+            b.Box(steel,Valley.P(58.25f,z,3.57f),2.52f,.31f,.2f);
         }
-        foreach(int x in new[]{56,59}){
+        foreach(int x in new[]{57,59}){
             b.Box(oxide,Valley.P(x,602,3.5f),.69f,2.06f,.75f);
             b.Box(cream,Valley.P(x,602,5.48f),.86f,.18f,.93f);
             b.Box(steel,Valley.P(x,602,5.66f),.54f,.03f,.63f);
@@ -139,34 +140,13 @@ public partial class Drive
                 b.Box((j+k)%2==0?cream:steel,p+new V((k-.5f)*.38f,1.28f+j*.38f,0),.38f,.38f,.2f);
         }
         for(int z=595;z<=610;z+=7){
-            b.Box(steel,Valley.P(56.13f,z,3.51f),1.03f,.15f,1.85f);
-            b.Box(0x709299,Valley.P(56.13f,z,3.65f),.86f,.054f,1.7f);
-            for(int j=-1;j<2;j++)b.Box(steel,Valley.P(56.13f,z+.54f*j,3.71f),1,.045f,.059f);
-            b.Box(steel,Valley.P(55.29f,z),.13f,3.14f,.15f);
+            b.Box(steel,Valley.P(56.94f,z,3.51f),1.03f,.15f,1.85f);
+            b.Box(0x709299,Valley.P(56.94f,z,3.65f),.86f,.054f,1.7f);
+            for(int j=-1;j<2;j++)b.Box(steel,Valley.P(56.94f,z+.54f*j,3.71f),1,.045f,.059f);
+            b.Box(steel,Valley.P(56.1f,z),.13f,3.14f,.15f);
         }
         Bake("Copper roof • vent gallery");
-        // Painted timber flats follow the original shoulder at metre stations.
-        for(int i=0;i<shutters.Length;i++){
-            int z=Spur.Start-i;
-            V u=Ground(Spur.Lip(z)),v=Ground(Spur.Lip(z-1));
-            float w=(u-v).magnitude;
-            hinges[i]=(u+v)*.5f;bearings[i]=Atan2(u.z-v.z,v.x-u.x)*Rad2Deg;
-            float h=i%6==0?3.46f:3.14f;
-            b.Box(0x6a4130,V.zero,w,.51f,.37f);
-            for(int k=0;k<6;k++){
-                float x=(k-2.5f)*w/6;
-                b.Box(k%2==0?0xbc4a2d:0x9c3821,new V(x,.5f,0),w*.158f,h-.5f,.19f);
-                b.Box(cream,new V(x,1.06f+.14f*(i%2==0?k:5-k),0),w*.161f,.44f,.212f);
-                if(k%2==0)b.Box(0x814827,new V(x,.34f,.03f),w*.046f,.47f,.37f);
-            }
-            b.Box(0x643a24,new V(-w*.45f,0,0),.16f,h,.38f);
-            b.Box(0xead8ae,V.up*.46f,w,.11f,.3f);
-            b.Box(0x192f35,V.up*2.48f,w,.42f,.22f);
-            for(int k=0;k<3;k++)b.Box(0x638384,new V((k-1)*w*.29f,2.54f,0),w*.24f,.28f,.245f);
-            b.Box(steel,V.up*3.01f,w+.045f,.18f,.55f);
-            b.Box(zinc,V.up*3.17f,w+.045f,.092f,.59f);
-            shutters[i]=Bake("Timber flat");
-        }
+        BuildGallery();
         // A stage bluff at Bell Bend, outside the right guardrail.
         for(int z=475;z<=492;z+=2){
             V p=Ground(Ridge.Edge(1,z,-1));
@@ -182,19 +162,18 @@ public partial class Drive
         }
         for(int j=0;j<chips.Length;j++){
             if(j<4){
-                if(j<2)b.Box(j==0?0xd09050:oxide,V.zero,.085f,.093f,j==0?1.11f:.68f);
+                if(j<2)b.Box(j==0?0xf3cb79:0xa27855,V.zero,.066f,.067f,j==0?.48f:.3f);
                 else Rock(b,V.zero,.26f,.39f,.29f,j+4);
                 chips[j]=Bake("Splinter");
             }else chips[j]=Instantiate(chips[j%4],stageRoot);
         }
-        foreach(int z in new[]{638,620,487,480}){
-            V p=Ground(SpurOrRock(z));
+        foreach(int z in new[]{487,480}){
+            V p=Ground(Ridge.Edge(1,z,-1));
             b.Box(0xffaa26,p+V.up*3.5f-.38f*V.right,.44f,.23f,.45f);
         }
         signal=Bake("Stage beacons");
-        static V SpurOrRock(int z)=>z>600?Spur.Lip(z):Ridge.Edge(1,z,-1);
-        foreach(int z in new[]{638,620,487,480}){
-            V point=Ground(SpurOrRock(z))-.38f*V.right;
+        foreach(int z in new[]{487,480}){
+            V point=Ground(Ridge.Edge(1,z,-1))-.38f*V.right;
             b.Box(steel,point,.09f,3.53f,.09f);
             b.Box(steel,point+V.up*3.37f,.49f,.15f,.52f);
         }
@@ -210,7 +189,7 @@ public partial class Drive
         if(!stageRoot)return;
         stageRoot.gameObject.SetActive(false);
         valley.ShowSpur(false);Spur.Set(false);
-        bell=clack=rumbleFx=settleFx=0;
+        bell=clack=rumbleFx=settleFx=hoist=ringOut=panFx=0;
         var main=mist.main;main.simulationSpeed=1;
     }
     void OnDestroy(){if(stageRoot)Spur.Set(false);}
@@ -220,19 +199,10 @@ public partial class Drive
         int now=trial.duel.ticks,age=a.Age;
         int gate=a.gallery.Age(now),fall=a.scree.Age(now);
         int hit=a.last==null?-10000:age-a.last.impact;
-        bool wood=a.last==a.gallery;
+        bool bridge=a.last==a.gallery;
         bool warning=age>=0&&hit<0;
-        signal.gameObject.SetActive(warning&&age%44<28);
-        for(int i=0;i<shutters.Length;i++){
-            float seconds=Max(0,(gate-Chain.Break+13-Abs(i-8)*2.1f)/180f);
-            float t=Clamp01(seconds*1.13f);
-            float travel=1-Pow(1-t,2.35f);
-            V p=hinges[i]-V.right*(travel*(hinges[i].x-Spur.Outer(Spur.Start-i).x+2.25f+i%3*.44f));
-            p.z+=Sin(i*13.4f)*travel*.73f;
-            p.y=Valley.Height(p.z)+Sin(t*PI)*(2.96f+.4f*(i%5))+t*.62f;
-            float angle=Min(1,t*1.45f)*(85+Sin(i*2.1f)*19);
-            shutters[i].SetPositionAndRotation(p,Quaternion.Euler(angle,bearings[i]+t*Cos(i*7)*60,Sin(i*8)*Sin(t*PI)*64));
-        }
+        signal.gameObject.SetActive(!bridge&&warning&&age%44<28);
+        GalleryFrame(gate);
         for(int j=0;j<stone.Length;j++){
             float arrival=Chain.Landing(j),t=Clamp01((fall-arrival+130)/130f);
             float land=Max(0,(fall-arrival)/180f),r=Chain.Size(j);
@@ -248,32 +218,39 @@ public partial class Drive
         if(FloorToInt(a.charge)>oldBars)bell=.45f;
         oldBars=FloorToInt(a.charge);
         if(age>=0){
-            V origin=wood?hinges[8]:Ground(Chain.Stone(2));
+            V origin=bridge?V.Lerp(Seam(0),Seam(1),.5f):Ground(Chain.Stone(2));
             panFx=Clamp(V.Dot(origin-root.position,cam.transform.right)*.084f,-.82f,.82f);
-            if(soundState<a.shots*2-1){soundState=a.shots*2-1;bell=1;}
-            rumbleFx=warning?Ease(-158,-5,hit):0;
+            if(soundState<a.shots*2-1){
+                soundState=a.shots*2-1;
+                if(!bridge)bell=1;
+            }
+            hoist=bridge&&warning?Ease(-92,-12,hit):0;
+            rumbleFx=!bridge&&warning?Ease(-158,-5,hit):0;
             if(hit>=0&&soundState<a.shots*2){
-                soundState=a.shots*2;clack=1;settleFx=1;
+                soundState=a.shots*2;
+                if(bridge)ringOut=1;
+                else clack=settleFx=1;
                 for(int j=0;j<14;j++){
-                    V p=wood?hinges[j+2]:Ground(Chain.Stone(j%Chain.Stones));
-                    Puff(p,wood?-1:1,wood?.85f:1.35f,j);
+                    V p=bridge?Seam(j%2):Ground(Chain.Stone(j%Chain.Stones));
+                    if(bridge)p+=V.forward*(j%3-1)*1.25f;
+                    Puff(p,bridge?(j%2==0?-1:1):1,bridge?1.94f:1.35f,j);
                 }
             }
             if(strike){clack=.8f;for(int j=0;j<4;j++)Puff(Ground(a.burst),1,.95f,j);}
             if(hit>0&&hit<79){
-                float amplitude=.063f*Exp(-hit*.058f);
+                float amplitude=(bridge?.153f:.071f)*Exp(-hit*.058f);
                 cam.transform.position+=amplitude*(cam.transform.right*Sin(hit*.52f)+cam.transform.up*Cos(hit*.4f));
             }
         }
         for(int i=0;i<chips.Length;i++){
             Transform t=chips[i];
             float seconds=(hit-i%15)/180f;
-            bool live=seconds>0&&seconds<1.53f&&((i%4<2)==wood);
+            bool live=seconds>0&&seconds<1.53f&&((i%4<2)==bridge);
             if(t.gameObject.activeSelf!=live)t.gameObject.SetActive(live);
             if(!live)continue;
             float d=1-Exp(-3*seconds);
-            V p=wood?hinges[i%18]:Ground(Chain.Stone(i%6));
-            p.x+=d*(wood?-1:1)*(1+i%8);
+            V p=bridge?Seam(i%2):Ground(Chain.Stone(i%6));
+            p.x+=d*(bridge?(i%2==0?-1:1):1)*(1+i%6);
             p.z+=d*Sin(i*17)*4;
             float y=1+seconds*(3.3f+.55f*(i%7)-7.4f*seconds);
             t.position=Ground(p,Max(.05f,y));
@@ -284,6 +261,6 @@ public partial class Drive
     }
     void Puff(V p,float side,float scale,int j){
         mist.Emit(new ParticleSystem.EmitParams{position=p+V.up*.6f,velocity=new V(side*(j%4+.6f),1.2f+j%3,Sin(j*3)*2),
-            startSize=(3.1f+j%3)*scale,startLifetime=.65f+.27f*(j%4),startColor=new Color(.91f,.8f,.59f,.61f)},2);
+            startSize=(3.1f+j%3)*scale,startLifetime=.65f+.27f*(j%4),startColor=scale>1.5f?new Color(.75f,.91f,.86f,.77f):new Color(.91f,.8f,.59f,.61f)},2);
     }
 }

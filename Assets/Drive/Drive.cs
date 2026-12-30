@@ -155,6 +155,7 @@ public partial class Drive : MonoBehaviour
                 accumulator -= step;
             }
             Pose(dt);
+            if(trial.mode==Chain.Id)FrameCrossing();
             RunLight(brake);
             Passages(dt);
             near=Nearby();

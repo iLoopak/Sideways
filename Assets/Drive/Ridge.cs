@@ -97,7 +97,7 @@ public static class Ridge
 // samples. The original ridge remains intact outside the closed course.
 public static class Spur
 {
-    public const int Start=638, Nose=620, Tail=584, End=566;
+    public const int Start=638, Nose=620, Joint=612, Foot=604, Tail=584, End=566;
     public const float Width=9.4f;
     public static bool Active {get;private set;}
     public static bool Open {get;private set;}
@@ -116,13 +116,13 @@ public static class Spur
     }
     public static bool OnLine(V p)=>p.z>=Tail&&p.z<=Nose&&Abs(p.x-Centre(p.z))<=Width*.5f;
     public static bool Alternate(V p){
-        if(p.z<End||p.z>Start)return false;
+        if(p.z<End||p.z>Start||!Open&&p.z>=Foot&&p.z<=Nose)return false;
         int k=FloorToInt(p.z);
         float x=Lerp(Outer(k).x,Outer(k+1).x,p.z-k);
         return p.x>=x && p.x<=x+Width;
     }
     // Nearest segment of the union. Retain the main road wall between
-    // splitter noses. Before the break, the painted timber flats close entry.
+    // splitter noses. Until both leaves land the fence and both abutments close the crossing.
     static readonly V[] left=new V[Start-End+17],right=new V[Start-End+17],spur=new V[Start-End+17];
     static Spur(){
         for(int i=0;i<left.Length;i++){
@@ -139,6 +139,7 @@ public static class Spur
         int index=FloorToInt(p.z)-End+8;
         for(int i=Max(0,index-7);i<=Min(left.Length-2,index+7);i++){
             int z=i+End-8;
+            if(!Open&&(z==Foot||z==Nose))Test(spur[i],spur[i]+V.right*Width);
             Test(right[i],right[i+1]);
             Test(spur[i],spur[i+1]);
             if(z>=Tail && z<Nose){

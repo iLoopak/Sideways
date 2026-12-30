@@ -1,0 +1,165 @@
+
+spanGold
+AUDIO synchronous stereo game synth hz=48000
+PASS rivals filter and event marker
+PASS field 0
+PASS grid, closed course, no civilian traffic
+PASS complete timed field
+FIELD YOU rank=1 finish=7057 gates=10 slipMetres=29.83 reacted=3 branch=1 reason=
+FIELD IVA rank=3 finish=7998 gates=10 slipMetres=27.99 reacted=1 branch=1 reason=
+FIELD RADEK rank=2 finish=7191 gates=10 slipMetres=30.52 reacted=1 branch=1 reason=
+TRIGGER bridge=3786 stone=6233 hits=0
+TOTAL shots=2 hits=0 self=0 route=1 misses=1 result=1
+PASS activation count
+PASS actual ordered player finish
+PASS retry empties rack and charge
+PASS fragment and gallery reset
+PASS cannot fire before start
+PASS abandon restores road and detaches course
+PASS records, workshop, route, career, difficulty and loadout unchanged
+Gate 8 x • player / Iva / Radek 51.625 50.795 52.55
+Spend at tick 3786 z 643.862 charge 2.0000 to 0.0000
+Rate ≤ .31 45 samples turn 0.009…0.651 steer 0.009…0.537 speed 12.600…12.767
+Spend at tick 6233 z 497.991 charge 2.0000 to 1.0000
+Rate ≤ .31 45 samples turn -0.085…-0.021 steer -0.085…-0.021 speed 7.010…7.190
+Minimum centre distance between classified cars 7.46 m
+
+spanHold
+AUDIO synchronous stereo game synth hz=48000
+PASS rivals filter and event marker
+PASS field 0
+PASS grid, closed course, no civilian traffic
+PASS complete timed field
+FIELD YOU rank=1 finish=7170 gates=10 slipMetres=44.37 reacted=0 branch=2 reason=
+FIELD IVA rank=3 finish=8273 gates=10 slipMetres=34.57 reacted=0 branch=2 reason=
+FIELD RADEK rank=2 finish=7395 gates=10 slipMetres=34.61 reacted=0 branch=2 reason=
+TRIGGER bridge=0 stone=0 hits=0
+TOTAL shots=0 hits=0 self=0 route=2 misses=0 result=1
+PASS activation count
+PASS actual ordered player finish
+PASS took original road
+PASS retry empties rack and charge
+PASS fragment and gallery reset
+PASS cannot fire before start
+PASS abandon restores road and detaches course
+PASS records, workshop, route, career, difficulty and loadout unchanged
+Gate 8 x • player / Iva / Radek 71.399 69.721 74.16
+
+spanStay
+PASS rivals filter and event marker
+PASS field 0
+PASS grid, closed course, no civilian traffic
+PASS complete timed field
+FIELD YOU rank=1 finish=7350 gates=10 slipMetres=37.57 reacted=3 branch=2 reason=
+FIELD IVA rank=3 finish=7998 gates=10 slipMetres=27.99 reacted=1 branch=1 reason=
+FIELD RADEK rank=2 finish=7481 gates=10 slipMetres=28.72 reacted=2 branch=2 reason=
+TRIGGER bridge=3789 stone=6536 hits=0
+TOTAL shots=2 hits=0 self=0 route=2 misses=2 result=1
+PASS activation count
+PASS actual ordered player finish
+PASS took original road
+PASS retry empties rack and charge
+PASS fragment and gallery reset
+PASS cannot fire before start
+PASS abandon restores road and detaches course
+PASS records, workshop, route, career, difficulty and loadout unchanged
+Gate 8 x • player / Iva / Radek 71.159 50.795 74.09
+Spend at tick 3789 z 643.869 charge 2.0000 to 0.0000
+Rate ≤ .31 45 samples turn -0.042…-0.015 steer -0.042…-0.015 speed 11.891…11.896
+Spend at tick 6536 z 497.859 charge 2.0000 to 1.0000
+Rate ≤ .31 45 samples turn -0.083…-0.018 steer -0.083…-0.018 speed 7.002…7.164
+Minimum centre distance between classified cars 6.72 m
+
+spanClose
+AUDIO synchronous stereo game synth hz=48000
+PASS rivals filter and event marker
+PASS field 1
+PASS grid, closed course, no civilian traffic
+PASS complete timed field
+FIELD YOU rank=2 finish=7404 gates=10 slipMetres=26.60 reacted=1 branch=1 reason=
+FIELD IVA rank=3 finish=7881 gates=10 slipMetres=29.49 reacted=2 branch=2 reason=
+FIELD RADEK rank=1 finish=6716 gates=10 slipMetres=62.10 reacted=0 branch=2 reason=
+TRIGGER bridge=4200 stone=6833 hits=2
+TOTAL shots=2 hits=1 self=0 route=1 misses=0 result=2
+PASS activation count
+PASS actual ordered player finish
+PASS retry empties rack and charge
+PASS fragment and gallery reset
+PASS cannot fire before start
+PASS abandon restores road and detaches course
+PASS records, workshop, route, career, difficulty and loadout unchanged
+Gate 8 x • player / Iva / Radek 51.24 70.106 71.618
+Spend at tick 4200 z 635.968 charge 2.0000 to 0.0000
+Rate ≤ .31 45 samples turn -0.111…1.000 steer -0.111…0.473 speed 12.800…12.990
+Spend at tick 6833 z 489.852 charge 1.6239 to 0.6239
+Rate ≤ .31 45 samples turn -0.119…0.450 steer -0.119…0.450 speed 10.304…10.419
+Iva after contact • slowest 0.069 m/s • peak after recovery 13.001 m/s
+Minimum centre distance between classified cars 14.03 m
+
+spanSelf
+PASS rivals filter and event marker
+PASS field 0
+PASS grid, closed course, no civilian traffic
+PASS complete timed field
+FIELD YOU rank=2 finish=7768 gates=10 slipMetres=23.57 reacted=3 branch=1 reason=
+FIELD IVA rank=3 finish=8031 gates=10 slipMetres=26.96 reacted=1 branch=1 reason=
+FIELD RADEK rank=1 finish=7257 gates=10 slipMetres=31.67 reacted=1 branch=1 reason=
+TRIGGER bridge=4062 stone=6734 hits=1
+TOTAL shots=2 hits=0 self=1 route=1 misses=0 result=2
+PASS activation count
+PASS actual ordered player finish
+PASS retry empties rack and charge
+PASS fragment and gallery reset
+PASS cannot fire before start
+PASS abandon restores road and detaches course
+PASS records, workshop, route, career, difficulty and loadout unchanged
+Gate 8 x • player / Iva / Radek 49.114 50.797 52.348
+Spend at tick 4062 z 642.903 charge 2.0000 to 0.0000
+Rate ≤ .31 45 samples turn -0.116…0.345 steer -0.116…0.274 speed 11.895…12.087
+Spend at tick 6734 z 496.906 charge 1.7539 to 0.7539
+Rate ≤ .31 45 samples turn -0.080…-0.009 steer -0.080…-0.009 speed 6.844…6.991
+
+spanCommit
+PASS rivals filter and event marker
+PASS field 1
+PASS grid, closed course, no civilian traffic
+PASS complete timed field
+FIELD YOU rank=2 finish=7051 gates=10 slipMetres=29.36 reacted=3 branch=1 reason=
+FIELD IVA rank=3 finish=7260 gates=10 slipMetres=38.29 reacted=3 branch=1 reason=
+FIELD RADEK rank=1 finish=6670 gates=10 slipMetres=61.83 reacted=0 branch=2 reason=
+TRIGGER bridge=3852 stone=6314 hits=0
+TOTAL shots=2 hits=0 self=0 route=1 misses=1 result=2
+PASS activation count
+PASS actual ordered player finish
+PASS retry empties rack and charge
+PASS fragment and gallery reset
+PASS cannot fire before start
+PASS abandon restores road and detaches course
+PASS records, workshop, route, career, difficulty and loadout unchanged
+Gate 8 x • player / Iva / Radek 51.397 50.604 71.618
+Spend at tick 3852 z 642.919 charge 2.0000 to 0.0000
+Rate ≤ .31 45 samples turn -0.012…0.506 steer -0.012…0.477 speed 12.693…12.843
+Spend at tick 6314 z 496.932 charge 1.9475 to 0.9475
+Rate ≤ .31 45 samples turn 0.028…0.072 steer 0.028…0.072 speed 9.030…9.279
+PASS identical pre-decision inputs, field and charge 1433 samples ['3786', '34.722', '643.862', '0.758', '12.178', '2.0000', '0', '1.000', '675.215', '648.557', '-0.109', '-0.109', '40.349', '32.829', '6']
+Trigger through bridge • prior and revised trajectories equal True
+spanGold all ordered gates 300 396 1086 1842 2589 3084 4013 4460 5648 7057
+spanHold all ordered gates 300 396 1086 1842 2589 3084 4032 4593 5886 7170
+spanClose all ordered gates 300 402 1137 1992 2796 3312 4288 4790 6041 7405
+spanStay all ordered gates 300 396 1086 1842 2589 3084 4079 4661 5951 7351
+spanCommit all ordered gates 300 396 1083 1830 2595 3108 4076 4523 5702 7051
+PASS rivals filter and event marker
+PASS field 0
+PASS grid, closed course, no civilian traffic
+PASS live slow beat 66 tick 3852 rate 0.3946291
+PASS hoist active, road closed
+PASS pause holds camera, leaf, particles, audio, field tick 3852
+PASS resume continues lowering
+PASS live slow beat 96 tick 3882 rate 0.3
+PASS bridge latched, ringing
+PASS retry during impact restores both field and effects
+PASS live slow beat 70 tick 3856 rate 0.3315666
+PASS abandon during lowering
+PASS abandon clears course, audio, VFX and slow clock
+PASS interrupted runs preserve book and career
+PASS interrupted

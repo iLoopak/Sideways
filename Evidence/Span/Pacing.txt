@@ -1,0 +1,103 @@
+1280 × 800 • Metal • wall-clock intervals • no readback
+Range            n      FPS   median      p95      p99      max (ms)
+Vela 240 Club • ABBA • 600 moving frames discarded for warm figures
+
+stage • 3dac99b
+stageClock
+whole           2935   59.966   16.718   19.774   21.226   38.909
+Peak frame 585 dt 38.91 input 12037.6 pre-input 37.26 camera 1.24 gc +0
+warm            2159   59.989   16.710   19.688   21.015   24.539
+Mean draws 159.04 focus losses 0 collections 23
+Mono used range 14589952 17940480 bytes, median delta excluding collection intervals 4096.0
+Startup probe frame 585 dt 38.91 input 12037.6 pre-input 37.26 camera 1.24 gc +0
+approach         124   60.014   16.697   19.044   20.636   20.729
+fork             400   59.990   16.700   19.970   21.379   21.570
+stageLoaded
+whole           2944   59.951   16.736   20.064   21.802   33.016
+Peak frame 581 dt 33.02 input 11996.7 pre-input 32.13 camera 0.64 gc +0
+warm            2168   59.994   16.737   20.100   21.813   24.037
+Mean draws 164.07 focus losses 0 collections 24
+Mono used range 14651392 16826368 bytes, median delta excluding collection intervals 8192.0
+Startup probe frame 581 dt 33.02 input 11996.7 pre-input 32.13 camera 0.64 gc +0
+approach         124   60.028   16.690   19.380   20.544   21.294
+fork             450   59.989   16.715   20.458   21.675   22.971
+opening           91   60.096   16.738   19.387   21.887   21.887
+opening frame 1493 dt 21.89 input 27198.2 pre-input 18.69 camera 2.49 gc +0
+rockfall          91   59.955   16.693   21.539   22.277   22.277
+rockfall frame 2325 dt 22.28 input 41065.6 pre-input 19.38 camera 2.05 gc +0
+stageRepeat
+PASS repeated field telemetry matches
+whole           2944   59.948   16.695   17.964   19.298   34.728
+Peak frame 585 dt 34.73 input 12032.0 pre-input 33.35 camera 1.01 gc +0
+warm            2168   59.987   16.692   17.899   19.293   23.927
+Mean draws 164.07 focus losses 0 collections 24
+Mono used range 14598144 17989632 bytes, median delta excluding collection intervals 8192.0
+Startup probe frame 585 dt 34.73 input 12032.0 pre-input 33.35 camera 1.01 gc +0
+approach         124   60.040   16.775   18.606   19.417   20.662
+fork             450   59.985   16.677   17.936   18.861   20.678
+opening           91   60.010   16.669   18.193   18.823   18.823
+opening frame 1443 dt 18.82 input 26330.0 pre-input 15.67 camera 2.55 gc +0
+rockfall          91   59.988   16.632   17.590   19.581   19.581
+rockfall frame 2343 dt 19.58 input 41331.0 pre-input 16.27 camera 2.92 gc +1
+stagePlain
+PASS repeated field telemetry matches
+whole           2935   59.949   16.693   18.762   20.472   34.554
+Peak frame 583 dt 34.55 input 12053.1 pre-input 33.31 camera 0.94 gc +0
+warm            2159   59.974   16.693   18.328   20.144   24.247
+Mean draws 158.99 focus losses 0 collections 22
+Mono used range 15396864 17465344 bytes, median delta excluding collection intervals 4096
+Startup probe frame 583 dt 34.55 input 12053.1 pre-input 33.31 camera 0.94 gc +0
+approach         124   59.778   16.778   20.472   21.770   21.842
+fork             400   60.016   16.635   17.861   18.453   18.950
+PASS first 1406 samples before first trigger identical across ABBA
+
+span • folding crossing
+spanClock
+whole           2935   59.966   16.719   18.886   20.459   30.852
+Peak frame 585 dt 30.85 input 12032.0 pre-input 29.80 camera 0.77 gc +0
+warm            2159   59.982   16.727   18.737   20.443   26.236
+Mean draws 150.40 focus losses 0 collections 23
+Mono used range 14573568 17977344 bytes, median delta excluding collection intervals 4096.0
+Startup probe frame 585 dt 30.85 input 12032.0 pre-input 29.80 camera 0.77 gc +0
+approach         124   60.027   16.791   18.103   18.476   18.605
+fork             400   59.995   16.675   18.868   20.721   22.116
+spanLoaded
+whole           2944   59.991   16.705   17.831   18.516   28.855
+Peak frame 586 dt 28.86 input 12045.2 pre-input 27.59 camera 0.89 gc +0
+warm            2168   59.991   16.707   17.786   18.406   24.147
+Mean draws 153.17 focus losses 0 collections 24
+Mono used range 14577664 18006016 bytes, median delta excluding collection intervals 8192.0
+Startup probe frame 586 dt 28.86 input 12045.2 pre-input 27.59 camera 0.89 gc +0
+approach         124   60.017   16.664   17.679   18.220   18.618
+fork             450   60.005   16.709   17.821   18.709   23.172
+opening           91   60.058   16.616   18.270   18.758   18.758
+opening frame 1450 dt 18.76 input 26431.4 pre-input 13.79 camera 4.29 gc +1
+rockfall          91   59.941   16.678   17.694   18.227   18.227
+rockfall frame 2329 dt 18.23 input 41081.3 pre-input 16.20 camera 1.55 gc +0
+spanRepeat
+PASS repeated field telemetry matches
+whole           2944   59.967   16.728   18.892   20.816   31.572
+Peak frame 587 dt 31.57 input 12056.0 pre-input 30.60 camera 0.73 gc +0
+warm            2168   59.990   16.727   18.836   20.437   23.855
+Mean draws 153.12 focus losses 0 collections 24
+Mono used range 14581760 18010112 bytes, median delta excluding collection intervals 4096.0
+Startup probe frame 587 dt 31.57 input 12056.0 pre-input 30.60 camera 0.73 gc +0
+approach         124   59.991   16.725   21.080   21.580   21.700
+fork             450   59.992   16.761   18.356   19.499   22.937
+opening           91   59.975   16.708   18.188   18.801   18.801
+opening frame 1445 dt 18.80 input 26356.8 pre-input 15.32 camera 2.68 gc +0
+rockfall          91   59.980   16.738   18.743   19.835   19.835
+rockfall frame 2338 dt 19.84 input 41239.7 pre-input 16.47 camera 2.66 gc +0
+spanPlain
+PASS repeated field telemetry matches
+whole           2935   59.940   16.687   17.963   19.017   25.623
+Peak frame 583 dt 25.62 input 12033.5 pre-input 24.71 camera 0.67 gc +0
+warm            2159   59.961   16.684   17.824   18.795   24.929
+Mean draws 150.35 focus losses 0 collections 23
+Mono used range 14577664 16650240 bytes, median delta excluding collection intervals 4096.0
+Startup probe frame 583 dt 25.62 input 12033.5 pre-input 24.71 camera 0.67 gc +0
+approach         124   60.001   16.666   17.601   18.150   18.183
+fork             400   59.994   16.677   18.130   18.879   19.831
+PASS first 1433 samples before first trigger identical across ABBA
+PASS all 2936 non-triggered samples match Wave 23, including controls and field
+PASS common approach to earlier of the two activations 1406

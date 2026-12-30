@@ -25,7 +25,8 @@ public partial class MeshBatch
                         if(v[i].z<556||v[i].z>648||v[i].x<27||v[i].x>72)continue;
                         float t=Clamp01(Min((v[i].x-27)/7,(72-v[i].x)/6));
                         t*=Clamp01(Min((v[i].z-556)/10,(648-v[i].z)/10));
-                        v[i].y=Lerp(v[i].y,Valley.Height(v[i].z)-.09f,t);
+                        float channel=v[i].z>=Spur.Foot&&v[i].z<=Spur.Nose&&v[i].x>=44&&v[i].x<=56?2.45f:0;
+                        v[i].y=Lerp(v[i].y,Valley.Height(v[i].z)-.09f-channel,t);
                     }
                     stage.vertices=v;stage.RecalculateNormals();
                 }else{
@@ -72,7 +73,7 @@ public partial class Valley
                     float shade=.42f*Pow(Clamp01(1-Abs(x-left)/1.7f),2);
                     if(z>Spur.Tail&&z<Spur.Nose){
                         shade=Max(shade,.48f*Pow(Clamp01(1-Abs(x-left-Spur.Width)/2.3f),2));
-                        if(z>590&&z<614)shade=Max(shade,.6f*Clamp01(1-Max(0,Abs(x-57.7f)-2.15f)/1.25f));
+                        if(z>590&&z<614)shade=Max(shade,.6f*Clamp01(1-Max(0,Abs(x-58.25f)-2.15f)/1.25f));
                     }
                     int k=j*512+i;
                     mask[k]=(byte)Lerp(mask[k],255*shade,t);

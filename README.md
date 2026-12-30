@@ -8,12 +8,12 @@ In Free Drive, open **M → Rivals → R3** at Radio ridge. Pin the start and dr
 
 Slide under control on fresh road to fill two bars. When the prompt lights up, press **T / gamepad X** or click the action. The button follows the Traffic / Chain trigger binding. Keep steering as time slows for the entire field.
 
-- **Gallery · two bars** opens the shorter road on the driver's right. The original bend stays open. Iva and Radek can take either line. Both count at the eighth gate.
+- **Gallery · two bars** lowers a two-leaf bridge on the driver's right. Watch the red signals turn green when the deck seats. The original bend stays open. Iva and Radek can take either line. Both count at the eighth gate.
 - **Bell Bend · one bar** sends stone across the right lane. Leave room on your left. You can get caught in it too.
 
 Each scene fires once. A miss still spends the charge and starts a 3.4-second cooldown. **R / Y** resets the course. **F / B** returns to Free Drive. This arcade event is unranked and awards no career progress or workshop parts.
 
-[Native race and test report](Evidence/Chain/Report.md)
+[Gallery crossing and revised native footage](Evidence/Span/Report.md) · [Original race report](Evidence/Chain/Report.md)
 
 ## Open Roads
 

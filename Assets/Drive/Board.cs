@@ -70,7 +70,7 @@ public partial class Drive
         page=next;focus=at;entered=Time.unscaledTime;
         pause=next!=Page.Drive;
         AudioListener.pause=pause;
-        if(liveSky){if(pause)mist.Pause();else mist.Play();}
+        if(liveSky||trial.mode==Chain.Id){if(pause)mist.Pause();else mist.Play();}
         targets.Clear();
         bool story=next==Page.Opening || next==Page.Shift;
         if(next==Page.Home||next==Page.Routes)gridOverlay=false;

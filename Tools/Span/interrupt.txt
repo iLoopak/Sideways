@@ -1,0 +1,40 @@
+
+public partial class Drive {
+    IEnumerator InterruptSpan(){
+        var r=trial.duel;var a=trial.arcade;
+        string original=Book()+PlayerPrefs.GetString("svit.afterhours.first.1");
+        IEnumerator ReachBeat(int age){
+            for(int i=0;i<2300&&a.Age<age;i++){
+                if(a.shots==0&&a.CanFire&&a.Distance<15)Racekey=Key.T;
+                yield return Raceend;Racekey=Key.None;
+            }
+            RaceCheck(a.shots==1&&a.Age>=age&&a.Rate<.5f,"live slow beat "+a.Age+" tick "+r.ticks+" rate "+a.Rate);
+        }
+        bool ClearSound()=>hoist==0&&ringOut==0&&clack==0&&settleFx==0&&rumbleFx==0&&bell==0;
+        yield return ReachBeat(66);
+        RaceCheck(!Spur.Open&&hoist>0,"hoist active, road closed");
+        var rot=leaf[0].rotation;var pos=cam.transform.position;int at=r.ticks;
+        yield return RaceTap(Key.Escape);
+        yield return RaceWait(67);
+        RaceCheck(page==Page.Pause&&r.ticks==at&&rot==leaf[0].rotation&&pos==cam.transform.position&&AudioListener.pause&&mist.isPaused,"pause holds camera, leaf, particles, audio, field tick "+at);
+        RacePhoto("Held");
+        yield return RaceTap(Key.Escape);
+        RaceCheck(page==Page.Drive&&r.ticks>at&&a.Rate<.5f&&!AudioListener.pause,"resume continues lowering");
+        yield return ReachBeat(96);
+        RaceCheck(Spur.Open&&ringOut>0&&goLamps.gameObject.activeSelf,"bridge latched, ringing");
+        RacePhoto("Latched");
+        yield return RaceTap(Key.None,B.North);
+        RaceCheck(r.ticks<0&&a.Rate==1&&!Spur.Open&&a.charge==0&&a.shots==0&&ClearSound()&&mist.main.simulationSpeed==1&&
+            !goLamps.gameObject.activeSelf&&Quaternion.Angle(leaf[0].rotation,Quaternion.identity)>70,"retry during impact restores both field and effects");
+        RacePhoto("Retry");
+        yield return ReachBeat(70);
+        yield return RaceTap(Key.F);
+        RaceCheck(page==Page.Confirm&&AudioListener.pause&&a.Rate<.5f,"abandon during lowering");
+        yield return RaceTap(Key.DownArrow);yield return RaceTap(Key.Enter);
+        RaceCheck(trial.mode==4&&r.course==null&&a.Rate==1&&ClearSound()&&mist.main.simulationSpeed==1&&!Spur.Active&&!stageRoot.gameObject.activeInHierarchy&&!AudioListener.pause,"abandon clears course, audio, VFX and slow clock");
+        RaceCheck(original==Book()+PlayerPrefs.GetString("svit.afterhours.first.1"),"interrupted runs preserve book and career");
+        RacePhoto("Back");
+        Debug.Log("PASS interrupted");
+        Application.Quit();
+    }
+}

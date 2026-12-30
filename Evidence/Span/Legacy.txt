@@ -1,0 +1,176 @@
+Logs/spanVerifySummit.log:PASS Racepointer select duel
+Logs/spanVerifySummit.log:PASS field selection
+Logs/spanVerifySummit.log:PASS garage
+Logs/spanVerifySummit.log:PASS confirm car
+Logs/spanVerifySummit.log:PASS start race
+Logs/spanVerifySummit.log:RACER YOU 17.456s  764 pts 21.45 m 38.39 deg 3 clips 2 links 0 penalties
+Logs/spanVerifySummit.log:RACER IVA 19.317s  673 pts 22.48 m 41.54 deg 2 clips 2 links 0 penalties
+Logs/spanVerifySummit.log:RACER RADEK 16.878s  699 pts 22.26 m 32.40 deg 2 clips 2 links 0 penalties
+Logs/spanVerifySummit.log:PASS slower style victory
+Logs/spanVerifySummit.log:PASS qualified
+Logs/spanVerifySummit.log:PASS record isolated
+Logs/spanVerifyProof.log:PASS new save
+Logs/spanVerifyProof.log:PASS timeout cannot earn wing
+Logs/spanVerifyProof.log:PASS locked preview cannot equip
+Logs/spanVerifyProof.log:PASS Freight grid
+Logs/spanVerifyProof.log:PASS valid Freight medal 1845
+Logs/spanVerifyProof.log:PASS owned preview
+Logs/spanVerifyProof.log:PASS equipped 53886 to 55974
+Logs/spanVerifyProof.log:PASS garage to grid
+Logs/spanVerifyProof.log:PASS retry and ghost
+Logs/spanVerifyProof.log:PASS identical score and record
+Logs/spanVerifyProof.log:PASS dent
+Logs/spanVerifyProof.log:PASS repair keeps wing
+Logs/spanVerifyStock.log:PASS relaunch equipped car and route
+Logs/spanVerifyStock.log:PASS old medal recovered
+Logs/spanVerifyStock.log:PASS stock keeps medal
+Logs/spanVerifyWorkshop.log:PASS invalid and locked fallback
+Logs/spanVerifyWorkshop.log:PASS pointer and pad paint
+Logs/spanVerifyWorkshop.log:PASS per-car vinyl
+Logs/spanVerifyWorkshop.log:PASS restore stock
+Logs/spanVerifySky.log:PASS defaults
+Logs/spanVerifySky.log:PASS coach enabled
+Logs/spanVerifySky.log:PASS mouse off
+Logs/spanVerifySky.log:PASS live free
+Logs/spanVerifySky.log:PASS switch 0
+Logs/spanVerifySky.log:PASS switch 1
+Logs/spanVerifySky.log:PASS switch 2
+Logs/spanVerifySky.log:PASS switch 3
+Logs/spanVerifySky.log:PASS switch 4
+Logs/spanVerifySky.log:PASS switch 5
+Logs/spanVerifySky.log:PASS switch 6
+Logs/spanVerifySky.log:PASS switch 7
+Logs/spanVerifySky.log:PASS switch 8
+Logs/spanVerifySky.log:PASS switch 9
+Logs/spanVerifySky.log:PASS switch 10
+Logs/spanVerifySky.log:PASS switch 11
+Logs/spanVerifySky.log:PASS switch 12
+Logs/spanVerifySky.log:PASS switch 13
+Logs/spanVerifySky.log:PASS switch 14
+Logs/spanVerifySky.log:PASS switch 15
+Logs/spanVerifySky.log:PASS switch 16
+Logs/spanVerifySky.log:PASS switch 17
+Logs/spanVerifySky.log:PASS switch 18
+Logs/spanVerifySky.log:PASS switch 19
+Logs/spanVerifySky.log:PASS pause clock
+Logs/spanVerifySky.log:PASS full cycle 0
+Logs/spanVerifySky.log:PASS full cycle 1
+Logs/spanVerifySky.log:PASS storm into dry event
+Logs/spanVerifySky.log:PASS classic finish suspended
+Logs/spanVerifySky.log:PASS dry retry
+Logs/spanVerifySky.log:PASS abandon restores rain
+Logs/spanVerifySky.log:PASS night selected
+Logs/spanVerifyEstate.log:PASS requested profile runa
+Logs/spanVerifyEstate.log:PASS mouse route
+Logs/spanVerifyEstate.log:PASS garage
+Logs/spanVerifyEstate.log:PASS keyboard and gamepad garage
+Logs/spanVerifyEstate.log:PASS mouse car runa
+Logs/spanVerifyEstate.log:PASS applied runa
+Logs/spanVerifyEstate.log:PASS confirm car
+Logs/spanVerifyEstate.log:PASS launch
+Logs/spanVerifyEstate.log:PASS ordered sector 1 8.400s 649 pts
+Logs/spanVerifyEstate.log:PASS ordered sector 2 11.517s 1219 pts
+Logs/spanVerifyEstate.log:PASS ordered sector 3 17.950s 1762 pts
+Logs/spanVerifyEstate.log:PASS ordered sector 4 24.433s 2347 pts
+Logs/spanVerifyEstate.log:PASS ordered sector 5 31.628s 2933 pts
+Logs/spanVerifyEstate.log:RUN 1896 frames 5693 steps 383.872m 2.904m nearest 0 impact 0 gravel 0 restarts (-8.81, 0.00, 247.77)
+Logs/spanVerifyEstate.log:PASS no restart or contact
+Logs/spanVerifyEstate.log:PASS five sectors + medal
+Logs/spanVerifyEstate.log:PASS record
+Logs/spanVerifyEstate.log:PASS retry
+Logs/spanVerifyKiln.log:PASS requested profile runa
+Logs/spanVerifyKiln.log:PASS mouse route
+Logs/spanVerifyKiln.log:PASS garage
+Logs/spanVerifyKiln.log:PASS keyboard and gamepad garage
+Logs/spanVerifyKiln.log:PASS mouse car runa
+Logs/spanVerifyKiln.log:PASS applied runa
+Logs/spanVerifyKiln.log:PASS confirm car
+Logs/spanVerifyKiln.log:PASS launch
+Logs/spanVerifyKiln.log:PASS ordered sector 1 20.583s 703 pts
+Logs/spanVerifyKiln.log:PASS ordered sector 2 26.483s 1399 pts
+Logs/spanVerifyKiln.log:PASS ordered sector 3 37.917s 2118 pts
+Logs/spanVerifyKiln.log:PASS ordered sector 4 44.317s 2822 pts
+Logs/spanVerifyKiln.log:PASS ordered sector 5 50.694s 3526 pts
+Logs/spanVerifyKiln.log:RUN 3040 frames 9125 steps 601.039m 0.647m nearest 0 impact 0 gravel 0 restarts (-57.23, 0.00, 854.78)
+Logs/spanVerifyKiln.log:PASS no restart or contact
+Logs/spanVerifyKiln.log:PASS five sectors + medal
+Logs/spanVerifyKiln.log:PASS record
+Logs/spanVerifyKiln.log:PASS retry
+Logs/spanVerifyRival.log:PASS Racepointer select duel
+Logs/spanVerifyRival.log:PASS field selection
+Logs/spanVerifyRival.log:PASS garage
+Logs/spanVerifyRival.log:PASS confirm car
+Logs/spanVerifyRival.log:PASS start race
+Logs/spanVerifyRival.log:RACER YOU 40.150s  1169 pts 43.04 m 39.05 deg 2 clips 4 links 0 penalties
+Logs/spanVerifyRival.log:RACER IVA 43.767s  1074 pts 43.76 m 52.14 deg 2 clips 4 links 1 penalties
+Logs/spanVerifyRival.log:RACER RADEK 38.661s  1177 pts 48.11 m 34.06 deg 1 clips 4 links 0 penalties
+Logs/spanVerifyRival.log:PASS all three finish
+Logs/spanVerifyRival.log:PASS qualified
+Logs/spanVerifyRival.log:PASS record isolated
+Logs/spanVerifyFreight.log:PASS requested profile runa
+Logs/spanVerifyFreight.log:PASS mouse route
+Logs/spanVerifyFreight.log:PASS garage
+Logs/spanVerifyFreight.log:PASS keyboard and gamepad garage
+Logs/spanVerifyFreight.log:PASS mouse car runa
+Logs/spanVerifyFreight.log:PASS applied runa
+Logs/spanVerifyFreight.log:PASS confirm car
+Logs/spanVerifyFreight.log:PASS launch
+Logs/spanVerifyFreight.log:PASS ordered sector 1 6.817s 535 pts
+Logs/spanVerifyFreight.log:PASS ordered sector 2 10.050s 1073 pts
+Logs/spanVerifyFreight.log:PASS ordered sector 3 18.083s 1631 pts
+Logs/spanVerifyFreight.log:PASS ordered sector 4 24.250s 2137 pts
+Logs/spanVerifyFreight.log:PASS ordered sector 5 29.739s 2645 pts
+Logs/spanVerifyFreight.log:RUN 1783 frames 5353 steps 351.196m 5.309m nearest 0 impact 0 gravel 0 restarts (-74.31, 0.00, -13.80)
+Logs/spanVerifyFreight.log:PASS no restart or contact
+Logs/spanVerifyFreight.log:PASS five sectors + medal
+Logs/spanVerifyFreight.log:PASS record
+Logs/spanVerifyFreight.log:PASS retry
+Logs/spanVerifyLoop.log:PASS requested profile runa
+Logs/spanVerifyLoop.log:PASS mouse route
+Logs/spanVerifyLoop.log:PASS garage
+Logs/spanVerifyLoop.log:PASS keyboard and gamepad garage
+Logs/spanVerifyLoop.log:PASS mouse car runa
+Logs/spanVerifyLoop.log:PASS applied runa
+Logs/spanVerifyLoop.log:PASS confirm car
+Logs/spanVerifyLoop.log:PASS launch
+Logs/spanVerifyLoop.log:PASS ordered sector 1 8.067s 625 pts
+Logs/spanVerifyLoop.log:PASS ordered sector 2 13.633s 1246 pts
+Logs/spanVerifyLoop.log:PASS ordered sector 3 29.617s 1904 pts
+Logs/spanVerifyLoop.log:PASS ordered sector 4 45.850s 2524 pts
+Logs/spanVerifyLoop.log:PASS ordered sector 5 64.522s 3168 pts
+Logs/spanVerifyLoop.log:RUN 3870 frames 11614 steps 838.570m 2.581m nearest 0 impact 0 gravel 0 restarts (165.23, 0.00, -13.88)
+Logs/spanVerifyLoop.log:PASS no restart or contact
+Logs/spanVerifyLoop.log:PASS five sectors + medal
+Logs/spanVerifyLoop.log:PASS record
+Logs/spanVerifyLoop.log:PASS retry
+Logs/spanVerifyReopen.log:PASS requested profile runa
+Logs/spanVerifyReopen.log:PASS relaunch route + best + ghost + legacy score
+Logs/spanVerifyReopen.log:PASS restored splits
+Logs/spanVerifyReopen.log:PASS visible ghost
+Logs/spanVerifyReopen.log:PASS workshop saved
+Logs/spanVerifyReopen.log:PASS saved car runa
+Logs/spanVerifyArches.log:PASS requested profile runa
+Logs/spanVerifyArches.log:PASS mouse route
+Logs/spanVerifyArches.log:PASS garage
+Logs/spanVerifyArches.log:PASS keyboard and gamepad garage
+Logs/spanVerifyArches.log:PASS mouse car runa
+Logs/spanVerifyArches.log:PASS applied runa
+Logs/spanVerifyArches.log:PASS confirm car
+Logs/spanVerifyArches.log:PASS launch
+Logs/spanVerifyArches.log:PASS ordered sector 1 9.417s 650 pts
+Logs/spanVerifyArches.log:PASS ordered sector 2 13.433s 1310 pts
+Logs/spanVerifyArches.log:PASS ordered sector 3 23.717s 1860 pts
+Logs/spanVerifyArches.log:PASS ordered sector 4 34.200s 2407 pts
+Logs/spanVerifyArches.log:PASS ordered sector 5 51.683s 3076 pts
+Logs/spanVerifyArches.log:RUN 3099 frames 9303 steps 627.699m 0.765m nearest 0 impact 0 gravel 0 restarts (476.29, 0.00, -26.46)
+Logs/spanVerifyArches.log:PASS no restart or contact
+Logs/spanVerifyArches.log:PASS five sectors + medal
+Logs/spanVerifyArches.log:PASS record
+Logs/spanVerifyArches.log:PASS retry
+PASS Estate 1896 prior samples match including all previous ticks, extra pre-film samples 0
+PASS Kiln 3040 prior samples match including all previous ticks, extra pre-film samples 0
+PASS Rival 2783 prior samples match including all previous ticks, extra pre-film samples 0
+PASS Freight 1783 prior samples match including all previous ticks, extra pre-film samples 0
+PASS Loop 3870 prior samples match including all previous ticks, extra pre-film samples 0
+PASS Arches 3099 prior samples match including all previous ticks, extra pre-film samples 0
+PASS 80 native traffic checks and identical Summit and Ridge Duel racer results
